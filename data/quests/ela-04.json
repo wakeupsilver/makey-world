@@ -1,0 +1,450 @@
+{
+  "id": "ela-04",
+  "pathway": "ela",
+  "order": 4,
+  "title": "Two Sides of the Story",
+  "tagline": "A clip went missing. Three tellers saw three different things.",
+  "minutes": 60,
+  "standards": [
+    { "code": "RL.4.6", "set": "CCSS-ELA", "role": "primary",
+      "text": "Compare and contrast the point of view from which different stories are narrated, including the difference between first- and third-person narrations." },
+    { "code": "RL.4.1", "set": "CCSS-ELA", "role": "primary",
+      "text": "Refer to details and examples in a text when explaining what the text says explicitly and when drawing inferences from the text." },
+    { "code": "W.4.3a", "set": "CCSS-ELA", "role": "primary",
+      "text": "Orient the reader by establishing a situation and introducing a narrator and/or characters; organize an event sequence that unfolds naturally." },
+    { "code": "RL.3.6", "set": "CCSS-ELA", "role": "onramp",
+      "text": "Distinguish their own point of view from that of the narrator or those of the characters." },
+    { "code": "RL.5.6", "set": "CCSS-ELA", "role": "stretch",
+      "text": "Describe how a narrator's or speaker's point of view influences how events are described." },
+    { "code": "SL.4.1", "set": "CCSS-ELA", "role": "practice",
+      "text": "Engage effectively in a range of collaborative discussions (one-on-one, in groups, and teacher-led) with diverse partners on grade 4 topics and texts, building on others' ideas and expressing their own clearly." }
+  ],
+  "bigIdea": "Who tells the story changes the story. I and my mean the teller is inside the story. She, he and it mean the teller is outside it. Each teller stood somewhere different, so each one knows different things.",
+  "objectives": [
+    "I can tell first person from third person and point to the clue word.",
+    "I can explain what each teller could and could not see, with words from the text.",
+    "I can tell the same event as a new narrator, in first person."
+  ],
+  "vocabulary": [
+    { "word": "narrator", "kid": "the voice that tells the story" },
+    { "word": "point of view", "kid": "where the teller stands, and what they can see and know" },
+    { "word": "first person", "kid": "the teller is in the story and says I, me and my" },
+    { "word": "third person", "kid": "the teller is outside the story and says he, she, it and they" },
+    { "word": "account", "kid": "one person's telling of what happened" },
+    { "word": "infer", "kid": "figure out what the words don't say, from clues the words do say" }
+  ],
+  "misconception": "The narrator's telling is simply what happened, and if two tellers disagree, one of them is lying. (Really, each teller can only tell what they could see and know.) Also: any I on the page means first person, even inside quotation marks.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "6 alligator clips",
+      "1 cardboard rectangle about 30 x 20 cm",
+      "aluminum foil and tape",
+      "markers",
+      "a foil bracelet (or foil to make one)",
+      "the Teller Cards sheet (the three tellings) and a pencil"
+    ],
+    "prep": "Cut the cardboard (5 min). Print one Teller Cards sheet per crew if you want paper copies; the tellings also show in the game. Grade 3 on-ramp: two face pads (Wren and Quill), and the teacher reads the book's telling aloud.",
+    "noKit": "Use the keyboard: left arrow = Keeper Wren, Space = the book, right arrow = Quill, up and down move the reading light, click chooses. Draw the three faces on paper anyway and point to each one as you press."
+  },
+  "crew": {
+    "builder": "the Guide: keeps the pads working and holds the Teller Cards",
+    "player": "the Reader: reads each telling aloud, then presses a face",
+    "recorder": "the Writer: writes the clue words, then the new telling"
+  },
+  "scene": {
+    "where": "The radio boat, Story Harbor",
+    "minutes": 4,
+    "summary": "An hour before the show, a clip is missing from the radio box and the mic will not work without it. Keeper Wren saw a thief take it from her lighthouse. Quill was on the boat and says nobody stole anything: somebody saved the poem page. They cannot both be wrong. Can they both be right? A coil of rope on deck crackles.",
+    "lines": [
+      { "who": "quill", "mood": "worried", "text": "The show starts at ten. And a clip is missing from the radio box." },
+      { "who": "quill", "mood": "explaining", "text": "Without that clip, the mic won't work. No mic, no poem tonight." },
+      { "who": "wren", "mood": "upset", "text": "I saw it all from my lighthouse, dear. Someone stole that clip. A thief!" },
+      { "who": "quill", "mood": "puzzled", "text": "But I was right here. Nobody stole anything. Somebody saved my poem page." },
+      { "who": "wren", "mood": "firm", "text": "I know what I saw with my own eyes." },
+      { "who": "quill", "mood": "thinking", "text": "And I know what I saw. We can't both be wrong. Can we both be right?" },
+      { "who": "you", "mood": "action", "text": "(You hold up your Makey Makey. Quill points: the lighthouse, the deck, an old storybook.)" },
+      { "who": "quill", "mood": "explaining", "text": "Each teller stood in a different spot. So each one saw a different part." },
+      { "who": "static", "mood": "crackle", "text": "Kssh..." },
+      { "who": "quill", "mood": "gentle", "text": "Was that the rope? Ropes don't usually crackle." },
+      { "who": "quill", "mood": "amused", "when": "otherReelStarted", "text": "You've met it in other districts? Here it hides in coils of rope." },
+      { "who": "quill", "mood": "brave", "text": "Let's build three faces: Wren, me, and the book that tells it from outside." }
+    ]
+  },
+  "build": {
+    "title": "Three Tellers Pad",
+    "minutes": 18,
+    "what": "A cardboard card with three foil face pads in a row: Keeper Wren, an open book (the narrator) and Quill. Two small foil triangles under the book move a reading light up and down the words.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "you", "note": "Wear a foil bracelet clipped to EARTH. Both hands stay free to press faces." },
+      "connections": [
+        { "key": "left", "to": "Keeper Wren's face", "thing": "foil" },
+        { "key": "space", "to": "the open book (the narrator)", "thing": "foil" },
+        { "key": "right", "to": "Quill's face", "thing": "foil" },
+        { "key": "up", "to": "the up triangle", "thing": "foil" },
+        { "key": "down", "to": "the down triangle", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Put on a foil bracelet. Clip it to EARTH. Foil touches skin.", "tip": "EARTH first. Now every pad can be tested right away.", "art": "earth", "earth": true },
+      { "text": "Draw three faces in a row: Keeper Wren, an open book, Quill.", "tip": "Wren on the left, the book in the middle, Quill on the right.", "art": "faces" },
+      { "text": "Cover each face with a foil circle. Leave a tab for a clip.", "tip": "Three islands. The foils must not touch.", "art": "faces" },
+      { "text": "Clip LEFT to Wren, SPACE to the book, RIGHT to Quill. Touch each.", "tip": "Each face is one teller. Touch a face, hear its side.", "art": "board", "wires": ["left", "space", "right"], "check": { "keys": ["left", "space", "right"], "expect": "lit" } },
+      { "text": "Tape two small foil triangles under the book: one up, one down.", "tip": "These move the reading light from word to word." },
+      { "text": "Clip UP and DOWN to the triangles. Touch each one.", "wires": ["up", "down"], "check": { "keys": ["up", "down"], "expect": "lit" } },
+      { "text": "Predict: who saw more tonight, Wren up high or Quill on the deck?", "tip": "Write your guess. You'll check it on the radio boat.", "art": "predict" }
+    ],
+    "test": { "keys": ["left", "space", "right", "up", "down"], "say": "Touch Wren, the book, Quill, then both triangles. Five keys light, one at a time. Let go: all dark." },
+    "pitStop": "Five keys light? Hold up the faces. Would someone in your crew tell today differently? Why? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "A face does nothing", "try": "Is your bracelet on skin? Is the clip biting the foil tab?" },
+      { "if": "Two faces light together", "try": "Two foils are touching. Trim them so each face is its own island." },
+      { "if": "The wrong teller shows up", "try": "Good bug! Trace each wire. Wren is LEFT, the book is SPACE, Quill is RIGHT." },
+      { "if": "The reading light jumps two words", "try": "A triangle is touching the book's foil. Move it a finger-width away." },
+      { "if": "A clip keeps popping off", "try": "Fold a thick foil tab. Tape the wire down a hand-width away." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Foil edges can be sharp. Fold them under."
+    ]
+  },
+  "play": {
+    "where": "world",
+    "game": "three-tellers",
+    "minutes": 18,
+    "pitch": "The night the clip went missing replays on the radio boat. Press a face to stand where that teller stood, see what they saw, and read what they say.",
+    "mechanic": "On the east dock the radio boat replays nine o'clock in four short beats: the wind, the clip, the fog, after. Pressing a face pad moves the camera into that teller's eyes and puts that teller's words on the page card. Keeper Wren sees through a telescope circle from high in the lighthouse, Quill sees from inside the cabin and then the back of the boat, and the narrator's book shows the whole deck from outside, like a storybook picture. You find the word that proves who is telling (I and my, or she and her), find what each teller could not see by reading and then looking through their eyes, decide why two honest tellers disagree, and infer from two tellings why the clip was taken. Last, you choose a new narrator and tell the night yourself, one part at a time, while your Writer writes it.",
+    "controls": {
+      "left": "look through Keeper Wren's eyes (press again: hear it read)",
+      "space": "look through the narrator's book (press again: hear it read)",
+      "right": "look through Quill's eyes (press again: hear it read)",
+      "up": "reading light to the word or line before",
+      "down": "reading light to the next word or line",
+      "click": "choose this one"
+    },
+    "levels": [
+      { "name": "Whose eyes?", "goal": "Play with the faces. Then read each teller's first part and match lines to tellers.",
+        "content": { "story": "the-page-and-the-clip", "beats": [1], "idea": "Three tellers, three places to stand." } },
+      { "name": "Inside or outside?", "goal": "Find the word that proves who is telling: I and my, or she and her.",
+        "content": { "story": "the-page-and-the-clip", "twist": "an I inside quotation marks" } },
+      { "name": "The replay", "goal": "Watch all four beats from every side. Find what each teller could not see.",
+        "content": { "story": "the-page-and-the-clip", "beats": [1, 2, 3, 4], "blindSpots": 3 } },
+      { "name": "Two sides", "goal": "Wren says thief. Quill says saved. Who is lying? Prove each side with a sentence.",
+        "content": { "story": "the-page-and-the-clip" } },
+      { "name": "Why the clip?", "goal": "No teller says why. Use clues from two tellings to figure it out.",
+        "content": { "story": "the-page-and-the-clip", "clues": 2 } },
+      { "name": "Your telling", "goal": "Pick a new narrator. Tell the night in first person, one part at a time.",
+        "content": { "narrators": ["the poem page", "the clip", "the gull on the mast", "Static"] } }
+    ],
+    "showed": "Each teller stood somewhere different, so each one knew different things.",
+    "starWords": ["told a new telling", "found every blind spot", "told Static's side"],
+    "win": "Finish all six levels and tell the night as your own narrator. Stars are for blind spots found on the first look and for telling Static's side, never for speed.",
+    "feedback": "A wrong pick is funny, not a fail. Pick the wrong teller and the camera swoops into the wrong eyes: Wren's telescope swings round and stares at you through the wrong end, a giant blinking eye, while the rope on deck giggles kssh-kssh. Pick something a teller really could see as their blind spot, and the camera shows them seeing it clearly: Wren's circle holds the clip, sharp as day. Then Quill points back into the words: 'Open circuit! Look for the clue word. Does this teller say I, or she?' The clue words glow and you try again.",
+    "config": {
+      "seed": 404,
+      "object": "radio-boat",
+      "camera": "a three-quarter view of the radio boat at the east dock, the lighthouse small on the far left; each teller pad swoops the camera to that teller's eyes",
+      "padHint": "On the east dock, beside the radio boat.",
+      "pads": [
+        { "key": "left", "teller": "wren", "label": "KEEPER WREN", "person": "first", "eyes": "the lighthouse top, looking through a telescope: a sharp circle on the radio box, everything outside the circle dark; fog hides the back of the boat in beat 3" },
+        { "key": "space", "teller": "book", "label": "THE BOOK", "person": "third", "eyes": "outside the story: a storybook view of the whole deck, both ends, from a little above; nobody's thoughts are shown" },
+        { "key": "right", "teller": "quill", "label": "QUILL", "person": "first", "eyes": "inside the cabin with headphones on (beats 1 and 2), then at the back of the boat by the rail (beats 3 and 4); the cabin wall hides the radio box" }
+      ],
+      "stories": {
+        "the-page-and-the-clip": {
+          "title": "The Page and the Clip",
+          "words": 313,
+          "beats": ["the wind", "the clip", "the fog", "after"],
+          "tellings": {
+            "wren": [
+              "At nine o'clock I climbed to the top of my lighthouse. I always check the radio boat before the show, so I aimed my telescope at the radio box.",
+              "Something small and gray crept onto the deck. It pulled a clip right out of the radio box! Then it ran toward the back of the boat.",
+              "I leaned out to see more, but the fog rolled in. I could not see the back of the boat at all.",
+              "A thief took that clip. I am sure of it. I saw it with my own eyes."
+            ],
+            "quill": [
+              "I was in the cabin with my headphones on, writing the last line of our sign-off poem. I set the page by the open window.",
+              "A gust of wind blew in. When I looked up, my page was gone! I pulled off my headphones. Outside, something crackled, like a radio between stations.",
+              "I ran out the back door. My page was flapping at the very end of the rail, held tight by a clip.",
+              "Nobody stole anything tonight. Somebody saved my poem. I just wish I knew who."
+            ],
+            "book": [
+              "At nine o'clock, the wind came up over Story Harbor. Quill sat writing in the cabin of the radio boat. High in the lighthouse, Keeper Wren raised her telescope.",
+              "A gust lifted the poem page off Quill's desk and out the window. It skidded along the deck toward the water. A small gray shape jumped down from the antenna, pulled a clip from the radio box, and raced after the page.",
+              "Then fog rolled over the harbor. At the very end of the rail, the page stopped. A clip held it tight. The gray shape slipped under a coil of rope.",
+              "Quill ran out and found the page. Up in the lighthouse, Wren shook her head. \"I saw a thief,\" she said. Under the rope, something gave one small crackle."
+            ]
+          },
+          "sees": {
+            "wren": { "can": ["the clip pulled from the radio box", "the gray shape running toward the back"], "cannot": ["the page blowing away (outside her telescope circle)", "the back of the boat (fog)"] },
+            "quill": { "can": ["the page gone from the desk", "the page clipped to the rail"], "cannot": ["the radio box (behind the cabin)", "who held the clip"] },
+            "book": { "can": ["everything on deck, at both ends"], "cannot": ["what anyone thought, or why the gray shape took the clip"] }
+          }
+        }
+      },
+      "levels": [
+        {
+          "id": 1, "name": "Whose eyes?", "mode": "look", "guided": true, "newIdea": "A teller can only tell what they could see from where they stood.",
+          "toy": { "seconds": 15, "say": "Press any face. Swoop into those eyes. Press another one." },
+          "intro": [
+            { "pad": "left", "beat": 1, "say": "Press WREN. Read her first part out loud." },
+            { "pad": "space", "beat": 1, "say": "Now press the BOOK. Read its first part." },
+            { "pad": "right", "beat": 1, "say": "Now press QUILL. Read Quill's first part." }
+          ],
+          "items": [
+            { "type": "who", "line": "I set the page by the open window.", "answer": "quill", "after": "Quill's words. Quill was inside the cabin." },
+            { "type": "who", "line": "I aimed my telescope at the radio box.", "answer": "wren", "after": "Wren's words, from high in the lighthouse." },
+            { "type": "who", "line": "Quill sat writing in the cabin of the radio boat.", "answer": "book", "after": "The book's words. It tells about Quill from outside." }
+          ],
+          "after": "Three tellers. Three places to stand."
+        },
+        {
+          "id": 2, "name": "Inside or outside?", "mode": "pronoun", "newIdea": "I, me and my: the teller is inside the story. She, her and it: the teller is outside.",
+          "items": [
+            { "teller": "wren", "beat": 3, "ask": "Is Wren inside the story or outside it? Light the word that proves it.",
+              "words": ["leaned", "I", "fog", "boat"], "answer": "I", "person": "first",
+              "after": "'I leaned out.' The teller is inside the story: first person." },
+            { "teller": "book", "beat": 1, "ask": "Is the book inside the story or outside it? Light the word that proves it.",
+              "words": ["wind", "her", "telescope", "cabin"], "answer": "her", "alsoOk": ["Quill", "Keeper Wren"], "person": "third",
+              "after": "'Keeper Wren raised her telescope.' Her, not my. The teller is outside: third person." },
+            { "teller": "quill", "beat": 2, "ask": "Is Quill inside the story or outside it? Light the word that proves it.",
+              "words": ["gust", "headphones", "my", "radio"], "answer": "my", "person": "first",
+              "after": "'When I looked up, my page was gone!' Inside the story: first person." },
+            { "teller": "book", "beat": 4, "twist": "quote", "ask": "This part of the book has an I in it. Is the book first person now?",
+              "choices": ["Yes. It says I.", "No. The I is inside Wren's words, in quotation marks."], "answer": 1,
+              "after": "The I belongs to Wren, inside the quotation marks. The book still says she. Still third person." }
+          ],
+          "after": "Inside or outside. One small word tells you."
+        },
+        {
+          "id": 3, "name": "The replay", "mode": "replay", "newIdea": "Every teller has a blind spot. Find it in the words, then check it through their eyes.",
+          "say": "The night replays in four beats. At each beat, press all three faces and read.",
+          "beats": [1, 2, 3, 4],
+          "items": [
+            { "teller": "wren", "ask": "What could Wren NOT see?",
+              "choices": ["The clip coming out of the radio box", "The gray shape running toward the back", "The page sliding toward the water"], "answer": 2,
+              "proof": "I aimed my telescope at the radio box.",
+              "after": "Her telescope was on the radio box. The page was outside her circle." },
+            { "teller": "quill", "ask": "What could Quill NOT see?",
+              "choices": ["The page gone from the desk", "The gray shape pulling the clip from the radio box", "The page clipped to the rail"], "answer": 1,
+              "proof": "I was in the cabin with my headphones on, writing the last line of our sign-off poem.",
+              "after": "Quill was inside the cabin. The radio box was out of sight." },
+            { "teller": "book", "ask": "What does the book NOT tell?",
+              "choices": ["The page blowing out the window", "The fog rolling in", "Why the gray shape took the clip"], "answer": 2,
+              "after": "The book tells what happened on deck. It never says what anyone was thinking, or why." }
+          ],
+          "after": "Wren saw the clip. Quill saw the page. The book saw the deck. Nobody saw everything."
+        },
+        {
+          "id": 4, "name": "Two sides", "mode": "disagree", "newIdea": "Two tellers can disagree and both tell the truth. They stood in different places.",
+          "items": [
+            { "type": "ask", "ask": "Wren says a thief took the clip. Quill says nobody stole anything. Who is lying?",
+              "choices": ["Wren", "Quill", "Nobody. Each one tells what they saw."], "answer": 2,
+              "after": "Nobody is lying. Each one tells the part they could see." },
+            { "type": "proof", "teller": "wren", "ask": "Find Wren's sentence that shows why she thinks it was a thief.",
+              "sentences": ["At nine o'clock I climbed to the top of my lighthouse.", "It pulled a clip right out of the radio box!", "I could not see the back of the boat at all."], "answer": 1,
+              "after": "She saw it take the clip. That's all she saw." },
+            { "type": "proof", "teller": "quill", "ask": "Find Quill's sentence that shows why Quill thinks the poem was saved.",
+              "sentences": ["I set the page by the open window.", "My page was flapping at the very end of the rail, held tight by a clip.", "I just wish I knew who."], "answer": 1,
+              "after": "Quill saw the page held by a clip. Quill never saw where the clip came from." }
+          ],
+          "after": "Two true tellings. The difference is where they stood."
+        },
+        {
+          "id": 5, "name": "Why the clip?", "mode": "infer", "newIdea": "When no teller says why, put clues from two tellings together.",
+          "items": [
+            { "type": "ask", "ask": "No teller says WHY the gray shape took the clip. What do you think?",
+              "choices": ["To keep the clip for itself", "To stop the poem page from blowing into the water", "To fix the radio box"], "answer": 1,
+              "after": "That's an inference. Now prove it." },
+            { "type": "clues", "ask": "Find one clue in two different tellings. Press a face, then light the sentence.",
+              "need": 2, "differentTellers": true,
+              "accept": {
+                "wren": ["It pulled a clip right out of the radio box!"],
+                "book": ["It skidded along the deck toward the water.", "A small gray shape jumped down from the antenna, pulled a clip from the radio box, and raced after the page.", "A clip held it tight."],
+                "quill": ["My page was flapping at the very end of the rail, held tight by a clip."]
+              },
+              "after": "The clip left the radio box and ended up holding the page. Somebody small saved the poem." }
+          ],
+          "after": "Under the rope, something crackles once. Quill smiles at the rope and says nothing. Yet."
+        },
+        {
+          "id": 6, "name": "Your telling", "mode": "retell", "holdMs": 3000, "newIdea": "A new narrator tells it a new way. Pick one, and use I.",
+          "say": "Pick a new narrator with UP and DOWN. Then tell each part out loud. Your Writer writes it.",
+          "narrators": [
+            { "id": "page", "name": "the poem page", "start": "I was lying on Quill's desk when..." },
+            { "id": "clip", "name": "the clip", "start": "I was sitting in the radio box when..." },
+            { "id": "gull", "name": "the gull on the mast", "start": "From the top of the mast, I saw..." },
+            { "id": "static", "name": "Static", "spicy": true, "pictures": ["the page flying", "a clip in a paw", "the page held tight", "a coil of rope"], "start": "Look at the pictures. Tell it for Static: I saw..." }
+          ],
+          "frames": [
+            { "beat": 1, "frame": "I was... when..." },
+            { "beat": 2, "frame": "Then I saw..." },
+            { "beat": 3, "frame": "I could not see... because..." },
+            { "beat": 4, "frame": "In the end, I..." }
+          ],
+          "partner": "Partner: who told it? Which word proved it?",
+          "after": "A fourth side of the story. Your narrator choice is saved for your radio show."
+        }
+      ],
+      "stars": { "one": "your own telling is told", "two": "you also found all three blind spots on the first look", "three": "you also told Static's side from the pictures" },
+      "feedbackLines": {
+        "wrongTeller": "Open circuit! Look for the clue word. Does this teller say I, or she?",
+        "rightTeller": "Yes! {teller} tells it that way.",
+        "wrongWord": "That word is in the story, but it doesn't show who is telling. Look for I, my, she or her.",
+        "rightWord": "That's the clue! {person} person.",
+        "notBlind": "{teller} could see that one. Look again: what was out of sight?",
+        "blind": "A blind spot! {teller} could not see that from there.",
+        "notProof": "That sentence is true. Does it show why {teller} thinks so?",
+        "proof": "That's proof. You can point right at it.",
+        "sameTeller": "Good clue! Now find one in a different telling.",
+        "notClue": "That's in the story. Does it help show why the clip was taken?",
+        "retellStep": "Say your sentence. Stay until the lantern is full.",
+        "predictRight": "You predicted it. What made you think so?",
+        "predictSurprise": "A surprise! Look through their eyes again."
+      },
+      "hints": {
+        "look": [
+          "(Static pokes its head out of the rope and points at one face.)",
+          "Does the line say I? Then which teller could have been there to say it?",
+          "Watch Quill: 'I climbed to the top.' Who climbs? Wren lives in the lighthouse.",
+          "Static covers one face with its paw. You choose from the other two."
+        ],
+        "pronoun": [
+          "(Static hops onto a small word and sits on it.)",
+          "Look for the small words: I, me, my, or she, her, it.",
+          "Watch: 'I ate my lunch' is inside the story. 'She ate her lunch' is outside.",
+          "Static dims two words that can't be clues. You choose from the rest."
+        ],
+        "blind": [
+          "(Static stands where the teller stood and squints.)",
+          "Where was this teller standing? What was in the way?",
+          "Watch: a goalie behind a crowd hears the cheer but can't see the goal.",
+          "Static crosses out one thing the teller clearly saw. You choose."
+        ],
+        "disagree": [
+          "(Static looks from the lighthouse to the deck and back.)",
+          "Did each teller see the whole night, or only a part?",
+          "Watch: two kids at a game. One saw the ball go in. One only heard a cheer.",
+          "Static lights the sentence that shows what this teller saw. You check it."
+        ],
+        "infer": [
+          "(Static tugs on the corner of the poem page.)",
+          "Where did the clip start? Where did it end up? What was it holding?",
+          "Watch: a wet dog and an open gate. Nobody says it, but you know.",
+          "Static lights one clue. You find the second in another telling."
+        ],
+        "retell": [
+          "(Static points at the narrator's picture.)",
+          "Where is your narrator? What can it see from there? What can't it see?",
+          "Listen to Quill try one line as the clip: 'I was snug in the radio box when a paw grabbed me.'",
+          "Quill says the first half of your sentence. You finish it."
+        ]
+      },
+      "remix": {
+        "mode": "fourth-teller",
+        "ask": "Pick a narrator nobody used yet. Tell the night in four parts while each lantern fills. Your Writer writes it on the Teller Cards sheet.",
+        "holdMs": 3000,
+        "saveKey": "narratorChoice",
+        "banks": "Your narrator choice is kept for your radio show (ela-10)."
+      },
+      "noKitNote": "With no kit the keys do the same jobs. Quill asks the Reader to point at the drawn face on paper each time, so the body still chooses a teller.",
+      "captions": {
+        "swoop": "whoosh: into new eyes",
+        "wind": "whoo: the wind comes up",
+        "page": "flap, flap: the page skids",
+        "clip": "snap: a clip comes loose",
+        "fog": "hush: the fog rolls in",
+        "crackle": "kssh: something crackles",
+        "bonk": "bonk: wrong eyes",
+        "giggle": "kssh-kssh: the rope giggles",
+        "lantern": "ting: a lantern lights",
+        "horn": "toot: the radio boat's horn"
+      },
+      "done": "The clip goes back in the radio box. The mic hums. Under the rope, something small listens to the whole show."
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Tell the night as the poem page. Use I and my. Can your crew guess who is telling?",
+      "Retell Wren's part as a narrator outside the story. Change every I to she. What else changes?",
+      "Make a fourth face pad for a new teller. Where did it stand, and what could it see?"
+    ],
+    "inGame": "Fourth teller: pick a new narrator. Tell each part while the lantern fills. Your Writer writes it."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "Why did Wren and Quill tell the same night so differently?",
+      "model": "Wren only saw the clip leave the box, and Quill only saw the page get saved.",
+      "frames": ["Wren could see... but she could not see...", "Quill knew... because...", "I knew the book was third person because...", "If Static told it, it would say..."]
+    },
+    "exitTicket": [
+      { "q": "'High in the lighthouse, Keeper Wren raised her telescope.' Who is telling this part?",
+        "choices": ["Keeper Wren, because it is about her", "Quill, because Quill is on the boat", "A narrator outside the story, because it says her, not my", "The gray shape on the deck"], "answer": 2,
+        "show": "teller",
+        "why": "It says Keeper Wren and her. A teller inside the story would say I and my. So a narrator outside the story is telling it: third person.",
+        "nudge": "Find the clue word. Does it say my, or her?",
+        "reveals": ["thinking a part is told by whoever it is about", "picking a teller without checking the clue word", "correct", "choosing a character who never tells any part"] },
+      { "q": "Which teller could NOT see the clip being pulled out of the radio box?",
+        "choices": ["Quill, in the cabin with headphones on", "Keeper Wren, with her telescope", "The narrator's book", "All three could see it"], "answer": 0,
+        "show": "sightline",
+        "why": "Quill was inside the cabin, so the radio box was out of sight. Quill only found the page later, at the back of the boat.",
+        "nudge": "Where was each teller standing at nine o'clock?",
+        "reveals": ["correct", "forgetting that Wren's telescope was aimed right at the radio box", "forgetting that the outside narrator tells what happens all over the deck", "thinking everyone sees the same things, wherever they stand"] },
+      { "q": "Wren says a thief took the clip. Quill says nobody stole anything. Which is true?",
+        "choices": ["Wren is lying.", "Quill is lying.", "The book is wrong.", "Each one tells the truth about what they could see."], "answer": 3,
+        "show": "sightline",
+        "why": "Wren saw the clip taken but not the page. Quill saw the page saved but not the clip taken. Two true tellings, from two places.",
+        "nudge": "What could each one see from where they stood?",
+        "reveals": ["thinking a teller who sees only part must be lying", "thinking whoever disagrees with Wren must be lying", "thinking the narrator is wrong because two characters disagree", "correct"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build a three-face pad (two characters and a narrator's book) and two small arrow pads. In Story Harbor's 3D world an original incident, 'The Page and the Clip', replays on the radio boat in four beats; each face pad moves the camera into that teller's eyes and shows that teller's words: two first-person accounts that disagree without anyone lying, and a third-person account from outside. Students prove first or third person with a pronoun, find what each teller could not see from where they stood, explain the disagreement with a sentence from each side, infer the why from two tellings, and finally retell the night from a new narrator's point of view (W.4.3a). The narrator choice is banked for the final show.",
+    "prep": "5 minutes before class to cut cardboard; 5 minutes on the day. One tray per crew: board, cable, 6 clips, cardboard, foil, tape, markers, a bracelet. Optional: print the Teller Cards sheet (the three tellings, about 310 words) so crews can mark clue words in pencil. PLAY happens at the radio boat in Story Harbor; the pad is on the east dock.",
+    "launch": "Ask two students who sat in different places to describe the same moment from this morning (lining up, a fire drill, lunch). Ask: 'Who is right?' Then: 'What could each of them see?' Play the scene.",
+    "facilitation": [
+      "Ask the Reader: read it once more out loud. Which small word tells you who is talking?",
+      "When a crew says 'the book says I', ask: whose I is it? Look at the quotation marks.",
+      "Before a blind-spot answer, ask: where was this teller standing? What was in the way?",
+      "When a crew says someone is lying, ask: what did this teller see? What did they not see?",
+      "For the inference, ask: where did the clip start, and where did it end up? Which two tellings show that?",
+      "On the retell, ask the partner: who told it? Which word proved it? Can your narrator know that?"
+    ],
+    "lookFors": [
+      "Students point to I, my, she or her when they name the point of view.",
+      "Students say a quoted I does not make the book first person.",
+      "Students explain each teller's blind spot with a place (the telescope circle, the cabin wall, the fog).",
+      "Students say both Wren and Quill tell the truth and quote a sentence from each.",
+      "The retell keeps one narrator in first person and says something that narrator could not see."
+    ],
+    "differentiation": {
+      "support": "Use two faces (Wren and Quill) and read the book's telling aloud with the class. Play levels 1 to 4 with the clue words always on. In the retell, use the narrator 'the poem page' and the four frames.",
+      "stretch": "Tell Static's side from the four pictures. Then answer: how does Wren's place in the lighthouse change how she describes the gray shape (toward RL.5.6)? Write the retell as a narrator outside the story too, and compare.",
+      "el": "Picture cards: an eye inside a story (I, my) and an eye outside a book (he, she, it). Sentence frames: '__ is telling. I know because it says __.' '__ could not see __ because __.' Students may plan the retell in a home language and say one English sentence per beat."
+    },
+    "roles": "BUILDER (the Guide: keeps the pads working and holds the Teller Cards), PLAYER (the Reader: reads each telling aloud, then presses a face); a third child is the RECORDER (the Writer: writes the clue words and then the new telling). Swap BUILDER and PLAYER at the pit stop, and again at every level so everyone reads aloud; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket checks third-person evidence (item 1), a teller's blind spot from where they stood (item 2) and why two honest tellers disagree (item 3); 'reveals' names the idea behind each wrong choice. The Writer's retell is the writing sample for W.4.3a: does it introduce a narrator, keep first person, and follow the four beats in order?",
+    "rubric": [
+      "1 Names the teller by guessing; thinks the narrator's telling is the only true one; mixes first and third person in a retell.",
+      "2 Tells first from third person by the pronoun, but treats disagreement as lying.",
+      "3 Proves point of view with a clue word, explains each teller's blind spot from the text, and retells in a steady first person.",
+      "4 Also explains how where a teller stands shapes what they say, and infers the why from clues in two tellings."
+    ],
+    "extensions": [
+      "Read 'The Blind Men and the Elephant' (John Godfrey Saxe, 1872, public domain). Each man is right about one part. How is that like Wren and Quill?",
+      "Compare the first page of Black Beauty (Anna Sewell, 1877, first person) with the first page of The Wonderful Wizard of Oz (L. Frank Baum, 1900, third person).",
+      "Interview two classmates about the same recess game. Write their two accounts side by side and mark what each could not see."
+    ],
+    "sources": [
+      { "title": "ELA research: quest 4, Two Sides of the Story; 3.1 item 2 (two-voice point-of-view switch); 2.3 comprehension (point of view)", "url": "docs/research/04-standards-ela.md" },
+      { "title": "Build patterns: foil face pads on cardboard, each its own island; foil bracelet", "url": "docs/research/02-instructables.md" },
+      { "title": "In-world activity framework (activity mode, hints, access)", "url": "docs/curriculum/games/onboarding-world.md" }
+    ]
+  },
+  "reward": { "keycap": "◐", "name": "The Two-Sides Cap", "line": "Quill: 'Two true tellings. You just have to stand in both places.'" }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "start-05",
+  "pathway": "start",
+  "order": 5,
+  "title": "The Secret Menu",
+  "tagline": "Space, Click, and six more keys hiding on the back of the board.",
+  "minutes": 15,
+  "standards": [
+    { "code": "4-PS3-2", "set": "NGSS", "role": "primary",
+      "text": "Make observations to provide evidence that energy can be transferred from place to place by sound, light, heat, and electric currents." },
+    { "code": "RI.4.7", "set": "CCSS-ELA", "role": "practice",
+      "text": "Interpret information presented visually, orally, or quantitatively (e.g., in diagrams) and explain how the information contributes to an understanding of the text in which it appears." }
+  ],
+  "bigIdea": "The board has six keys on the front and more on the back. Every key works the same way: a loop from that key, through a bridge, back to EARTH.",
+  "objectives": [
+    "I can use Space and Click as 'yes'.",
+    "I can push a wire into the back of the board to make a new key.",
+    "I can press F for a hint and G for the menu."
+  ],
+  "vocabulary": [
+    { "word": "header", "kid": "the row of little holes on the back of the board" },
+    { "word": "jumper wire", "kid": "a thin wire with a pin that fits in a hole" },
+    { "word": "hint", "kid": "a small clue that helps you think, not the answer" }
+  ],
+  "misconception": "The back keys work in a different way. (They are the same: one more loop back to the same EARTH.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "5 alligator clips",
+      "2 jumper wires (the thin white wires in the kit) or 2 metal paper clips",
+      "foil",
+      "tape",
+      "cardboard or an index card"
+    ],
+    "prep": "Check each kit for jumper wires. A metal paper clip pushed into the hole also works.",
+    "noKit": "Use the keyboard: Space, a mouse click or tap, and the letters W, A, S, D, F, G."
+  },
+  "crew": { "builder": "pushes in the jumper wires", "player": "fills the orders", "recorder": "decides with the crew when to press F" },
+  "scene": {
+    "where": "The menu board, The Lot",
+    "minutes": 2,
+    "summary": "Memo flips the menu board to show the secret menu: six items lettered W A S D F G, just like the back of your board. F is for 'find a friend'. You meet Static.",
+    "lines": [
+      { "who": "memo", "mood": "sly", "text": "You've seen my menu. This is the secret menu." },
+      { "who": "memo", "mood": "explaining", "text": "Six keys on the front. But I have more than six things to say." },
+      { "who": "memo", "mood": "explaining", "text": "Flip your board over too. The back has more keys. W, A, S, D, F and G." },
+      { "who": "memo", "mood": "warm", "text": "Push a wire in snug. Now anything can be a W." },
+      { "who": "memo", "mood": "explaining", "text": "Space means \"yes, go.\" Click is a second \"yes.\" Same everywhere you go." },
+      { "who": "memo", "mood": "warm", "text": "F is for \"find a friend.\" Press F when you're stuck." },
+      { "who": "static", "mood": "crackle", "when": "afterF", "text": "Kssh!" },
+      { "who": "memo", "mood": "fond", "when": "afterF", "text": "That's Static. Shy. Fuzzy. Borrows clips. Gives pretty good hints." },
+      { "who": "memo", "mood": "explaining", "when": "afterF", "text": "And G is for \"go back.\" It opens your backpack. Any time." }
+    ]
+  },
+  "build": {
+    "title": "Yes Pads and Back Keys",
+    "minutes": 5,
+    "what": "A Space pad and a Click pad on the front. Two wires in the back of the board for F (hint) and G (menu).",
+    "wiring": {
+      "earth": { "to": "you", "note": "Hold the EARTH clip, or wear your foil bracelet." },
+      "connections": [
+        { "key": "space", "to": "the big YES pad", "thing": "foil" },
+        { "key": "click", "to": "the small YES pad", "thing": "foil" },
+        { "key": "f", "to": "the HINT pad (a jumper wire in the F hole, then a clip)", "thing": "foil" },
+        { "key": "g", "to": "the MENU pad (a jumper wire in the G hole, then a clip)", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Tape two foil pads on the card: one big, one small." },
+      { "text": "Clip SPACE to the big pad. Clip CLICK to the small pad." },
+      { "text": "Flip the board over. Find the holes marked W A S D F G." },
+      { "text": "Push a jumper wire into the F hole. Push another into the G hole.", "tip": "Back keys need a wire pushed in snug." },
+      { "text": "Clip each jumper wire to its own foil pad. Label them HINT and MENU.", "tip": "Keep foil and loose clips away from the other holes on the back." },
+      { "text": "Flip the board back. Hold EARTH. Touch all four pads. Watch the screen.", "earth": true, "check": { "keys": ["space", "click", "f", "g"], "expect": "lit" } }
+    ],
+    "test": { "keys": ["space", "click", "f", "g"], "say": "Hold EARTH. Touch each pad. Do SPACE, CLICK, F and G light on the screen board?" },
+    "pitStop": "Four pads, four lights? Decide who presses HINT when the crew is stuck. Then the BUILDER and the PLAYER switch jobs.",
+    "troubleshoot": [
+      { "if": "The back keys do nothing", "try": "Back keys need a wire pushed in snug. Push it in again." },
+      { "if": "CLICK does nothing useful", "try": "Park the arrow on the thing you want to click first." },
+      { "if": "Letters show up in a typing box", "try": "Keys go where you clicked last. Click on the game." },
+      { "if": "A back key stays on", "try": "Two wires on the back are touching. Pull them apart." }
+    ],
+    "safety": ["Jumper wire pins are pointy. Hold them by the plastic.", "Use only the holes with letters. Leave the other holes on the back alone."]
+  },
+  "play": {
+    "where": "world",
+    "game": "truck-secret-menu",
+    "minutes": 5,
+    "pitch": "Fill orders from the secret menu with Space, Click and the back keys. Then call Static for a hint.",
+    "mechanic": "The front of the menu teaches Space (yes, go) and Click (a second yes). The back of the menu shows six items lettered like the back header, so finding a back key on the real board is the same act as reading the menu. Last, the student presses F to call Static and G to open and close the backpack: the two keys that mean the same thing everywhere in the world.",
+    "controls": { "left": "last menu item", "right": "next menu item", "space": "yes, order up", "click": "yes (second yes)", "w": "secret item W", "a": "secret item A", "s": "secret item S", "d": "secret item D", "f": "hint from Static", "g": "open or close the backpack menu" },
+    "levels": [
+      { "name": "Yes and yes", "goal": "Choose a taco with the arrows. Space to order. Click to say yes to salsa. You cannot miss.", "content": { "orders": 2 } },
+      { "name": "The back of the board", "goal": "Memo calls a secret item by its letter. Press that letter.", "content": { "calls": ["w", "s", "a", "d"] } },
+      { "name": "F and G", "goal": "Press F and follow Static's hint. Press G to open your backpack. Press G to close it.", "content": { "need": ["f", "g", "g"] } }
+    ],
+    "win": "Two front orders, four secret items, one hint and one trip to the backpack.",
+    "feedback": "The menu lights the item for the key that really arrived, so a student who pressed S for W sees the S item glow next to the W that Memo called.",
+    "config": {
+      "object": "menu board",
+      "camera": "frame the menu board; it flips to its back after level 1",
+      "frontMenu": ["Bean taco", "Veggie taco", "Cheese taco"],
+      "frontOrders": [
+        { "say": "One veggie taco, please.", "pick": "Veggie taco", "then": { "ask": "Extra salsa?", "yesKey": "click" } },
+        { "say": "One bean taco, please.", "pick": "Bean taco", "then": { "ask": "A lime on the side?", "yesKey": "click" } }
+      ],
+      "secretMenu": { "w": "Waffle taco", "a": "Avocado boat", "s": "Salsa rainbow", "d": "Double crunch", "f": "Find a friend (hint)", "g": "Go back (menu)" },
+      "calls": ["w", "s", "a", "d"],
+      "keyboardNote": "Kits with only two jumper wires can press W, A, S and D on the computer keyboard, or move a wire from hole to hole. Say so on screen.",
+      "fStep": { "say": "Stuck on the mystery order? Press F.", "hint": "Static points at the salsa rainbow.", "then": "press s" },
+      "gStep": { "say": "Press G to open your backpack. Press G again to close it." },
+      "feedbackLines": { "other": "That was {pressed}. Memo called {called}.", "match": "One {item}, coming up!", "backTip": "Is the wire pushed in snug?" },
+      "hints": ["(Static points at the letter on the menu.)", "Find the same letter on the back of your board.", "Watch Memo: wire in the hole, clip on the wire, pad on the clip.", "Static presses it once. Now you."],
+      "captions": { "order": "ding: order up", "flip": "whump: the menu flips over", "static": "kssh: Static pops out of the napkin box", "pack": "zip: the backpack opens" },
+      "done": "Memo flips the menu back. 'You never saw that.'"
+    }
+  },
+  "remix": {
+    "minutes": 2,
+    "prompts": ["Invent a secret menu item for one of the letters. Draw it.", "Move a jumper wire to W. What could a W pad be made of?"],
+    "inGame": "Write your own secret item for one letter. It stays on the back of Memo's menu with your crew name."
+  },
+  "reflect": {
+    "minutes": 1,
+    "journal": { "prompt": "When would you press F?", "model": "I would press F when I am stuck on a step.", "frames": ["I would press F when...", "A good hint is..."] },
+    "exitTicket": [
+      { "q": "You are stuck in a game. Which key asks for a hint?", "choices": ["F", "G", "W", "Space"], "answer": 0, "why": "F is for 'find a friend'. It is the hint key everywhere in this world." },
+      { "q": "Where are the W A S D F G keys on a Makey Makey?", "choices": ["On the back, in a row of holes", "On the front, next to SPACE", "On the cable", "They are not on the board"], "answer": 0, "why": "Flip the board over. Push a wire into a hole to use that key." },
+      { "q": "A back key needs a loop too. Where does its loop come home?", "choices": ["The same EARTH", "A second cable", "The F hole", "Nowhere"], "answer": 0, "why": "Every key on the board, front or back, makes a loop back to EARTH." }
+    ]
+  },
+  "teacher": {
+    "overview": "Students learn the last pieces of the board (Space, Click and the back header) and the two keys that work the same everywhere in the game: F for a hint and G for the menu. They also meet Static, who delivers every hint from here on, so asking for help feels normal and a little funny.",
+    "prep": "5 minutes. Check jumper wires. Keep foil scraps away from the back of the boards.",
+    "launch": "'Six keys on the front. Who thinks there are more? Where would you hide them?'",
+    "facilitation": [
+      "Ask: how is a back key the same as a front key? What is different?",
+      "Ask: what makes a hint a good hint? (It helps you think. It is not the answer.)",
+      "Point out that hints are free. Nobody loses anything for asking."
+    ],
+    "lookFors": ["Wires are pushed in snug and do not touch each other.", "Students find letters on the real board from the menu picture.", "Students press F without embarrassment."],
+    "differentiation": {
+      "support": "Pre-seat the two jumper wires. Students do the clipping.",
+      "stretch": "Explain why the board can hold only six keys down at once. Test it.",
+      "el": "Letters are shown large. Say each letter name aloud together."
+    },
+    "roles": "BUILDER (pushes in the jumper wires), PLAYER (fills the orders); a third child is the RECORDER (decides with the crew when to press F). Swap BUILDER and PLAYER at the pit stop, and again each level; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket checks F, the place of the back keys and the idea that every key loops back to the same EARTH.",
+    "rubric": ["1 Uses front keys only.", "2 Uses back keys with help seating the wires.", "3 Wires and uses F and G alone.", "4 Explains that a back key is one more loop to the same EARTH."],
+    "extensions": ["v1.2 and later boards can be remapped at makeymakey.com/remap. Look, but do not change it today."],
+    "sources": [
+      { "title": "Fact sheet F7, F8, F10 and the safety note on the back header (2.5)", "url": "docs/research/05-standards-science.md" },
+      { "title": "DR-11, DR-12, DR-22; troubleshooting rows 22, 23, 32", "url": "docs/research/07-learning-game-design.md" }
+    ]
+  },
+  "reward": { "keycap": "F", "name": "The Friend Key", "line": "Memo: 'Stuck is a place, not a verdict. Press F.'" }
+}

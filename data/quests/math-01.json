@@ -1,0 +1,347 @@
+{
+  "id": "math-01",
+  "pathway": "math",
+  "order": 1,
+  "title": "Light Up the Scoreboard",
+  "tagline": "Build any score with four pads. A digit's seat sets its worth.",
+  "minutes": 60,
+  "standards": [
+    { "code": "4.NBT.A.1", "set": "CCSS-M", "role": "primary",
+      "text": "Recognize that in a multi-digit whole number, a digit in one place represents ten times what it represents in the place to its right." },
+    { "code": "4.NBT.A.2", "set": "CCSS-M", "role": "primary",
+      "text": "Read and write multi-digit whole numbers using base-ten numerals, number names, and expanded form. Compare two multi-digit numbers based on meanings of the digits in each place, using >, =, and < symbols." },
+    { "code": "3.NBT.A.3", "set": "CCSS-M", "role": "onramp",
+      "text": "Multiply one-digit whole numbers by multiples of 10 in the range 10-90 using strategies based on place value and properties of operations." },
+    { "code": "5.NBT.A.1", "set": "CCSS-M", "role": "stretch",
+      "text": "Recognize that in a multi-digit number, a digit in one place represents 10 times as much as it represents in the place to its right and 1/10 of what it represents in the place to its left." },
+    { "code": "MP.7", "set": "CCSS-MP", "role": "practice", "text": "Look for and make use of structure." }
+  ],
+  "bigIdea": "Where a digit sits tells you what it is worth. Move one place to the left and it is worth ten times as much.",
+  "objectives": [
+    "I can build a number by choosing how many ones, tens, hundreds and thousands.",
+    "I can show why ten of one place makes one of the next place.",
+    "I can compare two scores and say which place decides."
+  ],
+  "vocabulary": [
+    { "word": "digit", "kid": "one of the marks 0 to 9" },
+    { "word": "place", "kid": "the seat a digit sits in" },
+    { "word": "value", "kid": "what a digit is worth in its seat" },
+    { "word": "bundle", "kid": "ten of one thing snapped into one of the next" },
+    { "word": "expanded form", "kid": "a number written as its parts: 3,000 + 400 + 5" },
+    { "word": "compare", "kid": "tell which is greater, or if they are equal" }
+  ],
+  "misconception": "A digit is worth its face (the 7 in 4,720 is 'just 7'), and 'times ten' just sticks a zero on the end.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "7 alligator clips",
+      "cardboard about 30 x 12 cm (one side of a cereal box)",
+      "aluminum foil",
+      "tape or a glue stick",
+      "scissors",
+      "marker"
+    ],
+    "prep": "Cut the cardboard to size for younger classes (10 min). Tear foil into hand-size pieces. Have damp paper towels ready for dry fingers.",
+    "noKit": "Use the keyboard: right arrow = ones, up = tens, left = hundreds, Space = thousands, down = take one back, click or tap = the x10 lever."
+  },
+  "crew": { "builder": "hands on the cardboard", "player": "taps the pads", "recorder": "says each number aloud and writes it" },
+  "scene": {
+    "where": "Under the big scoreboard, Angle Park",
+    "minutes": 4,
+    "summary": "Tally keeps score of everything in Angle Park, but the big board went dark in the Great Disconnect. Pip just landed a trick worth 3,405 and there is nowhere to post it. Tally and you decide to build a pocket scoreboard. Static borrows clip number six.",
+    "lines": [
+      { "who": "tally", "mood": "counting", "text": "Forty-two... forty-three... Don't move! I'm counting steps. Forty-four. Okay. Hi." },
+      { "who": "tally", "mood": "proud", "text": "I'm Tally. I keep score here. Tricks. Tacos. High fives. Everything." },
+      { "who": "tally", "mood": "worried", "text": "Then the lights popped. Now the big board shows nothing." },
+      { "who": "tally", "mood": "puzzled", "text": "Pip just landed a trick worth three thousand, four hundred five. Where do I even put the three?" },
+      { "who": "you", "mood": "action", "text": "(You hold up your Makey Makey.)" },
+      { "who": "tally", "mood": "surprised", "text": "Wait. Is that a Makey Makey? Then we can build a new board!" },
+      { "who": "tally", "mood": "explaining", "text": "One pad for ones. One for tens. One for hundreds. One for thousands." },
+      { "who": "tally", "mood": "explaining", "text": "Here's the secret: where a digit sits tells you what it's worth. A 3 can be three, or three thousand." },
+      { "who": "tally", "mood": "sly", "text": "And that is clip number six tonight. I'm counting, fuzzball." },
+      { "who": "static", "mood": "startled", "text": "Eep!" },
+      { "who": "tally", "mood": "amused", "when": "otherReelStarted", "text": "It's been in the other districts too? Busy fuzzball. I'll add that to my count." },
+      { "who": "tally", "mood": "daring", "text": "Three thousand, four hundred five. I bet it takes way fewer than three thousand taps. Let's find out!" }
+    ]
+  },
+  "build": {
+    "title": "Pocket Scoreboard",
+    "minutes": 18,
+    "what": "A cardboard scoreboard with four foil place pads in a row (THOUSANDS, HUNDREDS, TENS, ONES), a TAKE BACK pad and a x10 handle.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "you", "note": "Make a foil bracelet and clip EARTH to it. Now both hands are free to tap." },
+      "connections": [
+        { "key": "space", "to": "the THOUSANDS pad", "thing": "foil" },
+        { "key": "left", "to": "the HUNDREDS pad", "thing": "foil" },
+        { "key": "up", "to": "the TENS pad", "thing": "foil" },
+        { "key": "right", "to": "the ONES pad", "thing": "foil" },
+        { "key": "down", "to": "the TAKE BACK pad", "thing": "foil" },
+        { "key": "click", "to": "the x10 handle", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "This is your first test. If it lights, the hard part is done.", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Tape four foil squares in a row. Leave a finger-wide gap between them.", "tip": "Each pad needs its own island." },
+      { "text": "Label the pads from left to right: THOUSANDS, HUNDREDS, TENS, ONES.", "tip": "Same order as the seats in a number." },
+      { "text": "Tape a small foil pad under the row. Label it TAKE BACK." },
+      { "text": "Fold a cardboard strip into a handle. Wrap the top in foil." },
+      { "text": "Tape the handle at the left end. Label it x10.", "art": "fold" },
+      { "text": "Make a foil bracelet. Clip EARTH to it. Now you are in every loop.", "tip": "The foil must touch your skin, not your sleeve.", "earth": true },
+      { "text": "Clip the six wires. Then touch each pad.", "tip": "Fold a little foil tab at each pad so the clip has something to bite.", "wires": ["space", "left", "up", "right", "down", "click"], "check": { "keys": ["space", "left", "up", "right", "down", "click"], "expect": "lit" } },
+      { "text": "Find one more thing that could be a pad. Swap it in for ONES.", "tip": "A spoon? A coin? A lump of dough? You choose." }
+    ],
+    "test": { "keys": ["space", "left", "up", "right", "down", "click"], "say": "Touch each pad once. Does the matching key light up on the screen board?" },
+    "pitStop": "All six keys light? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "Nothing lights up", "try": "Is your bracelet touching skin? Is the EARTH clip biting the foil with its metal jaws?" },
+      { "if": "Two places light at the same time", "try": "Two pads are touching. Pull the foil apart. Each pad needs its own island." },
+      { "if": "The wrong place lights up", "try": "Good bug! Trace each wire with your finger. Which wire goes where?" },
+      { "if": "A clip keeps popping off", "try": "Fold a foil tab for it to bite. Tape the wire down a hand-width away." },
+      { "if": "It works, then stops", "try": "Dry fingers are shy. Touch a damp paper towel and try again." }
+    ],
+    "safety": ["Foil edges can be sharp. Fold them under.", "Keep water and damp towels away from the computer."]
+  },
+  "play": {
+    "where": "portal",
+    "game": "tally-board",
+    "minutes": 18,
+    "pitch": "Tap the place pads to build each score. Ten of anything snaps together and hops one place left.",
+    "showed": "Ten in one seat makes one in the seat to its left.",
+    "starWords": ["finished all six levels", "matched Tally 6 times", "matched Tally 12 times"],
+    "mechanic": "Each tap on a place pad adds one unit of that place, shown as a glowing token in that column. When a column holds ten tokens they snap into one bundle that hops to the column on its left, so the player watches 10 ones become 1 ten again and again. Targets arrive as numerals, number names and expanded form, and the board checks itself the instant it matches. When Static borrows a clip, a pad goes dark and the player must regroup: 130 with no hundreds pad is 13 tens. The x10 lever slides every digit one seat to the left. In the last level a live <, = or > sign sits between your board and a rival score and flips as you tap.",
+    "controls": {
+      "right": "add 1 one",
+      "up": "add 1 ten",
+      "left": "add 1 hundred",
+      "space": "add 1 thousand",
+      "down": "take back your last tap",
+      "click": "pull the x10 lever"
+    },
+    "levels": [
+      { "name": "Ones and tens", "goal": "Tap ones until ten of them snap into a ten. You cannot miss.",
+        "content": { "pads": ["ones", "tens"], "targets": [7, 12, 34, 50] } },
+      { "name": "Hundreds and the zero seat", "goal": "Build scores to 999. An empty seat still shows a 0.",
+        "content": { "pads": ["ones", "tens", "hundreds"], "targets": [250, 406, 100, 200] } },
+      { "name": "Thousands: fewest taps", "goal": "Build four-digit scores from numerals, number names and expanded form. Try to match Tally's tap count.",
+        "content": { "pads": ["ones", "tens", "hundreds", "thousands"], "targets": [3405, 2020, 7001, 1960] } },
+      { "name": "Static took a clip", "goal": "One pad is dark. Build the score anyway with the pads you have.",
+        "content": { "targets": [130, 1400, 1050, 6135], "idea": "13 tens = 1 hundred + 3 tens" } },
+      { "name": "The x10 lever", "goal": "Pull the lever and watch every digit slide one seat left.",
+        "content": { "pairs": [[34, 340], [34, 3400], [6, 6000], [405, 4050], [52, 5230]] } },
+      { "name": "Beat the score", "goal": "Make the sign between the two boards say >, or =, with only a few taps.",
+        "content": { "rivals": [3899, 6135, 4720, 9987, 9999] } }
+    ],
+    "win": "Finish all six levels. Stars are for matching Tally's tap count, never for speed.",
+    "feedback": "Your number is always shown as tokens in columns right under the target's columns, so you can see which seat does not match yet. Too many in a seat: the extra tokens wobble and the TAKE BACK pad glows. Used ten ones where one ten would do: the ten ones snap together and Tally names it, 'Ten ones made one ten.' Nothing is marked wrong. The two boards just do not match yet.",
+    "config": {
+      "seed": 405,
+      "bundleAt": 10,
+      "maxValue": 999999,
+      "places": [
+        { "id": "ones", "value": 1, "key": "right", "label": "ONES", "short": "O", "shape": "dot" },
+        { "id": "tens", "value": 10, "key": "up", "label": "TENS", "short": "T", "shape": "bar" },
+        { "id": "hundreds", "value": 100, "key": "left", "label": "HUNDREDS", "short": "H", "shape": "square" },
+        { "id": "thousands", "value": 1000, "key": "space", "label": "THOUSANDS", "short": "Th", "shape": "cube" },
+        { "id": "tenThousands", "value": 10000, "key": null, "label": "TEN THOUSANDS", "short": "TTh", "shape": "long-bar" },
+        { "id": "hundredThousands", "value": 100000, "key": null, "label": "HUNDRED THOUSANDS", "short": "HTh", "shape": "big-square" }
+      ],
+      "undoKey": "down",
+      "leverKey": "click",
+      "stars": { "three": "12 or more scored items finished at par", "two": "6 or more scored items finished at par", "one": "all six levels finished" },
+      "levels": [
+        {
+          "id": 1, "name": "Ones and tens", "pads": ["ones", "tens"], "lever": false, "newIdea": "Ten ones snap into one ten.",
+          "items": [
+            { "type": "build", "show": "numeral", "target": 7, "pads": ["ones"], "par": 7, "guided": true, "scored": false,
+              "prompt": "Tap the ONES pad seven times.", "after": "Seven critters in the ones bin. That is 7." },
+            { "type": "build", "show": "numeral", "target": 12, "pads": ["ones"], "par": 12, "guided": true, "scored": false,
+              "prompt": "Keep tapping the ONES pad. What happens at ten?", "after": "Ten ones snapped into one ten. 1 ten, 2 ones: 12." },
+            { "type": "build", "show": "numeral", "target": 34, "par": 7, "scored": true,
+              "prompt": "New: a TENS pad! Make 34.", "after": "3 tens and 4 ones. Seven taps." },
+            { "type": "build", "show": "numeral", "target": 50, "par": 5, "scored": true,
+              "prompt": "Make 50.", "after": "5 tens and 0 ones. The 0 holds the ones place." }
+          ]
+        },
+        {
+          "id": 2, "name": "Hundreds and zeros", "pads": ["ones", "tens", "hundreds"], "lever": false, "newIdea": "Ten tens snap into one hundred. An empty bin shows 0.",
+          "items": [
+            { "type": "build", "show": "numeral", "target": 250, "par": 7, "scored": true, "prompt": "Make 250.", "after": "2 hundreds, 5 tens, 0 ones." },
+            { "type": "build", "show": "numeral", "target": 406, "par": 10, "scored": true, "prompt": "Make 406.", "after": "No tens, so a 0 holds the tens place." },
+            { "type": "build", "show": "numeral", "start": 99, "target": 100, "par": 1, "scored": true, "prompt": "Pip has 99. One more point!", "after": "One tap, two snaps: ten ones, then ten tens!" },
+            { "type": "build", "show": "name", "text": "two hundred", "start": 190, "target": 200, "par": 1, "scored": true, "prompt": "The score is 190. Make it two hundred.", "after": "One more ten made ten tens. Ten tens is one hundred." }
+          ]
+        },
+        {
+          "id": 3, "name": "Thousands: fewest taps", "pads": ["ones", "tens", "hundreds", "thousands"], "lever": false, "newIdea": "Ten hundreds snap into one thousand. Big pads save taps.",
+          "items": [
+            { "type": "build", "show": "numeral", "target": 3405, "say": "three thousand, four hundred five", "par": 12, "scored": true, "prompt": "Pip's trick: 3,405. Tally did it in 12 taps.", "after": "3 + 4 + 0 + 5 = 12 taps, not 3,405!" },
+            { "type": "build", "show": "name", "text": "two thousand twenty", "target": 2020, "par": 4, "scored": true, "prompt": "Make two thousand twenty.", "after": "2 thousands, 0 hundreds, 2 tens, 0 ones. Two zeros hold places." },
+            { "type": "build", "show": "expanded", "text": "7,000 + 1", "target": 7001, "par": 8, "scored": true, "prompt": "Make 7,000 + 1.", "after": "7 thousands and 1 one. The places between show 0." },
+            { "type": "build", "show": "name", "text": "one thousand, nine hundred sixty", "target": 1960, "par": 16, "scored": true, "prompt": "Make one thousand, nine hundred sixty.", "after": "1 thousand, 9 hundreds, 6 tens, 0 ones." }
+          ]
+        },
+        {
+          "id": 4, "name": "Static took a clip", "pads": ["ones", "tens", "hundreds", "thousands"], "lever": false, "newIdea": "You can make a place out of ten of the place to its right.",
+          "items": [
+            { "type": "build", "show": "numeral", "target": 130, "disabledPads": ["hundreds"], "par": 13, "scored": true, "prompt": "Static took the HUNDREDS clip. Make 130 anyway.", "after": "13 tens: ten of them snapped into 1 hundred. That is 130." },
+            { "type": "build", "show": "numeral", "target": 1400, "disabledPads": ["thousands"], "par": 14, "scored": true, "prompt": "Now the THOUSANDS clip is gone. Make 1,400.", "after": "14 hundreds is 1 thousand and 4 hundreds." },
+            { "type": "build", "show": "numeral", "target": 1050, "disabledPads": ["thousands"], "par": 15, "scored": true, "prompt": "Still no THOUSANDS pad. Make 1,050.", "after": "10 hundreds and 5 tens. Ten hundreds is one thousand." },
+            { "type": "build", "show": "clue", "text": "6 thousands, 0 hundreds, 13 tens, 5 ones", "target": 6135, "par": 15, "scored": true, "prompt": "All the pads are back. Build Tally's clue.", "after": "13 tens became 1 hundred and 3 tens. The score is 6,135." }
+          ]
+        },
+        {
+          "id": 5, "name": "The x10 lever", "pads": ["ones", "tens", "hundreds", "thousands"], "lever": true, "newIdea": "Times ten slides every digit one place left. A 0 fills the ones.",
+          "items": [
+            { "type": "lever", "start": 34, "target": 340, "par": 1, "guided": true, "scored": false, "prompt": "Pull the x10 lever once. Watch the bins!", "after": "Every digit slid one place left. Each is worth ten times more." },
+            { "type": "lever", "start": 34, "target": 3400, "par": 2, "scored": true, "prompt": "Get from 34 to 3,400.", "after": "Two pulls. Two seats to the left." },
+            { "type": "lever", "start": 6, "target": 6000, "par": 3, "scored": true, "prompt": "Get from 6 to 6,000.", "after": "6, then 60, then 600, then 6,000. Ten times each pull." },
+            { "type": "lever", "start": 405, "target": 4050, "par": 1, "scored": true, "prompt": "Get from 405 to 4,050.", "after": "Every digit slid, even the 0. It moved to the hundreds." },
+            { "type": "lever", "start": 52, "target": 5230, "par": 5, "scored": true, "prompt": "Get from 52 to 5,230. Use the lever and some taps.", "after": "Pull, tap 3 ones, pull. Or: pull, pull, tap 3 tens." }
+          ]
+        },
+        {
+          "id": 6, "name": "Beat the score", "pads": ["ones", "tens", "hundreds", "thousands"], "lever": false, "newIdea": "Compare from the left. The first different place decides.",
+          "items": [
+            { "type": "compare", "rival": 3899, "rivalShow": "numeral", "start": 0, "goal": ">", "budget": 4, "scored": true, "prompt": "Rival score: 3,899. Make the sign say > in 4 taps.", "after": "4,000 is greater than 3,899. The thousands decided." },
+            { "type": "compare", "rival": 6135, "rivalShow": "clue", "rivalText": "6 thousands + 13 tens + 5 ones", "start": 0, "goal": "=", "budget": 15, "scored": true, "prompt": "Tie this score. Make the sign say =.", "after": "6,135 is equal to 6 thousands + 13 tens + 5 ones." },
+            { "type": "compare", "rival": 4720, "rivalShow": "numeral", "start": 4270, "goal": ">", "budget": 1, "scored": true, "prompt": "You have 4,270. Which pad wins in one tap?", "after": "5,270 is greater than 4,720. One thousand beats any number of hundreds." },
+            { "type": "compare", "rival": 9987, "rivalShow": "numeral", "start": 0, "goal": ">", "budget": 10, "scored": true, "prompt": "Rival score: 9,987. Beat it in 10 taps.", "after": "10,000 is greater than 9,987. More places beat bigger digits." },
+            { "type": "compare", "rival": 9999, "rivalShow": "numeral", "start": 9999, "goal": ">", "budget": 1, "scored": false, "spicy": true, "prompt": "Tied at 9,999: which pad wins in one tap?", "after": "One more one, and four bins snapped in a row. 10,000!" }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "over": "Open circuit! {n} too many in the {place} bin. Take some back.",
+        "under": "Not yet. Look at the {place} bin.",
+        "bundle": "Snap! Ten {from} made one {to}.",
+        "disabledPad": "That pad has no clip! What else makes one {name}?",
+        "overBudget": "It works! Tally did it in {par} taps. Can you?",
+        "atPar": "Big pads first! {par} taps, just like Tally.",
+        "leverSlide": "Whirr! Every digit slid one bin to the left.",
+        "compare": "{a} is {word} {b}. The {place} bin decides."
+      },
+      "hints": {
+        "build": [
+          "(Static points at the leftmost seat that does not match.)",
+          "Start with the biggest bin. How many do you need?",
+          "Watch Tally make 230: 2 taps on hundreds, 3 on tens.",
+          "I tapped the first pad for you. Now you finish!"
+        ],
+        "disabledPad": [
+          "(Static points at the pad to the right of the dark one.)",
+          "Ten from the bin on its right make one of those.",
+          "Watch: 120 with no hundreds pad is 12 taps on tens.",
+          "I tapped ten for you. Watch the snap, then finish!"
+        ],
+        "lever": [
+          "(Static points at the lever.)",
+          "Each pull slides every digit one bin left. Count the bins.",
+          "Watch: 7 to 700 is two pulls. Ones, tens, hundreds.",
+          "I pulled it once. Look at the bins. You do the rest!"
+        ],
+        "compare": [
+          "(Static points at the leftmost seat of the rival score.)",
+          "Start at the left. Find the first bin that is different.",
+          "Watch: 2,000 beats 1,999. The thousands decide first.",
+          "I lit the bin that decides. You pick the taps!"
+        ]
+      },
+      "remix": {
+        "mode": "mystery-score",
+        "bundling": false,
+        "maxPerPlace": 19,
+        "saveKey": "mysteryScores",
+        "maxSaved": 5,
+        "clueTemplate": "{th} thousands, {h} hundreds, {t} tens, {o} ones",
+        "rule": "At least one place must hold 10 or more, so the solver has to regroup."
+      },
+      "captions": {
+        "tap": "tick",
+        "bundle": "snap! ten made one",
+        "lever": "whirr, every digit slides left",
+        "match": "ding! the boards match",
+        "undo": "pop, one taken back"
+      }
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Make a Mystery Score for another crew. Use a clue like '13 tens'. Can they build it?",
+      "Swap one foil pad for a spoon, a coin or dough. Does the scoreboard still work? Why?",
+      "Leave a bug for the next crew: swap two clips. Can they find it by tracing the wires?"
+    ],
+    "inGame": "Mystery Score maker: tap in how many of each place. A friend builds your score."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "What happened when ten things filled one seat?",
+      "model": "When ten ones filled the ones seat, they snapped into one ten.",
+      "frames": ["I noticed that ten...", "One seat to the left, a digit is worth...", "At first I thought... Now I think...", "One bug we found was..."]
+    },
+    "exitTicket": [
+      { "q": "In 4,720 the 7 is worth 700. In which number is the 7 worth ten times as much?",
+        "choices": ["7,420", "4,270", "4,702", "2,047"], "answer": 0,
+        "why": "In 7,420 the 7 sits in the thousands seat. 7 thousands is ten times 7 hundreds.",
+        "nudge": "Find the 7. Which seat makes it worth more?", "show": "seats:7420",
+        "reveals": ["correct", "moving the 7 the wrong way: in 4,270 it is worth only 70", "finding a 7 without checking its seat: it is still 700", "reading the 7 as just 7, not by its seat"] },
+      { "q": "Tally's board shows 6 thousands, 0 hundreds, 13 tens and 5 ones. What is the score?",
+        "choices": ["60,135", "6,135", "6,035", "6,018"], "answer": 1,
+        "why": "13 tens is 1 hundred and 3 tens. So the score is 6 thousands, 1 hundred, 3 tens, 5 ones.",
+        "nudge": "Ten tens make one hundred. Trade them in.", "show": "regroup",
+        "reveals": ["writing 6, 0, 13 and 5 side by side without trading ten tens", "correct", "dropping the ten extra tens", "adding 13 and 5 as if both were ones"] },
+      { "q": "Which score is the greatest?",
+        "choices": ["9,987", "10,012", "10,102", "9,999"], "answer": 2,
+        "why": "10,102 and 10,012 both have a ten thousand. In the hundreds seat, 1 beats 0.",
+        "nudge": "Count the seats first. Then compare seat by seat.", "show": "compare:10102,10012",
+        "reveals": ["looking at how big the digits are, not how many seats", "comparing the first seats, then stopping before the hundreds", "correct", "thinking more nines means more"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build a cardboard scoreboard with one touch pad per place, then use it to construct numbers one unit at a time. The game bundles ten of any unit into one of the next, so students see and feel the ten-times structure of our number system, including zero as a place holder, regrouping (13 tens), the x10 shift and comparison from the left. The scoreboard stays on the desk as the number pad for the whole math pathway.",
+    "prep": "5 minutes on the day. One tray per crew: board, cable, 7 clips, cardboard, foil, tape, scissors, marker. Check sound or turn captions on. Before the day: pre-cut cardboard for grade 3 (10 min).",
+    "launch": "Write 3,405 on the board. Ask: 'If I could only tap a button that adds 1, how long would this take? What buttons would you rather have?' Take ideas, then play the scene.",
+    "facilitation": [
+      "Ask: what just happened to those ten ones? Where did they go? Is the number still the same amount?",
+      "When a pad is missing (level 4), ask: what else on your board could make a hundred? How many would you need?",
+      "At the lever, ask: did the lever add a zero, or did something move? Where did the 3 go? What is it worth now?",
+      "In level 6, ask before they tap: which seat will decide this? How do you know without building it?",
+      "If a crew is tapping fast without looking, give the Recorder the job of saying the number aloud after every snap.",
+      "Wall check: name three different materials you saw used as pads today."
+    ],
+    "lookFors": [
+      "Students say place names with values: '3 taps on tens is 30', not '3'.",
+      "Students choose the largest pad first and can explain why it saves taps.",
+      "Students regroup aloud: '13 tens is 1 hundred and 3 tens.'",
+      "Students describe x10 as digits sliding one seat left, not 'add a zero'.",
+      "Students compare from the left and name the deciding seat."
+    ],
+    "differentiation": {
+      "support": "Stay in levels 1 and 2 with numbers to 999 (grade 3 band). Put base-ten blocks or bundled straws beside the cardboard so each snap can be acted out by hand.",
+      "stretch": "After level 6, ask what a divide-by-ten lever would do to 3,400 and to 34 (toward 5.NBT.A.1). In REMIX, write a Mystery Score with two regroupings, such as 15 hundreds and 12 tens.",
+      "el": "Place names are printed on the pads and shown on screen with a shape for each place. Number names are spoken by Tally and shown in words. Sentence frame on a card: '__ tens is the same as __ hundreds and __ tens.'"
+    },
+    "roles": "BUILDER (hands on the cardboard), PLAYER (taps the pads); a third child is the RECORDER (says each number aloud and writes it). Swap BUILDER and PLAYER at the pit stop, and again every couple of levels; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket checks ten-times-as-much (item 1), regrouping in expanded form (item 2) and comparison (item 3); each wrong choice maps to a known error, listed in 'reveals'. The journal shows whether the student sees ten of one seat become one of the next, and (second sentence starter) whether a digit one seat to the left is worth ten times as much, not just 'a zero added'. Rubric below.",
+    "rubric": [
+      "1 Builds numbers only by counting ones; reads digits at face value.",
+      "2 Builds numbers with the right pads but cannot yet say why ten of one place makes one of the next.",
+      "3 Builds, regroups and compares correctly and explains with place names ('13 tens is 130').",
+      "4 Also explains x10 as every digit moving one place left and can predict the result before pulling the lever."
+    ],
+    "extensions": [
+      "Add paper digit sliders above each pad (a strip with 0 to 9 pulled through two slits) so the cardboard shows the score too.",
+      "Keep class scores for a week on the pocket scoreboards: books read, steps walked, kind acts.",
+      "Remap challenge (v1.2+ boards): put TEN THOUSANDS on the W pin and build numbers to 99,999."
+    ],
+    "sources": [
+      { "title": "Math research: quest 1, Light Up the Scoreboard; hard spot 3.7 (x10 as a shift)", "url": "docs/research/03-standards-math.md" },
+      { "title": "Exit-ticket items 1.1 to 1.3", "url": "docs/research/03-standards-math.md" },
+      { "title": "Design requirements DR-01, DR-04, DR-08, DR-11", "url": "docs/research/07-learning-game-design.md" }
+    ]
+  },
+  "reward": { "keycap": "x10", "name": "The Ten-Times Cap", "line": "Tally: 'Same digit, new seat, new value. Score it!'" }
+}

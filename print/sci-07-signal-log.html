@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Signal Log · Science 7</title>
+<link rel="stylesheet" href="print.css">
+<style>
+  table.log { width: 100%; border-collapse: separate; border-spacing: 0; border: 2px solid var(--mm-ink); border-radius: 10px; overflow: hidden; }
+  .log th { font-family: var(--font-label); font-weight: 400; font-size: 10pt; letter-spacing: .05em; text-align: left; padding: .04in .07in; background: var(--acc-tint); border-bottom: 2px solid var(--mm-ink); line-height: 1.15; vertical-align: bottom; }
+  .log th small { display: block; font-family: var(--font-read); font-size: 8pt; letter-spacing: 0; color: var(--mm-grey); font-weight: 600; }
+  .log td { border-top: 1.5px solid #b9b9c2; padding: .03in .07in; vertical-align: middle; font-size: 10pt; }
+  .log tr:nth-child(2) td { border-top: 0; }
+  .log th + th, .log td + td { border-left: 1.5px solid #b9b9c2; }
+  .log.msg td { height: .58in; }
+  .log .n { font-family: var(--font-shout); font-size: 11pt; width: .28in; height: .28in; display: grid; place-items: center; border: 2px solid var(--mm-ink); border-radius: 50%; }
+  .where { font-weight: 700; line-height: 1.2; white-space: nowrap; }
+  .where small { display: block; font-family: var(--font-label); font-weight: 400; font-size: 9pt; letter-spacing: .05em; color: var(--mm-grey); }
+  .rs { font-family: var(--font-label); font-size: 10pt; letter-spacing: .05em; border: 1.6px solid var(--mm-ink); border-radius: 6px; padding: 0 6px; }
+  .rs.send { background: var(--mm-ink); color: #fff; }
+  .word { font-family: var(--font-shout); font-size: 13pt; }
+  .tape { height: .3in; border-bottom: 1.6px dashed var(--line); }
+  .yn { display: flex; gap: .06in; justify-content: center; }
+  .yn span { width: .26in; height: .26in; border: 1.6px solid var(--mm-ink); border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 10.5pt; }
+  .fixl { display: block; border-bottom: 1.4px solid var(--line); height: .21in; }
+  .leg { display: flex; gap: .18in; flex-wrap: wrap; align-items: center; font-size: 9.5pt; font-weight: 600; color: var(--mm-grey); margin-top: .04in; }
+  .pat { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+  .pat i { display: block; }
+  .pat i.s { width: .11in; height: .11in; border-radius: 2px; background: var(--mm-ink); }
+  .pat i.l { width: .36in; height: .11in; border-radius: 2px; background: #ffe566; border: 2px solid var(--mm-ink); }
+  .pat i.b { font-style: normal; font-family: var(--font-shout); font-size: 9pt; border: 1.6px solid var(--mm-ink); border-radius: 4px; width: .2in; height: .2in; display: grid; place-items: center; }
+  .log.fair td { height: .5in; text-align: center; }
+  .log.fair th { text-align: center; }
+  .log.fair th:first-child, .log.fair td:first-child { text-align: left; }
+  .log.fair td .num { display: inline-block; width: .55in; border-bottom: 1.6px solid var(--line); height: .3in; }
+  .log.fair td .of { font-weight: 700; font-size: 10.5pt; }
+  .tick { display: inline-flex; gap: .05in; font-weight: 800; font-size: 11pt; }
+  .tick span { width: .26in; height: .26in; border: 1.6px solid var(--mm-ink); border-radius: 5px; display: grid; place-items: center; }
+  .log.fair .rule { background: #f4f4f6; }
+  .codename { font-family: var(--font-label); font-size: 11.5pt; letter-spacing: .05em; }
+  .codename small { display: block; font-family: var(--font-read); font-size: 8.5pt; letter-spacing: 0; color: var(--mm-grey); font-weight: 600; }
+  .copies { display: grid; grid-template-columns: repeat(3, 1fr); gap: .1in; margin-bottom: .04in; }
+  .copies div { border: 1.6px solid var(--mm-ink); border-radius: 8px; padding: .03in .08in; height: .44in; }
+  .copies div b { font-family: var(--font-label); font-weight: 400; font-size: 9.5pt; letter-spacing: .05em; }
+  .sec .wl { font-size: 12pt; }
+</style>
+</head>
+<body class="p-sci">
+<div class="toolbar"><button class="btn-print" type="button" onclick="window.print()">PRINT</button>
+  <span class="tip">2 pages · US Letter · one per crew, with the code card · prints fine in black and white</span> <a href="./">All sheets</a></div>
+
+<section class="page">
+  <header class="head">
+    <div>
+      <span class="kicker">Spark Works · Science · Quest 7</span>
+      <h1>THE SIGNAL LOG</h1>
+      <p class="sub">Secret Signals: what we sent, what arrived, and what we fixed.</p>
+    </div>
+    <div class="brand">MAKEY MAKEY<br>WORLD<small>LEVELS 1 TO 6</small></div>
+  </header>
+
+  <div class="crew">
+    <div class="box"><span class="lbl">Crew name</span></div>
+    <div class="box"><span class="lbl">Date</span></div>
+  </div>
+  <div class="roles">
+    <div class="box"><span class="lbl">Builder · Sender</span><span class="job">squeezes the key in short and long marks</span></div>
+    <div class="box"><span class="lbl">Player · Receiver</span><span class="job">reads the lamps and picks letters with 0, 1 and OK</span></div>
+    <div class="box me"><span class="lbl">Recorder</span><span class="star">★ WRITES THIS LOG</span><span class="job">holds the code card, calls out each pattern and fills in the signal log</span></div>
+  </div>
+
+  <div class="sec">
+    <h2>MESSAGES <span class="tag">READ = A STATION BLINKS TO US · SEND = WE ANSWER</span></h2>
+    <p class="idea">Draw the pattern the way the tape draws it. Write the word. Ring ✓ if it was right the first time. If not, write what went wrong and what you changed.</p>
+    <table class="log msg" aria-label="Messages">
+      <tr><th style="width:.4in">#</th><th style="width:1.5in">STATION · CODE</th><th style="width:.58in">READ / SEND</th><th style="width:1.45in">PATTERN<small>draw the marks</small></th><th style="width:.78in">WORD</th><th style="width:.72in">FIRST TRY?</th><th>FIXED<small>what went wrong · what we changed</small></th></tr>
+    </table>
+    <div class="leg"><span>short <span class="pat"><i class="s"></i></span></span><span>long <span class="pat"><i class="l"></i></span></span><span>two-key <span class="pat"><i class="b">0</i><i class="b">1</i></span></span><span>leave a gap for each rest</span></div>
+  </div>
+
+  <div class="page-foot"><span>MAKEY MAKEY WORLD · SCIENCE 7 · THE SIGNAL LOG</span><span>PAGE 1 OF 2</span></div>
+</section>
+
+<section class="page">
+  <header class="head slim">
+    <div><span class="kicker">Spark Works · Science · Quest 7</span><h1>THE SIGNAL LOG, PAGE 2</h1></div>
+    <div class="brand">CREW<small>__________________</small></div>
+  </header>
+
+  <div class="sec">
+    <h2>THE FAIR TEST: TEN, THREE WAYS <span class="tag">LEVEL 4</span></h2>
+    <p class="idea">SENDER goes behind the folder with the code card and sends TEN in each code. The tower times each one and checks the letters. Then tick ✓ or cross ✗ each rule.</p>
+    <table class="log fair" aria-label="Fair test">
+      <tr><th style="width:1.45in">CODE</th><th>MARKS<small>for TEN</small></th><th>SECONDS<small>to send TEN</small></th><th style="width:.95in">LETTERS RIGHT</th><th class="rule">ONE LAMP, ONE KEY</th><th class="rule">ARRIVES CORRECT</th><th class="rule">QUICK TO SEND</th><th class="rule">EASY TO LEARN</th></tr>
+      <tr><td><span class="codename">COUNT<small>Power Station</small></span></td><td><span class="num"></span></td><td><span class="num"></span></td><td><span style="white-space:nowrap"><span class="num" style="width:.35in"></span> <span class="of">of 3</span></span></td><td><span class="tick"><span>✓</span><span>✗</span></span></td><td><span class="tick"><span>✓</span><span>✗</span></span></td><td><span class="tick"><span>✓</span><span>✗</span></span></td><td><span class="tick"><span>✓</span><span>✗</span></span></td></tr>
+      <tr><td><span class="codename">SHORT-LONG<small>Greenhouse</small></span></td><td><span class="num"></span></td><td><span class="num"></span></td><td><span style="white-space:nowrap"><span class="num" style="width:.35in"></span> <span class="of">of 3</span></span></td><td><span class="tick"><span>✓</span><span>✗</span></span></td><td><span class="tick"><span>✓</span><span>✗</span></span></td><td><span class="tick"><span>✓</span><span>✗</span></span></td><td><span class="tick"><span>✓</span><span>✗</span></span></td></tr>
+      <tr><td><span class="codename">TWO-KEY<small>Workshop</small></span></td><td><span class="num"></span></td><td><span class="num"></span></td><td><span style="white-space:nowrap"><span class="num" style="width:.35in"></span> <span class="of">of 3</span></span></td><td><span class="tick"><span>✓</span><span>✗</span></span></td><td><span class="tick"><span>✓</span><span>✗</span></span></td><td><span class="tick"><span>✓</span><span>✗</span></span></td><td><span class="tick"><span>✓</span><span>✗</span></span></td></tr>
+    </table>
+    <div class="wl">For AHA, the code with the fewest marks was <span class="fill"></span></div>
+    <div class="wl">For Ms. Watt's rules, our crew picked the <span class="fill s"></span> code because <span class="fill"></span></div>
+    <span class="blank" style="height:.38in"></span>
+    <div class="wl">Our data showed that the <span class="fill s"></span> code was <span class="fill"></span></div>
+    <div class="wl">but it was not <span class="fill"></span></div>
+  </div>
+
+  <div class="sec">
+    <h2>FOG NOTES <span class="tag">LEVEL 5</span></h2>
+    <div class="copies"><div><b>COPY 1 SAID</b></div><div><b>COPY 2 SAID</b></div><div><b>COPY 3 SAID</b></div></div>
+    <div class="wl">The fog ate one flash, so the letter <span class="fill s" style="flex-basis:.6in"></span> turned into <span class="fill s" style="flex-basis:.6in"></span></div>
+    <div class="wl">Our plan to catch a mistake: <span class="fill"></span></div>
+    <div class="wl">What it costs: <span class="fill"></span></div>
+  </div>
+
+  <div class="sec">
+    <h2>WHAT CROSSED THE YARD? <span class="tag">WHOLE CREW</span></h2>
+    <div class="wl">When I squeezed the key, what crossed over was <span class="fill"></span></div>
+    <div class="wl">Both ends need the same chart because <span class="fill"></span></div>
+  </div>
+
+  <div class="page-foot"><span>MAKEY MAKEY WORLD · SCIENCE 7 · THE SIGNAL LOG</span><span>PAGE 2 OF 2</span></div>
+</section>
+
+<script>
+  // The messages in the order the Tower Relay game deals them (web/data/quests/sci-07.json → play.config.levels):
+  // a READ leaves the word blank (the crew decodes it); a SEND names the word the game asks for.
+  const MSGS = [
+    ['1', 'POWER STATION', 'count', 'read', ''],
+    ['1', 'POWER STATION', 'count', 'send', 'HI'],
+    ['2', 'GREENHOUSE', 'short-long', 'read', ''],
+    ['2', 'GREENHOUSE', 'short-long', 'send', 'ON IT'],
+    ['3', 'WORKSHOP', 'two-key', 'read', ''],
+    ['3', 'WORKSHOP', 'two-key', 'send', 'HOT'],
+    ['6 RELAY', 'POWER STATION', 'count', 'read', ''],
+    ['6 RELAY', 'GREENHOUSE', 'short-long', 'send', ''],
+    ['6 RELAY', 'WORKSHOP', 'two-key', 'send', ''],
+  ];
+  document.querySelector('table.msg').insertAdjacentHTML('beforeend', MSGS.map(([lv, st, code, rs, w], i) => `
+    <tr><td><span class="n">${i + 1}</span></td>
+      <td><span class="where">${st}<small>LEVEL ${lv} · ${code.toUpperCase()}</small></span></td>
+      <td><span class="rs ${rs}">${rs.toUpperCase()}</span></td>
+      <td><div class="tape"></div></td>
+      <td>${w ? `<span class="word">${w}</span>` : ''}</td>
+      <td><span class="yn"><span>✓</span><span>✗</span></span></td>
+      <td><span class="fixl"></span><span class="fixl"></span></td></tr>`).join(''));
+</script>
+</body>
+</html>

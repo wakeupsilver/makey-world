@@ -1,0 +1,469 @@
+{
+  "id": "math-06",
+  "pathway": "math",
+  "order": 6,
+  "title": "Same Spot, New Name",
+  "tagline": "Two orders, two names, one amount. Split the pieces and prove it.",
+  "minutes": 60,
+  "standards": [
+    { "code": "4.NF.A.1", "set": "CCSS-M", "role": "primary",
+      "text": "Explain why a fraction a/b is equivalent to a fraction (n × a)/(n × b) by using visual fraction models, with attention to how the number and size of the parts differ even though the two fractions themselves are the same size. Use this principle to recognize and generate equivalent fractions." },
+    { "code": "4.NF.A.2", "set": "CCSS-M", "role": "primary",
+      "text": "Compare two fractions with different numerators and different denominators, e.g., by creating common denominators or numerators, or by comparing to a benchmark fraction such as 1/2. Recognize that comparisons are valid only when the two fractions refer to the same whole. Record the results of comparisons with symbols >, =, or <, and justify the conclusions, e.g., by using a visual fraction model." },
+    { "code": "3.NF.A.3a", "set": "CCSS-M", "role": "onramp",
+      "text": "Understand two fractions as equivalent (equal) if they are the same size, or the same point on a number line." },
+    { "code": "3.NF.A.3d", "set": "CCSS-M", "role": "onramp",
+      "text": "Compare two fractions with the same numerator or the same denominator by reasoning about their size. Recognize that comparisons are valid only when the two fractions refer to the same whole. Record the results of comparisons with the symbols >, =, or <, and justify the conclusions, e.g., by using a visual fraction model." },
+    { "code": "5.NF.A.1", "set": "CCSS-M", "role": "stretch",
+      "text": "Add and subtract fractions with unlike denominators (including mixed numbers) by replacing given fractions with equivalent fractions in such a way as to produce an equivalent sum or difference of fractions with like denominators." },
+    { "code": "MP.3", "set": "CCSS-MP", "role": "practice", "text": "Construct viable arguments and critique the reasoning of others." }
+  ],
+  "bigIdea": "Cut every piece into smaller equal pieces and you get more pieces, but the same amount. The top number and the bottom number are both multiplied, so 3/4, 6/8 and 9/12 are three names for one spot. To tell which of two fractions is more, make the pieces the same size, or the number of pieces the same, or check each one against one half. And only compare fractions of the same whole.",
+  "objectives": [
+    "I can split every piece to make a new name for the same amount, like 3/4 = 6/8, and explain why the amount did not change.",
+    "I can find the missing number in equal fractions, like 2/3 = ?/12.",
+    "I can compare two fractions, say why, and write it with <, = or >."
+  ],
+  "vocabulary": [
+    { "word": "equivalent", "kid": "equal in amount, with a different name: 3/4 and 6/8" },
+    { "word": "numerator", "kid": "the top number: how many pieces you have" },
+    { "word": "denominator", "kid": "the bottom number: how many equal pieces the whole is cut into" },
+    { "word": "whole", "kid": "the one full thing the pieces are cut from" },
+    { "word": "benchmark", "kid": "a number that is easy to check against, like one half" },
+    { "word": "compare", "kid": "decide which is more, which is less, or if they are equal" }
+  ],
+  "misconception": "Bigger numbers mean a bigger fraction, so 6/8 beats 3/4 and 5/12 beats 5/8. To make an equal fraction you add the same number to the top and the bottom (2/3 = 11/12). Two fractions that are each 'one piece short' must be equal. Really: splitting multiplies the number of pieces and shrinks each piece, so the amount stays put; more cuts mean smaller pieces; and a missing piece can be a different size.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "7 alligator clips",
+      "1 sturdy paper plate",
+      "aluminum foil, tape and scissors",
+      "1 index card (for the SPLIT and SERVE pads)",
+      "a foil bracelet (or foil to make one)",
+      "1 paper circle traced from the plate, a pencil and a crayon",
+      "the order log sheet"
+    ],
+    "prep": "Trace and cut one paper circle per crew. To save scissor time, pre-cut four foil wedges per crew: quarter circles a little smaller than a quarter of the plate, so a finger-wide gap stays between them. Bench-test one plate: each wedge should light its own arrow, one at a time.",
+    "noKit": "Use the keyboard: the four arrows are the four wedges, Space is SPLIT and click is SERVE. Color the paper circle the same way and point to the pieces as the wheel on screen is cut."
+  },
+  "crew": { "builder": "colors and cuts the paper wheel to check each split", "player": "fills wedges, slaps the SPLIT pad and serves", "recorder": "writes each answer with <, = or > and reads the reason aloud" },
+  "scene": {
+    "where": "The midway pizza stand, Angle Park",
+    "minutes": 4,
+    "summary": "Two skaters at the midway pizza stand each say their order is bigger. Pip has 3/4 of a pizza. Bo has 6/8. Tally is sure the bigger numbers win, until the two plates are stacked and the fillings match edge to edge. More pieces, but smaller ones: the same amount. It is the first tie Tally has ever had to call. Static has chopped its own slice into crumbs and thinks it has more.",
+    "lines": [
+      { "who": "tally", "mood": "counting", "text": "One pizza. Giant, round, and cut into four equal pieces." },
+      { "who": "tally", "mood": "explaining", "text": "Pip ordered three fourths of a wheel. Bo ordered six eighths." },
+      { "who": "you", "mood": "action", "text": "(Pip and Bo hold up their plates. Each one says: mine is bigger!)" },
+      { "who": "tally", "mood": "sly", "text": "Easy. Six beats three. Eight beats four. Bo wins. I'll post it." },
+      { "who": "you", "mood": "action", "text": "(You set Bo's plate on top of Pip's. The fillings match, edge to edge.)" },
+      { "who": "tally", "mood": "puzzled", "text": "The same? But Bo's numbers are bigger. How can that be the same?" },
+      { "who": "tally", "mood": "surprised", "text": "Unless... Bo's pieces are smaller. More pieces, but smaller ones." },
+      { "who": "static", "mood": "crackle", "text": "Kssh! Nom." },
+      { "who": "tally", "mood": "amused", "text": "Clip number ten, fuzzball. And chopping your slice into crumbs is not more pizza." },
+      { "who": "tally", "mood": "amused", "when": "otherReelStarted", "text": "Making crumbs in the other districts too? Counted." },
+      { "who": "tally", "mood": "worried", "text": "A tie. I have never called a tie. I don't even have a sign for one." },
+      { "who": "tally", "mood": "daring", "text": "Four wedges, a SPLIT pad and a SERVE pad. Let's see who really gets more." }
+    ]
+  },
+  "build": {
+    "title": "Wheel Plate",
+    "minutes": 18,
+    "what": "A paper plate with a big X drawn on it and a foil wedge in each of its four parts: top, right, bottom and left. Each wedge folds over the rim, where a clip bites it. Touch a wedge and that quarter of the pizza fills on screen. Two more foil pads on a card are SPLIT and SERVE. You wear a foil bracelet on EARTH. Plus a paper circle to color and cut, so you can check every split by hand.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "you", "note": "Wear a foil bracelet clipped to EARTH. One hand is free to touch the wedges and the pads." },
+      "connections": [
+        { "key": "up", "to": "the top wedge", "thing": "foil" },
+        { "key": "right", "to": "the right wedge", "thing": "foil" },
+        { "key": "down", "to": "the bottom wedge", "thing": "foil" },
+        { "key": "left", "to": "the left wedge", "thing": "foil" },
+        { "key": "space", "to": "the SPLIT pad", "thing": "foil" },
+        { "key": "click", "to": "the SERVE pad", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Make a foil bracelet. Clip it to EARTH. Foil touches skin.", "tip": "EARTH first. Now every pad can be tested right away.", "art": "earth", "earth": true },
+      { "text": "Draw a big X on the paper plate. Tape four foil wedges in the parts.", "tip": "Leave a gap along the X. Each wedge is its own island.", "art": "pads" },
+      { "text": "Fold each wedge over the rim. The clips will bite there.", "tip": "Fold the sharp edges under. Four equal pieces: fourths.", "art": "foil" },
+      { "text": "Clip UP, RIGHT, DOWN and LEFT to the wedges they match. Touch each.", "tip": "Top wedge is UP. One wedge at a time. Let go: all dark.", "art": "board", "wires": ["up", "right", "down", "left"], "check": { "keys": ["up", "right", "down", "left"], "expect": "lit" } },
+      { "text": "Tape two foil pads on a card. Label them SPLIT and SERVE.", "tip": "SPLIT is the big one. You will slap it a lot.", "art": "label" },
+      { "text": "Clip SPACE to SPLIT and CLICK to SERVE. Touch each.", "tip": "Six pads and a bracelet: seven clips in all.", "art": "board", "wires": ["space", "click"], "check": { "keys": ["space", "click"], "expect": "lit" } },
+      { "text": "Color 3 fourths of the paper circle. Predict: cut each in 2. How many colored?", "tip": "Draw the cuts. Count colored pieces, then all pieces. More color, or the same?", "art": "predict" }
+    ],
+    "test": { "keys": ["up", "right", "down", "left", "space", "click"], "say": "Touch the four wedges, then SPLIT, then SERVE. Six keys light, one at a time. Let go: all dark." },
+    "pitStop": "Six pads work? Look at your paper wheel. It had 3 colored pieces, now it has 6. Is there more color on it? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "A wedge does nothing", "try": "Is the clip biting foil at the rim, not bare plate? Is your bracelet touching skin?" },
+      { "if": "Two wedges light together", "try": "Their foil is touching across the X. Trim it back so each wedge is its own island." },
+      { "if": "The wrong arrow lights", "try": "Good bug! Trace each wire. Top is UP, right is RIGHT, bottom is DOWN, left is LEFT." },
+      { "if": "A clip keeps sliding off the rim", "try": "Fold the foil over the rim twice so the clip has a thick tab to bite." },
+      { "if": "SPLIT fires again and again", "try": "Lift your hand all the way off between slaps. Is a wire resting on the pad?" }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Foil edges can be sharp. Fold them under.",
+      "Alligator clips pinch. Open them wide and clip the foil, not a finger.",
+      "The pizza is only on the screen. Nothing on your plate is food."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "split-serve",
+    "minutes": 18,
+    "pitch": "Run the pizza counter. Split every piece to give an order its new name, then serve the bigger of two orders and say why.",
+    "mechanic": "A giant round pizza sits on the counter, cut into four equal pieces like your plate. Touch a wedge and that quarter fills. Slap the SPLIT pad and a blade cuts every piece into one more equal part: two, then three. The name tag over the wheel flips both of its numbers at once, a name tape prints every new name (3/4, 6/8, 9/12), and the filling never moves. Slap the SPLIT pad when the pieces are as small as the stand will cut and the wheel glues itself back into its biggest pieces. Customers bring tickets: make this amount, or give this wheel a name in twelfths. Then two customers each say 'mine is bigger'. You touch the left wedge or the right wedge to pick a wheel (the top wedge means SAME), you may SPLIT either wheel, and SERVE asks you to say why. The proof is always the same: both wheels roll down the counter rail from 0, each one painting the rail as far as its filling goes. Same spot, or one rolls farther. Some pairs cannot be cut to match, so you need a different reason: the same number of pieces, or one half.",
+    "controls": {
+      "up": "top wedge: fill or empty that quarter (with two wheels: they are the SAME)",
+      "right": "right wedge: fill or empty that quarter (with two wheels: pick the right one; on a card: next choice)",
+      "down": "bottom wedge: fill or empty that quarter",
+      "left": "left wedge: fill or empty that quarter (with two wheels: pick the left one; on a card: last choice)",
+      "space": "SPLIT: cut every piece into one more equal part",
+      "click": "SERVE (also: choose, next)"
+    },
+    "levels": [
+      { "name": "Chop it", "goal": "Play with the wheel. Fill wedges, slap the SPLIT pad, and serve your first tickets.",
+        "content": { "orders": [[3, 4], [6, 8], [9, 12], [1, 2]], "idea": "SPLIT cuts every piece. The filling never moves." } },
+      { "name": "The name tape", "goal": "Predict the new name before the blade comes down. Then find the missing number.",
+        "content": { "twist": "Static chops its slice into crumbs and thinks it has more" } },
+      { "name": "Same spot or not?", "goal": "Find the plates that roll to the same spot. Catch the one that does not.",
+        "content": { "twist": "Tally says 2/3 = 11/12" } },
+      { "name": "Who gets more?", "goal": "Two customers, two plates. Pick the bigger one and say why. No cutting needed.",
+        "content": { "pairs": [[5, 8, 3, 8], [5, 12, 5, 8], [1, 6, 1, 8], [3, 8, 7, 12], [4, 6, 2, 3]], "twist": "Tally's first tie" } },
+      { "name": "Split to compare", "goal": "These pairs are close. Split both wheels until the pieces match, then count.",
+        "content": { "pairs": [[2, 3, 3, 4], [5, 6, 3, 4], [1, 2, 3, 5]], "twist": "Static's half of a mini wheel" } },
+      { "name": "The lunch rush", "goal": "A line of customers. Pick the quickest way to be sure each time.",
+        "content": { "finale": true, "spicy": "1/2 of a wheel and 1/4 of a wheel on one plate" } }
+    ],
+    "showed": "Split every piece: more pieces, same amount. Compare with a reason.",
+    "starWords": ["the lunch rush served", "8 compares first try", "8 true reasons, no hints"],
+    "win": "Serve every customer in the lunch rush. Stars are for comparing right on the first SERVE and for picking a reason that is always true, without a hint, never for speed.",
+    "feedback": "A miss is funny, not a fail. Serve too little and the customer holds the plate up to one eye and peers through the gap. Serve the wrong plate as 'bigger' and the two wheels roll down the rail side by side; the one you picked stops first, and its customer watches the other roll on by. Say 'more pieces means more' and Static proudly holds up a plate of crumbs, sneezes, and the crumbs settle back into the same small slice. Then the model: Tally lays the two fillings edge to edge, the pieces are counted out loud by size, and the rail shows each spot. The wheels reset so you can try again.",
+    "config": {
+      "seed": 606,
+      "stand": "The midway pizza stand in Angle Park: a long orange counter with a rail along its front edge marked 0 at the left end and 1 at the right, one or two giant round pizzas on plates, a ticket rack, a name-tape printer, and a split blade hanging overhead.",
+      "pads": {
+        "wedges": { "up": "top", "right": "right", "down": "bottom", "left": "left" },
+        "split": "space",
+        "serve": "click",
+        "note": "All keys are first-press only; nothing is held. Your wheel is always cut like your plate: an X makes four wedges, top, right, bottom and left."
+      },
+      "names": { "2": ["half", "halves"], "3": ["third", "thirds"], "4": ["fourth", "fourths"], "5": ["fifth", "fifths"], "6": ["sixth", "sixths"], "8": ["eighth", "eighths"], "9": ["ninth", "ninths"], "10": ["tenth", "tenths"], "12": ["twelfth", "twelfths"] },
+      "split": {
+        "maxPieces": 12,
+        "rule": "Each SPLIT cuts every piece of the picked wheel into one more equal part than before: 2 parts, then 3, then 4. When one more cut would make more than 12 pieces, SPLIT glues the wheel back into its biggest pieces instead. A wheel already in eighths, tenths or twelfths cannot be cut again.",
+        "asked": [2, 3, 4, 5, 6, 8, 10, 12],
+        "note": "Ninths can show up on the name tape (2/3 = 6/9), but no ticket or card ever asks for them."
+      },
+      "roll": {
+        "rule": "The proof for every item. The filled pieces scoot together, starting at the top. The wheel rolls one full turn along the counter rail from 0 to 1, and its filled rim paints the rail. The paint stops at the fraction's spot. Equal fractions stop at the same spot.",
+        "halfPost": "A small post marks one half on the rail. It lights when a wheel's paint passes it.",
+        "mini": 0.5
+      },
+      "model": {
+        "wheel": "A round wheel is the whole. Cut lines run from the center to the rim, always equal. Filled pieces are golden and heaped; empty pieces show the bare plate.",
+        "tag": "A name tag over each wheel shows its fraction, top over bottom. On a SPLIT both numbers flip at the same moment, and a small chip shows what happened: 3 × 2 over 4 × 2.",
+        "tape": "The name tape prints every name a wheel has had, in a row with equals signs: 3/4 = 6/8 = 9/12.",
+        "likeNotLike": "Like real food: cutting a slice in two gives you two smaller slices, not more food. Not like real food: nobody cuts a pizza into twelfths, and a real wheel does not roll along a counter to show its number."
+      },
+      "reasons": {
+        "sameBottom": "The pieces are the same size, so count them.",
+        "sameTop": "The count is the same, so look at the size of the pieces.",
+        "half": "One is less than half and one is more than half.",
+        "common": "Split until the pieces match, then count."
+      },
+      "stars": { "one": "the lunch rush served", "two": "8 or more pairs compared right on the first SERVE", "three": "you also picked a true reason 8 or more times with no hint" },
+      "levels": [
+        {
+          "id": 1, "name": "Chop it", "newIdea": "SPLIT cuts every piece. More pieces, smaller pieces, the same amount.",
+          "items": [
+            { "type": "toy", "seconds": 15, "scored": false,
+              "prompt": "A pizza! Touch a wedge to fill it. Slap the SPLIT pad.", "after": "SPLIT made more pieces, not more filling." },
+            { "type": "make", "order": [3, 4], "guided": true, "scored": false,
+              "story": "Pip wants 3/4 of a wheel.", "prompt": "Touch three wedges. Then SERVE.",
+              "after": "3 of 4 equal pieces. That is 3/4." },
+            { "type": "make", "order": [6, 8], "needName": true, "guided": true, "scored": false,
+              "story": "Bo only counts in eighths. Bo's ticket says 6/8.", "prompt": "Keep three wedges filled. Slap the SPLIT pad once. Then SERVE.",
+              "after": "3 pieces became 6. 4 pieces became 8. The filling did not move." },
+            { "type": "make", "order": [9, 12], "needName": true, "scored": true,
+              "story": "The next ticket says 9/12.",
+              "after": "Each fourth is cut in 3. 3 × 3 = 9 filled, 4 × 3 = 12 in all." },
+            { "type": "make", "order": [1, 2], "scored": true,
+              "story": "This ticket says 1/2. Your wheel is cut in fourths.",
+              "after": "2 of 4 pieces is the same amount as 1 of 2. Same spot, new name." }
+          ]
+        },
+        {
+          "id": 2, "name": "The name tape", "newIdea": "The top and the bottom are multiplied by the same number. The pieces shrink, so the amount stays.",
+          "items": [
+            { "type": "predict", "scored": true, "wheel": [3, 4], "then": "split",
+              "ask": "3/4 is filled. SPLIT will cut each piece in 2. What will the name be?",
+              "choices": ["3/8", "6/8", "6/4"], "answer": 1,
+              "after": "Twice as many filled, twice as many in all: 6/8." },
+            { "type": "size", "scored": true, "wheel": [3, 4], "twist": "staticCrumbs",
+              "story": "Static chops its slice into crumbs and cheers: more!",
+              "ask": "After a SPLIT there are 6 filled pieces, not 3. Is there more pizza?",
+              "choices": ["No. More pieces, but each one is half as big.", "Yes. 6 is more than 3."], "answer": 0,
+              "after": "More pieces, not more pizza. The wheel rolls to the very same spot." },
+            { "type": "rename", "scored": true, "wheel": [2, 3], "want": 12,
+              "predict": { "ask": "2/3 = ?/12. What number goes on top?", "choices": ["11", "4", "8"], "answer": 2 },
+              "story": "This customer counts in twelfths. SPLIT the wheel to match, then SERVE.",
+              "after": "Each third was cut in 4. 2 × 4 = 8. So 2/3 = 8/12." },
+            { "type": "rename", "scored": true, "wheel": [1, 2], "want": 10,
+              "predict": { "ask": "1/2 = ?/10. What number goes on top?", "choices": ["5", "2", "9"], "answer": 0 },
+              "story": "This customer counts in tenths.",
+              "after": "Each half was cut in 5. 1 × 5 = 5. So 1/2 = 5/10." },
+            { "type": "pattern", "scored": true, "tape": [[1, 2], [2, 4], [3, 6], [4, 8], [5, 10]],
+              "ask": "Read the name tape. What name comes next?",
+              "choices": ["5/12", "6/11", "6/12"], "answer": 2,
+              "after": "Top times 6, bottom times 6. Every name on the tape is the same spot." }
+          ]
+        },
+        {
+          "id": 3, "name": "Same spot or not?", "newIdea": "Equal fractions roll to the same spot. Adding to the top and the bottom is not splitting.",
+          "items": [
+            { "type": "match", "scored": true, "wheel": [3, 4],
+              "ask": "Which plate holds the same amount as 3/4?",
+              "choices": [[6, 8], [4, 5], [3, 8]], "answer": 0,
+              "after": "6/8 rolls to the same spot as 3/4. 4/5 rolls a little past it." },
+            { "type": "join", "scored": true, "wheel": [2, 3], "startSplit": 2, "want": 3,
+              "story": "Static chopped Bo's wheel into sixths: 4/6. Bo wants thirds again. Keep slapping the SPLIT pad.",
+              "after": "4/6, 6/9, 8/12 and 2/3: four names, one spot. Fewer pieces means bigger pieces." },
+            { "type": "critique", "scored": true, "left": [2, 3], "right": [11, 12],
+              "story": "Tally says: '2/3 = 11/12. Look: 3 + 9 = 12, so 2 + 9 = 11.'",
+              "ask": "Is Tally right?",
+              "choices": ["Yes. She added the same number to both.", "No. Splitting multiplies both numbers. Adding changes the amount."], "answer": 1,
+              "after": "11/12 rolls almost to 1. 2/3 stops far behind it. Not the same spot." },
+            { "type": "odd", "scored": true,
+              "ask": "Three of these plates are one spot. Which is the odd one out?",
+              "choices": [[1, 2], [3, 6], [5, 10], [4, 6]], "answer": 3,
+              "after": "4/6 rolls past the half post. The other three all stop on it." }
+          ]
+        },
+        {
+          "id": 4, "name": "Who gets more?", "newIdea": "When the pieces are the same size, count them, and when the counts match, compare sizes. You can also check each one against one half.",
+          "items": [
+            { "type": "compare", "scored": true, "left": [5, 8], "right": [3, 8], "answer": "left", "tool": "sameBottom",
+              "because": { "choices": ["The pieces are the same size, and 5 is more than 3.", "8 is the same as 8, so they are equal."], "answer": 0 },
+              "after": "5/8 > 3/8. Same size pieces, so just count." },
+            { "type": "compare", "scored": true, "left": [5, 12], "right": [5, 8], "answer": "right", "tool": "sameTop", "twist": "biggerNumbers",
+              "because": { "choices": ["12 is more than 8, so 5/12 is more.", "Both have 5 pieces, so they are equal.", "Both have 5 pieces, and eighths are bigger pieces."], "answer": 2 },
+              "after": "5/12 < 5/8. Same count, and the bigger pieces win." },
+            { "type": "compare", "scored": true, "left": [1, 6], "right": [1, 8], "answer": "left", "tool": "sameTop",
+              "because": { "choices": ["A wheel cut in 6 has bigger pieces than a wheel cut in 8.", "8 is more than 6, so 1/8 is more."], "answer": 0 },
+              "after": "1/6 > 1/8. More cuts make smaller pieces." },
+            { "type": "compare", "scored": true, "left": [3, 8], "right": [7, 12], "answer": "right", "tool": "half", "twist": "noCommonCut",
+              "because": { "choices": ["Eighths are bigger pieces, so 3/8 is more.", "3/8 is less than half. 7/12 is more than half.", "Each is 5 pieces short of a whole, so they are equal."], "answer": 1 },
+              "after": "3/8 < 7/12. No blade could make these pieces match, and you did not need one." },
+            { "type": "compare", "scored": true, "left": [4, 6], "right": [2, 3], "answer": "same", "tool": "common", "twist": "firstTie",
+              "because": { "choices": ["4 and 6 are bigger numbers, so 4/6 is more.", "Cut each third in 2 and 2/3 becomes 4/6."], "answer": 1 },
+              "after": "4/6 = 2/3. A tie! Tally paints a brand new sign: =." }
+          ]
+        },
+        {
+          "id": 5, "name": "Split to compare", "newIdea": "When the pieces are different sizes, SPLIT both wheels until they match, then count.",
+          "items": [
+            { "type": "compare", "guided": true, "scored": false, "left": [2, 3], "right": [3, 4], "answer": "right", "tool": "common",
+              "prompt": "Touch the left wedge. Slap the SPLIT pad until the name is in twelfths. Now do the right wheel.",
+              "because": { "choices": ["In twelfths, 8/12 is less than 9/12.", "Each is one piece short, so they are equal."], "answer": 0 },
+              "after": "2/3 = 8/12 and 3/4 = 9/12. So 2/3 < 3/4." },
+            { "type": "compare", "scored": true, "left": [5, 6], "right": [3, 4], "answer": "left", "tool": "common", "twist": "onePieceShort",
+              "because": { "choices": ["Each is one piece short of a whole, so they are equal.", "In twelfths, 10/12 is more than 9/12.", "Fourths are bigger pieces, so 3/4 is more."], "answer": 1 },
+              "after": "5/6 > 3/4. Both are one piece short, but a sixth is a smaller piece to be missing." },
+            { "type": "compare", "scored": true, "left": [1, 2], "right": [3, 5], "answer": "right", "tool": "common",
+              "because": { "choices": ["In tenths, 5/10 is less than 6/10.", "2 is less than 5, so 1/2 is more."], "answer": 0 },
+              "after": "1/2 < 3/5. In tenths it is 5 against 6." },
+            { "type": "whole", "scored": true, "twist": "staticMini", "left": [1, 2], "leftSize": "mini", "right": [1, 3],
+              "story": "Static holds 1/2 of a mini wheel. Bo holds 1/3 of the giant wheel. Static crackles: half beats a third!",
+              "ask": "Who has more pizza?",
+              "choices": ["Static. 1/2 is always more than 1/3.", "You can't tell from the fractions. The wheels are not the same size.", "They have the same amount."], "answer": 1,
+              "after": "Fractions only compare when the whole is the same. Rolled out, the mini half is the shorter one." }
+          ]
+        },
+        {
+          "id": 6, "name": "The lunch rush", "newIdea": "Pick the quickest way to be sure: same pieces, same count, one half, or split.",
+          "items": [
+            { "type": "compare", "scored": true, "left": [7, 10], "right": [3, 5], "answer": "left", "tool": "common",
+              "because": { "choices": ["In tenths, 7/10 is more than 6/10.", "5 is less than 10, so 3/5 is more."], "answer": 0 },
+              "after": "7/10 > 3/5. One SPLIT made the fifths into tenths." },
+            { "type": "compare", "scored": true, "left": [2, 5], "right": [5, 8], "answer": "right", "tool": "half",
+              "because": { "choices": ["Each is 3 pieces short of a whole, so they are equal.", "2/5 is less than half. 5/8 is more than half."], "answer": 1 },
+              "after": "2/5 < 5/8. One half settled it." },
+            { "type": "compare", "scored": true, "left": [5, 6], "right": [5, 8], "answer": "left", "tool": "sameTop",
+              "because": { "choices": ["Same count, and sixths are bigger pieces than eighths.", "8 is more than 6, so 5/8 is more."], "answer": 0 },
+              "after": "5/6 > 5/8. Same count, bigger pieces." },
+            { "type": "order", "scored": true, "finale": true, "wheels": [[2, 3], [5, 12], [1, 2]], "answerOrder": [1, 2, 0],
+              "story": "Three customers at once! Serve the smallest order first, then the next, then the biggest.",
+              "after": "5/12 < 1/2 < 2/3. Everybody is served, and nobody is arguing." },
+            { "type": "add", "scored": false, "spicy": true, "parts": [[1, 2], [1, 4]],
+              "story": "One plate holds 1/2 of a wheel and 1/4 of a wheel.",
+              "ask": "1/2 + 1/4 = ?", "choices": ["2/6", "3/4", "2/4"], "answer": 1,
+              "after": "Split the half into fourths: 2/4 + 1/4 = 3/4." }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "split": "Chop! Every piece is cut in {n}. {a}/{b} is now {a2}/{b2}.",
+        "glue": "Shloop! The wheel is back in its biggest pieces: {a}/{b}.",
+        "tooTiny": "These pieces are as small as the stand will cut. Try another way to be sure.",
+        "served": "Served! {a}/{b}.",
+        "sameSpot": "Same spot, new name! {a}/{b} = {c}/{d}.",
+        "tooLittle": "Open circuit! That plate rolls to {a}/{b}. The ticket's spot is farther on.",
+        "tooMuch": "Open circuit! That plate rolls past the ticket's spot. Empty a wedge.",
+        "wrongName": "Right amount! But this customer counts in {name}. SPLIT until the name matches.",
+        "predictRight": "You predicted it. What made you think so?",
+        "predictSurprise": "A surprise! Watch the blade and count the pieces.",
+        "addNotSplit": "Open circuit! Adding to the top and the bottom moves the spot. Watch the roll.",
+        "pickRight": "{left} {sign} {right}. And your reason is always true.",
+        "pickRightReasonOff": "Right plate! But that reason has an open circuit. Watch the roll and pick again.",
+        "pickWrong": "Open circuit! Watch them roll. Which one goes farther?",
+        "tie": "A tie! {left} = {right}. Same spot.",
+        "notSameWhole": "Open circuit! Look at the wheels. Are they the same size?",
+        "orderOff": "Open circuit! Roll all three. Which one stops first?"
+      },
+      "hints": {
+        "make": [
+          "(Static rolls a tiny wheel along the rail and stops at the ticket's spot.)",
+          "How many of your four wedges make that amount? Then, does the name match?",
+          "Watch Tally: a chocolate bar in 2 big pieces. Snap each in 2. Still one bar.",
+          "Static fills the wedges for you. You SPLIT and SERVE."
+        ],
+        "rename": [
+          "(Static taps the bottom number on the ticket.)",
+          "How many pieces does the customer want in the whole wheel? How many cuts in each piece make that?",
+          "Watch Tally: 1 quarter is 25 cents. So is 5 nickels: 5 of 20 pieces.",
+          "Static crosses out one answer. You choose, then SPLIT to check."
+        ],
+        "same": [
+          "(Static rolls two wheels down the rail, side by side.)",
+          "Did every piece get cut the same way? Or did someone just add?",
+          "Watch Tally: fold a paper strip in half. Fold again. 1/2 became 2/4.",
+          "Static crosses out one plate that rolls too far. You choose."
+        ],
+        "compare": [
+          "(Static points at the half post on the rail.)",
+          "Are the pieces the same size? Is the count the same? Is one past half?",
+          "Watch Tally: 3 of 8 crayons is less than half the box. 7 of 12 is more than half.",
+          "Static crosses out one reason that is not always true. You choose."
+        ],
+        "common": [
+          "(Static slaps the SPLIT pad on one wheel, then points at the other.)",
+          "What piece size can both wheels be cut into?",
+          "Watch Tally: halves and thirds can both become sixths. 3/6 and 2/6.",
+          "Static splits one wheel to twelfths. You split the other."
+        ],
+        "whole": [
+          "(Static holds the mini wheel up against the giant wheel.)",
+          "Is a half of something small always more than a third of something big?",
+          "Watch Tally: half of a cookie, or a third of a whole pizza?",
+          "Static crosses out one answer. You choose."
+        ]
+      },
+      "remix": {
+        "mode": "fool-your-partner",
+        "ask": "Set two plates that you think will fool your partner. Your partner picks the bigger one and says why. Then roll them.",
+        "rule": "The setter fills and splits each wheel in turn (thirds, fifths and sixths are on the rack too). The partner picks, says why out loud, and SERVE rolls both. The game keeps score of pairs, never of people.",
+        "saveKey": "myPairs",
+        "maxSaved": 5
+      },
+      "noKitNote": "With no kit the keys do the same jobs. Tally asks the BUILDER to draw each split on the paper circle, so the cut is still made by hand and counted.",
+      "captions": {
+        "fill": "plop: a wedge fills",
+        "empty": "pip: a wedge empties",
+        "split": "CHOP: every piece is cut",
+        "glue": "shloop: the pieces join up",
+        "tiny": "tink: too tiny to cut",
+        "tape": "zzzt: the name tape prints",
+        "roll": "rrrrum: the wheel rolls",
+        "spot": "ding: it stops on its spot",
+        "half": "tick: past the half post",
+        "serve": "ting: order up",
+        "crumbs": "achoo: Static sneezes crumbs",
+        "tie": "ta-da: a tie",
+        "static": "kssh: Static giggles"
+      },
+      "done": "The lunch rush is over. Pip and Bo share one bench, plates side by side."
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Make a pair of fractions that could fool your partner. Your partner picks the bigger one and says why.",
+      "Fold a paper strip into thirds, then in half. Write two names for one of the first parts.",
+      "Find three names for one half. Write what happened to the top and the bottom each time."
+    ],
+    "inGame": "Fool your partner: set two plates. Your partner picks the bigger one, says why, then rolls them."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "How can 3/4 and 6/8 be the same amount?",
+      "model": "Each fourth is cut in two, so there are twice as many pieces, but each one is half as big.",
+      "frames": ["3/4 and 6/8 are the same amount because...", "When I split every piece, the top and the bottom both...", "I knew ___ was more than ___ because...", "A reason that is not always true is... because..."]
+    },
+    "exitTicket": [
+      { "q": "2/3 = ?/12. What number goes on top?",
+        "choices": ["11", "2", "8", "4"], "answer": 2, "show": "numberline:0-1/12@8",
+        "why": "Each third is cut into 4 smaller pieces, so the 2 filled thirds become 2 × 4 = 8 filled twelfths. 2/3 = 8/12.",
+        "nudge": "Each third is cut into 4. How many pieces are filled?",
+        "reveals": ["adding 9 to the top because 3 + 9 = 12", "changing the bottom number and leaving the top alone", "correct", "writing how many cuts were made in each piece, not how many pieces are filled"] },
+      { "q": "Which one is true?",
+        "choices": ["3/8 > 7/12", "3/8 < 7/12", "3/8 = 7/12", "They can't be compared"], "answer": 1, "show": "numberline:0-1/12@7",
+        "why": "3/8 is less than one half, because half of 8 is 4. 7/12 is more than one half, because half of 12 is 6. So 3/8 < 7/12.",
+        "nudge": "Check each one against one half.",
+        "reveals": ["thinking bigger pieces always make a bigger fraction", "correct", "seeing that each is 5 pieces short and calling it a tie", "thinking fractions with different bottoms can never be compared"] },
+      { "q": "Which fraction is at the same spot on the number line as 3/4?",
+        "choices": ["6/8", "4/5", "3/8", "6/4"], "answer": 0, "show": "numberline:0-1/8@6",
+        "why": "Cut each fourth in two: 3 pieces become 6 and 4 pieces become 8. 6/8 is the same spot as 3/4.",
+        "nudge": "Split every fourth in two. Count again.",
+        "reveals": ["correct", "adding 1 to the top and 1 to the bottom", "doubling the bottom number and forgetting the top", "doubling the top number and forgetting the bottom"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build a paper-plate controller whose four foil wedges are the four fourths of an on-screen pizza, plus SPLIT and SERVE pads, and they color and cut a paper circle to check each split by hand. In the game, SPLIT cuts every piece into n equal parts at once, so the numerator and the denominator are both multiplied by n while the filling stays put (4.NF.A.1); a name tape records the family of names (3/4 = 6/8 = 9/12) and the wheel rolls along a 0 to 1 rail so equal fractions are seen to stop at the same point (3.NF.A.3a). In the second half two customers each claim the bigger order. The pairs are chosen so that the best tool changes: same denominator, same numerator, the benchmark one half, then common denominators made by splitting (4.NF.A.2). The stand will not cut pieces smaller than twelfths, so some pairs cannot be solved by cutting and need reasoning. Before each roll the crew picks a reason, and reasons that happen to work but are not always true (bigger numbers, 'one piece short') are named and tested (MP.3). One item compares pieces of two different-size wheels to show that comparisons need the same whole.",
+    "prep": "10 minutes before class. Per crew: 1 sturdy paper plate, foil, tape, scissors, 1 index card, 7 clips, a foil bracelet, a paper circle traced from the plate, a pencil and a crayon, and an order log. Pre-cut the foil wedges if scissor time is short. Build one plate yourself so you can show the foil folded over the rim.",
+    "launch": "Hold up two paper circles the same size: one cut in fourths with 3 colored, one cut in eighths with 6 colored. Ask: 'Two orders. Which one would you rather have?' Take answers and reasons, do not settle it, and play the scene.",
+    "facilitation": [
+      "Before each SPLIT, ask: how many pieces will the whole wheel have? How many will be filled?",
+      "After a SPLIT, ask: what changed, and what stayed the same? Have the BUILDER show it on the paper wheel.",
+      "On a missing-number ticket, ask: how many cuts in each piece? Then what happens to the top number?",
+      "Before SERVE on two plates, ask the PLAYER to say the reason out loud to the crew first.",
+      "When a reason works this time, ask: would it always work? Can you find two plates where it fails?",
+      "Ask the RECORDER to read each line of the log aloud: 'three eighths is less than seven twelfths'."
+    ],
+    "lookFors": [
+      "Students say that a split makes more pieces and smaller pieces, so the amount is the same.",
+      "Students multiply the top and the bottom by the same number, and do not add to both.",
+      "Students choose a way to compare that fits the pair: same-size pieces, same count, one half, or splitting to match.",
+      "Students reject 'bigger numbers win' and 'both are one piece short' and can show a pair where each fails.",
+      "Students record comparisons with <, = and > and read them aloud correctly."
+    ],
+    "differentiation": {
+      "support": "Stay with halves, fourths and eighths, and fold a paper circle or strip for every split (grade 3 band: 3.NF.A.3a, 3.NF.A.3b). Compare only same-bottom and same-top pairs first (3.NF.A.3d). Turn on 'labels on' in the pause menu so the piece name stays on screen.",
+      "stretch": "Play the spicy plate: 1/2 + 1/4 by splitting the half into fourths (toward 5.NF.A.1). Then order four fractions, and write a rule for when 'one piece short' picks the right plate.",
+      "el": "Picture card: one wheel in fourths and one in eighths, the same part shaded, labelled 'same amount, new name'. Sentence frames: '__ is equal to __ because each piece was cut in __.' '__ is greater than __ because __.' Practice reading <, = and > aloud."
+    },
+    "roles": "BUILDER (colors and cuts the paper wheel to check each split), PLAYER (fills wedges, slaps the SPLIT pad and serves); a third child is the RECORDER (writes each answer with <, = or > and reads the reason aloud). Swap BUILDER and PLAYER at the pit stop and again every level; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket checks generating an equivalent fraction with a missing numerator (item 1, 4.NF.A.1), comparing two fractions with a benchmark (item 2, 4.NF.A.2) and recognizing an equivalent fraction as the same point on a number line (item 3, 4.NF.A.1, 3.NF.A.3a). 'reveals' names the idea behind each wrong choice: adding instead of multiplying, changing only one number, bigger pieces or bigger numbers win, and gap thinking. The Recorder's order log, with each comparison written in symbols and a reason beside it, is the main evidence for MP.3.",
+    "rubric": [
+      "1 Says the fraction with bigger numbers is more; makes 'equal' fractions by adding to the top and the bottom.",
+      "2 Splits correctly to rename a fraction, but compares by one rule only, or cannot say why the amount stays the same.",
+      "3 Generates and recognizes equivalent fractions, explains that the pieces are more and smaller, and compares with a reason that fits the pair, recorded with <, = or >.",
+      "4 Also critiques a reason that is not always true with a counterexample, and explains why two fractions must be of the same whole to compare."
+    ],
+    "extensions": [
+      "Fraction strips: fold paper strips into halves, thirds, fourths, sixths, eighths and twelfths. Line them up and find every match.",
+      "Recipe hunt: find 1/2, 2/4 and 4/8 on measuring cups and spoons. Pour water to check that they match.",
+      "Write three fractions between 1/2 and 1. Trade with a partner and put them in order."
+    ],
+    "sources": [
+      { "title": "Math research: quest 6, Same Spot, New Name; hard spots 3.2 (equivalence) and 3.3 (comparing and ordering); MP3 at the workbench", "url": "docs/research/03-standards-math.md" },
+      { "title": "Exit-ticket items 6.1 to 6.3", "url": "docs/research/03-standards-math.md" },
+      { "title": "Build patterns: foil pads as islands; a foil bracelet on EARTH; folding foil into a thick tab for a clip", "url": "docs/research/02-instructables.md" }
+    ]
+  },
+  "reward": { "keycap": "½=", "name": "The Tie Cap", "line": "Tally: 'Three fourths. Six eighths. One spot, two names, and my first tie. Counted!'" }
+}

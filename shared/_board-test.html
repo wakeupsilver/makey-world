@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board test · Makey Makey World</title>
+<!-- Dev page for shared/board.js: three diagrams + a live key tester. Press arrows / Space / WASDFG or click a board. -->
+<link rel="stylesheet" href="./base.css">
+<style>
+  body { padding: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; }
+  .card h3 { margin-bottom: 8px; }
+</style>
+</head>
+<body class="mm mm-night">
+<h1>board.js</h1>
+<div class="grid">
+  <section class="card"><h3>Front · quest wiring · live tester</h3><div id="a"></div><p id="seen" class="mm-dim">Pressed: none yet</p></section>
+  <section class="card"><h3>Both sides · every thing icon</h3><div id="b"></div></section>
+  <section class="card"><h3>Missing EARTH warning</h3><div id="c"></div></section>
+  <section class="card"><h3>Compact, back only</h3><div id="d"></div></section>
+</div>
+<script type="module">
+import { Board, THINGS } from './board.js';
+const a = new Board(document.getElementById('a'), { side: 'front' });
+a.setWiring({ earth: { to: 'you', note: 'Hold the EARTH clip.' }, connections: [
+  { key: 'left', to: 'the 1/4 pad', thing: 'foil' }, { key: 'right', to: 'the 3/4 pad', thing: 'foil' },
+  { key: 'space', to: 'a banana', thing: 'banana' }, { key: 'click', to: 'a pencil line', thing: 'pencil-line' } ] });
+const t = a.attachKeyTester({ onKey: () => { document.getElementById('seen').textContent = 'Pressed: ' + [...t.seen].join(' '); } });
+
+const keys = ['up', 'down', 'left', 'right', 'space', 'click', 'w', 'a', 's', 'd', 'f', 'g'];
+const b = new Board(document.getElementById('b'), { side: 'both' });
+b.setWiring({ earth: { to: 'a human chain', thing: 'human-chain' }, connections: THINGS.filter((n) => n !== 'you' && n !== 'human-chain').slice(0, 12)
+  .map((thing, i) => ({ key: keys[i], to: thing.replace('-', ' '), thing })).concat([]) });
+b.light('space', true); b.light('w', true);
+const b2 = new Board(document.getElementById('c'));
+b2.setWiring({ connections: [{ key: 'up', to: 'a mystery thing', thing: 'zorp' }, { key: 'down', to: 'cardboard', thing: 'cardboard' }] });
+new Board(document.getElementById('d'), { side: 'back', compact: true }).light('f', true);
+window.__ready = true;
+</script>
+</body>
+</html>

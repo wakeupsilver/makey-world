@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printable Sheets · Makey Makey World</title>
+<link rel="stylesheet" href="../shared/brand.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--mm-paper); color: var(--mm-ink); font-family: var(--font-read); font-weight: 500; font-size: 17px; line-height: 1.4; }
+  header { background: var(--mm-red); color: #fff; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
+  header h1 { font-family: var(--font-shout); font-weight: 400; margin: 0; font-size: 30px; }
+  header p { margin: 0; font-size: 16px; }
+  header a { color: #fff; font-weight: 700; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  .how { margin: 0 0 22px; font-size: 16px; color: var(--mm-grey); }
+  .quests { display: grid; gap: 18px; }
+  .quest { background: #fff; border: 4px solid var(--mm-ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--mm-ink); overflow: hidden; }
+  .quest-head { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 10px 18px; background: var(--tint); border-bottom: 3px solid var(--mm-ink); }
+  .badge { font-family: var(--font-label); font-size: 16px; letter-spacing: .05em; background: var(--base); color: var(--ink); border: 2px solid var(--mm-ink); border-radius: 99px; padding: 1px 12px; }
+  .quest-head h2 { margin: 0; font-family: var(--font-shout); font-weight: 400; font-size: 22px; }
+  .quest-head .tl { flex-basis: 100%; margin: 0; font-size: 15px; color: var(--mm-ink); }
+  .sheets { list-style: none; margin: 0; padding: 6px 18px 12px; }
+  .sheets li { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; padding: 10px 0; border-top: 1.5px solid #e3dede; }
+  .sheets li:first-child { border-top: 0; }
+  .sheets a { font-weight: 800; font-size: 19px; color: var(--mm-red-dark); }
+  .sheets a:focus-visible { outline: var(--focus-outline); outline-offset: var(--focus-offset); }
+  .meta { font-family: var(--font-label); font-size: 15px; letter-spacing: .04em; color: var(--mm-grey); }
+  .what { flex-basis: 100%; margin: 0; font-size: 15px; }
+  .math { --base: var(--path-math); --tint: var(--path-math-tint); --ink: var(--path-math-ink); }
+  .ela  { --base: var(--path-ela);  --tint: var(--path-ela-tint);  --ink: var(--path-ela-ink); }
+  .sci  { --base: var(--path-sci);  --tint: var(--path-sci-tint);  --ink: var(--path-sci-ink); }
+  .start { --base: var(--path-start); --tint: var(--path-start-tint); --ink: var(--path-start-ink); }
+</style>
+</head>
+<body>
+<header>
+  <h1>PRINTABLE SHEETS</h1>
+  <p>Classroom sheets for each quest. US Letter, black-and-white friendly. <a href="../review.html">Review hub</a></p>
+</header>
+<main>
+  <p class="how">Open a sheet and press PRINT (or Ctrl/Cmd + P). Set paper to Letter and scale to 100%. Margins are built in.</p>
+  <div class="quests" id="quests"></div>
+</main>
+<script>
+  // Add a quest's sheets here. pathway: math | ela | sci | start.
+  const SHEETS = [
+    { quest: 'math-06', pathway: 'math', label: 'MATH 6 · ANGLE PARK', title: 'Same Spot, New Name', sheets: [
+      { href: 'math-06-order-log.html', name: 'The Order Log', pages: 2, copies: 'one per crew',
+        what: 'The RECORDER writes each comparison with <, = or > and a reason, levels 4 to 6, in the order the game deals them.' },
+    ] },
+    { quest: 'sci-06', pathway: 'sci', label: 'SCIENCE 6 · SPARK WORKS', title: 'Make Waves', sheets: [
+      { href: 'sci-06-wave-log.html', name: 'The Wave Log', pages: 2, copies: 'one per crew',
+        what: 'What we hear, and what the rice drum, the rope flag and the buoy do. Sentence frames, a wave to label, and the spicy 3 × 3 log.' },
+    ] },
+    { quest: 'ela-06', pathway: 'ela', label: 'ELA 6 · STORY HARBOR', title: 'The Lighthouse Files', sheets: [
+      { href: 'ela-06-lighthouse-files.html', name: 'The Lighthouse Files: passage sheet', pages: 2, copies: 'one per child, double-sided',
+        what: 'Both game texts with the same sentence numbers as the beam, wide margins for gists, and summary lines.' },
+    ] },
+    { quest: 'math-07', pathway: 'math', label: 'MATH 7 · ANGLE PARK', title: 'Long Jump Line Plot', sheets: [
+      { href: 'math-07-jump-log.html', name: 'The Jump Log', pages: 2, copies: 'one per crew',
+        what: 'Eight measured jumps to the nearest eighth, a cut-out 0 to 2 jump tape, the line plot frame for the Xs, and the Jump Judge questions with equation boxes.' },
+    ] },
+    { quest: 'sci-07', pathway: 'sci', label: 'SCIENCE 7 · SPARK WORKS', title: 'Secret Signals', sheets: [
+      { href: 'sci-07-code-card.html', name: 'The Code Card', pages: 1, copies: 'one per crew',
+        what: 'The station chart: A, E, H, I, N, O, S and T in the count code, the short-long code (Morse) and the two-key code, drawn like the game tape, plus a blank MY CODE chart.' },
+      { href: 'sci-07-signal-log.html', name: 'The Signal Log', pages: 2, copies: 'one per crew',
+        what: 'Every message read and sent, first try or fixed; the fair test of TEN in three codes against Ms. Watt\'s rules; fog notes.' },
+    ] },
+    { quest: 'ela-07', pathway: 'ela', label: 'ELA 7 · STORY HARBOR', title: 'The How-To Press', sheets: [
+      { href: 'ela-07-how-to-press.html', name: 'The How-To Press sheet', pages: 2, copies: 'one per child, double-sided',
+        what: 'Front: the muddled “Flap Thing” to mark up and the model manual, numbered as in the game. Back: the My Manual frame, count-your-parts list and the reader\'s test.' },
+    ] },
+  ];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.getElementById('quests').innerHTML = SHEETS.map((q) => `
+    <section class="quest ${esc(q.pathway)}" aria-labelledby="q-${esc(q.quest)}">
+      <div class="quest-head"><span class="badge">${esc(q.label)}</span><h2 id="q-${esc(q.quest)}">${esc(q.title)}</h2></div>
+      <ul class="sheets">${q.sheets.map((s) => `
+        <li><a href="${esc(s.href)}">${esc(s.name)}</a>
+          <span class="meta">${s.pages} ${s.pages === 1 ? 'PAGE' : 'PAGES'} · ${esc(s.copies).toUpperCase()}</span>
+          <p class="what">${esc(s.what)}</p></li>`).join('')}
+      </ul>
+    </section>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Order Log · Math 6</title>
+<link rel="stylesheet" href="print.css">
+<style>
+  .key { display: grid; grid-template-columns: repeat(4, 1fr); gap: .08in; margin-top: .06in; }
+  .key div { border: 1.6px solid var(--mm-ink); border-radius: 8px; padding: .04in .07in; font-size: 9.5pt; line-height: 1.22; }
+  .key b { display: block; font-family: var(--font-label); font-weight: 400; font-size: 11pt; letter-spacing: .05em; }
+  .rows { display: flex; flex-direction: column; }
+  .row { display: grid; grid-template-columns: .3in .62in 1.32in .62in 1fr; align-items: center; gap: .08in; padding: .05in 0; border-top: 1.5px solid #b9b9c2; min-height: .7in; }
+  .row:first-child { border-top: 0; }
+  .n { font-family: var(--font-shout); font-size: 12pt; width: .3in; height: .3in; display: grid; place-items: center; border: 2px solid var(--mm-ink); border-radius: 50%; }
+  .row .fr { justify-self: center; }
+  .sym { display: flex; gap: .07in; justify-content: center; }
+  .sym span { width: .36in; height: .36in; border: 2px solid var(--mm-ink); border-radius: 50%; display: grid; place-items: center; font-family: var(--font-shout); font-size: 15pt; line-height: 1; padding-bottom: 2px; }
+  .why { display: flex; flex-direction: column; gap: .03in; }
+  .chips { display: flex; gap: .05in; flex-wrap: wrap; }
+  .chips span { font-family: var(--font-label); font-size: 9pt; letter-spacing: .04em; border: 1.4px solid var(--mm-ink); border-radius: 99px; padding: 0 7px; }
+  .why .wl { min-height: .34in; font-size: 11pt; }
+  .why .wl .fill { height: .26in; }
+  .row.ex { background: var(--acc-tint); border: 1.6px solid var(--mm-ink); border-radius: 10px; padding: .05in .08in; min-height: 0; margin-top: .06in; }
+  .row.ex .sym span.on { background: var(--mm-ink); color: #fff; }
+  .row.ex .chips span.on { background: var(--mm-ink); color: #fff; }
+  .row.ex .said { font-size: 10.5pt; font-weight: 600; }
+  .row.ex .said em { font-style: normal; font-weight: 800; }
+  .wide { display: grid; grid-template-columns: .3in 1fr; gap: .08in; align-items: start; padding: .05in 0 0; border-top: 1.5px solid #b9b9c2; }
+  .wide .story { font-size: 11.5pt; font-weight: 600; margin: .02in 0 .05in; }
+  .order { display: flex; align-items: center; gap: .12in; font-family: var(--font-shout); font-size: 18pt; margin: 0; }
+  .order .slot { width: .7in; height: .46in; border: 2px dashed var(--line); border-radius: 8px; }
+  .rows[data-level="4"] .row { min-height: .76in; }
+  .how { gap: .1in; font-size: 11pt; flex-wrap: nowrap; }
+  .lvl-name { font-family: var(--font-label); font-size: 10pt; letter-spacing: .05em; color: var(--acc-deep); }
+</style>
+</head>
+<body class="p-math">
+<div class="toolbar"><button class="btn-print" type="button" onclick="window.print()">PRINT</button>
+  <span class="tip">2 pages · US Letter · one per crew · prints fine in black and white</span> <a href="./">All sheets</a></div>
+
+<section class="page">
+  <header class="head">
+    <div>
+      <span class="kicker">Angle Park · Math · Quest 6</span>
+      <h1>THE ORDER LOG</h1>
+      <p class="sub">Same Spot, New Name: two plates, one sign, one reason.</p>
+    </div>
+    <div class="brand">MAKEY MAKEY<br>WORLD<small>LEVELS 4 · 5 · 6</small></div>
+  </header>
+
+  <div class="crew">
+    <div class="box"><span class="lbl">Crew name</span></div>
+    <div class="box"><span class="lbl">Date</span></div>
+  </div>
+  <div class="roles">
+    <div class="box"><span class="lbl">Builder</span><span class="job">colors and cuts the paper wheel to check each split</span></div>
+    <div class="box"><span class="lbl">Player</span><span class="job">fills wedges, slaps SPLIT and serves</span></div>
+    <div class="box me"><span class="lbl">Recorder</span><span class="star">★ WRITES THIS LOG</span><span class="job">writes each answer with &lt;, = or &gt; and reads the reason aloud</span></div>
+  </div>
+
+  <div class="sec">
+    <h2>HOW TO LOG IT <span class="tag">RECORDER</span></h2>
+    <ol class="how">
+      <li data-n="1">Circle &lt;, = or &gt;.</li>
+      <li data-n="2">Circle the tool you used.</li>
+      <li data-n="3">Write the reason.</li>
+      <li data-n="4">Read it aloud.</li>
+    </ol>
+    <div class="key">
+      <div><b>SAME PIECES</b>The pieces are the same size, so count them.</div>
+      <div><b>SAME COUNT</b>The count is the same, so look at the size of the pieces.</div>
+      <div><b>ONE HALF</b>One is less than half and one is more than half.</div>
+      <div><b>SPLIT</b>Split until the pieces match, then count.</div>
+    </div>
+    <div class="row ex">
+      <span class="n">★</span>
+      <span class="fr"><i>3</i><i>4</i></span>
+      <span class="sym"><span>&lt;</span><span>=</span><span class="on">&gt;</span></span>
+      <span class="fr"><i>1</i><i>4</i></span>
+      <span class="why">
+        <span class="chips"><span class="on">SAME PIECES</span><span>SAME COUNT</span><span>ONE HALF</span><span>SPLIT</span></span>
+        <span class="said">Fourths are the same size. 3 is more than 1. Say: <em>“three fourths is greater than one fourth.”</em></span>
+      </span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>LEVEL 4 <span class="lvl-name">WHO GETS MORE?</span></h2>
+    <div class="rows" data-level="4"></div>
+  </div>
+
+  <div class="page-foot"><span>MAKEY MAKEY WORLD · MATH 6 · THE ORDER LOG</span><span>PAGE 1 OF 2</span></div>
+</section>
+
+<section class="page">
+  <header class="head slim">
+    <div><span class="kicker">Angle Park · Math · Quest 6</span><h1>THE ORDER LOG, PAGE 2</h1></div>
+    <div class="brand">CREW<small>__________________</small></div>
+  </header>
+
+  <div class="sec">
+    <h2>LEVEL 5 <span class="lvl-name">SPLIT TO COMPARE</span></h2>
+    <div class="rows" data-level="5"></div>
+    <div class="wide">
+      <span class="n">9</span>
+      <div>
+        <p class="story">Static: <span class="fr sm"><i>1</i><i>2</i></span> of a MINI wheel. Bo: <span class="fr sm"><i>1</i><i>3</i></span> of the GIANT wheel. Who has more taco?</p>
+        <div class="pick"><span>Static</span><span>Bo</span><span>You can’t tell</span><span>The same</span><span class="q">because</span></div>
+        <span class="blank" style="height:.36in"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>LEVEL 6 <span class="lvl-name">THE LUNCH RUSH</span></h2>
+    <div class="rows" data-level="6"></div>
+    <div class="wide">
+      <span class="n">13</span>
+      <div>
+        <p class="story">Three customers at once: <span class="fr sm"><i>2</i><i>3</i></span> &nbsp; <span class="fr sm"><i>5</i><i>12</i></span> &nbsp; <span class="fr sm"><i>1</i><i>2</i></span> &nbsp;Write them from smallest to biggest.</p>
+        <div class="order"><span class="slot"></span>&lt;<span class="slot"></span>&lt;<span class="slot"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>SAY IT, PROVE IT <span class="tag">WHOLE CREW</span></h2>
+    <div class="wl">I knew <span class="fill s"></span> was more than <span class="fill s"></span> because</div>
+    <span class="blank"></span>
+  </div>
+
+  <div class="page-foot"><span>MAKEY MAKEY WORLD · MATH 6 · THE ORDER LOG</span><span>PAGE 2 OF 2</span></div>
+</section>
+
+<script>
+  // The comparisons in the same order the Split & Serve game deals them (web/data/quests/math-06.json → play.config.levels 4–6).
+  const LOG = {
+    4: [[5, 8, 3, 8], [5, 12, 5, 8], [1, 6, 1, 8], [3, 8, 7, 12], [4, 6, 2, 3]],
+    5: [[2, 3, 3, 4], [5, 6, 3, 4], [1, 2, 3, 5]],
+    6: [[7, 10, 3, 5], [2, 5, 5, 8], [5, 6, 5, 8]],
+  };
+  const fr = (a, b) => `<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+  let n = 0;
+  for (const [lvl, pairs] of Object.entries(LOG)) {
+    if (lvl === '6') n = 9; // row 9 is the mini-wheel question on page 2
+    document.querySelector(`.rows[data-level="${lvl}"]`).innerHTML = pairs.map(([a, b, c, d]) => `
+      <div class="row"><span class="n">${++n}</span>${fr(a, b)}
+        <span class="sym" aria-label="circle one"><span>&lt;</span><span>=</span><span>&gt;</span></span>${fr(c, d)}
+        <span class="why"><span class="chips"><span>SAME PIECES</span><span>SAME COUNT</span><span>ONE HALF</span><span>SPLIT</span></span>
+        <span class="wl">because <span class="fill"></span></span></span></div>`).join('');
+  }
+</script>
+</body>
+</html>

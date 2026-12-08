@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quest · Makey Makey World</title>
+<!--
+  THE QUEST RUNNER (Architecture §5). Every lesson uses this page.
+    ?id=<questId>                 the five beats: SCENE · BUILD · (pit stop) · PLAY · REMIX · REFLECT
+    &beat=build | &beat=reflect   just that beat (in-world 3D lessons; their PLAY runs in the world)
+    &beat=scene|play|remix        open the full runner at that beat
+    &game=<id>                    dev/test: play this mini-game instead of quest.play.game (a missing id shows the
+                                  host's "still being built" card: SPACE skips to REMIX, PLAY marked skipped, not done)
+    &card=<n>                     dev/test: open BUILD at card n (0-based: steps, then the key test, then the pit stop)
+  Works with only arrows, Space and Click. F = hint / troubleshooting, G = menu, Esc = close.
+  Talks to the world: {type:'mmw:quest', id, event:'beat'|'complete'|'close', beat?, stars?} to window.parent.
+  Test hooks: window.__ready, window.__runner.state(), window.__events (every message posted).
+-->
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/brand.css">
+<link rel="stylesheet" href="../play/host.css" data-mm-host-css>
+<link rel="stylesheet" href="./runner.css">
+<link rel="preload" href="../fonts/Bungee-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Lexend-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/FjallaOne-400.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body class="mm qx-body">
+<div id="app" class="qr" tabindex="-1">
+  <header class="qr-top qx">
+    <div class="qr-top__title"><span id="qr-glyph" class="qr-glyph" aria-hidden="true"></span><div class="qr-top__words"><div id="qr-kicker" class="qr-top__kicker"></div><h1 id="qr-title">Loading…</h1></div></div>
+    <nav class="qr-steps" aria-label="Quest beats"><ol id="qr-stepper" class="qr-stepper"></ol></nav>
+    <div class="qr-top__btns">
+      <button id="qr-read" class="btn btn--top" type="button" aria-pressed="false" title="Read aloud"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Read</span></button>
+      <button id="qr-menu" class="btn btn--top" type="button" title="Menu (G)"><kbd class="keycap">G</kbd><span>Menu</span></button>
+    </div>
+  </header>
+  <main id="qr-stage" class="qr-stage" aria-live="polite"></main>
+  <div id="qr-toast" class="qr-toast" role="status"></div>
+</div>
+<div id="qr-menu-veil" class="qr-veil qx" hidden><div class="qr-menu qx-card" role="dialog" aria-modal="true" aria-labelledby="qr-menu-title">
+  <h2 id="qr-menu-title" class="qr-menu__head">Menu</h2><div id="qr-menu-list" class="qr-menu__list"></div>
+  <p class="qx-help qr-menu__keys"><kbd class="keycap">↑</kbd><kbd class="keycap">↓</kbd> choose <i>·</i> <kbd class="keycap keycap--wide">SPACE</kbd> pick <i>·</i> <kbd class="keycap">G</kbd> close</p>
+</div></div>
+<aside id="qr-drawer" class="qr-drawer qx" hidden aria-labelledby="qr-drawer-title"></aside>
+<script type="module" src="./runner.js"></script>
+</body>
+</html>

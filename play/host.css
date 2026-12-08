@@ -1,0 +1,227 @@
+/* MAKEY MAKEY WORLD — play/host.css
+   Brand pass (playtest 3, P1-5): games sit on the light district board in the world's clip palette; dims are white,
+   the focus ring is ink + lime (shared/brand.css --focus-*).
+   Styles for the mini-game kit's DOM (.mmk-*, built by play/kit/kit.js) and for the host's own
+   "not ready" card. host.js links this file itself, so any page that calls mountGame() gets it.
+   Needs shared/base.css first (tokens, .keycap, .stars, .touch-keys). */
+
+.mm-host { position: relative; width: 100%; height: 100%; min-height: 0; }
+/* The page around a game is the light board, never the night shell (playtest 3, P1-5). */
+body.mm:has(.mm-host), .mm-host { background: var(--mm-paper, #fff8f6); }
+
+/* ---------- kit frame ---------- */
+.mmk {
+  position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden;
+  background: radial-gradient(ellipse 90% 60% at 50% 0%, rgba(72, 14, 158, .45), transparent 70%), var(--void);
+  outline: none;
+}
+.mmk-hud {
+  flex: none; display: flex; align-items: center; gap: 14px; min-height: 54px; padding: 6px 12px 6px 16px;
+  background: linear-gradient(180deg, rgba(26, 8, 56, .96), rgba(18, 6, 38, .9));
+  border-bottom: 2px solid var(--accent); box-shadow: 0 6px 20px -10px var(--accent);
+}
+.mmk-hud__title { font-family: var(--font-display); font-size: 20px; color: var(--amber); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mmk-hud__grow { flex: 1; }
+.mmk-hud__label { font-family: var(--font-head); font-size: 13px; letter-spacing: .14em; color: var(--text-dim); margin-right: 6px; }
+.mmk-hud__level { display: flex; align-items: center; gap: 5px; }
+.mmk-pip {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  font-family: var(--font-shout); font-weight: 400; font-size: 13px;
+  color: var(--text-dim); border: 2px solid var(--line-strong); background: var(--panel-solid);
+}
+.mmk-pip.is-done { color: var(--ink); background: var(--lime); border-color: var(--lime); }
+.mmk-pip.is-current { color: var(--ink); background: var(--amber); border-color: var(--cream); box-shadow: 0 0 12px var(--amber); }
+.mmk-hud__score { display: flex; align-items: baseline; }
+.mmk-hud__num { font-family: var(--font-shout); font-weight: 400; font-size: 22px; color: var(--cream); }
+.mmk-hud__stars { font-size: 24px; }
+.mmk-hud__btns { display: flex; gap: 8px; }
+.mmk-iconbtn {
+  appearance: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 8px;
+  color: var(--cream); background: var(--panel); border: 2px solid var(--line-strong); border-radius: 12px; cursor: pointer;
+  font-family: var(--font-display); font-size: 20px;
+}
+.mmk-iconbtn svg { width: 24px; height: 24px; }
+.mmk-iconbtn:hover { border-color: var(--amber); }
+.mmk-iconbtn[aria-pressed='true'] { color: var(--ink); background: var(--amber); border-color: var(--cream); }
+.mmk-iconbtn--hint { color: var(--ink); background: var(--lime); border-color: var(--cream); }
+.mmk-iconbtn--hint.is-used { background: var(--panel); color: var(--lime); border-color: var(--lime); }
+/* Lean screen (?ui=lean, docs/design/11): one MENU button with its G keycap instead of the icon row. */
+.mmk-menubtn {
+  appearance: none; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px 0 6px; cursor: pointer;
+  color: var(--cream); background: var(--panel); border: 2px solid var(--line-strong); border-radius: 12px;
+  font-family: var(--font-label); font-size: var(--type-s, 20px); letter-spacing: var(--track-label, .04em); text-transform: uppercase;
+}
+.mmk-menubtn .keycap { min-width: 30px; height: 30px; font-size: 15px; transform: none; }
+.mmk-menubtn[hidden] { display: none; }
+
+.mmk-body { position: relative; flex: 1; min-height: 0; user-select: none; -webkit-user-select: none; }
+.mmk-play { position: absolute; inset: 0; display: grid; place-items: center; }
+.mmk-stage { display: grid; place-items: center; width: 100%; height: 100%; }
+.mmk-canvas { display: block; border-radius: 6px; box-shadow: 0 0 0 2px rgba(255, 243, 224, .06), 0 20px 60px -20px #000; }
+
+.mmk-toast {
+  position: absolute; top: 14px; left: 50%; transform: translate(-50%, -10px); opacity: 0; pointer-events: none;
+  padding: 8px 20px; border-radius: var(--r-pill); font-family: var(--font-display); font-size: 20px;
+  color: var(--ink); background: var(--amber); box-shadow: 0 8px 24px -8px #000, 0 0 24px -4px var(--amber);
+  transition: opacity .2s, transform .25s var(--ease); white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis;
+}
+.mmk-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.mmk-caption {
+  position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); opacity: 0; pointer-events: none;
+  max-width: min(760px, 92%); padding: 6px 16px; border-radius: 10px; text-align: center;
+  font-size: 19px; color: var(--cream); background: rgba(13, 4, 32, .88); border: 1px solid var(--line-strong);
+  transition: opacity .2s;
+}
+.mmk-caption.is-on { opacity: 1; }
+.mmk-hintbox {
+  position: absolute; top: 12px; right: 12px; width: min(340px, 60%); padding: 10px 14px 4px;
+  background: var(--panel-solid); border: 2px solid var(--lime); border-radius: 14px; box-shadow: var(--shadow);
+  font-size: 18px; animation: mm-pop .25s var(--ease);
+}
+.mmk-hintbox__kicker { font-family: var(--font-display); font-size: 12px; letter-spacing: .12em; color: var(--lime); }
+.mmk-hintbox p { margin: 4px 0 8px; }
+
+.mmk-cards, .mmk-veil {
+  position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px;   /* above a game's own z-indexed layers */
+  background: rgba(13, 4, 32, .62); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+}
+.mmk-card, .mmk-veil__box {
+  width: min(600px, 100%); max-height: 100%; overflow: auto; text-align: center;
+  padding: 22px 26px 18px; border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #24104a, var(--panel-solid));
+  border: 3px solid var(--accent); box-shadow: 0 0 0 6px rgba(13, 4, 32, .6), 0 0 50px -6px var(--accent), var(--shadow);
+  animation: mmk-cardin .22s ease-out both;
+}
+.mmk-veil__box { animation: mm-pop .28s var(--ease); }
+[data-motion=reduced] .mmk-card { animation: mmk-fade .2s ease-out both; }
+@keyframes mmk-cardin { 0% { transform: scale(.92) rotate(-3deg); opacity: 0; } 55% { transform: scale(1.02) rotate(1deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.mmk-card__kicker { font-family: var(--font-display); font-size: 14px; letter-spacing: .14em; color: var(--lime); margin-bottom: 4px; }
+.mmk-card__title, .mmk-veil__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 3.4vw, 38px); line-height: 1.1; margin: 0 0 10px; color: var(--amber); text-shadow: 0 0 20px rgba(255, 108, 175, .5); }
+.mmk-card__stars { font-size: 46px; margin: 2px 0 8px; }
+.mmk-card__score { margin-bottom: 8px; }
+.mmk-card__lines p { margin: 0 auto 8px; max-width: 46ch; font-size: 20px; line-height: 1.4; }
+.mmk-card__legend { margin: 14px 0 6px; }
+.mmk-prompt { margin-top: 14px; font-family: var(--font-head); font-size: 17px; color: var(--text-dim); animation: mmk-breathe 1.6s ease-in-out infinite; }
+.mmk-prompt .keycap { font-size: 12px; margin: 0 2px; }
+.mmk-prompt__verb { margin-left: 8px; text-transform: uppercase; }
+/* a card's next action is its ONE main button (docs/design/12): lime, Bungee, SPACE cap first */
+.mmk.s25-on .mmk-card .mmk-prompt { display: inline-flex; align-items: center; gap: 4px; margin-top: 16px; padding: 9px 26px 9px 12px; animation: none; cursor: pointer;
+  font-family: var(--font-shout, 'Bungee', 'Arial Black', sans-serif); font-weight: 400; font-size: var(--type-m, 24px); line-height: 1; color: #173300;
+  background: #8ec640; border: 4px solid #1f1a2e; border-radius: 16px; box-shadow: 0 5px 0 #1f1a2e; }
+.mmk.s25-on .mmk-card .mmk-prompt .keycap { font-size: 13px; height: 32px; transform: none; box-shadow: 0 3px 0 #1f1a2e; }
+.mmk-card--finish { border-color: var(--amber); }
+.mmk-card__stars .star.is-on { position: relative; display: inline-block; animation: mmk-stamp .3s ease-out both; animation-delay: calc(var(--i, 0) * .15s + .03s); }
+[data-motion=reduced] .mmk-card__stars .star.is-on { animation: mmk-fade .3s ease-out both; animation-delay: calc(var(--i, 0) * .15s + .03s); }
+/* star burst (kit.audio.starBurst): six square sparks per lit star, in time with the star-count ticks */
+.mmk-sparks { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.mmk-sparks i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; background: #ffd21a; border: 2px solid #1f1a2e; opacity: 0;
+  animation: mmk-spark .45s ease-out var(--d, 0s) both; }
+.mmk-sparks i:nth-child(even) { background: #b6f25c; }
+
+.mmk-touch { flex: none; padding: 10px 16px 14px; background: rgba(13, 4, 32, .9); border-top: 1px solid var(--line); }
+/* one-switch scanning over the touch row (games without a stage25d rail) */
+.mmk-touch .touch-key.is-scan { outline: 5px solid var(--mm-ink, #1f1a2e); outline-offset: 4px; box-shadow: 0 0 0 4px var(--focus-lime, #8be12a); }
+
+/* ---------- pause menu: Keep going · Easier controls (kit.js renderMenu) ---------- */
+.mmk-menu { width: min(560px, 100%); }
+.mmk-menu--easy { width: min(640px, 100%); padding-top: 16px; }
+.mmk-menu__kicker { font-family: var(--font-display); font-size: 13px; letter-spacing: .14em; color: var(--lime); }
+.mmk-menu__list { display: grid; gap: 10px; margin: 4px 0 2px; text-align: left; }
+.mmk-menu__item {
+  appearance: none; display: block; width: 100%; min-height: 56px; padding: 10px 18px; cursor: pointer; text-align: left;
+  font-family: var(--font-head); font-size: 22px; letter-spacing: .02em; color: var(--cream);
+  background: var(--panel); border: 3px solid var(--line-strong); border-radius: 14px;
+}
+.mmk-menu__item:hover { border-color: var(--amber); }
+.mmk-menu__item.is-sel { outline: 4px solid var(--amber); outline-offset: 3px; border-color: var(--cream); }
+.mmk-menu__row { display: flex; align-items: center; gap: 12px; }
+.mmk-menu__label { flex: 1; }
+.mmk-menu__val {
+  flex: none; min-width: 76px; padding: 3px 10px 4px; border-radius: 10px; text-align: center;
+  font-family: var(--font-display); font-size: 15px; color: var(--text-dim); background: rgba(0, 0, 0, .3); border: 2px solid var(--line-strong);
+}
+.mmk-menu__val.is-on { color: var(--ink); background: var(--lime); border-color: var(--cream); }
+.mmk-menu__help { display: block; margin-top: 2px; font-family: var(--font-read); text-transform: none; font-size: 17px; line-height: 1.3; color: var(--text-dim); letter-spacing: 0; }
+.mmk-menu--easy .mmk-menu__list { gap: 7px; }
+.mmk-menu--easy .mmk-menu__item { min-height: 0; padding: 5px 16px 6px; }
+.mmk-menu--easy .mmk-menu__help { font-size: 16px; }
+.mmk-menu--easy .mmk-veil__title { margin-bottom: 6px; }
+.mmk-menu--easy .mmk-menu__keys { margin-top: 10px; }
+.mmk-menu__keys { animation: none; }
+.mmk-menu__keys .keycap { font-size: 13px; margin: 0 3px; }
+.mmk-menu__dot { font-style: normal; margin: 0 10px; opacity: .5; }
+
+/* brand v3 look inside a stage25d game (white card, ink outline, hard shadow) */
+.mmk.s25-on { background: var(--mm-paper, #fff8f6); }
+.mmk.s25-on .mmk-veil { background: var(--dim, rgba(255, 255, 255, .6)); }
+.mmk.s25-on .mmk-touch { background: #fff; border-top: 4px solid var(--mm-ink, #1f1a2e); }
+.mmk.s25-on .mmk-veil__box { background: #fff; color: #1f1a2e; border: 6px solid #1f1a2e; border-radius: 24px; box-shadow: 8px 8px 0 #1f1a2e; }
+.mmk.s25-on .mmk-veil__title { font-family: var(--font-shout, 'Bungee', 'Arial Black', sans-serif); color: #e8112d; text-shadow: none; text-transform: uppercase; font-size: var(--type-xl, 34px); }
+.mmk.s25-on .mmk-menu--easy .mmk-veil__title { font-size: var(--type-l, 28px); }
+.mmk.s25-on .mmk-menu__kicker { display: inline-block; padding: 3px 12px; margin-bottom: 6px; color: #fff; background: #e8112d; border: 3px solid #1f1a2e; border-radius: 10px; transform: rotate(-3deg); font-family: 'Bungee', sans-serif; }
+/* One type system (docs/design/12-TYPE-AND-CLARITY.md): a menu is ONE lime Bungee button (Keep playing) and quiet Fjalla rows. */
+.mmk.s25-on .mmk-menu__item { color: #1f1a2e; background: #fff; border: 4px solid #1f1a2e; box-shadow: 0 4px 0 #1f1a2e; min-height: 52px; padding: 8px 18px;
+  font-family: var(--font-label, 'Fjalla One', 'Arial Narrow', sans-serif); font-size: var(--type-s, 20px); letter-spacing: var(--track-label, .04em); text-transform: uppercase; }
+.mmk.s25-on .mmk-menu__item--go { min-height: 64px; text-align: center; background: #8ec640; color: #173300; box-shadow: 0 6px 0 #1f1a2e; margin-bottom: 4px;
+  font-family: var(--font-shout, 'Bungee', 'Arial Black', sans-serif); font-size: var(--type-m, 24px); letter-spacing: 0; }
+.mmk.s25-on .mmk-menu__item.mmk-menu__item--go.is-sel { background: #8ec640; box-shadow: var(--focus-band, 0 0 0 4px #8be12a), 0 6px 0 #1f1a2e; }
+.mmk.s25-on .mmk-menu--easy .mmk-menu__item { min-height: 0; padding: 5px 16px 6px; }
+.mmk.s25-on .mmk-menu__item.is-sel { outline: var(--focus-outline, 5px solid #1f1a2e); outline-offset: var(--focus-offset, 4px); box-shadow: var(--focus-band, 0 0 0 4px #8be12a), 0 4px 0 #1f1a2e; background: #fff3b8; }
+.mmk.s25-on .mmk-menu__val { color: #4a4458; background: #e3e6ec; border: 3px solid #1f1a2e; font-family: var(--font-shout, 'Bungee', sans-serif); font-size: var(--type-xs, 16px); letter-spacing: 0; }
+.mmk.s25-on .mmk-menu__val.is-on { color: #173300; background: #8ec640; }
+.mmk.s25-on .mmk-menu__help { color: #4a4458; font-family: var(--font-read, 'Lexend', 'Segoe UI', sans-serif); font-size: var(--type-xs, 16px); text-transform: none; }
+.mmk.s25-on .mmk-menu__keys { color: #4a4458; font-family: var(--font-read, 'Lexend', sans-serif); font-weight: 500; font-size: var(--type-xs, 16px); }
+
+@keyframes mmk-breathe { 50% { opacity: .55; } }
+@keyframes mmk-star { from { transform: scale(0) rotate(-40deg); } to { transform: none; } }
+@keyframes mmk-stamp { 0% { transform: scale(1.3); opacity: 0; } 40% { transform: scale(1.3); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes mmk-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mmk-spark { 0% { opacity: 0; transform: rotate(var(--a)) translateX(10px); } 15% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(38px) scale(.4); } }
+@keyframes mm-pop { from { transform: scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+.mmk[data-motion='reduced'] *, [data-motion='reduced'] .mmk * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .mmk * { animation: none !important; transition: none !important; } }
+@media (max-height: 640px) { .mmk-hud { min-height: 46px; } .mmk-iconbtn { width: 38px; height: 38px; padding: 6px; } }
+
+/* ---------- the "not ready" card (a missing game, or one that broke on start) ----------
+   Brand v3 (docs/design/07): white paper card, ink outline + hard shadow, the guide character, one short line,
+   a lime GO button. Fallback values keep it right on pages without shared/brand.css (play/index.html). */
+.mm-oops {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; overflow: auto;
+  color: var(--mm-ink, #1f1a2e); background: url(../shared/traces.svg) 0 0 / 360px 360px, var(--mm-paper, #fff8f6);
+}
+.mm-oops__card {
+  position: relative; width: min(900px, 100%); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 10px 30px;
+  padding: 30px 36px 0 30px; background: #fff; border: var(--outline, 6px) solid var(--mm-ink, #1f1a2e);
+  border-radius: var(--radius-card, 24px); box-shadow: var(--shadow-toy, 8px 8px 0 #1f1a2e); animation: mm-pop .3s var(--ease, ease-out);
+}
+.mm-oops__face { width: 210px; align-self: end; }
+.mm-oops__face svg { width: 100%; height: auto; display: block; }
+.mm-oops__face.is-glyph { font-size: 120px; line-height: 1; text-align: center; padding-bottom: 30px; }
+.mm-oops__body { display: grid; gap: 14px; align-content: center; padding-bottom: 32px; align-self: center; }
+.mm .mm-oops__title { margin: 0; font: 400 38px/1.08 var(--font-shout, var(--font-display)); color: var(--mm-red, #e8112d); text-transform: uppercase; }
+.mm-oops__line { margin: 0; font: 500 25px/1.35 var(--font-read, var(--font-body)); color: var(--mm-ink, #1f1a2e); }
+.mm-oops__row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.mm-oops__grow { flex: 1; }
+.mm-oops__btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: .45em; min-height: 58px; padding: 8px 22px; cursor: pointer;
+  font: 400 22px/1 var(--font-label, var(--font-head)); text-transform: uppercase; letter-spacing: .03em; color: var(--mm-ink, #1f1a2e);
+  background: #fff; border: 4px solid var(--mm-ink, #1f1a2e); border-radius: 16px; box-shadow: 0 6px 0 var(--mm-ink, #1f1a2e);
+  transition: transform .12s, box-shadow .12s;
+}
+.mm-oops__btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--mm-ink, #1f1a2e); }
+.mm-oops__btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--mm-ink, #1f1a2e); }
+.mm-oops__btn--go {
+  min-height: 64px; padding: 10px 26px; font: 400 25px/1 var(--font-shout, var(--font-display)); color: var(--mm-lime-ink, #173300);
+  background: var(--mm-lime, #8ec640); border-color: #173300; box-shadow: 0 7px 0 #173300;
+}
+.mm-oops__btn--go:hover { box-shadow: 0 9px 0 #173300; }
+.mm-oops__btn.is-sel { outline: var(--focus-outline, 5px solid #1f1a2e); outline-offset: var(--focus-offset, 4px); box-shadow: var(--focus-band, 0 0 0 4px #8be12a), 0 6px 0 var(--mm-ink, #1f1a2e); transform: translateY(-3px); }
+.mm-oops__btn--go.is-sel { box-shadow: var(--focus-band, 0 0 0 4px #8be12a), 0 7px 0 #173300; }
+.mm-oops__key {
+  display: inline-grid; place-items: center; height: 30px; padding: 0 .5em; font: 400 15px/1 var(--font-label, var(--font-head)); letter-spacing: .04em;
+  color: var(--mm-ink, #1f1a2e); background: #fff; border: 2px solid #173300; border-radius: 8px; box-shadow: 0 3px 0 #173300;
+}
+@media (max-width: 760px) { .mm-oops__card { grid-template-columns: 1fr; padding-top: 24px; } .mm-oops__face { width: 140px; justify-self: center; } }
+@media (prefers-reduced-motion: reduce) { .mm-oops__card, .mm-oops__btn { animation: none !important; transition: none !important; } }
+[data-motion='reduced'] .mm-oops__card, [data-motion='reduced'] .mm-oops__btn { animation: none !important; transition: none !important; }

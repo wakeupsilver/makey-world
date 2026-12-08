@@ -1,0 +1,539 @@
+{
+  "id": "ela-06",
+  "pathway": "ela",
+  "order": 6,
+  "title": "The Lighthouse Files",
+  "tagline": "The lamp only shines on proof. Find the sentence that proves it.",
+  "minutes": 60,
+  "standards": [
+    { "code": "RI.4.1", "set": "CCSS-ELA", "role": "primary",
+      "text": "Refer to details and examples in a text when explaining what the text says explicitly and when drawing inferences from the text." },
+    { "code": "RI.4.2", "set": "CCSS-ELA", "role": "primary",
+      "text": "Determine the main idea of a text and explain how it is supported by key details; summarize the text." },
+    { "code": "RI.4.5", "set": "CCSS-ELA", "role": "primary",
+      "text": "Describe the overall structure (e.g., chronology, comparison, cause/effect, problem/solution) of events, ideas, concepts, or information in a text or part of a text." },
+    { "code": "RI.3.1", "set": "CCSS-ELA", "role": "onramp",
+      "text": "Ask and answer questions to demonstrate understanding of a text, referring explicitly to the text as the basis for the answers." },
+    { "code": "RI.3.8", "set": "CCSS-ELA", "role": "onramp",
+      "text": "Describe the logical connection between particular sentences and paragraphs in a text (e.g., comparison, cause/effect, first/second/third in a sequence)." },
+    { "code": "RI.5.5", "set": "CCSS-ELA", "role": "stretch",
+      "text": "Compare and contrast the overall structure (e.g., chronology, comparison, cause/effect, problem/solution) of events, ideas, concepts, or information in two or more texts." }
+  ],
+  "bigIdea": "If you say something about a text, you can point to the sentence that proves it. A sentence can be true and still not be proof. The main idea is what the whole text is mostly about, not just its first sentence or its coolest detail. And nonfiction is built in patterns, like problem and solution or time order, with signal words that show which one.",
+  "objectives": [
+    "I can find the sentence, or two sentences, that prove a claim about a text, and tell proof from a sentence that is only true.",
+    "I can say the main idea of a text and write a gist of a paragraph in about ten words.",
+    "I can use signal words to tell how a text is built: time order, problem and solution, cause and effect, or comparing."
+  ],
+  "vocabulary": [
+    { "word": "claim", "kid": "something you say is true about a text" },
+    { "word": "evidence", "kid": "the words in the text that prove a claim" },
+    { "word": "main idea", "kid": "what the whole text is mostly about" },
+    { "word": "key detail", "kid": "a fact that helps hold up the main idea" },
+    { "word": "gist", "kid": "the most important point, said in about ten words" },
+    { "word": "signal word", "kid": "a word like so, because, next or both that shows how a text is built" }
+  ],
+  "misconception": "Any true sentence counts as evidence. The main idea is the first sentence, or the most interesting detail. If I already know something is true, I don't need the text to say it. (Really: evidence is the sentence that says the same idea as the claim; the main idea covers the whole text; and proof has to come from the page, even for things you already know.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "4 alligator clips",
+      "1 piece of thin cardboard about the size of a book cover",
+      "aluminum foil, tape and a marker",
+      "a foil bracelet (or foil to make one)",
+      "the passage sheet 'The Lighthouse Files' for each child, and a pencil"
+    ],
+    "prep": "Print one passage sheet per child: 'How a Lighthouse Talks to Ships' on the front and 'From Dots and Dashes to Voices' on the back, one numbered sentence per line with wide margins for gists. Cereal-box sides are the right cardboard. If time is short, draw the lighthouse outlines ahead of time.",
+    "noKit": "Use the keyboard: the left arrow is BACK, the right arrow is NEXT and Space is the LAMP. Underline each proof on your passage sheet with a pencil as you lock it."
+  },
+  "crew": { "builder": "keeps the passage sheet and underlines each proof in pencil", "player": "sweeps the beam and locks the lamp", "recorder": "reads each claim out loud and writes the ten-word gists" },
+  "scene": {
+    "where": "The lighthouse, Story Harbor",
+    "minutes": 4,
+    "summary": "Listeners keep asking Quill how a lighthouse talks to ships. Quill is about to guess on air when Keeper Wren asks one question: which sentence says so? Her lighthouse files are true, checked one by one, but since the lights popped the great lamp shines only on real evidence. Static has found its favorite sentence, the one about a giant glass beehive, and will not let go of it.",
+    "lines": [
+      { "who": "quill", "mood": "excited", "text": "The top of the lighthouse! Keeper Wren keeps the harbor's files up here." },
+      { "who": "wren", "mood": "kind", "text": "Every file is true, dear. I checked each one myself." },
+      { "who": "quill", "mood": "worried", "text": "Listeners keep asking how a lighthouse talks to ships. I want to answer on air." },
+      { "who": "quill", "mood": "thinking", "text": "I'll say this: a lighthouse is a tower with a magic lamp. That sounds right." },
+      { "who": "wren", "mood": "firm", "text": "Does it? Which sentence in the file says so? Point to it." },
+      { "who": "you", "mood": "action", "text": "(You open the file. No sentence says magic. One says the glass bent the light into a beam.)" },
+      { "who": "quill", "mood": "surprised", "text": "Oh. If I say something about a text, I should be able to point to the proof." },
+      { "who": "static", "mood": "crackle", "text": "Kssh! Kssh!" },
+      { "who": "quill", "mood": "amused", "text": "It's pointing at the giant glass beehive. That IS a wonderful sentence." },
+      { "who": "wren", "mood": "gentle", "text": "Wonderful, yes. But is it what the whole file is about?" },
+      { "who": "quill", "mood": "amused", "when": "otherReelStarted", "text": "It collects shiny things in other districts? Here it collects shiny sentences." },
+      { "who": "wren", "mood": "explaining", "text": "The great lamp went dark with the lights. Now it shines only on true evidence." },
+      { "who": "quill", "mood": "brave", "text": "Then let's build a little lighthouse and prove things. One sentence at a time." }
+    ]
+  },
+  "build": {
+    "title": "Pocket Lighthouse",
+    "minutes": 18,
+    "what": "A lighthouse drawn on thin cardboard, with a foil lamp at its top (SPACE) and two foil pads at its foot, BACK (LEFT) and NEXT (RIGHT). The pads sweep the beam over a text, one sentence at a time; the lamp locks the beam on the sentence that proves a claim. You wear a foil bracelet on EARTH. Then a first read of the lighthouse file, out loud.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "you", "note": "Wear a foil bracelet clipped to EARTH. One hand is free for the three pads; the other can hold a pencil." },
+      "connections": [
+        { "key": "space", "to": "the foil lamp at the top", "thing": "foil" },
+        { "key": "left", "to": "the BACK pad", "thing": "foil" },
+        { "key": "right", "to": "the NEXT pad", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Make a foil bracelet. Clip it to EARTH. Foil touches skin.", "tip": "EARTH first. Now every pad can be tested right away.", "art": "earth", "earth": true },
+      { "text": "Draw a tall lighthouse on the cardboard. Tape a foil lamp at the top.", "tip": "Make the lamp bigger than a coin. Fold a tab for the clip.", "art": "foil" },
+      { "text": "Clip SPACE to the lamp. Touch the lamp.", "tip": "The lamp locks the beam. You will touch it only when you are sure.", "art": "board", "wires": ["space"], "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Tape two foil pads at the lighthouse's foot. Label them BACK and NEXT.", "tip": "BACK on the left, NEXT on the right, with a gap between.", "art": "label" },
+      { "text": "Clip LEFT to BACK and RIGHT to NEXT. Touch each.", "tip": "One pad at a time. Let go: all dark.", "art": "board", "wires": ["left", "right"], "check": { "keys": ["left", "right"], "expect": "lit" } },
+      { "text": "Read 'How a Lighthouse Talks to Ships' out loud. Take turns by paragraph.", "tip": "Stuck on a word? Your partner helps. Then read on.", "art": "partner" },
+      { "text": "Predict: which sentence tells what the whole file is about? Put a dot by it.", "tip": "Is it the first one? The coolest one? You will find out.", "art": "predict" }
+    ],
+    "test": { "keys": ["left", "right", "space"], "say": "Touch BACK, NEXT and the lamp. Three keys light, one at a time. Let go: all dark." },
+    "pitStop": "Three pads work? Tell your crew which sentence got your dot, and why. Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "The lamp does nothing", "try": "Is the clip biting the foil tab, not the cardboard? Is your bracelet touching skin?" },
+      { "if": "BACK and NEXT light together", "try": "The two pads are touching. Trim the foil so there is a gap between them." },
+      { "if": "The wrong key lights", "try": "Good bug! Trace each wire. BACK is LEFT, NEXT is RIGHT, the lamp is SPACE." },
+      { "if": "The beam jumps two sentences", "try": "Lift your finger all the way off between touches. One touch, one sentence." },
+      { "if": "A clip keeps popping off", "try": "Fold a thick foil tab for it to bite. Tape the wire down a hand-width away." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Foil edges can be sharp. Fold them under.",
+      "Alligator clips pinch. Open them wide and clip the foil, not a finger.",
+      "Scissors stay on the table when you are not cutting."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "evidence-beam",
+    "minutes": 18,
+    "pitch": "Guide claims into the harbor with the lighthouse beam. A claim only comes in when the beam is locked on the sentence that proves it.",
+    "mechanic": "A true file is open across the harbor wall, one sentence on each line. Out in the fog, a little boat carries a claim on its sail: something somebody says about the text. BACK and NEXT sweep the lighthouse beam from sentence to sentence, and the RECORDER reads the claim and the lit sentence out loud. Touch the LAMP and the beam locks. If that sentence proves the claim, the boat rides the beam home and the sentence is stamped PROOF. If the sentence is true but does not prove it, the boat follows the beam, bumps a buoy and turns around. Past the last sentence there is one more place to point the beam: a dark buoy marked NO PROOF, for claims the file never says. Later claims need two beams at once. Between claims you find the signal words that show how a paragraph is built, and you keep or toss word crates until about ten words are left: the gist. Last, you file both texts: their structure, their main idea and a three-sentence summary for Quill's show.",
+    "controls": {
+      "left": "BACK: beam to the sentence before (gist: TOSS this crate; on a card: last choice)",
+      "right": "NEXT: beam to the next sentence (gist: KEEP this crate; on a card: next choice)",
+      "space": "LAMP: lock the beam here (also: choose, next)"
+    },
+    "levels": [
+      { "name": "Sweep and lock", "goal": "Play with the beam. Then lock it on the sentence that proves each claim.",
+        "content": { "text": "lighthouse", "claims": 4, "idea": "Point to the sentence that says so." } },
+      { "name": "True, but is it proof?", "goal": "Some sentences are true and still prove nothing. Some claims have no proof at all.",
+        "content": { "text": "lighthouse", "twist": "Static keeps choosing the giant glass beehive" } },
+      { "name": "Signal words", "goal": "Lock the beam on a signal word's sentence. Then say how the paragraph is built.",
+        "content": { "texts": ["lighthouse", "messages"], "structures": 4 } },
+      { "name": "Ten-word gist", "goal": "Keep the crates that tell who or what and the big point. Toss the small details.",
+        "content": { "text": "lighthouse", "twist": "eleven words sinks the gist boat a little" } },
+      { "name": "Two beams", "goal": "Some claims are never said in one sentence. Lock two sentences that prove them together.",
+        "content": { "text": "messages", "twist": "one true sentence that proves nothing by itself" } },
+      { "name": "File it", "goal": "File the second text: its structure, a gist, proof for its main idea and a summary.",
+        "content": { "finale": true, "banks": "lighthouseFacts", "spicy": "two texts, two structures" } }
+    ],
+    "showed": "A claim needs proof you can point to. True is not always proof.",
+    "starWords": ["every file proved", "12 beams first lock", "no-proof claims caught"],
+    "win": "File both texts: prove every claim, write the gists and build the summary. Stars are for beams locked right the first time and for catching the claims that have no proof, never for speed.",
+    "feedback": "A miss is funny, not a fail. Lock the beam on a true sentence that proves nothing and the claim boat follows it in, bonks a buoy with a soft honk, and paddles back out, a seagull riding on its sail. Lock on the glass beehive and Static claps its paws: that one is its favorite, and a tiny glass beehive floats by with one bee. Point at NO PROOF when the proof was there and the dark buoy coughs up a sentence like a fish. Then Wren sets the claim and the sentence side by side and asks: 'Open circuit! What does the claim say? Does this sentence say that?' The words that match glow. The beam unlocks so you can read again.",
+    "config": {
+      "seed": 606,
+      "harbor": "Story Harbor from the lamp room of the lighthouse: the toy lighthouse on the left with a turning lamp, fog over the water, a long white harbor wall across the middle where the file's sentences are posted one per line, claim boats waiting out in the fog, a row of buoys, and the radio boat tied up at the dock.",
+      "pads": { "back": "left", "next": "right", "lamp": "space", "note": "Three pads only. All keys are first-press only; nothing is held." },
+      "noProof": { "label": "NO PROOF", "where": "after the last sentence", "say": "This file never says that. No sentence, no proof, and the lamp stays dark." },
+      "structures": [
+        { "id": "time", "label": "TIME ORDER", "signals": ["first", "then", "next", "in 1844", "now", "by the 1920s"] },
+        { "id": "problem", "label": "PROBLEM → SOLUTION", "signals": ["so", "but", "the problem", "to fix"] },
+        { "id": "cause", "label": "CAUSE → EFFECT", "signals": ["because", "so", "as a result"] },
+        { "id": "compare", "label": "COMPARE", "signals": ["both", "different", "but", "like"] }
+      ],
+      "texts": {
+        "lighthouse": {
+          "title": "How a Lighthouse Talks to Ships",
+          "structure": "problem",
+          "mainIdeaSentence": 15,
+          "words": 181,
+          "paragraphs": [
+            { "structure": "problem", "sentences": [
+              { "n": 1, "t": "Long ago, sailing near land at night was dangerous." },
+              { "n": 2, "t": "Sailors could not see the rocks hiding under the dark water." },
+              { "n": 3, "t": "Many ships crashed and sank." },
+              { "n": 4, "t": "So people built tall towers on the shore and lit fires on top.", "signal": "So" },
+              { "n": 5, "t": "But a flame is dim, and its light spreads out in every direction.", "signal": "But" }
+            ] },
+            { "structure": "cause", "sentences": [
+              { "n": 6, "t": "In 1823, a French scientist named Augustin Fresnel lit a new kind of lamp in a lighthouse in France." },
+              { "n": 7, "t": "He had ringed the lamp with rows of cut glass." },
+              { "n": 8, "t": "The glass bent the scattered light into one strong beam." },
+              { "n": 9, "t": "Because the beam was so strong, sailors could see it from more than twenty miles away.", "signal": "Because" },
+              { "n": 10, "t": "The finished lens looked like a giant glass beehive.", "shiny": true }
+            ] },
+            { "structure": "describe", "sentences": [
+              { "n": 11, "t": "A lighthouse does more than shine." },
+              { "n": 12, "t": "Each one flashes in its own pattern, like a name spelled in light." },
+              { "n": 13, "t": "One light might flash twice and then rest, while another flashes three times." },
+              { "n": 14, "t": "A sailor counts the flashes, checks a chart, and knows which shore is near." },
+              { "n": 15, "t": "That is how a lighthouse talks to ships: not with words, but with light that reaches far across the water." }
+            ] }
+          ]
+        },
+        "messages": {
+          "title": "From Dots and Dashes to Voices",
+          "structure": "time",
+          "mainIdeaSentence": 14,
+          "words": 169,
+          "paragraphs": [
+            { "structure": "time", "sentences": [
+              { "n": 1, "t": "For most of history, a letter could travel only as fast as a horse or a ship." },
+              { "n": 2, "t": "Then, in 1844, Samuel Morse sent a message along a wire from Washington to Baltimore.", "signal": "Then, in 1844" },
+              { "n": 3, "t": "It arrived almost at once." },
+              { "n": 4, "t": "His telegraph could not carry a voice." },
+              { "n": 5, "t": "It carried only short and long clicks, called dots and dashes." },
+              { "n": 6, "t": "Trained workers had to learn the code and turn the clicks back into letters." }
+            ] },
+            { "structure": "time", "sentences": [
+              { "n": 7, "t": "Next came the telephone.", "signal": "Next" },
+              { "n": 8, "t": "In 1876, Alexander Graham Bell spoke into his new machine, and a helper in the next room heard his words.", "signal": "In 1876" },
+              { "n": 9, "t": "Now anyone could send a message just by talking.", "signal": "Now" }
+            ] },
+            { "structure": "compare", "sentences": [
+              { "n": 10, "t": "Both the telegraph and the telephone needed a wire from one place to the other.", "signal": "Both" },
+              { "n": 11, "t": "Radio was different.", "signal": "different" },
+              { "n": 12, "t": "It sent signals through the air, so even ships far out at sea could call for help." },
+              { "n": 13, "t": "By the 1920s, families sat by radios at home and listened to voices and music from far away.", "signal": "By the 1920s" },
+              { "n": 14, "t": "Step by step, messages learned to travel faster, farther, and in our own voices." }
+            ] }
+          ]
+        }
+      },
+      "model": {
+        "beam": "The beam is a wide wedge of warm light from the lamp to one sentence on the harbor wall. The lit sentence grows a little and is read aloud. Locked, the beam turns solid and a small lamp icon sits at the end of the line.",
+        "match": "After a lock, the claim and the sentence are set side by side. Words and ideas that match glow in both: 'could be seen from very far away' beside 'from more than twenty miles away'. A sentence with no matching idea stays plain.",
+        "gist": "Word crates bob past on the water, one at a time. Kept crates stack on the gist boat and a counter shows the words on board. Over ten words and the boat rides low. A tossed crate that the gist needed leaves a hole, and the gist is read aloud with the hole in it.",
+        "likeNotLike": "Like real reading: you go back into the text and point to the words. Not like real reading: real texts do not light up when you are right, so you have to ask yourself Wren's question: which sentence says so?"
+      },
+      "stars": { "one": "every file proved", "two": "12 or more beams locked right the first time", "three": "you also caught all three claims with no proof, with no hint" },
+      "levels": [
+        {
+          "id": 1, "name": "Sweep and lock", "newIdea": "If you say something about a text, point to the sentence that says so.",
+          "items": [
+            { "type": "toy", "seconds": 15, "scored": false, "text": "lighthouse",
+              "prompt": "A lighthouse beam! Tap NEXT and BACK to sweep it. Tap the LAMP pad.", "after": "The beam reads one sentence at a time. The lamp locks it." },
+            { "type": "prove", "guided": true, "scored": false, "text": "lighthouse",
+              "claim": "A fire was not a good enough light.", "accept": [5],
+              "prompt": "Sweep to the sentence that proves it. Then tap the LAMP pad.",
+              "after": "'A flame is dim.' The same idea as the claim!" },
+            { "type": "prove", "scored": true, "text": "lighthouse",
+              "claim": "In the dark, the rocks were hidden from sailors.", "accept": [2],
+              "after": "Sentence 2 says it in other words: rocks hiding under dark water." },
+            { "type": "prove", "scored": true, "text": "lighthouse",
+              "claim": "Fresnel's beam could be seen from very far away.", "accept": [9],
+              "after": "'More than twenty miles away' is the proof of 'very far'." },
+            { "type": "prove", "scored": true, "text": "lighthouse",
+              "claim": "A sailor uses a chart to find out where the ship is.", "accept": [14],
+              "after": "Checks a chart, knows the shore. Sentence 14 proves it." }
+          ]
+        },
+        {
+          "id": 2, "name": "True, but is it proof?", "newIdea": "A true sentence is not always proof. Some claims have no proof at all.",
+          "items": [
+            { "type": "prove", "scored": true, "text": "lighthouse", "twist": "staticBeehive",
+              "claim": "The glass pulled the light together into a beam.", "accept": [8], "decoys": [10, 7],
+              "decoySay": { "10": "True! But it tells how the lens looked, not what it did.", "7": "True, and close! But what did the glass do to the light?" },
+              "after": "'The glass bent the scattered light into one strong beam.' Proof!" },
+            { "type": "prove", "scored": true, "text": "lighthouse",
+              "claim": "Lighthouses do not all flash the same way.", "accept": [12, 13], "decoys": [11],
+              "decoySay": { "11": "True! But which sentence says how each one is different?" },
+              "after": "Each one flashes in its own pattern. That is the proof." },
+            { "type": "noProof", "scored": true, "text": "lighthouse", "twist": "staticBottle",
+              "story": "A bottle bobs up from Static with a claim inside.",
+              "claim": "Augustin Fresnel was a ship captain.",
+              "after": "The file says scientist, never captain. So the lamp stays dark." },
+            { "type": "noProof", "scored": true, "text": "lighthouse",
+              "claim": "All lighthouses are painted red and white.",
+              "after": "Some might be! But proof must come from the file." }
+          ]
+        },
+        {
+          "id": 3, "name": "Signal words", "newIdea": "Signal words show how a part is built: time order, problem and solution, cause and effect, or comparing.",
+          "items": [
+            { "type": "signal", "scored": true, "text": "lighthouse", "paragraph": 1, "accept": [4, 5],
+              "ask": "Ships crashed. What did people do?",
+              "card": { "ask": "How is this paragraph built?", "choices": ["TIME ORDER", "PROBLEM → SOLUTION", "CAUSE → EFFECT", "COMPARE"], "answer": 1 },
+              "after": "Ships crashed: a problem. 'So' brings the fix." },
+            { "type": "signal", "scored": true, "text": "lighthouse", "paragraph": 2, "accept": [9],
+              "ask": "Why could sailors see the light so far?",
+              "card": { "ask": "How are the two parts tied together?", "choices": ["TIME ORDER", "PROBLEM → SOLUTION", "CAUSE → EFFECT", "COMPARE"], "answer": 2 },
+              "after": "The strong beam is the cause. Seeing it far is the effect." },
+            { "type": "signal", "scored": true, "text": "messages", "paragraph": 1, "showParagraphs": [1, 2], "accept": [2, 7, 8, 9],
+              "ask": "Find a sentence that tells when.",
+              "card": { "ask": "How are these two paragraphs built?", "choices": ["TIME ORDER", "PROBLEM → SOLUTION", "CAUSE → EFFECT", "COMPARE"], "answer": 0 },
+              "after": "Then, next, now: the events come in the order they happened." },
+            { "type": "signal", "scored": true, "text": "messages", "paragraph": 3, "accept": [10, 11],
+              "ask": "Find a sentence that compares two things.",
+              "card": { "ask": "How is this paragraph built?", "choices": ["TIME ORDER", "PROBLEM → SOLUTION", "CAUSE → EFFECT", "COMPARE"], "answer": 3 },
+              "after": "'Both' shows two things alike. 'Different' shows how radio is not." }
+          ]
+        },
+        {
+          "id": 4, "name": "Ten-word gist", "newIdea": "A gist tells who or what, and the most important thing about it, in about ten words.",
+          "items": [
+            { "type": "gist", "scored": true, "text": "lighthouse", "paragraph": 2, "maxWords": 10, "guided": true,
+              "prompt": "Keep who or what, and the big point. Toss the rest.",
+              "tiles": [
+                { "t": "in 1823", "keep": false },
+                { "t": "Fresnel's lens", "keep": true },
+                { "t": "a French scientist", "keep": false },
+                { "t": "made one strong beam", "keep": true },
+                { "t": "like a giant beehive", "keep": false },
+                { "t": "rows of cut glass", "keep": false },
+                { "t": "sailors saw from far", "keep": true },
+                { "t": "twenty miles", "keep": false }
+              ],
+              "gist": "Fresnel's lens made one strong beam sailors saw from far.",
+              "after": "Who or what: Fresnel's lens. The big point: a strong beam." },
+            { "type": "gist", "scored": true, "text": "lighthouse", "paragraph": 3, "maxWords": 10,
+              "tiles": [
+                { "t": "Each lighthouse", "keep": true },
+                { "t": "twice and then rest", "keep": false },
+                { "t": "flashes its own pattern", "keep": true },
+                { "t": "like a name", "keep": false },
+                { "t": "three times", "keep": false },
+                { "t": "so sailors know it", "keep": true },
+                { "t": "checks a chart", "keep": false }
+              ],
+              "gist": "Each lighthouse flashes its own pattern so sailors know it.",
+              "after": "Ten words cover the paragraph. The examples stay in the file." },
+            { "type": "mainIdea", "scored": true, "text": "lighthouse",
+              "ask": "What is the whole lighthouse file mostly about?",
+              "choices": ["Sailing near land at night was dangerous.", "The finished lens looked like a giant glass beehive.", "Lighthouses use light to warn and guide ships, and a new lens made that light reach far."], "answer": 2,
+              "after": "The main idea covers all three paragraphs, not just one part." },
+            { "type": "support", "scored": true, "text": "lighthouse",
+              "ask": "Which detail helps hold up that main idea?",
+              "choices": ["Sailors could see the beam from more than twenty miles away.", "The lens looked like a giant glass beehive.", "Augustin Fresnel was French."], "answer": 0,
+              "after": "Key details hold up the main idea. Cool ones just ride along." }
+          ]
+        },
+        {
+          "id": 5, "name": "Two beams", "newIdea": "Some ideas are never said in one sentence. Two sentences together can prove them.",
+          "items": [
+            { "type": "prove", "scored": true, "text": "messages",
+              "claim": "Before 1844, news traveled slowly.", "accept": [1],
+              "after": "The file never says 'slowly', but a horse's speed tells you." },
+            { "type": "prove", "scored": true, "text": "messages", "need": 2, "guided": true,
+              "claim": "The telephone was easier to use than the telegraph.", "acceptAll": [6, 9], "decoys": [8],
+              "prompt": "Lock one sentence about the telegraph, one about the telephone.",
+              "decoySay": { "8": "True! But does it say anything about easy or hard?" },
+              "after": "Telegraph workers learned a code; anyone could just talk. Together: proof!" },
+            { "type": "prove", "scored": true, "text": "messages", "need": 2,
+              "claim": "Radio could reach places that a wire could not.", "acceptAll": [10, 12], "decoys": [11],
+              "decoySay": { "11": "True! But find the sentences that say what each one needed." },
+              "after": "The others needed a wire. Radio went through the air." },
+            { "type": "noProof", "scored": true, "text": "messages", "twist": "staticBottle",
+              "story": "Another bottle from Static.",
+              "claim": "Samuel Morse invented the telephone.",
+              "after": "Morse sent the telegraph. Bell spoke on the telephone. No proof!" }
+          ]
+        },
+        {
+          "id": 6, "name": "File it", "newIdea": "To file a text: say how it is built, give its gist, prove its main idea, and sum it up.",
+          "items": [
+            { "type": "structure", "scored": true, "text": "messages",
+              "ask": "How is this whole file built?",
+              "choices": ["TIME ORDER", "PROBLEM → SOLUTION", "CAUSE → EFFECT", "COMPARE"], "answer": 0,
+              "after": "Telegraph, then telephone, then radio. The whole file runs in time order." },
+            { "type": "gist", "scored": true, "text": "messages", "paragraph": 1, "maxWords": 10,
+              "tiles": [
+                { "t": "a horse or a ship", "keep": false },
+                { "t": "Morse's telegraph", "keep": true },
+                { "t": "in 1844", "keep": false },
+                { "t": "sent clicks along a wire", "keep": true },
+                { "t": "from Washington to Baltimore", "keep": false },
+                { "t": "almost at once", "keep": true },
+                { "t": "trained workers", "keep": false }
+              ],
+              "gist": "Morse's telegraph sent clicks along a wire almost at once.",
+              "after": "The date and the cities are details. They stay in the file." },
+            { "type": "prove", "scored": true, "text": "messages", "need": 2, "mainIdea": true,
+              "claim": "Over time, messages traveled faster and farther.", "acceptAny": [3, 12, 13], "mainIdeaSentence": 14,
+              "mainIdeaSay": "That IS the main idea! Find two details that hold it up.",
+              "after": "Two key details hold up one main idea." },
+            { "type": "summary", "scored": true, "finale": true, "text": "messages",
+              "story": "Lock the three gists in the order of the file.",
+              "cards": ["Radio sent signals through the air to ships and homes.", "Morse's telegraph sent clicks along a wire almost at once.", "Bell's telephone let anyone send a message by talking."],
+              "answerOrder": [1, 2, 0],
+              "after": "Three sentences in order hold the whole file." },
+            { "type": "structure", "scored": false, "spicy": true, "texts": ["lighthouse", "messages"],
+              "ask": "How are the two files built differently?",
+              "choices": ["They are built the same way.", "The lighthouse file is problem and solution. The message file is time order.", "The lighthouse file is time order. The message file compares two towers."], "answer": 1,
+              "after": "One file fixes a problem. The other walks through time." }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "proof": "Proof! Sentence {n} says it.",
+        "proofTwo": "Proof! Sentences {a} and {b} prove it together.",
+        "oneMore": "One beam is locked. This claim needs one more.",
+        "trueNotProof": "Open circuit! True, but does it say what the claim says?",
+        "notThere": "Open circuit! Read the claim again. Which sentence says the same idea?",
+        "noProofRight": "No proof! The file never says that, so the lamp stays dark.",
+        "noProofWrong": "The proof is in there! Read each sentence again.",
+        "shouldBeNoProof": "Does that sentence say it? Or does the file never say it?",
+        "signalRight": "Signal word: '{word}'.",
+        "signalWrong": "No signal word there. Find a small word that ties ideas.",
+        "structureWrong": "Open circuit! Read the signal word again. What job does it do?",
+        "gistOver": "{n} words! The gist boat is riding low. Toss a detail.",
+        "gistHole": "The gist has a hole in it: '{gist}'. What is missing?",
+        "gistRight": "{n} words. Who or what, and the big point.",
+        "mainFirst": "That is the first sentence. Does it cover all three paragraphs?",
+        "mainShiny": "That is the coolest detail. Is the whole file about it?",
+        "orderOff": "Open circuit! Which of these happened first in the file?",
+        "predictRight": "You predicted it. What made you think so?",
+        "predictSurprise": "A surprise! Read the sentence once more."
+      },
+      "hints": {
+        "prove": [
+          "(Static points at the claim, then sweeps a paw along the wall.)",
+          "Which words in the claim matter most? Which sentence says that?",
+          "'The dog was hungry.' Proof: 'It ate two bowls and wanted more.'",
+          "I'll cover some that cannot be it. Sweep the rest!"
+        ],
+        "noProof": [
+          "(Static holds up its bottle and shrugs.)",
+          "Does a sentence say this? Or do you just think so?",
+          "'The dog was brown.' The story never tells the color. No proof.",
+          "I'll light the two closest. Is either one proof?"
+        ],
+        "signal": [
+          "(Static hops along the small words: so, but, because, next, both.)",
+          "Which small word ties two ideas together? What job does it do?",
+          "'It rained, so we stayed in.' 'So' ties a cause to its effect.",
+          "I'll cover some that cannot be it. You pick!"
+        ],
+        "gist": [
+          "(Static sits on the gist boat and counts on its paws.)",
+          "Who or what is it about? What matters most about it?",
+          "'Bees make honey from flower nectar.' Six words say it all.",
+          "I'll toss one detail for you. You do the rest!"
+        ],
+        "main": [
+          "(Static spreads its paws wide, over all three paragraphs.)",
+          "Which choice covers the whole file, not just one part of it?",
+          "Feeding, walking, washing a dog: mostly about caring for a dog.",
+          "I'll cross some out. You choose!"
+        ],
+        "summary": [
+          "(Static lines the three cards up along the dock.)",
+          "Which invention came first in the file? Which came last?",
+          "Morning, noon, night. A summary keeps the order of the text.",
+          "I'll lock the first card. You lock the other two!"
+        ]
+      },
+      "remix": {
+        "mode": "claim-maker",
+        "ask": "Say a claim about the file. Your partner finds the proof and says why.",
+        "rule": "The game counts claims proved. It never judges a claim.",
+        "saveKey": "myClaims",
+        "maxSaved": 5,
+        "banks": "Your gists and summary are kept as facts for your radio show (ela-10)."
+      },
+      "noKitNote": "With no kit the keys do the same jobs. Quill asks the BUILDER to underline each proof on the passage sheet, so the pointing still happens on paper.",
+      "captions": {
+        "sweep": "whum: the beam moves on",
+        "lock": "clunk: the lamp locks",
+        "proof": "ding-ding: proof",
+        "bonk": "honk: the boat bumps a buoy",
+        "gull": "awk: a seagull rides the sail",
+        "beehive": "bzz: a tiny glass beehive floats by",
+        "bottle": "plip: a bottle bobs up",
+        "dark": "the lamp stays dark",
+        "keep": "thunk: a crate on board",
+        "toss": "splash: a crate overboard",
+        "low": "glug: the gist boat rides low",
+        "stamp": "thump: FILED",
+        "static": "kssh: a crackle"
+      },
+      "done": "Quill reads your summary on air. Every sentence has proof behind it."
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Write a claim about the lighthouse text. Your partner proves it with the beam, or finds no proof.",
+      "Write a summary of one text in three or four sentences. Start from your ten-word gists.",
+      "Write a ten-word gist of one page from your science or social studies book."
+    ],
+    "inGame": "Claim maker: say a claim out loud. Your partner locks the beam on the proof."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "How do you know a sentence proves a claim?",
+      "model": "It says the same idea as the claim. A sentence that is only true does not count.",
+      "frames": ["The sentence ___ proves the claim because...", "___ is true, but it does not prove the claim because...", "The main idea is... One key detail is...", "This part is built as ___. The signal word is..."]
+    },
+    "exitTicket": [
+      { "q": "Claim: Each lighthouse has its own signal. Which sentence proves it?",
+        "choices": ["Lighthouses stand on rocky shores.", "One light flashes twice and rests. Another flashes three times.", "The lamp at the top is very bright.", "Sailors are glad to see a lighthouse."], "answer": 1,
+        "why": "Two lighthouses with two different flash patterns show that each one has its own signal. The other sentences may be true, but none of them is about a signal.",
+        "nudge": "Which sentence shows two lighthouses doing different things?",
+        "reveals": ["choosing a true sentence that says nothing about signals", "correct", "choosing a sentence about how bright the lamp is, not about each one's own signal", "choosing a feeling, not a fact that proves the claim"] },
+      { "q": "Read: 'Old lamps were dim. Fresnel's lens bent the light into one strong beam. It looked like a glass beehive. Now ships could see the light from far away.' What is the main idea?",
+        "choices": ["Old lamps were dim.", "The lens looked like a glass beehive.", "A new lens made the light strong enough to see from far away.", "Ships sail far away."], "answer": 2,
+        "why": "The main idea covers the whole paragraph: a new lens, a strong beam, seen from far. The first sentence is only where it starts, and the beehive is one cool detail.",
+        "nudge": "What is the whole paragraph mostly about?",
+        "reveals": ["picking the first sentence because it comes first", "picking the most interesting detail", "correct", "picking a few words from the end and missing the big point"] },
+      { "q": "'Ships kept crashing on the rocks at night. So people built a tower with a bright light.' How is this part built?",
+        "choices": ["Problem and solution", "Time order: first, next, last", "Comparing two things", "A list of facts in any order"], "answer": 0,
+        "why": "The first sentence is a problem: ships kept crashing. The signal word 'so' brings the solution: a tower with a bright light.",
+        "nudge": "Find the signal word. What job does 'so' do?",
+        "reveals": ["correct", "seeing two events in a row and missing the trouble and its fix", "looking for two things side by side when there is one trouble and one fix", "missing the signal word 'so' that ties the two sentences together"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build a three-pad cardboard lighthouse (BACK, NEXT and a foil LAMP) and use it to read two original informational texts on the pathway's knowledge thread, how messages travel: 'How a Lighthouse Talks to Ships' (about 180 words, problem and solution with cause and effect inside) and 'From Dots and Dashes to Voices' (about 170 words, time order with a comparing paragraph). In the game a claim comes in only when the beam is locked on the sentence that proves it (RI.4.1). Decoy sentences are true but prove nothing, three claims have no proof in the text at all, and later claims are inferences that need two sentences together. Crews find signal words and name how a paragraph is built (RI.4.5), keep and toss phrases until a ten-word gist is left, and choose the main idea over the first sentence and over an attractive detail (RI.4.2). The finale files the second text: structure, gist, two key details for the main idea and a three-sentence summary, saved for the radio show in quest 10. Each text is read aloud at least twice.",
+    "prep": "10 minutes. Per crew: thin cardboard, foil, tape, a marker, 4 clips and a foil bracelet; per child: one passage sheet (both texts, one numbered sentence per line) and a pencil. Read both texts yourself first; Fresnel is said 'fray-NEL'. The passage sheet is not in the print pack yet: until it is, copy the two texts from this quest's game settings, one numbered sentence per line. Facts checked for this lesson: the first Fresnel lens was lit at the Cordouan lighthouse in France in July 1823 and could be seen more than 20 miles away; Morse's public telegraph message from Washington to Baltimore was sent on 24 May 1844; Bell's first telephone words to his assistant in the next room were on 10 March 1876. The lines about radio at sea and radio at home in the 1920s are common knowledge and were not checked against a source for this lesson [UNVERIFIED]. No reading-level score has been measured for either text [UNVERIFIED]; they are written for the grade 4 to 5 band with short sentences.",
+    "launch": "Say: 'I read that lighthouses work by magic.' Hold up the passage sheet. 'Am I right? How could you check?' Take answers, do not settle it, and play the scene.",
+    "facilitation": [
+      "Before each lock, ask the PLAYER to read the claim and the lit sentence out loud, one after the other.",
+      "Ask: does this sentence say what the claim says, or is it only true?",
+      "When a crew says 'I just know it', ask: where does the file say it? Point to the line number.",
+      "On a signal word, ask: what job does this word do? What would change if it were 'but' or 'because'?",
+      "On a gist, ask the partner: does that cover the whole paragraph? Is any word in it a small detail?",
+      "On a two-beam claim, ask: what does each sentence add? Why is one of them not enough?"
+    ],
+    "lookFors": [
+      "Students go back into the text and name a sentence by its number before they answer.",
+      "Students reject a true sentence that does not support the claim, and say why.",
+      "Students say 'the text does not say' for a claim with no evidence, even when it sounds likely.",
+      "Students state a main idea that covers the whole text, and tell it apart from the first sentence and from an interesting detail.",
+      "Students name a structure and the signal word that shows it."
+    ],
+    "differentiation": {
+      "support": "Use the lighthouse text only, and read it chorally first. Keep 'signal glow' on in the pause menu so signal words are faintly lit, and work on one-sentence proofs (grade 3 band: RI.3.1, RI.3.8). Give the gist frame: '___ did ___ so that ___.'",
+      "stretch": "Play the spicy card and then write two sentences comparing how the two texts are built (toward RI.5.5). Then read Bell's own notebook entry for 10 March 1876 and say what a person who was there can tell you that the file cannot.",
+      "el": "Preview six words with pictures: lighthouse, beam, lens, flash, telegraph, signal. Signal-word cards with icons: so (arrow), because (arrow back), next (clock), both (two hands). Frames: 'The claim says ___. Sentence ___ says ___.' Read each text in pairs before playing."
+    },
+    "roles": "BUILDER (keeps the passage sheet and underlines each proof in pencil), PLAYER (sweeps the beam and locks the lamp); a third child is the RECORDER (reads each claim out loud and writes the ten-word gists). Swap BUILDER and PLAYER at the pit stop and again every level; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER. In a crew of two, the BUILDER also reads the claims.",
+    "assessment": "The exit ticket checks choosing the sentence that proves a claim over sentences that are only true (item 1, RI.4.1), choosing a main idea over the first sentence and an attractive detail (item 2, RI.4.2) and naming a structure from a signal word (item 3, RI.4.5). 'reveals' names the idea behind each wrong choice. The passage sheet, with proofs underlined, three ten-word gists in the margin and a three or four sentence summary from REMIX, is the main evidence for RI.4.2 and for 'refer to details' in RI.4.1.",
+    "rubric": [
+      "1 Answers from memory or from what sounds true; picks the first or the most interesting sentence as the main idea.",
+      "2 Finds a sentence on the right topic, but accepts sentences that are true and do not prove the claim; gists copy a detail.",
+      "3 Points to the sentence that proves a claim, says 'no proof' when the text is silent, states a main idea with a key detail, and names a structure from its signal word.",
+      "4 Also proves an inference with two sentences and explains what each adds, and compares how two texts are built."
+    ],
+    "extensions": [
+      "Evidence hunt: each child writes one claim with proof and one with no proof about a class read-aloud. Partners sort them.",
+      "Read Alexander Graham Bell's notebook page for 10 March 1876 at the Library of Congress site. Which sentence proves that the telephone worked?",
+      "Find a real lighthouse's flash pattern on a chart or its web page. Tap the pattern on your lamp pad."
+    ],
+    "sources": [
+      { "title": "ELA research: quest 6, The Lighthouse Files; evidence beam (3.2 #1), structure sorter with signal words (3.2 #2), gist in ten words (3.2 #3); comprehension research (2.3)", "url": "docs/research/04-standards-ela.md" },
+      { "title": "Build patterns: foil pads as islands; a foil bracelet on EARTH", "url": "docs/research/02-instructables.md" },
+      { "title": "Cordouan lighthouse, first Fresnel lens (July 1823)", "url": "https://cordouan.culture.gouv.fr/en/cordouans-first-lens" },
+      { "title": "Library of Congress, Today in History, May 24: 'What Hath God Wrought?' (Morse, 1844)", "url": "https://www.loc.gov/item/today-in-history/may-24/" },
+      { "title": "Library of Congress, Alexander Graham Bell Family Papers: collection highlights (notebook entry of 10 March 1876)", "url": "https://www.loc.gov/collections/alexander-graham-bell-papers/articles-and-essays/collection-highlights/" }
+    ]
+  },
+  "reward": { "keycap": "◉", "name": "The Beam Cap", "line": "Quill: 'Which sentence says so? I'm going to ask that for the rest of my life.'" }
+}

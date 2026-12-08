@@ -1,0 +1,166 @@
+{
+  "id": "start-03",
+  "pathway": "start",
+  "order": 3,
+  "title": "Is It a Key?",
+  "tagline": "Guess, then test: what in the taco bins can carry a loop?",
+  "minutes": 15,
+  "standards": [
+    { "code": "5-PS1-3", "set": "NGSS", "role": "primary",
+      "text": "Make observations and measurements to identify materials based on their properties." },
+    { "code": "4-PS3-2", "set": "NGSS", "role": "onramp",
+      "text": "Make observations to provide evidence that energy can be transferred from place to place by sound, light, heat, and electric currents." },
+    { "code": "SEP-3", "set": "NGSS-SEP", "role": "practice", "text": "Planning and Carrying Out Investigations." }
+  ],
+  "bigIdea": "Some things are great bridges, some are so-so bridges, and some are not bridges. The Makey Makey is a very good listener, so a so-so bridge is enough.",
+  "objectives": [
+    "I can predict and test if a thing can be a key.",
+    "I can sort things into great bridges, so-so bridges and not bridges."
+  ],
+  "vocabulary": [
+    { "word": "bridge", "kid": "something that lets the loop get across" },
+    { "word": "conduct", "kid": "to carry current. Some things conduct a lot, some a little." },
+    { "word": "predict", "kid": "say what you think will happen, before you test" },
+    { "word": "test", "kid": "try it and watch what really happens" }
+  ],
+  "misconception": "Only metal can be part of a circuit. The fruit has electricity in it.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "2 alligator clips",
+      "a tray of six things: foil, a metal spoon, a piece of fruit or a fresh leaf, a wet paper towel, a dry paper towel, something plastic"
+    ],
+    "prep": "Build the trays (10 min). Any fruit works; a lime wedge or apple slice per crew is plenty. Check for food allergies; a fresh leaf is a good swap.",
+    "noKit": "Use the keyboard. Predict with the arrows; Memo tests each thing on the counter."
+  },
+  "crew": { "builder": "moves the test clip", "player": "holds EARTH and touches each thing", "recorder": "says and records each prediction" },
+  "scene": {
+    "where": "The order window, The Lot",
+    "minutes": 2,
+    "summary": "Memo's bell needs a new button. What in the ingredient bins could do the job? Foil is a great bridge; you, a lime and a wet towel are so-so bridges; plastic is not a bridge. A small fuzzy paw borrows a clip.",
+    "lines": [
+      { "who": "memo", "mood": "warm", "text": "My bell needs a new button. What in these bins could do the job?" },
+      { "who": "memo", "mood": "playful", "text": "Tacos need fillings. Circuits need bridges." },
+      { "who": "memo", "mood": "explaining", "text": "Foil is a great bridge. You, a lime, a wet towel? So-so bridges." },
+      { "who": "memo", "mood": "explaining", "text": "Plastic is not a bridge at all. But here's the good part." },
+      { "who": "memo", "mood": "delighted", "text": "This board is a very good listener. A so-so bridge is enough." },
+      { "who": "memo", "mood": "warm", "text": "So guess first. Then test. A surprise is the best part." },
+      { "who": "memo", "mood": "puzzled", "text": "Seven clips... six clips. Hm. Somebody small is borrowing again." },
+      { "who": "you", "mood": "action", "text": "(You point at the plastic fork.)" },
+      { "who": "memo", "mood": "sly", "text": "The fork? Not a key yet. What could help it? A little foil jacket?" }
+    ]
+  },
+  "build": {
+    "title": "The Test Clip",
+    "minutes": 5,
+    "what": "One clip on EARTH to hold. One clip on SPACE to bite onto each thing you test.",
+    "wiring": {
+      "earth": { "to": "you", "note": "Hold the metal end of the EARTH clip." },
+      "connections": [
+        { "key": "space", "to": "the thing you are testing", "thing": "fruit" }
+      ]
+    },
+    "steps": [
+      { "text": "Clip one wire to EARTH. Hold its metal end.", "earth": true },
+      { "text": "Clip another wire to SPACE. This is your test clip." },
+      { "text": "Pick one thing from the tray. Predict out loud: bridge, or not a bridge?" },
+      { "text": "Bite the test clip onto the thing. Touch it with your free hand.", "tip": "Touch the thing, not the clip. Did SPACE light?" },
+      { "text": "Test all six. Put each one in a pile: bridge, or not a bridge." },
+      { "text": "Find one more thing in the room. Predict. Test. Which pile?", "tip": "Your choice. Surprise us." }
+    ],
+    "test": { "keys": ["space"], "say": "Hold EARTH. Touch the foil on your test clip. Does SPACE light up?" },
+    "pitStop": "Two piles made? Look at the bridge pile. What do those things have in common? Then the BUILDER and the PLAYER switch jobs.",
+    "troubleshoot": [
+      { "if": "The fruit does not work", "try": "Push the clip into the juicy part. Touch the juicy part too." },
+      { "if": "The dry towel worked", "try": "Damp paper can carry a signal. Surprise! Is the table wet?" },
+      { "if": "Nothing works at all", "try": "Touch the SPACE pad on the board with a bare finger. If that works, check your clips." },
+      { "if": "It works only sometimes", "try": "Dry fingers are shy. Try a damp paper towel." }
+    ],
+    "safety": ["Tested food is for testing, not for eating.", "Keep wet things on the tray, away from the computer."]
+  },
+  "play": {
+    "where": "world",
+    "game": "truck-bridges",
+    "minutes": 5,
+    "pitch": "Predict each ingredient, test your real one, and sort it into Memo's three trays.",
+    "mechanic": "The student picks an ingredient, predicts bridge or not, and then tests the real thing on SPACE. The board can only answer yes or no, so Memo adds a second tester, a picky little battery lamp that lights only for great bridges. Two testers with different pickiness turn two piles into three trays: GREAT, SO-SO and NOT. Sorting by an observed property is the standard, and the student does it with their own hands.",
+    "controls": { "left": "last ingredient", "right": "next ingredient", "up": "I predict: bridge", "down": "I predict: not a bridge", "space": "your real key: test it" },
+    "levels": [
+      { "name": "Great bridges", "goal": "Predict and test the foil and the spoon. You cannot miss.", "content": { "items": ["foil", "spoon"] } },
+      { "name": "So-so bridges", "goal": "Predict and test the lime and the wet towel. Watch the picky lamp.", "content": { "items": ["lime", "wetTowel"] } },
+      { "name": "Not a key yet", "goal": "Predict and test the dry napkin and the plastic fork. Then help the fork become a key.", "content": { "items": ["dryNapkin", "plasticFork", "forkInFoil"] } }
+    ],
+    "win": "Six ingredients predicted, tested and sorted, plus the fork in its foil jacket.",
+    "feedback": "After each test the ingredient slides to a tray and both testers show what they saw: the Makey Makey light (yes or no) and the picky lamp (yes or no). If your prediction was different, Memo asks what you notice about that tray.",
+    "config": {
+      "object": "ingredient bins",
+      "camera": "frame the bins, the two testers and the three trays",
+      "testers": {
+        "makey": { "label": "The good listener", "lightsFor": ["great", "so-so"] },
+        "pickyLamp": { "label": "The picky lamp (a battery and a bulb)", "lightsFor": ["great"] }
+      },
+      "trays": ["GREAT bridge", "SO-SO bridge", "NOT a bridge"],
+      "items": {
+        "foil": { "label": "foil wrapper", "real": "your foil", "bridge": "great" },
+        "spoon": { "label": "metal spoon", "real": "your spoon", "bridge": "great" },
+        "lime": { "label": "lime wedge", "real": "your fruit or leaf", "bridge": "so-so" },
+        "wetTowel": { "label": "wet towel", "real": "your wet paper towel", "bridge": "so-so" },
+        "dryNapkin": { "label": "dry napkin", "real": "your dry paper towel", "bridge": "not" },
+        "plasticFork": { "label": "plastic fork", "real": "your plastic thing", "bridge": "not" },
+        "forkInFoil": { "label": "fork in a foil jacket", "real": "your plastic thing wrapped in foil", "bridge": "great", "note": "The foil is the bridge. The fork is just along for the ride." }
+      },
+      "testWindowMs": 8000,
+      "resultRule": "A key press in the test window means the real thing closed the loop. The tray is chosen from the item's 'bridge' value. If the real result differs (a damp 'dry' towel that works), keep the student's result on their card and show the 'different' line.",
+      "feedbackLines": {
+        "great": "Both testers lit. A great bridge.",
+        "soSo": "The good listener lit. The picky lamp did not. A so-so bridge.",
+        "not": "Neither one lit. Not a bridge.",
+        "different": "Yours was different? Interesting. What could have made a path?",
+        "pattern": "Look at the so-so tray. What do those things have in them?"
+      },
+      "patternAnswer": "The so-so bridges all have a little water in them.",
+      "hints": ["(Static sniffs the ingredient and looks at a tray.)", "Is it metal? Is it a little wet? Is it dry?", "Watch Memo test a pickle: the listener lights, the picky lamp does not.", "Static carries this one to its tray. You sort the next one."],
+      "captions": { "listener": "ding: the good listener lights", "picky": "click: the picky lamp lights", "none": "silence: no light" },
+      "done": "Memo wraps the fork in foil and uses it as the new bell button."
+    }
+  },
+  "remix": {
+    "minutes": 2,
+    "prompts": ["Make a thing that is not a bridge into a key. What will you add?", "Find the strangest key in the room. Predict first."],
+    "inGame": "Add your own find to Memo's bins: pick a picture, predict, test. It stays on the counter."
+  },
+  "reflect": {
+    "minutes": 1,
+    "journal": { "prompt": "What do the so-so bridges have in common?", "model": "The so-so bridges were all a little bit wet.", "frames": ["The so-so bridges all...", "I was surprised that..."] },
+    "exitTicket": [
+      { "q": "Which is a so-so bridge that a Makey Makey can still notice?", "choices": ["A lime", "A plastic fork", "A dry napkin", "A rubber band"], "answer": 0, "why": "A lime is a little wet inside. It conducts a little, and a little is enough." },
+      { "q": "A dry paper towel does not work. A wet one does. What changed?", "choices": ["The water made a path", "It got heavier", "Wet things have batteries", "Nothing changed"], "answer": 0, "why": "Water with stuff dissolved in it conducts a little." },
+      { "q": "Does the lime power the board?", "choices": ["No. The computer powers the board. The lime is a bridge.", "Yes. Limes have electricity in them.", "Yes, but only a little.", "Only fresh limes do."], "answer": 0, "why": "The energy comes from the computer through the USB cable. The lime is only a path." }
+    ]
+  },
+  "teacher": {
+    "overview": "Students predict and test six everyday things, then sort them. A second, pickier tester in the game turns 'conductor or insulator' into a scale: a lot, a little, hardly at all. This is also the first time the course says out loud that the fruit is a bridge and not a battery.",
+    "prep": "10 minutes to build trays. Check allergies. Keep wet items on trays, away from the computers.",
+    "launch": "Hold up a spoon and a lime. 'Which one can be a key? Both? Neither?' Tally the votes. Do not settle it.",
+    "facilitation": [
+      "Ask: what do you predict, and why?",
+      "Ask: look at your bridge pile. What do those things have in common?",
+      "When fruit works, ask: is the lime making electricity, or carrying it? How could we check? (Unplug the cable.)"
+    ],
+    "lookFors": ["A prediction is said before each test.", "Students notice wet and dry as a pattern.", "Students say 'bridge' or 'path', not 'it has power'."],
+    "differentiation": {
+      "support": "Test three things: foil, fruit, plastic. Use two piles only.",
+      "stretch": "Find a thing that changes pile when you change one thing about it (dry sponge, wet sponge).",
+      "el": "Picture labels for each tray. Frame: 'I predict __ is / is not a bridge.'"
+    },
+    "roles": "BUILDER (moves the test clip), PLAYER (holds EARTH and touches each thing); a third child is the RECORDER (says and records each prediction). Swap BUILDER and PLAYER at the pit stop, and again every two things; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The journal line shows whether the student found the wet/dry pattern. The exit ticket checks so-so bridges and 'the fruit is not a battery'.",
+    "rubric": ["1 Tests without predicting.", "2 Predicts and tests; sorts into two piles.", "3 Sorts into three groups and states a pattern.", "4 Explains why a so-so bridge is enough for this board but not for the picky lamp."],
+    "extensions": ["Start a class chart of tested things that grows all year."],
+    "sources": [
+      { "title": "Fact sheet F13, 2.3, 2.4; misconception C5 (two testers) and C6", "url": "docs/research/05-standards-science.md" },
+      { "title": "Troubleshooting rows 6, 7, 11", "url": "docs/research/06-ecosystem-and-pedagogy.md" }
+    ]
+  },
+  "reward": { "keycap": "?", "name": "The Maybe Key", "line": "Memo: 'Not a key yet. That's my favorite kind.'" }
+}

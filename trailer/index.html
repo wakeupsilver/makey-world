@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trailer · Makey Makey World</title>
+<link rel="stylesheet" href="../shared/brand.css">
+<style>
+  html, body { margin: 0; background: #14121c; color: #fff; font-family: var(--font-read); }
+  #stage { display: block; margin: 0 auto; max-width: 100vw; max-height: 100vh; aspect-ratio: 16/9; background: #000; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; justify-content: center; padding: 10px; }
+  .bar button, .bar a { font-family: var(--font-label); font-size: 16px; background: var(--mm-lime); color: var(--mm-lime-ink);
+    border: 3px solid #1f1a2e; border-radius: 12px; padding: 6px 14px; cursor: pointer; text-decoration: none; }
+  body.rec .bar, body.grid .bar { display: none; }
+  #grid { display: none; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; padding: 16px; background: var(--mm-paper); color: var(--mm-ink); }
+  body.grid #grid { display: grid; } body.grid #stage { display: none; } body.grid { background: var(--mm-paper); }
+  #grid figure { margin: 0; background: #fff; border: 4px solid #1f1a2e; border-radius: 14px; box-shadow: 5px 5px 0 #1f1a2e; overflow: hidden; }
+  #grid img { width: 100%; display: block; } #grid figcaption { padding: 8px 10px; font-size: 15px; }
+  #grid b { font-family: var(--font-shout); font-weight: 400; color: var(--mm-red-dark); font-size: 16px; display: block; }
+  #gridhead { grid-column: 1 / -1; font-family: var(--font-shout); font-size: 28px; color: var(--mm-red); }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<div id="grid"></div>
+<div class="bar"><button id="play">▶ Play trailer</button><a href="?grid=1">All screenshots</a><a href="../review.html">Review hub</a></div>
+<script type="module">
+// Trailer: captioned slideshow of real screenshots, drawn on a canvas (slow push-in, crossfade, brand lower-third).
+// ?grid=1 → contact sheet.  ?record=1 → plays once and records the canvas to WebM (window.__trailer = {done, b64}).
+const P = new URLSearchParams(location.search);
+const slides = await (await fetch('slides.json')).json();
+if (P.get('grid')) {
+  document.body.classList.add('grid');
+  document.getElementById('grid').innerHTML = `<div id="gridhead">MAKEY MAKEY WORLD · ${slides.length} SCREENS</div>` +
+    slides.map((s, i) => `<figure><img loading="lazy" src="${s.img}" alt=""><figcaption><b>${i + 1}. ${s.title}</b>${s.sub}</figcaption></figure>`).join('');
+  throw 0;
+}
+const cv = document.getElementById('stage'), g = cv.getContext('2d'), W = 1280, H = 720;
+await document.fonts.load('40px Bungee'); await document.fonts.load('600 24px Lexend');
+const imgs = await Promise.all(slides.map((s) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = s.img; })));
+const SLIDE = Number(P.get('slide') || 2.6), FADE = 0.45;
+// Narration (vo/NN.wav, macOS "say" voice): each slide lasts as long as its line needs (?vo=0 turns it off).
+const VO = P.get('vo') !== '0';
+const actx = new AudioContext();
+const voBuf = VO ? await Promise.all(['00', ...slides.map((_, i) => String(i + 1).padStart(2, '0'))].map((n) =>
+  fetch(`vo/${n}.wav`).then((r) => r.ok ? r.arrayBuffer() : null).then((b) => b ? actx.decodeAudioData(b) : null).catch(() => null))) : [];
+const INTRO = Math.max(2.2, voBuf[0] ? voBuf[0].duration + 0.6 : 0);
+const durs = slides.map((_, i) => Math.max(SLIDE, voBuf[i + 1] ? voBuf[i + 1].duration + 0.55 : 0));
+const starts = []; { let t = INTRO; for (const d of durs) { starts.push(t); t += d; } }
+const OUTRO = 3.2;
+const total = INTRO + durs.reduce((a, b) => a + b, 0) + OUTRO;
+const voDest = actx.createMediaStreamDestination();
+function scheduleVO() {
+  if (!VO) return;
+  const t0 = actx.currentTime + 0.05;
+  voBuf.forEach((b, k) => { if (!b) return; const s = actx.createBufferSource(); s.buffer = b; s.connect(actx.destination); s.connect(voDest);
+    s.start(t0 + (k === 0 ? 0.3 : starts[k - 1] + 0.25)); });
+}
+const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+
+function titleCard(t, big, small) {
+  g.fillStyle = '#e8112d'; g.fillRect(0, 0, W, H);
+  g.globalAlpha = 0.18; g.strokeStyle = '#fff'; g.lineWidth = 6;
+  for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(-50 + i * 170, H); g.lineTo(60 + i * 170, H * 0.55); g.lineTo(60 + i * 170, 0); g.stroke(); g.beginPath(); g.arc(60 + i * 170, H * 0.55, 14, 0, 7); g.stroke(); }
+  g.globalAlpha = 1; g.textAlign = 'center'; g.fillStyle = '#fff';
+  const s = 1 + 0.04 * t; g.save(); g.translate(W / 2, H / 2 - 20); g.scale(s, s);
+  g.font = '96px Bungee'; g.fillText(big, 0, 0);
+  g.font = '600 34px Lexend'; g.fillText(small, 0, 70); g.restore();
+}
+function drawSlide(i, t, alpha) {
+  const im = imgs[i]; if (!im) return;
+  g.globalAlpha = alpha;
+  const D = durs[i] || SLIDE, z = 1.02 + 0.06 * (t / D), dx = (i % 2 ? -1 : 1) * 18 * (t / D);
+  const w = W * z, h = H * z; g.drawImage(im, (W - w) / 2 + dx, (H - h) / 2, w, h);
+  // lower third
+  const s = slides[i], k = ease((t - 0.15) / 0.35);
+  g.globalAlpha = alpha * k;
+  const y = H - 132 + (1 - k) * 30;
+  g.font = '40px Bungee'; const tw = g.measureText(s.title.toUpperCase()).width;
+  g.font = '600 24px Lexend'; const sw = g.measureText(s.sub).width;
+  const bw = Math.max(tw, sw) + 56;
+  g.fillStyle = '#1f1a2e'; roundRect(46, y + 8, bw, 104, 20); g.fill();
+  g.fillStyle = '#fff'; roundRect(40, y, bw, 104, 20); g.fill(); g.lineWidth = 5; g.strokeStyle = '#1f1a2e'; g.stroke();
+  g.fillStyle = '#e8112d'; g.fillRect(40, y + 12, 10, 80);
+  g.textAlign = 'left'; g.fillStyle = '#c40e26'; g.font = '40px Bungee'; g.fillText(s.title.toUpperCase(), 68, y + 50);
+  g.fillStyle = '#1f1a2e'; g.font = '600 24px Lexend'; g.fillText(s.sub, 68, y + 86);
+  g.globalAlpha = 1;
+}
+function roundRect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function frame(t) {
+  g.globalAlpha = 1; g.fillStyle = '#14121c'; g.fillRect(0, 0, W, H);
+  if (t < INTRO) return titleCard(t, 'MAKEY MAKEY WORLD', 'A game you play with a banana. A curriculum you can feel.');
+  let i = 0; while (i < slides.length && t >= starts[i] + durs[i]) i++;
+  if (i >= slides.length) return titleCard(t - (starts[slides.length - 1] + durs[slides.length - 1]), 'EVERYTHING IS A KEY', 'Math · ELA · Science · grades 3–5 · private preview');
+  const lt = t - starts[i];
+  if (i > 0 && lt < FADE) drawSlide(i - 1, durs[i - 1] + lt, 1);
+  drawSlide(i, lt, i === 0 ? ease(lt / FADE) : ease(lt / FADE));
+  // progress
+  g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(0, H - 6, W, 6); g.fillStyle = '#8ec640'; g.fillRect(0, H - 6, W * (t / total), 6);
+}
+let start = null, raf = 0;
+function loop(now) { if (start === null) start = now; const t = (now - start) / 1000; frame(Math.min(t, total)); if (t < total) raf = requestAnimationFrame(loop); else onEnd(); }
+let onEnd = () => {};
+function play() { cancelAnimationFrame(raf); start = null; actx.resume(); scheduleVO(); raf = requestAnimationFrame(loop); }
+frame(0.6);
+document.getElementById('play').onclick = play;
+if (P.get('record')) {
+  document.body.classList.add('rec');
+  const stream = cv.captureStream(30); if (VO) voDest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
+  const rec = new MediaRecorder(stream, { mimeType: VO ? 'video/webm;codecs=vp9,opus' : 'video/webm;codecs=vp9', videoBitsPerSecond: Number(P.get('bps') || 6e6), audioBitsPerSecond: 96000 });
+  const chunks = []; rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  window.__trailer = { done: false, seconds: total };
+  rec.onstop = async () => { const b = new Blob(chunks, { type: 'video/webm' }); const buf = new Uint8Array(await b.arrayBuffer());
+    let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    window.__trailer.b64 = btoa(s); window.__trailer.size = buf.length; window.__trailer.done = true; };
+  onEnd = () => setTimeout(() => rec.stop(), 300);
+  rec.start(1000); play();
+}
+</script>
+</body>
+</html>

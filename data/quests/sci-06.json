@@ -1,0 +1,468 @@
+{
+  "id": "sci-06",
+  "pathway": "sci",
+  "order": 6,
+  "title": "Make Waves",
+  "tagline": "The tower wakes for one wave only. Tall is loud. Squeezed is high.",
+  "minutes": 60,
+  "standards": [
+    { "code": "4-PS4-1", "set": "NGSS", "role": "primary",
+      "text": "Develop a model of waves to describe patterns in terms of amplitude and wavelength and that waves can cause objects to move." },
+    { "code": "4-PS3-2", "set": "NGSS", "role": "onramp",
+      "text": "Make observations to provide evidence that energy can be transferred from place to place by sound, light, heat, and electric currents." },
+    { "code": "SEP-2", "set": "NGSS-SEP", "role": "practice", "text": "Developing and Using Models." },
+    { "code": "CCC-1", "set": "NGSS-CCC", "role": "practice", "text": "Patterns." }
+  ],
+  "bigIdea": "A wave has a height and a spacing, and you can change one without the other. A taller wave is a louder sound. A squeezed wave, with its bumps closer together, is a higher sound. Waves can make things move: rice jumps, a buoy bobs. But the wave moves on and the stuff stays where it was.",
+  "objectives": [
+    "I can show a wave's amplitude (how tall) and its wavelength (how far from one bump to the next) on a model.",
+    "I can make a sound louder without making it higher, and higher without making it louder, and say which part of the wave I changed.",
+    "I can explain that a wave makes things move and carries energy, but does not carry the water or the buoy along."
+  ],
+  "vocabulary": [
+    { "word": "wave", "kid": "a pattern of bumps that moves along, one after another" },
+    { "word": "crest", "kid": "the top of a bump" },
+    { "word": "amplitude", "kid": "how tall a wave is, from the flat rest line up to a crest" },
+    { "word": "wavelength", "kid": "how far it is from one crest to the next crest" },
+    { "word": "pitch", "kid": "how high or low a sound is" },
+    { "word": "model", "kid": "something you can see and change that helps explain a thing you can't see" }
+  ],
+  "misconception": "Louder and higher are the same thing, so one 'bigger' wave does both. A wave carries the water (or the air) along with it to the other side. The wiggly line is the path the sound takes. (Really: height sets how loud, spacing sets how high, and each can change alone; the wave passes through and the stuff bobs in place; the line is a picture of pushing and pulling, not a path.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "6 alligator clips",
+      "1 piece of cardboard about the size of a book cover",
+      "aluminum foil, tape and a marker",
+      "a foil bracelet (or foil to make one)",
+      "your rice drum from Energy on the Move (a bowl, plastic wrap, a rubber band, a spoonful of dry rice)",
+      "a small plug-in speaker for the computer",
+      "a jump rope or 3 meters of thick yarn, and a piece of bright tape (the flag)",
+      "the wave log sheet and a pencil"
+    ],
+    "prep": "Bench-test first (10 min): set a rice drum on your plug-in speaker at about half volume and press SEND in the game with a TALL, STRETCHED wave. The rice should jump; with a SHORT wave it should only shiver. Small laptop speakers often cannot do this. Mark two or three rope spots on the floor along a wall, each about 3 meters long, so crews can take turns. A jump rope makes a clearer wave than yarn.",
+    "noKit": "Use the keyboard: up is TALL, down is SHORT, left is STRETCH, right is SQUEEZE and Space is SEND. Set the rice drum on the speaker and shake the rope the same way."
+  },
+  "crew": { "builder": "shakes the rope and watches the rice drum", "player": "shapes the wave with the five pads and sends it", "recorder": "fills in the wave log: what we hear, and what the rice and the buoy do" },
+  "scene": {
+    "where": "The tower pond, Spark Works",
+    "minutes": 4,
+    "summary": "The Weather Tower used to hum the weather to all of Spark Works. Since the lights popped it is silent, and it will wake only for a wave that matches the bent wire on its side. Ohm has made sounds for years and has never seen one. A push on the pond's paddle sends a row of bumps across the water: bumps with a height, and a space between them. Static makes the sound 'bigger', and Ohm cannot tell if that was louder or higher. Then Static hops on the buoy for a ride across the pond, and goes nowhere.",
+    "lines": [
+      { "who": "ohm", "mood": "polite", "text": "This is the Weather Tower. It used to hum the weather to all of Spark Works." },
+      { "who": "ohm", "mood": "worried", "text": "Now it is silent. It will wake only for a wave that matches the wire on its side." },
+      { "who": "ohm", "mood": "wondering", "text": "A wave. I have made sounds for years. I have never once seen one." },
+      { "who": "you", "mood": "action", "text": "(You push the pond's paddle. A row of bumps rolls across the water.)" },
+      { "who": "ohm", "mood": "curious", "text": "Ah. Bumps with a height. Bumps with a space between them. Two things to look at." },
+      { "who": "static", "mood": "crackle", "text": "Kssh! KSSH!" },
+      { "who": "ohm", "mood": "amused", "text": "Our small friend made it bigger. Was that louder? Or higher? I could not tell." },
+      { "who": "ohm", "mood": "thinking", "text": "Louder and higher. Are they one thing, or two? I will not guess." },
+      { "who": "you", "mood": "action", "text": "(Static hops on the buoy for a ride. A wave rolls under it. The buoy stays put.)" },
+      { "who": "ohm", "mood": "surprised", "text": "The wave went on. The buoy did not. Interesting. Very interesting." },
+      { "who": "ohm", "mood": "curious", "when": "otherReelStarted", "text": "It rides things in other districts too? Does it ever get anywhere?" },
+      { "who": "ohm", "mood": "calm", "text": "We will change one thing at a time. Height first. Then spacing. Come." }
+    ]
+  },
+  "build": {
+    "title": "Wave Controller",
+    "minutes": 18,
+    "what": "Four foil pads in a plus shape on cardboard: TALL at the top, SHORT at the bottom, STRETCH on the left and SQUEEZE on the right, plus one big SEND pad. You wear a foil bracelet on EARTH. Your rice drum sits on the speaker, ready for the game's hum. And a rope on the floor with a tape flag in the middle is your first wave model: flick one end and watch where the flag goes.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "you", "note": "Wear a foil bracelet clipped to EARTH. One hand is free to touch the five pads." },
+      "connections": [
+        { "key": "up", "to": "the TALL pad", "thing": "foil" },
+        { "key": "down", "to": "the SHORT pad", "thing": "foil" },
+        { "key": "left", "to": "the STRETCH pad", "thing": "foil" },
+        { "key": "right", "to": "the SQUEEZE pad", "thing": "foil" },
+        { "key": "space", "to": "the SEND pad", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Make a foil bracelet. Clip it to EARTH. Foil touches skin.", "tip": "EARTH first. Now every pad can be tested right away.", "art": "earth", "earth": true },
+      { "text": "Tape four foil pads on the cardboard in a plus shape. Leave gaps.", "tip": "Top, bottom, left, right. Each pad is its own island.", "art": "pads" },
+      { "text": "Label them TALL on top, SHORT below, STRETCH left and SQUEEZE right.", "tip": "TALL and SHORT change the height. STRETCH and SQUEEZE change the spacing.", "art": "label" },
+      { "text": "Clip UP to TALL, DOWN to SHORT, LEFT to STRETCH, RIGHT to SQUEEZE. Touch each.", "tip": "One pad at a time. Let go: all dark.", "art": "board", "wires": ["up", "down", "left", "right"], "check": { "keys": ["up", "down", "left", "right"], "expect": "lit" } },
+      { "text": "Add one big foil pad: SEND. Clip SPACE to it. Touch it.", "tip": "SEND plays your wave out loud. Five pads, six clips.", "art": "board", "wires": ["space"], "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Set your rice drum on the speaker. Add a pinch of rice.", "tip": "Speaker at half volume. Rice stays far from the computer's keys.", "art": "drum" },
+      { "text": "Stick a tape flag on the middle of the rope. Predict: where will it go?", "tip": "Lay the rope on the floor. Flick one end side to side. Watch the flag.", "art": "predict" }
+    ],
+    "test": { "keys": ["up", "down", "left", "right", "space"], "say": "Touch TALL, SHORT, STRETCH, SQUEEZE and SEND. Five keys light, one at a time. Let go: all dark." },
+    "pitStop": "Five pads work? Think about your rope. Did the tape flag travel to the far end, or stay and wiggle? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "A pad does nothing", "try": "Is the clip biting foil, not cardboard? Is your bracelet touching skin?" },
+      { "if": "Two pads light together", "try": "Their foil is touching. Trim it so each pad is its own island." },
+      { "if": "TALL makes the wave shorter", "try": "Good bug! Two wires are swapped. Trace UP to TALL and DOWN to SHORT." },
+      { "if": "The rice doesn't jump in the game", "try": "Make the wave TALL and STRETCHED. Is the wrap tight? Does the drum sit right on the speaker?" },
+      { "if": "The rope wave dies right away", "try": "Use a heavier rope, on a smooth floor. Flick once, sharply, and watch the bump travel." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Loud sounds can hurt ears. Keep the speaker at half volume and never hold it up to an ear.",
+      "Rope waves stay on the floor. Flick the rope, never whip it, and check that nobody is standing on it.",
+      "Rice is for the drum, not for eating. Keep it away from the computer's keys.",
+      "Foil edges can be sharp. Fold them under."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "tune-the-tower",
+    "minutes": 18,
+    "pitch": "Wake the Weather Tower. Shape waves on the tower pond until they match the tower's wire, and find out why the buoy never leaves.",
+    "mechanic": "At the foot of the Weather Tower lies a long, narrow pond, seen from the side so the water's edge is a moving line. A paddle at the left end makes waves that roll to the right, under a buoy with a little bell, to the tower. TALL and SHORT change how high the crests rise above the flat rest line. STRETCH and SQUEEZE change how far it is from one crest to the next. A bent wire on the tower's side shows the wave the tower is waiting for. SEND plays your wave as a hum through the computer's speaker, taller is louder and squeezed is higher, and sends it to the tower: a match lights one ring of the tower. First only the height can change, then only the spacing, then both, and some targets come as a sound with no picture at all. Your real rice drum sits on the speaker, so a tall wave makes real rice jump. On the pond, the buoy bobs up and down as each wave passes and is still in the same place afterward, however long Static waits for its ride.",
+    "controls": {
+      "up": "TALL: one step taller (louder)",
+      "down": "SHORT: one step shorter (quieter)",
+      "left": "STRETCH: crests one step farther apart (lower); on a card: last choice",
+      "right": "SQUEEZE: crests one step closer together (higher); on a card: next choice",
+      "space": "SEND the wave to the tower and hear it (also: choose, next)"
+    },
+    "levels": [
+      { "name": "Make a wave", "goal": "Play with the pond. Make a tall wave and a short one, and try them on your real rice drum.",
+        "content": { "bench": "rice drum", "idea": "A wave has a height and a spacing." } },
+      { "name": "Tall and short", "goal": "Only the height can change. Match the tower's wire, and listen to what changes.",
+        "content": { "locked": "spacing", "matches": 3, "twist": "Static wants it louder and reaches for SQUEEZE" } },
+      { "name": "Squeezed and stretched", "goal": "Only the spacing can change. Match the wire, and listen again.",
+        "content": { "locked": "height", "matches": 3, "idea": "Squeezed is higher, not louder." } },
+      { "name": "Both at once", "goal": "Loud and low. Quiet and high. Change two things, one at a time.",
+        "content": { "matches": 3, "twist": "one target is a sound with no picture" } },
+      { "name": "The buoy stays", "goal": "Predict where the buoy ends up. Then ring its bell from across the pond.",
+        "content": { "bench": "rope and tape flag", "twist": "Static waits for a ride that never comes" } },
+      { "name": "Tune the tower", "goal": "The tower calls four waves in words. Build each one and wake it up.",
+        "content": { "finale": true, "spicy": "a second buoy, far down the pond" } }
+    ],
+    "showed": "Tall is loud, squeezed is high, and the wave moves on while the buoy stays.",
+    "starWords": ["the tower woke up", "10 waves first send", "both rules, no hints"],
+    "win": "Match all four waves of the tower's call and the tower hums the weather again. Stars are for waves matched on the first SEND and for getting both rule cards right without a hint, never for speed.",
+    "feedback": "A miss is funny, not a fail. Send a wave that is too tall and the tower's wire flaps like a flag in a storm, and its cups spin backward. Too squeezed and the tower hums a squeaky note and three birds fly off its top. Reach for SQUEEZE to get louder and Static, on the buoy, covers its ears at the squeak and then shrugs: no louder at all. When Static waits on the buoy for a ride, the waves roll under it one after another, the buoy bobs, and Static checks a tiny map. Then Ohm says what the model shows: your wave and the tower's wire are laid one over the other, with one arrow for height and one for spacing, and the arrow that does not match blinks. You change one thing and send again.",
+    "config": {
+      "seed": 606,
+      "pond": "The tower pond at Spark Works: a long, narrow toy pond seen from the side through a glass wall, so the water's edge is a line across the middle of the screen. A paddle stands at the left end, a buoy with a small bell floats in the middle, and the white Weather Tower rises at the right with a bent wire on its side and four dark rings up its frame. Ohm's notebook lies open on the bank.",
+      "pads": {
+        "tall": "up", "short": "down", "stretch": "left", "squeeze": "right", "send": "space",
+        "note": "All keys are first-press only; nothing is held. During a choice card, left and right move the reading light and space chooses."
+      },
+      "wave": {
+        "heights": ["short", "medium", "tall"],
+        "spacings": ["stretched", "medium", "squeezed"],
+        "start": { "height": "medium", "spacing": "medium" },
+        "rule": "Three steps of height and three of spacing, named in words, never numbers. TALL and SHORT move one step of height; STRETCH and SQUEEZE move one step of spacing. A press past the last step does nothing but a soft bump. Every wave on the pond travels at the same speed."
+      },
+      "sound": {
+        "loudness": { "short": "quiet", "medium": "medium", "tall": "loud" },
+        "pitch": { "stretched": "low", "medium": "middle", "squeezed": "high" },
+        "hz": { "stretched": 90, "medium": 135, "squeezed": 180 },
+        "gain": { "short": 0.25, "medium": 0.55, "tall": 1 },
+        "sendSeconds": 1.5,
+        "note": "The hum plays only on SEND, for a second and a half, so a room of ten crews stays bearable. The words on screen always say what the hum is, for example 'a loud, low hum', so the game works with the sound off."
+      },
+      "model": {
+        "pond": "A long, narrow toy pond seen from the side. A dashed rest line shows where the water sits when it is flat. Crests rise above it and dips fall below it, and the whole pattern rolls from the paddle toward the tower.",
+        "arrows": "When Ohm explains, two arrows appear. The amplitude arrow runs straight up from the rest line to the top of a crest. The wavelength arrow runs sideways from one crest to the next crest.",
+        "wire": "A bent wire on the tower's side shows the wave the tower is waiting for, drawn at the same size as the pond's wave so the two can be laid one over the other.",
+        "buoy": "A buoy with a small bell floats in the middle of the pond on a slack line, with a mark on the pond wall behind it. Each crest lifts it and each dip drops it. It always comes back to the mark. Its bell rings only when a tall wave lifts it.",
+        "likeNotLike": "Like sound: taller is louder, squeezed is higher, and the wave carries energy across without carrying the stuff. Not like sound: in air nothing goes up and down. The air is squeezed and let go, squeezed and let go, and the wavy line is a picture of that pushing and pulling."
+      },
+      "stars": { "one": "the tower woke up", "two": "10 or more waves matched on the first SEND", "three": "you also got both rule cards right with no hint: taller is louder, squeezed is higher" },
+      "levels": [
+        {
+          "id": 1, "name": "Make a wave", "newIdea": "A wave has a height and a spacing. You can see both, and hear both.",
+          "items": [
+            { "type": "toy", "seconds": 15, "scored": false,
+              "prompt": "A pond of waves! Touch TALL, SHORT, STRETCH and SQUEEZE. Then SEND.", "after": "Four pads change the wave, and the SEND pad lets you hear it." },
+            { "type": "shape", "guided": true, "scored": false, "target": { "height": "tall", "spacing": "medium" },
+              "prompt": "Touch the TALL pad until the crests are as high as they go. Then touch SEND.",
+              "after": "A tall wave. That hum was loud." },
+            { "type": "shape", "guided": true, "scored": false, "target": { "height": "short", "spacing": "medium" },
+              "prompt": "Now touch the SHORT pad twice. Then touch SEND.",
+              "after": "A short wave. Same note, much quieter." },
+            { "type": "drum", "scored": false, "observe": true,
+              "waves": [{ "height": "tall", "spacing": "stretched" }, { "height": "short", "spacing": "stretched" }],
+              "prompt": "Your real rice drum! Send a tall, stretched wave. Then a short, stretched one. Watch the rice.",
+              "ask": "Which wave moved the rice more?",
+              "choices": ["The tall one", "The short one", "We could not tell"],
+              "after": "Write it in your wave log. Sound waves can move things." }
+          ]
+        },
+        {
+          "id": 2, "name": "Tall and short", "newIdea": "Amplitude is how tall the wave is, from the rest line up to a crest. Taller means louder.",
+          "items": [
+            { "type": "match", "scored": true, "lock": "spacing", "start": { "height": "short", "spacing": "medium" }, "target": { "height": "tall", "spacing": "medium" },
+              "after": "A match. Tall and loud." },
+            { "type": "match", "scored": true, "lock": "spacing", "start": { "height": "tall", "spacing": "stretched" }, "target": { "height": "short", "spacing": "stretched" },
+              "after": "A match. Short and quiet. The note stayed low the whole time." },
+            { "type": "predict", "scored": true, "twist": "staticSqueeze",
+              "story": "Static wants the hum LOUDER and reaches for the SQUEEZE pad.",
+              "ask": "Which pad makes the hum louder?",
+              "choices": ["SQUEEZE", "TALL", "STRETCH"], "answer": 1,
+              "after": "TALL. Squeezing changes the note. It does not make it louder." },
+            { "type": "match", "scored": true, "lock": "spacing", "start": { "height": "tall", "spacing": "squeezed" }, "target": { "height": "medium", "spacing": "squeezed" },
+              "after": "A match. One step down: medium height, medium loud." },
+            { "type": "rule", "scored": true, "rule": "height",
+              "story": "You made the wave taller and changed nothing else.",
+    "ask": "What happened to the sound?",
+              "choices": ["It got higher", "It got faster", "It got louder"], "answer": 2,
+              "after": "Taller is louder. The height of a wave is called its amplitude." }
+          ]
+        },
+        {
+          "id": 3, "name": "Squeezed and stretched", "newIdea": "Wavelength is how far it is from one crest to the next. Squeezed means higher.",
+          "items": [
+            { "type": "match", "scored": true, "lock": "height", "start": { "height": "medium", "spacing": "stretched" }, "target": { "height": "medium", "spacing": "squeezed" },
+              "after": "A match. The crests are close together, and the note is high." },
+            { "type": "label", "scored": true,
+              "story": "I froze the wave and drew three arrows.",
+    "ask": "Which arrow shows the wavelength?",
+              "choices": ["From one crest to the next crest", "From the rest line up to a crest", "From the paddle to the tower"], "answer": 0,
+              "after": "Crest to crest is wavelength. Rest line to crest is amplitude." },
+            { "type": "match", "scored": true, "lock": "height", "start": { "height": "tall", "spacing": "squeezed" }, "target": { "height": "tall", "spacing": "stretched" },
+              "after": "A match. The crests are far apart, and the note is low." },
+            { "type": "predict", "scored": true,
+              "story": "You squeeze the wave. You do not touch its height.",
+    "ask": "Will the hum get louder?",
+              "choices": ["No. The height did not change.", "Yes. Squeezed is bigger."], "answer": 0,
+              "after": "Same height, same loudness. Only the note went up." },
+            { "type": "match", "scored": true, "lock": "height", "start": { "height": "short", "spacing": "squeezed" }, "target": { "height": "short", "spacing": "medium" },
+              "after": "A match. One step of stretch: a middle note." },
+            { "type": "rule", "scored": true, "rule": "spacing",
+              "story": "You squeezed the crests closer and changed nothing else.",
+    "ask": "What happened to the sound?",
+              "choices": ["It got louder", "It got higher", "It stopped"], "answer": 1,
+              "after": "Squeezed is higher. Crest to crest is called the wavelength." }
+          ]
+        },
+        {
+          "id": 4, "name": "Both at once", "newIdea": "Height and spacing are two different things. Loud can be low, and quiet can be high.",
+          "items": [
+            { "type": "match", "scored": true, "start": { "height": "short", "spacing": "squeezed" }, "target": { "height": "tall", "spacing": "stretched" },
+              "after": "Tall and stretched: a loud, low hum." },
+            { "type": "name", "scored": true, "wave": { "height": "short", "spacing": "squeezed" },
+              "story": "Look at this wave before you hear it.",
+    "ask": "How will this wave sound?",
+              "choices": ["Loud and high", "Quiet and low", "Quiet and high"], "answer": 2,
+              "after": "Short is quiet. Squeezed is high. A quiet, high hum." },
+            { "type": "match", "scored": true, "start": { "height": "tall", "spacing": "stretched" }, "target": { "height": "short", "spacing": "squeezed" },
+              "after": "A quiet, high hum! You changed two things, one at a time." },
+            { "type": "match", "scored": true, "by": "ear", "start": { "height": "medium", "spacing": "medium" }, "target": { "height": "tall", "spacing": "squeezed" },
+              "story": "The sign is hidden in fog. Listen to the tower's hum instead.",
+              "after": "Loud means tall. High means squeezed. You built it by ear!" },
+            { "type": "pick", "scored": true,
+              "ask": "Which wave makes a loud, low hum?",
+              "choices": ["tall and stretched", "tall and squeezed", "short and stretched"], "answer": 0,
+              "after": "Loud is tall. Low is stretched." }
+          ]
+        },
+        {
+          "id": 5, "name": "The buoy stays", "newIdea": "A wave can make things move. But the wave moves on, and the stuff stays where it was.",
+          "items": [
+            { "type": "predict", "scored": true, "twist": "staticRide",
+              "story": "Static sits on the buoy. It wants a ride to the tower!",
+              "ask": "Ten waves pass. Where is the buoy now?",
+              "choices": ["At the tower: the waves carried it", "Right where it started: it only bobbed up and down", "Back at the paddle"], "answer": 1,
+              "after": "The wave moved on. The buoy stayed right by its mark." },
+            { "type": "rope", "scored": false, "observe": true,
+              "prompt": "BUILDER, give one end of your real rope a sharp flick.",
+              "ask": "Where did the tape flag end up?",
+              "choices": ["Where it started", "At the far end of the rope", "We could not tell"],
+              "after": "Log it! The bump traveled down the rope. The flag stayed put." },
+            { "type": "ring", "scored": true, "start": { "height": "short", "spacing": "medium" }, "goal": { "height": "tall" }, "rings": 3,
+              "story": "The buoy's bell rings only when a wave lifts it high. Ring it three times from the paddle.",
+              "after": "Tall waves lift the buoy high. The bell rang way over there!" },
+            { "type": "card", "scored": true,
+              "story": "The paddle is here. The bell rang way over there.",
+    "ask": "What carried the energy across?",
+              "choices": ["The water traveled across the pond", "The buoy carried it", "The wave carried it"], "answer": 2,
+              "after": "The wave carried the energy. The water only went up and down.",
+              "then": "likeNotLike",
+              "thenSay": "Sound does this too. The hum crosses the room. The air stays." },
+            { "type": "card", "scored": true,
+              "ask": "Which wave bobs the buoy more often?",
+              "choices": ["Squeezed: more crests pass each second", "Stretched: the crests are bigger", "They are the same"], "answer": 0,
+              "after": "Squeezed crests come close together, so the buoy bobs more often." }
+          ]
+        },
+        {
+          "id": 6, "name": "Tune the tower", "newIdea": "Read the words, picture the wave, and build it. Loud or quiet is height, and high or low is spacing.",
+          "items": [
+            { "type": "call", "scored": true, "finale": true, "by": "words",
+              "targets": [
+                { "say": "LOUD and LOW", "height": "tall", "spacing": "stretched" },
+                { "say": "QUIET and HIGH", "height": "short", "spacing": "squeezed" },
+                { "say": "LOUD and HIGH", "height": "tall", "spacing": "squeezed" },
+                { "say": "QUIET and LOW", "height": "short", "spacing": "stretched" }
+              ],
+              "story": "The tower calls four waves in words. Build each one and send it.",
+              "after": "Four waves, four rings. The Weather Tower hums again." },
+            { "type": "predict", "scored": false, "spicy": true, "twist": "twoBuoys",
+              "story": "A second buoy floats far down the pond.",
+              "ask": "One big wave comes. Which bell rings first?",
+              "choices": ["Both at the same moment", "The near buoy, then the far one", "The far buoy, then the near one"], "answer": 1,
+              "after": "A wave takes time to travel. The near bell rings first." }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "taller": "Taller. The hum will be louder.",
+        "shorter": "Shorter. The hum will be quieter.",
+        "squeezed": "Squeezed. The hum will be higher.",
+        "stretched": "Stretched. The hum will be lower.",
+        "edge": "That is as far as it goes.",
+        "locked": "That pad rests in this level. Change the other one.",
+        "sent": "{loud}, {pitch} hum.",
+        "match": "A match! A {loud}, {pitch} hum. A tower ring lights up!",
+        "heightOff": "Open circuit! The spacing matches. Look at the height arrow.",
+        "spacingOff": "Open circuit! The height matches. Look at the spacing arrow.",
+        "bothOff": "Open circuit! One arrow at a time. Start with the height.",
+        "earOff": "Open circuit! Listen to the tower's hum again.",
+        "bell": "Ding! The wave lifted the buoy.",
+        "noBell": "The buoy bobbed, but not high enough to ring the bell.",
+        "buoyHome": "The buoy is back at its mark.",
+        "predictRight": "You predicted it. What made you think so?",
+        "predictSurprise": "A surprise! Surprises are how scientists learn.",
+        "observed": "Thank you. That goes in the wave log."
+      },
+      "hints": {
+        "height": [
+          "(Static stretches up on tiptoe, then crouches down low.)",
+          "Look at your crests and the sign's. Too high, or too low?",
+          "Watch Ohm: a drum hit softly, then hard. Same note, louder.",
+          "Static sets the height one step. You finish it."
+        ],
+        "spacing": [
+          "(Static squeezes its paws together, then pulls them apart.)",
+          "Count your crests. Does the sign have more, or fewer?",
+          "Watch Ohm: a long ruler twangs low. A short one twangs high.",
+          "Static sets the spacing one step. You finish it."
+        ],
+        "both": [
+          "(Static points at the height arrow, then at the spacing arrow.)",
+          "Change one thing at a time. Which one first?",
+          "A big dog: loud and low. A small bird: quiet and high.",
+          "Static fixes the height. You fix the spacing."
+        ],
+        "ear": [
+          "(Static cups a paw to its ear and plays the tower's hum again.)",
+          "Is the tower's hum louder or quieter? Higher or lower?",
+          "A whisper and a shout can be the same note.",
+          "Static clears the fog for a moment. You build it."
+        ],
+        "buoy": [
+          "(Static, on the buoy, looks at the mark on the wall. Still there.)",
+          "Does the buoy move along the pond, or up and down?",
+          "Like a stadium wave: people stand and sit, but keep their seats.",
+          "Static crosses out one answer. You choose."
+        ],
+        "rule": [
+          "(Static plays a short wave, then a tall one.)",
+          "Which pad did you touch? What changed in the hum?",
+          "Turning up the volume makes a song louder. The tune stays.",
+          "Static crosses out one answer. You choose."
+        ]
+      },
+      "remix": {
+        "mode": "weather-call",
+        "ask": "Compose a weather call of four waves and write its recipe in words. Your partner builds it from the recipe alone.",
+        "rule": "The composer shapes and SENDs four waves; the pond remembers them and hides them. The partner reads the recipe (for example: tall and squeezed, short and stretched) and builds each wave. A ring of the tower lights for each match.",
+        "saveKey": "myCalls",
+        "maxSaved": 5
+      },
+      "noKitNote": "With no kit the keys do the same jobs. Ohm asks the BUILDER to show each wave on the rope before SEND: a gentle flick for short, a sharp one for tall.",
+      "captions": {
+        "tall": "whoomp: the crests rise",
+        "short": "fwip: the crests sink",
+        "squeeze": "zip: the crests slide together",
+        "stretch": "zooop: the crests slide apart",
+        "send": "hmmmm: the pond hums",
+        "match": "bong: a ring of the tower lights",
+        "flap": "flap-flap: the wire flaps like a flag",
+        "squeak": "eeee: the tower squeaks, and birds fly off",
+        "bob": "blup: the buoy bobs",
+        "bell": "ding: the buoy's bell",
+        "rice": "tss: rice jumps on the drum",
+        "tower": "the Weather Tower hums",
+        "static": "kssh: Static checks its map"
+      },
+      "done": "All four rings glow, and the Weather Tower hums again. Ohm writes it down: taller, louder; squeezed, higher."
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Compose a weather call of four waves. Write its recipe in words. Your partner builds it.",
+      "Make a tall, stretched wave on your rope. Then a short, squeezed one. Which was harder?",
+      "Draw one wave. Label its rest line, a crest, its amplitude and its wavelength."
+    ],
+    "inGame": "Weather call: compose four waves and write the recipe. Your partner builds it from the words."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "How are louder and higher different in a wave?",
+      "model": "Louder is a taller wave. Higher is a squeezed wave. I can change one without the other.",
+      "frames": ["When I made the wave taller, the sound got...", "When I squeezed the wave, the sound got... but it did not get...", "The buoy (or my tape flag) ended up... because...", "A wave carries ___ across, but it does not carry..."]
+    },
+    "exitTicket": [
+      { "q": "You make a wave taller and change nothing else. What happens to the sound?",
+        "choices": ["It gets higher", "It gets louder", "It gets faster", "Nothing changes"], "answer": 1,
+        "why": "The height of a wave, its amplitude, sets how loud the sound is. The note stays the same because the spacing did not change.",
+        "nudge": "Which pad did you touch: TALL or SQUEEZE?",
+        "reveals": ["mixing up louder and higher", "correct", "thinking a bigger wave must travel faster", "thinking the wave's shape and the sound are not linked"] },
+      { "q": "A wave rolls across a pond and passes under a floating buoy. Where is the buoy after the wave has gone by?",
+        "choices": ["At the far shore: the wave carried it", "Under the water", "Where it started: it only bobbed up and down", "Closer to where the wave began"], "answer": 2,
+        "why": "A wave moves across the water, but the water itself only goes up and down. So the buoy bobs and stays where it was.",
+        "nudge": "Think of your tape flag on the rope.",
+        "reveals": ["thinking a wave carries the water and everything on it along", "thinking a wave pushes floating things under", "correct", "thinking the buoy gets pulled back toward the wave maker"] },
+      { "q": "Which wave is a quiet, high sound?",
+        "choices": ["short and squeezed", "tall and squeezed", "short and stretched", "tall and stretched"], "answer": 0,
+        "why": "Quiet means a short wave. High means the crests are squeezed close together. Height and spacing are two different things.",
+        "nudge": "Quiet is about height. High is about spacing.",
+        "reveals": ["correct", "choosing a tall wave, which would be loud", "choosing a stretched wave, which would be low", "choosing the wave that is loud and low: both parts flipped"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build a five-pad Wave Controller (TALL, SHORT, STRETCH, SQUEEZE, SEND) and use two physical models: a rope on the floor with a tape flag, and the rice drum from quest 4 on the speaker. In the game, at the Weather Tower's pond, they shape water waves seen from the side to match a bent-wire target on the tower. Height and spacing are separate controls, changed one at a time, each in three steps named by words; SEND plays the wave as a hum, so taller is heard as louder and squeezed as higher. Levels isolate amplitude, then wavelength, then ask for both (loud and low, quiet and high), then for a wave built from its sound alone. A buoy on the pond bobs in place as waves pass, and its bell is rung from the far end: the wave causes an object to move and carries energy without carrying the water. Within the boundary of 4-PS4-1: periodic waves only, nothing measured in numbers, no light or radio waves. The tower hums; it does not broadcast.",
+    "prep": "10 minutes to bench-test a rice drum on your plug-in speaker (TALL and STRETCHED should make rice jump; laptop speakers alone usually cannot), and 5 minutes to mark two or three rope spots along a wall. If floor space is short, do the rope once as a whole-class demo before BUILD and let crews skip step 8. Per crew: cardboard, foil, tape, 6 clips, a bracelet, their rice drum, a speaker, the wave log. Per rope spot: a jump rope or 3 m of thick yarn with a tape flag at the middle. How the rice answers the three notes depends on your speaker and has not been bench-tested for this lesson [UNVERIFIED]: the game only asks crews to record what they see. Yarn on carpet makes a poor wave [UNVERIFIED on your floor]: try it first, and use a jump rope if the bump dies.",
+    "launch": "Hum a low note quietly, then the same note loudly, then a high note quietly. Ask: 'I changed two different things. What were they?' Take answers, do not settle it, and play the scene.",
+    "facilitation": [
+      "Before each SEND, ask: how will this one sound? Louder or quieter? Higher or lower?",
+      "After a pad press, ask: what changed in the wave's shape? What did not change?",
+      "When a child says 'bigger', ask: bigger how? Taller, or closer together?",
+      "At the rope, ask the BUILDER to point to where the flag started and where it ended.",
+      "At the rice drum, ask the RECORDER to read the log: which wave moved the rice more?",
+      "On the buoy, ask: what traveled across the pond? What did not?"
+    ],
+    "lookFors": [
+      "Students use 'taller' and 'louder' together and 'squeezed' and 'higher' together, and do not swap them.",
+      "Students change one thing at a time and can make loud-and-low and quiet-and-high on request.",
+      "Students point to amplitude as rest line to crest and wavelength as crest to crest on a drawing.",
+      "Students say the buoy, the flag and the water stay while the wave moves on.",
+      "Students give the rice or the bell as evidence that a wave can make an object move."
+    ],
+    "differentiation": {
+      "support": "Stay with height only for longer: play level 2 twice, and use the words LOUD and QUIET on the pads as well as TALL and SHORT. Turn on 'arrows on' in the pause menu so the two arrows stay on the pond (grade 3 band: patterns of motion, 3-PS2-2).",
+      "stretch": "Play the spicy second buoy. Then fill in the whole three-by-three wave log, with two notes in each box: what we hear, and what the rice does. Write one rule sentence for each row and each column.",
+      "el": "Picture cards with gestures: TALL (hands apart, up and down), SHORT (hands close), SQUEEZED (palms together sideways), STRETCHED (arms wide). Frames: 'A taller wave sounds ___.' 'A squeezed wave sounds ___.' 'The buoy ___, but the wave ___.'"
+    },
+    "roles": "BUILDER (shakes the rope and watches the rice drum), PLAYER (shapes the wave with the five pads and sends it); a third child is the RECORDER (fills in the wave log: what we hear, and what the rice and the buoy do). Swap BUILDER and PLAYER at the pit stop and again every level; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket checks amplitude and loudness (item 1), that a wave does not carry matter along (item 2) and telling amplitude from wavelength in one description (item 3), all 4-PS4-1. 'reveals' names the idea behind each wrong choice: loudness and pitch as one thing, waves as carriers of water, and swapped parts. The wave log and a labelled drawing of one wave (rest line, crest, amplitude, wavelength) from REMIX are the main evidence that a child has developed a model, which is what the standard asks for.",
+    "rubric": [
+      "1 Says a 'bigger' wave is both louder and higher; says the wave carries the buoy or the water across.",
+      "2 Links taller with louder or squeezed with higher, but not both, or changes two things at once to match a target.",
+      "3 Uses amplitude and wavelength to describe a wave, makes loud-and-low and quiet-and-high on request, and explains that the buoy stays while the wave moves on.",
+      "4 Also uses the rice or the bell as evidence that waves move objects and carry energy, and says one way the pond model is not like sound in air."
+    ],
+    "extensions": [
+      "Do a stadium wave across the room. Everyone stands and sits in turn. Ask: what moved across the room? Did anyone change seats?",
+      "Twang a ruler on the edge of a desk. Change how far it sticks out, then how hard you pluck. Which changes the note? Which the loudness?",
+      "Fill three glasses with different amounts of water and tap each gently. Order them from low to high."
+    ],
+    "sources": [
+      { "title": "Science research: quest 6, Make Waves; misconceptions S1 to S6 (sound and waves); boundary of 4-PS4-1; method M10 (wave controller)", "url": "docs/research/05-standards-science.md" },
+      { "title": "The rice drum and plug-in speaker bench test, from quest 4 (Energy on the Move)", "url": "web/data/quests/sci-04.json" },
+      { "title": "Build patterns: foil pads as islands; a foil bracelet on EARTH", "url": "docs/research/02-instructables.md" }
+    ]
+  },
+  "reward": { "keycap": "≈", "name": "The Wave Cap", "line": "Ohm: 'Taller, louder. Squeezed, higher. And the buoy stayed home. Tested twice.'" }
+}

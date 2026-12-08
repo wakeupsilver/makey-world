@@ -1,0 +1,158 @@
+{
+  "id": "start-04",
+  "pathway": "start",
+  "order": 4,
+  "title": "Four Arrows",
+  "tagline": "Build a four-pad controller and steer the spatula. Then fix a crossed wire.",
+  "minutes": 15,
+  "standards": [
+    { "code": "3-5-ETS1-3", "set": "NGSS", "role": "primary",
+      "text": "Plan and carry out fair tests in which variables are controlled and failure points are considered to identify aspects of a model or prototype that can be improved." },
+    { "code": "MP.1", "set": "CCSS-MP", "role": "practice", "text": "Make sense of problems and persevere in solving them." }
+  ],
+  "bigIdea": "Each key needs its own clip and its own pad. When something goes wrong, trace the wire, change one thing, and test again.",
+  "objectives": [
+    "I can wire four pads to the four arrows.",
+    "I can find a crossed wire by tracing it."
+  ],
+  "vocabulary": [
+    { "word": "pad", "kid": "the thing you touch to press a key" },
+    { "word": "trace", "kid": "follow a wire with your finger from end to end" },
+    { "word": "bug", "kid": "something that works in a way you did not plan" },
+    { "word": "debug", "kid": "find the bug and fix it, one change at a time" }
+  ],
+  "misconception": "If it does not work, the board is broken. (Almost always it is one clip, one pad or one wire.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "5 alligator clips",
+      "four pads of your choice: four balls of play dough, four foil squares, or four pieces of fruit",
+      "a sheet of paper or cardboard to build on"
+    ],
+    "prep": "Set out the pad choices so crews can pick. Dough dries out: keep it in a bag.",
+    "noKit": "Use the arrow keys and Space."
+  },
+  "crew": { "builder": "makes the pads and fixes the wires", "player": "drives the spatula", "recorder": "calls each flip aloud" },
+  "scene": {
+    "where": "The grill, The Lot",
+    "minutes": 2,
+    "summary": "Memo's spatula is stuck. Four arrows will move it. Something giggles under the truck, and up goes down: a good bug to trace.",
+    "lines": [
+      { "who": "memo", "mood": "warm", "text": "The grill is hot and my spatula is stuck. Four arrows will move it." },
+      { "who": "memo", "mood": "explaining", "text": "One clip for each arrow. One pad for each clip." },
+      { "who": "memo", "mood": "explaining", "text": "Give every pad its own island. Pads that touch press each other." },
+      { "who": "memo", "mood": "sly", "text": "Up, down, left, right. That's how you get around down there." },
+      { "who": "memo", "mood": "surprised", "text": "Around the grill. I meant around the grill." },
+      { "who": "static", "mood": "giggle", "when": "level3", "text": "Kss-kss-kss." },
+      { "who": "memo", "mood": "delighted", "when": "level3", "text": "Up went down? Good bug! Trace each wire with your finger." },
+      { "who": "memo", "mood": "explaining", "when": "level3", "text": "Which wire goes where? Fix one thing. Then test again." }
+    ]
+  },
+  "build": {
+    "title": "Arrow Pad",
+    "minutes": 5,
+    "what": "Four pads on a sheet of paper, placed like a plus sign: up, down, left, right. One clip each.",
+    "wiring": {
+      "earth": { "to": "you", "note": "Hold the EARTH clip, or clip it to a foil bracelet." },
+      "connections": [
+        { "key": "up", "to": "the top pad", "thing": "dough" },
+        { "key": "down", "to": "the bottom pad", "thing": "dough" },
+        { "key": "left", "to": "the left pad", "thing": "dough" },
+        { "key": "right", "to": "the right pad", "thing": "dough" }
+      ]
+    },
+    "steps": [
+      { "text": "Choose four pads: dough, foil or fruit. Lay them out like a plus sign.", "tip": "Your choice. They can all be different." },
+      { "text": "Leave a finger-wide gap between pads. Each pad needs its own island." },
+      { "text": "Clip UP to the top pad. Clip DOWN to the bottom pad." },
+      { "text": "Clip LEFT to the left pad. Clip RIGHT to the right pad.", "tip": "Draw an arrow on the paper next to each pad." },
+      { "text": "Hold EARTH. Touch each pad. Does the matching arrow light on the screen?", "earth": true, "check": { "keys": ["up", "down", "left", "right"], "expect": "lit" } }
+    ],
+    "test": { "keys": ["up", "down", "left", "right"], "say": "Hold EARTH. Touch each pad. Does the right arrow light up on the screen board?" },
+    "pitStop": "Four arrows, four lights? Then the BUILDER and the PLAYER switch jobs.",
+    "troubleshoot": [
+      { "if": "Up goes down", "try": "Good bug! Trace each wire to its pad. Which wire goes where?" },
+      { "if": "All the pads press together", "try": "Each key needs its own island. Leave a gap. Is the paper damp?" },
+      { "if": "The dough stopped working", "try": "Dough needs to stay soft to be a key. Squish in a drop of water." },
+      { "if": "A clip keeps popping off", "try": "Give the clip something to bite. Tape the wire down." }
+    ],
+    "safety": ["Dough and tested fruit are not snacks.", "Keep wet things away from the computer."]
+  },
+  "play": {
+    "where": "world",
+    "game": "truck-arrows",
+    "minutes": 5,
+    "pitch": "Slide the spatula around the grill with your arrow pad and flip five tortillas.",
+    "mechanic": "The grill is a 3 by 3 grid. Each arrow slides the spatula one square. In the last level Static crosses two wires in the world, so the spatula moves the wrong way. The student tests each arrow, sees which two are swapped on a wiring picture, and swaps them back: a fair test with one change at a time, and a failure point found and fixed.",
+    "controls": { "up": "slide up", "down": "slide down", "left": "slide left", "right": "slide right", "space": "flip (also: yes)" },
+    "levels": [
+      { "name": "Slide", "goal": "Slide to each glowing square. One arrow at a time. You cannot miss.", "content": { "targets": [[1, 0], [1, 2], [0, 1], [2, 1]] } },
+      { "name": "Flip five", "goal": "Go to each tortilla Memo calls and press Space to flip it.", "content": { "tortillas": [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]] } },
+      { "name": "Crossed wires", "goal": "Two arrows are swapped. Test each one. Find the two. Swap them back.", "content": { "swapped": ["up", "down"] } }
+    ],
+    "win": "Five tortillas flipped and one crossed wire fixed.",
+    "feedback": "The spatula always moves the way the key really sent it, and the pad that fired lights on the wiring picture. In level 3 a small arrow shows 'you pressed UP, it went DOWN', so the swap can be seen, not guessed.",
+    "config": {
+      "object": "grill",
+      "camera": "top-down over the grill, with a small wiring picture beside it",
+      "grid": { "cols": 3, "rows": 3, "start": [1, 1], "origin": "top-left, [col, row]" },
+      "levels": [
+        { "id": 1, "targets": [[1, 0], [1, 2], [0, 1], [2, 1]], "returnToCenter": true, "teach": ["up", "down", "left", "right"] },
+        { "id": 2, "tortillas": [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], "calls": ["top left", "top right", "the middle", "bottom left", "bottom right"] },
+        { "id": 3, "swap": ["up", "down"], "steps": [
+            { "say": "Something is off. Press each arrow once and watch.", "need": "all four arrows pressed" },
+            { "say": "Which two wires are crossed? Choose a wire, then the wire to trade with.", "ui": "left/right move along the four wires in the picture; Space picks" },
+            { "say": "Test again. Flip the last tortilla.", "need": "one flip at [1, 0]" }
+        ] }
+      ],
+      "feedbackLines": {
+        "swapSeen": "You pressed {pressed}. It went {moved}. Good bug!",
+        "wrongPair": "Those two were fine. Test each arrow again and watch.",
+        "fixed": "You traced it and changed one thing. Fixed.",
+        "edge": "That's the edge of the grill."
+      },
+      "hints": ["(Static, looking guilty, points at one wire.)", "Press one arrow. Does the spatula go the way the arrow points?", "Watch Memo: 'I press LEFT. It goes LEFT. That wire is fine.'", "Static uncrosses one end. You finish the swap."],
+      "captions": { "slide": "shhk: the spatula slides", "flip": "flip! sizzle", "giggle": "something giggles under the truck" },
+      "done": "Five tortillas, flipped. Memo stacks them on a plate."
+    }
+  },
+  "remix": {
+    "minutes": 2,
+    "prompts": ["Leave a bug for a friend: swap two of your real clips. Can they find it by tracing?", "Make your arrow pad from four different things."],
+    "inGame": "Free grill: draw a path with the spatula. The grill sizzles a note for each square."
+  },
+  "reflect": {
+    "minutes": 1,
+    "journal": { "prompt": "How did you find the crossed wire?", "model": "First I pressed UP and the grill went LEFT. Then I traced the wires.", "frames": ["First I tested...", "Then I changed..."] },
+    "exitTicket": [
+      { "q": "You press UP and the spatula goes DOWN. What should you do first?", "choices": ["Trace the wires to see which goes where", "Unplug everything", "Get a new board", "Press harder"], "answer": 0, "why": "Tracing shows you the bug. Then you change one thing and test again." },
+      { "q": "All four pads press at the same time. Why?", "choices": ["The pads are touching each other", "The board is too strong", "You have too many clips", "The game is broken"], "answer": 0, "why": "Pads that touch press each other. Each pad needs its own island." },
+      { "q": "When you debug, how many things should you change before you test again?", "choices": ["One", "Two", "All of them", "None"], "answer": 0, "why": "Change one thing, then test. That way you know what fixed it." }
+    ]
+  },
+  "teacher": {
+    "overview": "Students wire their first multi-key controller from materials they choose, steer with it, and then meet a planted bug. Debugging is taught as a normal, even funny, part of inventing: trace, change one thing, test again.",
+    "prep": "5 minutes. Five clips per crew and a choice of pad materials.",
+    "launch": "'Today something will go wrong on purpose. When it does, say Good bug!' Practice saying it together.",
+    "facilitation": [
+      "Ask: which wire goes to which pad? Show me with your finger.",
+      "Ask: what one thing will you change? What do you expect to happen?",
+      "Resist fixing it for them. Ask a neighbor crew to be the helper."
+    ],
+    "lookFors": ["Pads have gaps between them.", "Students trace before they unclip.", "Students say 'Good bug!' and mean it."],
+    "differentiation": {
+      "support": "Color-match: a sticker on each clip and the same color beside its pad.",
+      "stretch": "Plant two bugs for another crew: a swap and a pad that touches its neighbor.",
+      "el": "Arrows are pictures. Frame: 'I pressed __. It went __.'"
+    },
+    "roles": "BUILDER (makes the pads and fixes the wires), PLAYER (drives the spatula); a third child is the RECORDER (calls each flip aloud). Swap BUILDER and PLAYER at the pit stop, and again each level. In level 3 only the BUILDER touches the wires; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "Watch level 3: does the crew test each arrow before changing anything? The exit ticket checks trace-first, islands, and one change at a time.",
+    "rubric": ["1 Needs help to wire the pads.", "2 Wires the pads; fixes the bug by trial and error.", "3 Tests each arrow, traces, and fixes the swap with one change.", "4 Plants a bug for others and coaches them to find it without telling."],
+    "extensions": ["Use the arrow pad to walk around The Lot. Your controller works in the whole world."],
+    "sources": [
+      { "title": "Design rules 11 (debug one change at a time) and 12 (plant bugs on purpose)", "url": "docs/research/06-ecosystem-and-pedagogy.md" },
+      { "title": "Troubleshooting rows 9, 12, 13, 14, 15", "url": "docs/research/06-ecosystem-and-pedagogy.md" }
+    ]
+  },
+  "reward": { "keycap": "+", "name": "The Arrow Pad", "line": "Memo: 'Good bug, better fix.'" }
+}

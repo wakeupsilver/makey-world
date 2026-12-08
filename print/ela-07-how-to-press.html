@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The How-To Press · ELA 7</title>
+<link rel="stylesheet" href="print.css">
+<style>
+  .idrow { display: grid; grid-template-columns: 1fr 1.6in 1.6in; gap: .1in; }
+  .idrow .box { min-height: .46in; }
+  .strip { display: flex; flex-wrap: wrap; gap: .03in .18in; font-size: 10pt; line-height: 1.25; border: 1.6px solid var(--mm-ink); border-radius: 10px; padding: .05in .12in; background: var(--acc-tint); }
+  .strip b { font-family: var(--font-label); font-weight: 400; font-size: 10.5pt; letter-spacing: .05em; }
+  .file-title { display: flex; align-items: baseline; gap: .12in; margin: 0; }
+  .file-title .tag { font-family: var(--font-label); font-size: 10.5pt; letter-spacing: .05em; border: 1.6px solid var(--mm-ink); border-radius: 6px; padding: 0 8px; background: var(--acc-tint); flex: none; }
+  .file-title h2 { white-space: nowrap; margin: 0; font-family: var(--font-read); font-weight: 800; font-size: 16pt; line-height: 1.15; }
+  .file-title .note { font-size: 9.5pt; color: var(--mm-grey); font-weight: 600; }
+  /* the muddled manual, to mark up */
+  .mud { display: block; border: 2px solid var(--mm-ink); border-radius: 12px; padding: .06in .14in .08in; }
+  .mud ol { list-style: none; margin: 0; padding: 0; grid-column: 1 / -1; }
+  .mud li { display: grid; grid-template-columns: 1fr 3.05in; gap: .14in; align-items: center; border-top: 1.4px solid #c9c9d0; padding: .012in 0; }
+  .mud li:first-child { border-top: 0; }
+  .mud .t { font-size: 11pt; font-weight: 600; font-family: 'Courier New', monospace; letter-spacing: -.01em; }
+  .mud .fix { display: flex; gap: .04in; }
+  .mud .fix span { font-family: var(--font-label); font-size: 8.5pt; letter-spacing: .04em; border: 1.3px solid var(--mm-ink); border-radius: 99px; padding: 0 6px; background: #fff; }
+  .mud .head2 { display: contents; }
+  .mud .head2 span { font-family: var(--font-label); font-size: 9.5pt; letter-spacing: .05em; color: var(--mm-grey); }
+  /* the model manual */
+  .manual { border: 2px solid var(--mm-ink); border-radius: 12px; padding: .06in .16in .08in; columns: 2; column-gap: .3in; column-rule: 1.5px dashed var(--line); }
+  .manual .sect { margin-bottom: .04in; }
+  .manual h3 { break-after: avoid; }
+  .manual li { break-inside: avoid; }
+  .manual h3 { margin: 0 0 .02in; font-family: var(--font-label); font-weight: 400; font-size: 11pt; letter-spacing: .06em; border-bottom: 1.6px solid var(--mm-ink); }
+  .manual ol { list-style: none; margin: 0; padding: 0; }
+  .manual li { display: grid; grid-template-columns: .3in 1fr; align-items: start; font-size: 11pt; line-height: 1.25; padding: .018in 0; }
+  .manual .num { width: .24in; height: .24in; margin-top: .02in; border: 1.6px solid var(--mm-ink); border-radius: 50%; display: grid; place-items: center; font-family: var(--font-shout); font-size: 8.5pt; line-height: 1; }
+  .manual .list li { font-size: 11pt; }
+  .keys { display: flex; flex-wrap: wrap; gap: .04in .14in; font-size: 10pt; font-weight: 600; }
+  .keys b { font-family: var(--font-label); font-weight: 400; letter-spacing: .05em; font-size: 10.5pt; }
+  .keys .o { border: 1.6px solid var(--mm-ink); border-radius: 50%; padding: 0 5px; }
+  .keys .x { border: 1.6px solid var(--mm-ink); padding: 0 4px; }
+  .keys .u { border-bottom: 2px solid var(--mm-ink); }
+  /* back: My Manual frame */
+  .mm { border: 2px solid var(--mm-ink); border-radius: 12px; padding: .06in .14in .1in; display: flex; flex-direction: column; gap: .02in; }
+  .mm h3 { display: flex; align-items: center; gap: .1in; margin: .04in 0 0; font-family: var(--font-label); font-weight: 400; font-size: 11pt; letter-spacing: .06em; }
+  .mm h3:first-child { margin-top: 0; }
+  .mm h3 small { font-family: var(--font-read); font-size: 9pt; letter-spacing: 0; color: var(--mm-grey); font-weight: 600; }
+  .mm .wl { min-height: .345in; font-size: 12pt; }
+  .mm .wl .fill { height: .28in; }
+  .mm .wl b { font-family: var(--font-shout); font-weight: 400; font-size: 10pt; width: .26in; height: .26in; border: 1.8px solid var(--mm-ink); border-radius: 50%; display: inline-grid; place-items: center; margin-right: .08in; flex: none; align-self: center; }
+  .mm .wl .ow { color: var(--mm-grey); }
+  .need { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .2in; }
+  .need .wl { min-height: .32in; }
+  .need .wl::before { content: "•"; margin-right: .06in; font-weight: 800; }
+  .bank { display: flex; flex-wrap: nowrap; gap: .04in; align-items: center; font-size: 9pt; white-space: nowrap; }
+  .bank b { font-family: var(--font-label); font-weight: 400; letter-spacing: .03em; font-size: 9pt; }
+  .bank span { border: 1.4px dashed var(--mm-ink); border-radius: 6px; padding: 0 4px; font-weight: 600; }
+  .lower { display: grid; grid-template-columns: 2.4in 1fr; gap: .12in; }
+  .pic { border: 2px dashed var(--line); border-radius: 10px; position: relative; min-height: 1.3in; }
+  .pic .lbl { position: absolute; left: .08in; top: .04in; font-family: var(--font-label); font-size: 9.5pt; letter-spacing: .05em; color: var(--mm-grey); }
+  .count { border: 2px solid var(--mm-ink); border-radius: 10px; padding: .05in .1in .06in; }
+  .count .lbl { font-family: var(--font-label); font-size: 10pt; letter-spacing: .05em; }
+  .count ul { list-style: none; margin: .02in 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .02in .12in; font-size: 9.5pt; font-weight: 600; line-height: 1.2; }
+  .count li { white-space: nowrap; }
+  .count li::before { content: ""; display: inline-block; width: .14in; height: .14in; border: 1.6px solid var(--mm-ink); border-radius: 3px; margin-right: 5px; vertical-align: -2px; }
+  .test { border: 3px solid var(--mm-ink); border-radius: 12px; padding: .06in .14in .08in; background: var(--acc-tint); }
+  .test h2 { margin: 0 0 .02in; font-family: var(--font-shout); font-weight: 400; font-size: 13pt; display: flex; gap: .1in; align-items: center; }
+  .test h2 .tag { font-family: var(--font-label); font-size: 9pt; letter-spacing: .05em; background: #fff; border: 1.5px solid var(--mm-ink); border-radius: 6px; padding: 0 7px; }
+  .test .rule2 { margin: 0 0 .02in; font-size: 9.5pt; font-weight: 600; }
+  .test .wl { min-height: .36in; font-size: 11.5pt; }
+  .test .wl .fill { height: .26in; }
+  .test .pick { font-size: 11pt; }
+  .test .pick span { background: #fff; }
+</style>
+</head>
+<body class="p-ela">
+<div class="toolbar"><button class="btn-print" type="button" onclick="window.print()">PRINT</button>
+  <span class="tip">2 pages · print double-sided · one per child · prints fine in black and white</span> <a href="./">All sheets</a></div>
+
+<section class="page">
+  <header class="head slim">
+    <div>
+      <span class="kicker">Story Harbor · ELA · Quest 7</span>
+      <h1>THE HOW-TO PRESS</h1>
+    </div>
+    <div class="brand">MAKEY MAKEY<br>WORLD<small>MODEL MANUAL · FRONT</small></div>
+  </header>
+  <div class="idrow">
+    <div class="box"><span class="lbl">My name</span></div>
+    <div class="box"><span class="lbl">Crew</span></div>
+    <div class="box"><span class="lbl">Date</span></div>
+  </div>
+  <div class="strip">
+    <span><b>BUILDER</b> keeps the switch working and acts out each printed step with real card and foil.</span>
+    <span><b>PLAYER</b> picks the type and pulls the press.</span>
+    <span><b>RECORDER</b> reads every printed line out loud and writes the crew's manual.</span>
+  </div>
+
+  <div class="file-title"><span class="tag">THE WRECK</span><h2 class="t-mud">Flap Thing</h2><span class="note">What would Static build from these words? Circle the fix each line needs.</span></div>
+  <div class="mud"><ol class="mud-lines"></ol></div>
+
+  <div class="file-title"><span class="tag">THE MODEL</span><h2 class="t-model">How to Build a Flap Switch</h2></div>
+  <div class="keys"><b>MARK IT:</b><span><span class="o">circle</span> order words</span><span><span class="x">box</span> exact words</span><span><span class="u">underline</span> linking words</span><span style="color:var(--mm-grey)">Line numbers match the game.</span></div>
+  <div class="manual" id="manual"></div>
+
+  <div class="page-foot"><span>MAKEY MAKEY WORLD · ELA 7 · THE HOW-TO PRESS</span><span>FRONT</span></div>
+</section>
+
+<section class="page">
+  <header class="head slim">
+    <div><h1>MY MANUAL</h1></div>
+    <div class="brand">NAME<small>__________________</small></div>
+  </header>
+
+  <div class="mm">
+    <h3>TITLE <small>Name your switch.</small></h3>
+    <div class="wl">How to Build a <span class="fill"></span></div>
+    <h3>WHAT IT IS <small>Tell what it is and what it does.</small></h3>
+    <div class="wl">A <span class="fill s"></span> switch is <span class="fill"></span></div>
+    <h3>YOU WILL NEED <small>How many? How big?</small></h3>
+    <div class="need"><div class="wl"><span class="fill"></span></div><div class="wl"><span class="fill"></span></div><div class="wl"><span class="fill"></span></div><div class="wl"><span class="fill"></span></div></div>
+    <h3>STEPS <small>One thing to do in each step. Say which thing, how many and where.</small></h3>
+    <div class="bank"><b>ORDER</b><span>First,</span><span>Next,</span><span>Then,</span><span>After that,</span><span>Last,</span>
+      <b style="margin-left:.08in">LINKING</b><span>because</span><span>so</span><span>so that</span><span>also</span><span>for example</span></div>
+    <div class="wl"><b>1</b><span class="ow">First,</span><span class="fill"></span></div>
+    <div class="wl"><b>2</b><span class="fill"></span></div>
+    <div class="wl"><b>3</b><span class="fill"></span></div>
+    <div class="wl"><b>4</b><span class="fill"></span></div>
+    <div class="wl"><b>5</b><span class="ow">Last,</span><span class="fill"></span></div>
+    <h3>WHY IT WORKS <small>What touches what?</small></h3>
+    <div class="wl">It works because <span class="fill"></span></div>
+    <h3>ONE LAST TIP · ENDING <small>What does the reader have now, and how do they use it?</small></h3>
+    <div class="wl">Now your <span class="fill s"></span> is ready. <span class="fill"></span></div>
+  </div>
+
+  <div class="lower">
+    <div class="pic"><span class="lbl">MY PICTURE · LABEL EVERY PART</span></div>
+    <div class="count">
+      <span class="lbl">COUNT YOUR PARTS · TICK EACH ONE YOU HAVE</span>
+      <ul class="parts">
+        <li>a title</li><li>a sentence that says what it is</li><li>a list: YOU WILL NEED</li><li>4 or more steps</li>
+        <li>3 or more order words</li><li>no 'thing' or 'stuff'</li><li>a picture with labels</li><li>an ending</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="test">
+    <h2>READER'S TEST <span class="tag">ANOTHER CREW BUILDS FROM YOUR WORDS · NO TALKING</span></h2>
+    <p class="rule2">Readers: build it from the words alone. Stuck? Mark the step that stopped you. Do not ask the writer.</p>
+    <div class="pick"><span class="q">Did the switch close the circuit?</span><span>YES, it printed</span><span>OPEN CIRCUIT AT STEP ____</span></div>
+    <div class="wl">The words that stopped us: <span class="fill"></span></div>
+    <div class="wl">Writer's fix, with exact words: <span class="fill"></span></div>
+    <div class="pick" style="margin-top:.04in"><span class="q">Trade again. Did it close this time?</span><span>YES</span><span>NOT YET</span></div>
+  </div>
+
+  <div class="page-foot"><span>MAKEY MAKEY WORLD · ELA 7 · THE HOW-TO PRESS</span><span>BACK</span></div>
+</section>
+
+<script type="module">
+  // Both texts come straight from the How-To Press game's settings (web/data/quests/ela-07.json → play.config.texts):
+  // 'muddled' is the wreck the level items are cut from, 'flap' is the repaired model, numbered as in the game.
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const FIX = ['ORDER', 'EXACT WORD', 'LINK', 'CUT IT', 'ENDING'];
+  try {
+    const q = await (await fetch('../data/quests/ela-07.json')).json();
+    const { muddled, flap } = q.play.config.texts;
+    document.querySelector('.t-mud').textContent = muddled.title;
+    document.querySelector('.mud-lines').innerHTML = muddled.lines.map((t) =>
+      `<li><span class="t">${esc(t)}</span><span class="fix">${FIX.map((f) => `<span>${f}</span>`).join('')}</span></li>`).join('');
+    document.querySelector('.t-model').textContent = flap.title;
+    document.getElementById('manual').innerHTML = flap.sections.map((s) => `
+      <div class="sect"><h3>${esc(s.heading)}</h3>
+        <ol class="${s.list ? 'list' : ''}">${s.lines.map((l) => `<li><span class="num">${l.n}</span><span>${esc(l.t)}</span></li>`).join('')}</ol></div>`).join('');
+    const parts = q.play.config.remix && q.play.config.remix.parts;
+    if (parts && parts.length) document.querySelector('.parts').innerHTML = parts.map((p) => `<li>${esc(p)}</li>`).join('');
+  } catch (e) {
+    document.getElementById('manual').textContent = 'Could not load the manual. Open this page from the Makey Makey World server.';
+    console.error(e);
+  }
+  window.__ready = true;
+</script>
+</body>
+</html>

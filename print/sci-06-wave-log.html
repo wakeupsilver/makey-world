@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wave Log · Science 6</title>
+<link rel="stylesheet" href="print.css">
+<style>
+  table.log { width: 100%; border-collapse: separate; border-spacing: 0; border: 2px solid var(--mm-ink); border-radius: 10px; overflow: hidden; }
+  .log th { font-family: var(--font-label); font-weight: 400; font-size: 10.5pt; letter-spacing: .05em; text-align: left; padding: .04in .08in; background: var(--acc-tint); border-bottom: 2px solid var(--mm-ink); }
+  .log td { border-top: 1.5px solid #b9b9c2; padding: .06in .08in; vertical-align: top; }
+  .log tr:nth-child(2) td { border-top: 0; }
+  .log th + th, .log td + td { border-left: 1.5px solid #b9b9c2; }
+  .wave-name { font-family: var(--font-shout); font-size: 12.5pt; line-height: 1.15; }
+  .wave-name small { display: block; font-family: var(--font-read); font-weight: 600; font-size: 9.5pt; color: var(--mm-grey); margin-top: 2px; }
+  .log.rice td { height: 1.12in; }
+  .log.rice .drawbox { height: .9in; }
+  .lines { display: flex; flex-direction: column; gap: .36in; padding-top: .3in; }
+  .lines i { display: block; border-bottom: 1.6px solid var(--line); }
+  .bank { display: flex; gap: .08in; align-items: center; flex-wrap: wrap; font-size: 11pt; font-weight: 600; margin-bottom: .04in; }
+  .bank b { font-family: var(--font-label); font-weight: 400; font-size: 10pt; letter-spacing: .05em; }
+  .bank span { border: 1.5px dashed var(--mm-ink); border-radius: 6px; padding: 0 8px; }
+  .two { display: grid; grid-template-columns: 2.6in 1fr; gap: .16in; align-items: start; }
+  .rope { height: 1.1in; }
+  .rope svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .labels { display: flex; gap: .18in; flex-wrap: wrap; font-size: 11.5pt; font-weight: 600; margin-top: .06in; }
+  .labels span::before { content: ""; display: inline-block; width: .17in; height: .17in; border: 1.8px solid var(--mm-ink); border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+  .big-wave { height: 1.15in; }
+  .log.grid th:first-child { width: 1.05in; }
+  .log.grid td { height: .55in; font-size: 9.5pt; font-weight: 600; color: var(--mm-grey); }
+  .log.grid td div { display: flex; gap: 4px; align-items: flex-end; height: .26in; }
+  .log.grid td div i { flex: 1; border-bottom: 1.4px solid var(--line); }
+  .log.grid td.rowh { background: var(--acc-tint); color: var(--mm-ink); vertical-align: middle; }
+  .spicy { font-family: var(--font-label); font-size: 9.5pt; letter-spacing: .05em; border: 1.5px solid var(--mm-ink); border-radius: 6px; padding: 0 7px; background: #fff; }
+</style>
+</head>
+<body class="p-sci">
+<div class="toolbar"><button class="btn-print" type="button" onclick="window.print()">PRINT</button>
+  <span class="tip">2 pages · US Letter · one per crew · prints fine in black and white</span> <a href="./">All sheets</a></div>
+
+<section class="page">
+  <header class="head">
+    <div>
+      <span class="kicker">Spark Works · Science · Quest 6</span>
+      <h1>THE WAVE LOG</h1>
+      <p class="sub">Make Waves: what we hear, and what the rice and the buoy do.</p>
+    </div>
+    <div class="brand">MAKEY MAKEY<br>WORLD<small>LEVELS 1 · 2 · 3 · 5</small></div>
+  </header>
+
+  <div class="crew">
+    <div class="box"><span class="lbl">Crew name</span></div>
+    <div class="box"><span class="lbl">Date</span></div>
+  </div>
+  <div class="roles">
+    <div class="box"><span class="lbl">Builder</span><span class="job">shakes the rope and watches the rice drum</span></div>
+    <div class="box"><span class="lbl">Player</span><span class="job">shapes the wave with the five pads and sends it</span></div>
+    <div class="box me"><span class="lbl">Recorder</span><span class="star">★ WRITES THIS LOG</span><span class="job">fills in the wave log: what we hear, and what the rice and the buoy do</span></div>
+  </div>
+
+  <div class="sec">
+    <h2>THE RICE DRUM <span class="tag">LEVEL 1</span></h2>
+    <p class="idea">SEND each wave to your real rice drum. Listen. Watch the rice. Then draw the wave.</p>
+    <table class="log rice">
+      <tr><th style="width:1.35in">The wave we sent</th><th style="width:1.75in">Draw it</th><th>What we hear</th><th>What the rice does</th></tr>
+      <tr><td><span class="wave-name">TALL +<br>STRETCHED<small>a big, wide wave</small></span></td><td><div class="drawbox"><span class="rest"></span></div></td><td><div class="lines"><i></i><i></i></div></td><td><div class="lines"><i></i><i></i></div></td></tr>
+      <tr><td><span class="wave-name">SHORT +<br>STRETCHED<small>a small, wide wave</small></span></td><td><div class="drawbox"><span class="rest"></span></div></td><td><div class="lines"><i></i><i></i></div></td><td><div class="lines"><i></i><i></i></div></td></tr>
+    </table>
+    <div class="pick" style="margin-top:.1in"><span class="q">Which wave moved the rice more?</span><span>The tall one</span><span>The short one</span><span>We could not tell</span></div>
+    <div class="wl">A sound wave can make things <span class="fill"></span></div>
+  </div>
+
+  <div class="sec">
+    <h2>TALL AND SQUEEZED <span class="tag">LEVELS 2 AND 3</span></h2>
+    <div class="bank"><b>WORD BANK</b><span>louder</span><span>quieter</span><span>higher</span><span>lower</span></div>
+    <div class="wl">When we made the wave taller, the sound got <span class="fill"></span></div>
+    <div class="wl">When we squeezed the wave, the sound got <span class="fill"></span></div>
+    <div class="wl">but it did not get <span class="fill"></span></div>
+  </div>
+
+  <div class="page-foot"><span>MAKEY MAKEY WORLD · SCIENCE 6 · THE WAVE LOG</span><span>PAGE 1 OF 2</span></div>
+</section>
+
+<section class="page">
+  <header class="head slim">
+    <div><span class="kicker">Spark Works · Science · Quest 6</span><h1>THE WAVE LOG, PAGE 2</h1></div>
+    <div class="brand">CREW<small>__________________</small></div>
+  </header>
+
+  <div class="sec">
+    <h2>THE ROPE AND THE BUOY <span class="tag">LEVEL 5</span></h2>
+    <p class="idea">BUILDER, flick one end of your real rope. Watch the tape flag.</p>
+    <div class="two">
+      <div>
+        <div class="drawbox rope" aria-label="Rope picture: mark where the flag started and ended">
+          <svg viewBox="0 0 250 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <path d="M14 78 H236" fill="none" stroke="#1f1a2e" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="14" cy="78" r="5" fill="#1f1a2e"/>
+            <path d="M125 78 V52 L146 59 L125 66" fill="none" stroke="#1f1a2e" stroke-width="2.2" stroke-linejoin="round"/>
+            <text x="125" y="102" text-anchor="middle" font-family="Fjalla One, sans-serif" font-size="11" fill="#5f5f6b">FLAG STARTS HERE</text>
+            <text x="8" y="102" text-anchor="start" font-family="Fjalla One, sans-serif" font-size="11" fill="#5f5f6b">FLICK</text>
+          </svg>
+        </div>
+        <p class="idea" style="margin:.04in 0 0">Draw an X where the flag ended.</p>
+      </div>
+      <div>
+        <div class="pick"><span class="q">Where did the tape flag end up?</span><span>Where it started</span><span>At the far end of the rope</span><span>We could not tell</span></div>
+        <div class="wl">The bump travels down the rope.</div>
+        <div class="wl">The flag <span class="fill"></span></div>
+      </div>
+    </div>
+    <div class="wl">The buoy <span class="fill s"></span>, but the wave <span class="fill"></span></div>
+    <div class="wl">A wave carries <span class="fill s"></span> across, but it does not carry <span class="fill"></span></div>
+  </div>
+
+  <div class="sec">
+    <h2>DRAW ONE WAVE <span class="tag">REMIX</span></h2>
+    <div class="drawbox big-wave"><span class="rest"></span></div>
+    <div class="labels"><b style="font-family:var(--font-label);font-weight:400;letter-spacing:.05em">LABEL IT:</b><span>rest line</span><span>crest</span><span>amplitude (how tall)</span><span>wavelength (crest to crest)</span></div>
+  </div>
+
+  <div class="sec">
+    <h2>THE 3 × 3 WAVE LOG <span class="spicy">SPICY</span> <span class="idea" style="margin:0;font-family:var(--font-read);font-size:10.5pt">Send each wave. Fill in its box.</span></h2>
+    <table class="log grid">
+      <tr><th></th><th>SQUEEZED</th><th>MIDDLE</th><th>STRETCHED</th></tr>
+      <tr><td class="rowh"><span class="wave-name">TALL</span></td><td><div>hear <i></i></div><div>rice <i></i></div></td><td><div>hear <i></i></div><div>rice <i></i></div></td><td><div>hear <i></i></div><div>rice <i></i></div></td></tr>
+      <tr><td class="rowh"><span class="wave-name">MEDIUM</span></td><td><div>hear <i></i></div><div>rice <i></i></div></td><td><div>hear <i></i></div><div>rice <i></i></div></td><td><div>hear <i></i></div><div>rice <i></i></div></td></tr>
+      <tr><td class="rowh"><span class="wave-name">SHORT</span></td><td><div>hear <i></i></div><div>rice <i></i></div></td><td><div>hear <i></i></div><div>rice <i></i></div></td><td><div>hear <i></i></div><div>rice <i></i></div></td></tr>
+    </table>
+    <div class="wl">Rule for the rows: <span class="fill"></span></div>
+    <div class="wl">Rule for the columns: <span class="fill"></span></div>
+  </div>
+
+  <div class="page-foot"><span>MAKEY MAKEY WORLD · SCIENCE 6 · THE WAVE LOG</span><span>PAGE 2 OF 2</span></div>
+</section>
+</body>
+</html>

@@ -1,0 +1,146 @@
+{
+  "id": "start-01",
+  "pathway": "start",
+  "order": 1,
+  "title": "Plug In, Light Up",
+  "tagline": "Wake up Memo's truck with two fingers and six keys.",
+  "minutes": 15,
+  "standards": [
+    { "code": "4-PS3-2", "set": "NGSS", "role": "primary",
+      "text": "Make observations to provide evidence that energy can be transferred from place to place by sound, light, heat, and electric currents." },
+    { "code": "RI.4.7", "set": "CCSS-ELA", "role": "practice",
+      "text": "Interpret information presented visually, orally, or quantitatively (e.g., in diagrams) and explain how the information contributes to an understanding of the text in which it appears." }
+  ],
+  "bigIdea": "A Makey Makey is a keyboard with no keys yet. When you close a loop, the board tells the computer a key is down.",
+  "objectives": [
+    "I can plug in the board and find EARTH and the six front keys.",
+    "I can press a key with two fingers: one on EARTH, one on the key."
+  ],
+  "vocabulary": [
+    { "word": "Makey Makey", "kid": "an invention kit that is a keyboard with no keys yet" },
+    { "word": "key", "kid": "a spot that tells the computer 'I am pressed'" },
+    { "word": "EARTH", "kid": "the long bar at the bottom of the board" }
+  ],
+  "misconception": "The board makes the light or the sound. (The board only says 'key down'. The computer does the rest.)",
+  "materials": {
+    "perGroup": ["1 Makey Makey + USB cable", "a computer with a free USB port"],
+    "prep": "Check that every cable fits your computers. USB-C only? Use an adapter that carries data, not a charge-only one.",
+    "noKit": "Use the keyboard: Space, the four arrow keys, and a mouse click or a tap."
+  },
+  "crew": { "builder": "plugs in the board", "player": "presses the six keys", "recorder": "counts the bulbs out loud" },
+  "scene": {
+    "where": "Memo's taco truck, The Lot",
+    "minutes": 2,
+    "summary": "You find a taco truck with its lights out. Memo only serves tacos, unless you know the knock. You do not know it yet, but you have a Makey Makey in your backpack.",
+    "lines": [
+      { "who": "memo", "mood": "warm", "text": "Buenas noches! Welcome to Memo's. We have tacos. Only tacos." },
+      { "who": "memo", "mood": "sly", "text": "...Unless you know the knock." },
+      { "who": "you", "mood": "action", "text": "(You shrug. You do not know the knock.)" },
+      { "who": "memo", "mood": "warm", "text": "No knock? No problem. What's that in your backpack?" },
+      { "who": "you", "mood": "action", "text": "(You hold up your Makey Makey.)" },
+      { "who": "memo", "mood": "delighted", "text": "¡Eso! A Makey Makey." },
+      { "who": "memo", "mood": "explaining", "text": "That's a keyboard with no keys yet. You make the keys." },
+      { "who": "memo", "mood": "warm", "text": "My lights went out tonight. Plug in. Let's wake up the truck." },
+      { "who": "memo", "mood": "explaining", "text": "One finger on EARTH. One finger on SPACE. Nobody gets tickled." },
+      { "who": "memo", "mood": "kind", "text": "No finger free? Use an elbow. Any bit of you is a bridge." },
+      { "who": "memo", "mood": "delighted", "when": "afterFirstKey", "text": "See that? You closed a loop. The board told the computer, \"SPACE is down.\"" },
+      { "who": "memo", "mood": "warm", "when": "afterFirstKey", "text": "The computer did the rest. Five more bulbs. Go find five more keys." }
+    ]
+  },
+  "build": {
+    "title": "Plug In",
+    "minutes": 5,
+    "what": "No clips yet. Just the board, the cable, and you.",
+    "wiring": {
+      "earth": { "to": "you", "note": "Put one finger on the long EARTH bar at the bottom of the board." },
+      "connections": [
+        { "key": "space", "to": "your other finger", "thing": "you" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug the small end into the board, the big end into the computer.", "tip": "A light on the board means it is awake." },
+      { "text": "Find the long bar at the bottom. That is EARTH. Rest one finger on it.", "earth": true },
+      { "text": "With another finger, touch the circle that says SPACE. Watch the screen.", "tip": "Any bit of skin works. Try a knuckle.", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Keep one finger on EARTH. Find the four arrows and CLICK. Touch each one.", "check": { "keys": ["up", "down", "left", "right", "click"], "expect": "lit" } }
+    ],
+    "test": { "keys": ["space", "up", "down", "left", "right", "click"], "say": "One finger stays on EARTH. Touch each key. Do all six light up on the screen board?" },
+    "pitStop": "Six keys lit? Then the BUILDER and the PLAYER switch jobs.",
+    "troubleshoot": [
+      { "if": "No light on the board", "try": "Check the cable at both ends. Try another port." },
+      { "if": "The board is lit, but no key works", "try": "Is one finger on the EARTH bar the whole time?" },
+      { "if": "It works for my friend, not for me", "try": "Dry fingers are shy. Touch a damp paper towel." },
+      { "if": "The board blinks, but the truck ignores it", "try": "Click once on the game to wake it up." }
+    ],
+    "safety": ["Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.", "Carry the tray, not the cable."]
+  },
+  "play": {
+    "where": "world",
+    "game": "truck-plug-in",
+    "minutes": 5,
+    "pitch": "Every key you find lights one bulb on the truck. Six bulbs and the truck is open.",
+    "mechanic": "A giant Makey Makey painted on the counter mirrors the real board. Each key the student closes for the first time lights that pad on the counter and one bulb on the awning, so the student sees that touching EARTH plus a key is what the computer hears. Then Memo calls keys by name and picture, and the student finds each one.",
+    "controls": { "space": "light a bulb", "up": "light a bulb", "down": "light a bulb", "left": "light a bulb", "right": "light a bulb", "click": "light a bulb" },
+    "levels": [
+      { "name": "First light", "goal": "Touch EARTH and SPACE. One bulb lights. You cannot miss.", "content": { "keys": ["space"] } },
+      { "name": "Find five more", "goal": "Find the other five keys, in any order.", "content": { "keys": ["up", "down", "left", "right", "click"] } },
+      { "name": "Memo calls", "goal": "Memo names a key and shows its picture. Touch it.", "content": { "calls": ["left", "click", "up", "space"] } }
+    ],
+    "win": "All six bulbs lit and four calls answered.",
+    "feedback": "The painted board on the counter always lights the pad you really touched, so you can see what the computer heard and compare it with the one Memo called.",
+    "config": {
+      "object": "counter",
+      "camera": "frame the counter board and the awning",
+      "keys": ["space", "up", "down", "left", "right", "click"],
+      "firstKey": "space",
+      "bulbs": 6,
+      "calls": ["left", "click", "up", "space"],
+      "callLines": { "left": "Find LEFT.", "right": "Find RIGHT.", "up": "Find UP.", "down": "Find DOWN.", "space": "Find SPACE.", "click": "Find CLICK." },
+      "feedbackLines": { "other": "That was {pressed}. Look for {called}.", "match": "You found {called}.", "idle": "Is one finger still on EARTH?" },
+      "hints": ["(Static taps the pad on the painted board.)", "Keep one finger on the long bar. Move only the other finger.", "Watch Memo: finger on EARTH, finger on the arrow.", "Static lights it once. Now you."],
+      "idleHintMs": 20000,
+      "remix": { "mode": "bulb-organ", "notes": { "left": 60, "up": 62, "right": 64, "down": 65, "space": 67, "click": 72 } },
+      "captions": { "bulb": "ding: one bulb lights", "open": "the OPEN sign hums on" },
+      "done": "The awning is lit. The OPEN sign comes on."
+    }
+  },
+  "remix": {
+    "minutes": 2,
+    "prompts": ["Touch two keys at once. What does the counter show?", "Can a friend be your second finger? One on EARTH, one on a key. What else do you need?"],
+    "inGame": "The six bulbs become six notes. Play a tune on the truck."
+  },
+  "reflect": {
+    "minutes": 1,
+    "journal": { "prompt": "What did you have to touch to press a key?", "model": "I had to touch EARTH and SPACE at the same time.", "frames": ["I had to touch... and...", "It surprised me that..."] },
+    "exitTicket": [
+      { "q": "To the computer, what is a Makey Makey?", "choices": ["A keyboard and mouse", "A battery", "A speaker", "A game"], "answer": 0, "why": "It sends the same messages a keyboard sends: key down, key up." },
+      { "q": "You touch EARTH and SPACE, and you hear a ding. What made the sound?", "choices": ["The computer", "The board", "Your finger", "The cable"], "answer": 0, "why": "The board only says 'SPACE is down.' The computer makes the sound." },
+      { "q": "How many keys are on the FRONT of the board?", "choices": ["6", "4", "12", "18"], "answer": 0, "why": "Four arrows, SPACE and CLICK. There are more on the back." }
+    ]
+  },
+  "teacher": {
+    "overview": "The first fifteen minutes: plug in, find EARTH, and press all six front keys with two fingers and no clips. This is the simplest thing that works, and it puts the key idea in the student's hands before any words: a key is a loop through you.",
+    "prep": "5 minutes. One board and cable per crew. Test one board on one student computer first.",
+    "launch": "Hold up the board. 'This is a keyboard. What is missing?' Take answers. Then start the scene.",
+    "facilitation": [
+      "Ask: what are the two things you are touching? What happens if you let go of one?",
+      "Ask: who made the sound, the board or the computer? How could we find out?",
+      "Let students discover that an elbow or a knuckle works. Do not tell them first."
+    ],
+    "lookFors": ["One finger stays on EARTH while the other explores.", "Students name the keys as they touch them.", "Students help a neighbor by pointing, not by doing it for them."],
+    "differentiation": {
+      "support": "Put a sticker dot on the EARTH bar. Use the picture cards on screen; no reading is needed.",
+      "stretch": "Unplug the cable and try again. What is the board missing now? Where does its energy come from?",
+      "el": "Key names are shown as pictures on the counter. Say and point: EARTH, SPACE, UP, DOWN, LEFT, RIGHT, CLICK."
+    },
+    "roles": "BUILDER (plugs in the board), PLAYER (presses the six keys); a third child is the RECORDER (counts the bulbs out loud). Swap BUILDER and PLAYER at the pit stop so everyone presses all six keys; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "Watch for the two-finger move. The exit ticket checks the idea that the board is a keyboard and that the computer makes the sound.",
+    "rubric": ["1 Presses keys only with help.", "2 Presses keys but lets go of EARTH and is unsure why it stops.", "3 Keeps EARTH and presses all six keys.", "4 Explains that the loop goes through EARTH, the body and the key."],
+    "extensions": ["Open the Truck Stop Test screen from the menu. It shows every key the board sends."],
+    "sources": [
+      { "title": "Voice guide 3.5 rule 4: start with the simplest thing that works", "url": "docs/research/06-ecosystem-and-pedagogy.md" },
+      { "title": "Fact sheet 2.3 kid language", "url": "docs/research/05-standards-science.md" },
+      { "title": "DR-20, DR-21", "url": "docs/research/07-learning-game-design.md" }
+    ]
+  },
+  "reward": { "keycap": "SPACE", "name": "The First Key", "line": "Memo: 'Six bulbs. We're open!'" }
+}

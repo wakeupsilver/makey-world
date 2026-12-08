@@ -1,0 +1,407 @@
+{
+  "id": "ela-02",
+  "pathway": "ela",
+  "order": 2,
+  "title": "Plot Mountain",
+  "tagline": "A storm mixed up a story. Climb it back into order, then tell it.",
+  "minutes": 60,
+  "standards": [
+    { "code": "RL.4.3", "set": "CCSS-ELA", "role": "primary",
+      "text": "Describe in depth a character, setting, or event in a story or drama, drawing on specific details in the text (e.g., a character's thoughts, words, or actions)." },
+    { "code": "RL.4.2", "set": "CCSS-ELA", "role": "primary",
+      "text": "Determine a theme of a story, drama, or poem from details in the text; summarize the text." },
+    { "code": "RL.4.1", "set": "CCSS-ELA", "role": "primary",
+      "text": "Refer to details and examples in a text when explaining what the text says explicitly and when drawing inferences from the text." },
+    { "code": "RL.3.3", "set": "CCSS-ELA", "role": "onramp",
+      "text": "Describe characters in a story (e.g., their traits, motivations, or feelings) and explain how their actions contribute to the sequence of events." },
+    { "code": "RL.3.5", "set": "CCSS-ELA", "role": "onramp",
+      "text": "Refer to parts of stories, dramas, and poems when writing or speaking about a text, using terms such as chapter, scene, and stanza; describe how each successive part builds on earlier sections." },
+    { "code": "RL.5.2", "set": "CCSS-ELA", "role": "stretch",
+      "text": "Determine a theme of a story, drama, or poem from details in the text, including how characters in a story or drama respond to challenges or how the speaker in a poem reflects upon a topic; summarize the text." },
+    { "code": "SL.4.4", "set": "CCSS-ELA", "role": "practice",
+      "text": "Report on a topic or text, tell a story, or recount an experience in an organized manner, using appropriate facts and relevant, descriptive details to support main ideas or themes; speak clearly at an understandable pace." }
+  ],
+  "bigIdea": "Stories have a shape: a problem builds, something turns, and it ends. What a character thinks, says and does shows who they are.",
+  "objectives": [
+    "I can put the events of a story on the five parts of a plot mountain.",
+    "I can prove what a character is like with a thought, a line of talk or an action.",
+    "I can retell a story in five sentences and say what it is really about."
+  ],
+  "vocabulary": [
+    { "word": "plot", "kid": "what happens in a story, in order" },
+    { "word": "rising action", "kid": "the part where the problem gets bigger" },
+    { "word": "turning point", "kid": "the moment when everything changes" },
+    { "word": "falling action", "kid": "what happens right after the turn" },
+    { "word": "trait", "kid": "a word for what a character is like, such as patient or brave" },
+    { "word": "theme", "kid": "the big idea you can take with you from a story" }
+  ],
+  "misconception": "A story is a list of things that happen, so any order will do. (Also: the theme is the same as the topic, or the same as a summary.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "6 alligator clips",
+      "5 cardboard squares about 15 x 15 cm",
+      "aluminum foil: one strip about 1.5 m long, plus pieces for five pads",
+      "10 sponge or foam strips (spacers)",
+      "masking tape",
+      "marker",
+      "the Story Planner sheet and a pencil"
+    ],
+    "prep": "Cut the cardboard squares and spacers ahead (10 min). Find floor space about 1.5 m wide for each crew, or run the mountain along a table and press with hands. Set each computer on a chair near its mountain. Grade 3 on-ramp: three pads (BEGINNING, MIDDLE, ENDING).",
+    "noKit": "Use the keyboard: left arrow = BEGINNING, up = RISING ACTION, Space = TURNING POINT, down = FALLING ACTION, right = ENDING. Tape five paper signs on the floor and stand on each as you press."
+  },
+  "crew": {
+    "builder": "the Guide: keeps the pads working and points to clue words",
+    "player": "the Climber: reads each page aloud, then steps",
+    "recorder": "the Listener: writes the five-sentence retell"
+  },
+  "scene": {
+    "where": "The lighthouse library steps, Story Harbor",
+    "minutes": 4,
+    "summary": "The storm blew a library book apart: 'The Knot', the story the harbor asks for on stormy nights. Quill tried to sort the loose pages, but a pile of pages is not a story. A story has a shape, like the hill path up to the lighthouse: it starts low, a problem climbs, something turns at the top, and it comes down to an ending. Keeper Wren says someone small has been sleeping in the book drop.",
+    "lines": [
+      { "who": "quill", "mood": "whisper", "text": "Shh. Hear that? Pages. Flapping everywhere." },
+      { "who": "quill", "mood": "worried", "text": "The storm blew a library book apart. Every page is out of order." },
+      { "who": "wren", "mood": "worried", "text": "It is 'The Knot'. The whole harbor asks for it on stormy nights." },
+      { "who": "quill", "mood": "puzzled", "text": "I tried to sort them. But a pile of pages isn't a story." },
+      { "who": "quill", "mood": "explaining", "text": "A story has a shape. It starts low. A problem grows. It climbs." },
+      { "who": "quill", "mood": "explaining", "text": "At the top, something turns. Then it comes down the other side, and it ends." },
+      { "who": "you", "mood": "action", "text": "(You hold up your Makey Makey. Quill points at the hill path: five landings.)" },
+      { "who": "quill", "mood": "hopeful", "text": "Like a mountain. So we build one. You read a page, then stand where it goes." },
+      { "who": "wren", "mood": "kind", "text": "Mind the book drop, dear. Someone small has been sleeping in it." },
+      { "who": "static", "mood": "crackle", "text": "Kssh..." },
+      { "who": "quill", "mood": "gentle", "text": "It likes stories too. Look. It's holding a page like a blanket." },
+      { "who": "quill", "mood": "amused", "when": "otherReelStarted", "text": "You've met it in other districts? Here it mostly listens." },
+      { "who": "quill", "mood": "brave", "text": "Okay. First page. Read it out loud. I'll listen." }
+    ]
+  },
+  "build": {
+    "title": "Floor Mountain",
+    "minutes": 18,
+    "what": "Five step-on pads in a mountain shape. One long foil strip on the floor is the EARTH trail. Each pad is a switch sandwich: a cardboard square with foil underneath, held just above the trail by sponge strips.",
+    "wiring": {
+      "earth": { "to": "the EARTH trail", "note": "One long foil strip under all five pads. Nobody holds EARTH: your step presses the foils together. Shoes are fine." },
+      "connections": [
+        { "key": "left", "to": "the BEGINNING pad", "thing": "floor-pad" },
+        { "key": "up", "to": "the RISING ACTION pad", "thing": "floor-pad" },
+        { "key": "space", "to": "the TURNING POINT pad", "thing": "floor-pad" },
+        { "key": "down", "to": "the FALLING ACTION pad", "thing": "floor-pad" },
+        { "key": "right", "to": "the ENDING pad", "thing": "floor-pad" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Tape one long foil strip to the floor in a mountain shape: up, then down.", "tip": "This is the EARTH trail. One piece, no breaks.", "art": "trail" },
+      { "text": "Clip the EARTH bar to one end of the trail.", "tip": "Fold the foil end into a thick tab so the clip has something to bite.", "art": "trail", "earth": true },
+      { "text": "Cut 5 cardboard squares. Tape foil under each. Leave a foil tab out.", "tip": "The tab is where the key clip will go." },
+      { "text": "Set each square on the trail, foil down. Put sponge strips between as spacers.", "tip": "Predict: what happens if the foil touches the trail all the time?", "art": "trail" },
+      { "text": "Label the pads: BEGINNING, RISING ACTION, TURNING POINT, FALLING ACTION, ENDING.", "tip": "Low, up, top, down, low. The same shape as the story." },
+      { "text": "Clip the first three wires. Step on each pad.", "tip": "Step on each pad as you clip it. Does its key light?", "wires": ["left", "up", "space"], "check": { "keys": ["left", "up", "space"], "expect": "lit" } },
+      { "text": "Clip the last two wires. Step on every pad.", "tip": "Tape each wire to the floor so nobody trips.", "wires": ["down", "right"], "check": { "keys": ["down", "right"], "expect": "lit" } }
+    ],
+    "test": { "keys": ["left", "up", "space", "down", "right"], "say": "Step on each pad. Its key lights. Step off. It goes dark. Five pads, five keys." },
+    "pitStop": "Five pads light, and none stays lit? Walk the mountain once and say each part's name out loud. Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "A pad stays lit all the time", "try": "Its foil is touching the trail. Add a thicker spacer. That gap is your switch." },
+      { "if": "Nothing lights when I step", "try": "Is the trail one unbroken piece? Is EARTH clipped to it? Step in the middle of the pad." },
+      { "if": "I have to stomp really hard", "try": "Use thinner spacers, or slide them out to the edges of the pad." },
+      { "if": "The wrong part of the story lights up", "try": "Good bug! Trace each wire from its key to its pad." },
+      { "if": "A clip keeps popping off", "try": "Fold a thick foil tab. Tape the wire down a hand-width away." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Tape wires flat to the floor. Step on the pads. Do not jump.",
+      "Foil edges can be sharp. Fold them under."
+    ]
+  },
+  "play": {
+    "where": "world",
+    "game": "plot-mountain",
+    "minutes": 18,
+    "pitch": "Loose pages blow around the lighthouse path. Read each one aloud and step to the part of the story where it belongs.",
+    "mechanic": "The path up to the lighthouse has five landings, the same five as your floor pads. A storm-tossed page flies to the reading board. You read it aloud, decide which part of the story it is, and step on that pad; your climber hops to that landing and pins the page under its lantern. You cannot place a page without reading it, because the pages look alike and only the words tell where they go. When the story is whole you hunt for proof of what a character is like (a thought, a line of talk, an action), choose what the story is really about, and then walk the mountain in order and retell it aloud, one sentence per landing.",
+    "controls": {
+      "left": "stand on BEGINNING (also: sentence before)",
+      "up": "stand on RISING ACTION",
+      "space": "stand on TURNING POINT (also: yes, choose this)",
+      "down": "stand on FALLING ACTION",
+      "right": "stand on ENDING (also: next sentence)",
+      "click": "hear Quill read the page again"
+    },
+    "levels": [
+      { "name": "Three landings", "goal": "Play on the path. Then place three pages: beginning, turning point, ending. You cannot miss.",
+        "content": { "story": "the-knot", "cards": ["b1", "t1", "e1"], "pads": ["left", "space", "right"] } },
+      { "name": "The whole climb", "goal": "Read all ten pages of 'The Knot' aloud. Step each one to its part of the mountain.",
+        "content": { "story": "the-knot", "cards": "all", "twist": "two pages stuck together" } },
+      { "name": "Proof hunt", "goal": "Otto is patient. Find a thought, a line of talk and an action that prove it.",
+        "content": { "story": "the-knot", "trait": "patient", "kinds": ["thought", "words", "action"] } },
+      { "name": "What is it really about?", "goal": "Three signs. One is a topic. One is a summary. One is a theme. Choose the theme.",
+        "content": { "story": "the-knot" } },
+      { "name": "Retell climb", "goal": "Walk the mountain in order. Say one sentence at each landing. Light all five lanterns.",
+        "content": { "story": "the-knot", "frames": ["Somebody", "Wanted", "But", "So", "Then"] } },
+      { "name": "A new book", "goal": "Spicy: a second story, six pages, no clues. Climb it, prove it, name its theme.",
+        "content": { "story": "the-loud-gull", "optional": true } }
+    ],
+    "win": "Finish levels 1 to 5 and light all five lanterns on the retell climb. Stars are for proof and for the second book, never for speed.",
+    "feedback": "A page on the wrong landing is funny, not a fail: it flaps out of your climber's hands like a gull, loops once around the lighthouse, and lands back on the reading board, while the climber slides back down to where they were. Then Quill gives one clue from the page itself: 'Open circuit! Look for a clue word. Is the problem still getting bigger, or did it just get solved?' The clue words glow on the page. You read it again and step again.",
+    "config": {
+      "seed": 202,
+      "object": "lighthouse-path",
+      "camera": "side-on to the lighthouse hill so the path reads as a mountain: left foot of the hill, the lighthouse door at the top, the book drop at the right foot",
+      "padHint": "At the foot of the lighthouse, on the west pier.",
+      "pads": [
+        { "key": "left", "part": "beginning", "label": "BEGINNING", "landing": "the dock gate", "ask": "Who? Where?" },
+        { "key": "up", "part": "rising", "label": "RISING ACTION", "landing": "halfway up", "ask": "What is the problem? How does it get bigger?" },
+        { "key": "space", "part": "turn", "label": "TURNING POINT", "landing": "the lighthouse door", "ask": "What changes everything?" },
+        { "key": "down", "part": "falling", "label": "FALLING ACTION", "landing": "halfway down", "ask": "What happens right after?" },
+        { "key": "right", "part": "ending", "label": "ENDING", "landing": "the book drop", "ask": "How are things different now?" }
+      ],
+      "stories": {
+        "the-knot": {
+          "title": "The Knot",
+          "words": 202,
+          "character": "Otto",
+          "trait": "patient",
+          "cards": [
+            { "id": "b1", "part": "beginning", "text": "Otto was the smallest deckhand on the harbor ferry. He liked to watch for a while before he worked.", "clue": ["was", "liked to"], "proves": "action" },
+            { "id": "b2", "part": "beginning", "text": "One gray evening, the crew found the big dock rope tied in a knot as fat as a barrel. Nobody knew who had done it.", "clue": ["One gray evening", "found"] },
+            { "id": "r1", "part": "rising", "text": "Storm clouds stacked up over the bay. Without that rope, the ferry could not tie up at the dock. It would bang against the pier all night.", "clue": ["Without", "could not"] },
+            { "id": "r2", "part": "rising", "text": "Two tall sailors grabbed the ends and pulled. 'Harder!' they shouted. The knot only got tighter.", "clue": ["only got tighter"] },
+            { "id": "r3", "part": "rising", "text": "'Wait,' said Otto. 'Pulling makes it worse.' Nobody listened. The wind began to howl.", "clue": ["Nobody listened", "began to"], "proves": "words" },
+            { "id": "r4", "part": "rising", "text": "Otto sat down beside the knot. One loop at a time, he thought. He pushed one loop loose. Then the next.", "clue": ["Then the next"], "proves": "thought", "alsoProves": "action" },
+            { "id": "t1", "part": "turn", "text": "A wave slapped the ferry sideways. Just then Otto's fingers found the last loop, and the whole knot fell open.", "clue": ["Just then", "the last", "fell open"] },
+            { "id": "f1", "part": "falling", "text": "The sailors threw the rope to the dock and looped it tight. The ferry pulled in snug as the rain came down.", "clue": ["pulled in snug"] },
+            { "id": "f2", "part": "falling", "text": "Inside, a tall sailor shook the water from her hat. 'How did you do that?' she asked.", "clue": ["Inside", "How did you"] },
+            { "id": "e1", "part": "ending", "text": "'Slowly,' said Otto. The next morning he showed the whole crew how, one loop at a time. This time, everybody listened.", "clue": ["The next morning"], "proves": "words" }
+          ],
+          "stuckPair": ["r3", "t1"],
+          "proof": [
+            { "kind": "thought", "ask": "Find a THOUGHT that shows Otto is patient.", "part": "rising",
+              "sentences": ["Otto sat down beside the knot.", "One loop at a time, he thought.", "Then the next."], "answer": 1,
+              "after": "'One loop at a time.' That is what a patient person thinks." },
+            { "kind": "words", "ask": "Find WORDS Otto says that show he is patient.", "part": "rising",
+              "sentences": ["'Wait,' said Otto. 'Pulling makes it worse.'", "Nobody listened.", "The wind began to howl."], "answer": 0,
+              "after": "'Wait.' He does not grab and pull. He says it out loud." },
+            { "kind": "action", "ask": "Find something Otto DOES that shows he is patient.", "part": "rising",
+              "sentences": ["Storm clouds stacked up over the bay.", "Two tall sailors grabbed the ends and pulled.", "He pushed one loop loose. Then the next."], "answer": 2,
+              "after": "One loop, then the next, while the storm came in. The story never says 'patient'. It shows it." }
+          ],
+          "theme": {
+            "ask": "What is 'The Knot' really about?",
+            "choices": [
+              { "text": "Ropes and knots.", "kind": "topic", "say": "That is the topic: what it is about in a word or two. A theme is a whole idea." },
+              { "text": "Otto unties a big knot before a storm.", "kind": "summary", "say": "That is a summary: what happened. A theme is what you can take with you." },
+              { "text": "Slow, careful work can fix what pulling hard cannot.", "kind": "theme", "say": "A whole idea, and the story shows it. That is a theme." }
+            ],
+            "answer": 2,
+            "evidence": { "ask": "Step to the part that shows this theme best.", "parts": ["rising", "turn"],
+              "after": "The sailors pulled hard and made it worse. Otto went slowly and it opened." }
+          },
+          "retell": [
+            { "part": "beginning", "frame": "Somebody...", "model": "Otto was the smallest deckhand on the ferry." },
+            { "part": "rising", "frame": "Wanted... But...", "model": "The crew wanted to tie up, but the rope was in a huge knot and pulling made it tighter." },
+            { "part": "turn", "frame": "So...", "model": "So Otto worked one loop at a time until the knot fell open." },
+            { "part": "falling", "frame": "Then...", "model": "Then the ferry tied up safely as the storm hit." },
+            { "part": "ending", "frame": "In the end...", "model": "In the end, Otto taught the crew his slow way." }
+          ]
+        },
+        "the-loud-gull": {
+          "title": "The Loud Gull",
+          "words": 94,
+          "character": "Bix",
+          "trait": "determined",
+          "cards": [
+            { "id": "b1", "part": "beginning", "text": "Bix was the loudest gull in Story Harbor. 'Hush, Bix!' said everyone, every day.", "clue": ["was", "every day"] },
+            { "id": "r1", "part": "rising", "text": "One night, fog hid the rocks. The lighthouse was dark. Three fishing boats were sailing home.", "clue": ["One night", "hid"] },
+            { "id": "r2", "part": "rising", "text": "Bix saw the boats heading for the rocks. They can hush me tomorrow, he thought.", "clue": ["heading for"], "proves": "thought" },
+            { "id": "t1", "part": "turn", "text": "He flew to the tallest rock and screamed, 'Rocks! Rocks! Turn!' The first boat heard him. It turned.", "clue": ["heard him", "It turned"], "proves": "words" },
+            { "id": "f1", "part": "falling", "text": "Bix screamed until his voice was only a squeak. All three boats slid safely past.", "clue": ["until", "safely past"], "proves": "action" },
+            { "id": "e1", "part": "ending", "text": "In the morning, the fishers left him the best fish on the dock. Nobody said hush.", "clue": ["In the morning", "Nobody said"] }
+          ],
+          "proof": [
+            { "kind": "action", "ask": "Bix does not give up. Find an ACTION that proves it.", "part": "falling",
+              "sentences": ["Bix screamed until his voice was only a squeak.", "All three boats slid safely past."], "answer": 0,
+              "after": "He kept going until he had no voice left." }
+          ],
+          "theme": {
+            "ask": "What is 'The Loud Gull' really about?",
+            "choices": [
+              { "text": "The thing people tease you about can be your gift.", "kind": "theme", "say": "A whole idea, and the story shows it. That is a theme." },
+              { "text": "A gull warns three boats about the rocks.", "kind": "summary", "say": "That is a summary: what happened." },
+              { "text": "Gulls and fog.", "kind": "topic", "say": "That is the topic: one or two words, not a whole idea." }
+            ],
+            "answer": 0
+          }
+        }
+      },
+      "levels": [
+        {
+          "id": 1, "name": "Three landings", "story": "the-knot", "mode": "place", "guided": true, "newIdea": "Read the page aloud. Then stand where it goes.",
+          "toy": { "seconds": 15, "say": "Step on any pad. Watch your climber hop. Wake the lanterns." },
+          "cards": ["e1", "b1", "t1"], "pads": ["left", "space", "right"], "clues": "always",
+          "after": "A beginning, a turn and an ending. That is the bones of a story."
+        },
+        {
+          "id": 2, "name": "The whole climb", "story": "the-knot", "mode": "place", "newIdea": "The rising action is the long climb: the problem gets bigger and bigger.",
+          "order": ["r2", "b2", "f1", "r4", "b1", "e1", "r1", "f2"], "stuck": ["r3", "t1"], "clues": "after-miss",
+          "twistSay": "Two pages are stuck together! Step to the first one's part. Then the second one's.",
+          "after": "Ten pages, five parts. Four of them were rising action. That is the long climb."
+        },
+        {
+          "id": 3, "name": "Proof hunt", "story": "the-knot", "mode": "proof", "newIdea": "A story shows what a character is like by what they think, say and do.",
+          "say": "Otto is PATIENT. The story never says so. Step to a part where you can prove it. Then choose the sentence.",
+          "after": "A thought, some words, an action. Three kinds of proof."
+        },
+        {
+          "id": 4, "name": "What is it really about?", "story": "the-knot", "mode": "theme", "newIdea": "A topic is a word or two. A summary tells what happened. A theme is an idea you can take with you.",
+          "after": "The theme is not printed on any page. You worked it out from what happened."
+        },
+        {
+          "id": 5, "name": "Retell climb", "story": "the-knot", "mode": "retell", "holdMs": 3000, "newIdea": "Five parts, five sentences. That is a summary.",
+          "say": "Walk the mountain in order. At each landing, stay and say one sentence. The Listener writes it down.",
+          "after": "Five lanterns. Five sentences. The book is whole again."
+        },
+        {
+          "id": 6, "name": "A new book", "story": "the-loud-gull", "mode": "place", "optional": true, "newIdea": "Every story has this shape. Even one you have never seen.",
+          "order": ["t1", "b1", "f1", "r2", "e1", "r1"], "clues": "on-hint", "then": ["proof", "theme"],
+          "after": "A new story, the same mountain."
+        }
+      ],
+      "stars": { "one": "all five lanterns lit on the retell climb", "two": "you also found all three kinds of proof: a thought, words and an action", "three": "you also climbed the second book" },
+      "feedbackLines": {
+        "wrongPart": "Open circuit! Look for a clue word. Read it once more.",
+        "tooEarly": "The problem is already here on this page. Is it still getting bigger, or did it just get solved?",
+        "tooLate": "Has the big change happened yet on this page? Or is the problem still growing?",
+        "placed": "Pinned! That page is {part}.",
+        "notProof": "That sentence tells what happened. Does it show Otto being patient?",
+        "proof": "That is proof. You can point right at it.",
+        "outOfOrder": "The story goes this way. Which landing comes next?",
+        "retellStep": "Say your sentence. Stay until the lantern is full."
+      },
+      "hints": {
+        "place": [
+          "(Static hops onto the page and sits on a clue word.)",
+          "Ask: is the problem starting, getting bigger, turning, calming down, or over?",
+          "Watch Quill place a different page: 'Just then' sounds like a turn. Quill steps to the top.",
+          "Static lights two landings. One of them is right. You choose. Then place the next page alone."
+        ],
+        "proof": [
+          "(Static points at the landing with the most pages.)",
+          "Look for 'he thought', for talking marks, or for something Otto does with his hands.",
+          "Watch: Quill wants proof that the sailors are in a hurry. 'Harder!' they shouted. Words can be proof.",
+          "Static fades one sentence that is not proof. You choose from the rest."
+        ],
+        "theme": [
+          "(Static looks from one sign to the next.)",
+          "Which sign is only a word or two? Which one just tells what happened?",
+          "Watch: for a story about a race, 'running' is the topic. 'Slow and steady can win' is a theme.",
+          "Static takes down the topic sign. You choose between the last two."
+        ],
+        "retell": [
+          "(Static hops to the next landing in order.)",
+          "Use the starter on the lantern: Somebody... Wanted... But... So... Then...",
+          "Listen to Quill's sentence for this landing. Then say it your own way.",
+          "Quill says the first half. You finish the sentence."
+        ]
+      },
+      "remix": {
+        "mode": "story-planner",
+        "ask": "Plan your own story on the mountain. Step on each pad in order and say one sentence for that part. The Listener writes it on the Story Planner.",
+        "prompts": "Each landing shows its question from 'pads[].ask'.",
+        "holdMs": 3000,
+        "saveKey": "storyPlanner",
+        "banks": "The Story Planner sheet is kept for Sound Stage and for your radio show."
+      },
+      "noKitNote": "With no kit the five keys do the same jobs. Quill asks the crew to stand on a paper sign for each part so the body still moves through the story.",
+      "captions": {
+        "page": "flap, flap: a page flies in",
+        "hop": "hop: your climber moves",
+        "pin": "tack! the page is pinned",
+        "gull": "squawk: the page flies off like a gull",
+        "lantern": "ting: a lantern lights",
+        "lamp": "whoom: the lighthouse lamp winks once",
+        "drop": "thump: the book lands in the book drop"
+      },
+      "done": "Five lanterns lit. The book slides into the book drop. Something small inside says 'Kssh' and hands it back out."
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Plan your own story on the mountain. One sentence for each pad. Write them on the Story Planner.",
+      "Retell a story everyone knows on your mountain. Can your crew guess it by the turning point?",
+      "Change the turning point of 'The Knot'. What happens to the ending now?"
+    ],
+    "inGame": "Story planner: step on each landing in order. Each one asks its question. Say your sentence while the lantern fills."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "Which clue in the words helped you place the hardest page?",
+      "model": "The wave page was hard. 'Just then' told me it was the turning point.",
+      "frames": ["The turning point is when... because...", "I knew it was rising action because...", "Otto is patient. I know because he...", "This story is really about..."]
+    },
+    "exitTicket": [
+      { "q": "In 'The Knot', which event is the TURNING POINT?",
+        "choices": ["The crew finds the big knot.", "Two sailors pull, and the knot gets tighter.", "Otto finds the last loop, and the whole knot falls open.", "Otto shows the crew the next morning."], "answer": 2,
+        "why": "The turning point is the moment everything changes. The knot falls open, and the problem is solved.",
+        "nudge": "Find the top of the mountain. Where does everything change?", "show": "mountain:2",
+        "reveals": ["choosing where the problem starts, not where it turns", "choosing a moment when the problem is still growing", "correct", "choosing the ending, after the problem is already solved"] },
+      { "q": "Which sentence is the best proof that Otto is patient?",
+        "choices": ["Otto was the smallest deckhand on the ferry.", "He pushed one loop loose. Then the next.", "Storm clouds stacked up over the bay.", "The ferry pulled in snug as the rain came down."], "answer": 1,
+        "why": "Proof of a trait is something the character thinks, says or does. One loop, then the next: that is patient work.",
+        "nudge": "Proof is what Otto thinks, says or does.", "show": "evidence",
+        "reveals": ["choosing what Otto looks like, not what he thinks, says or does", "correct", "choosing a detail about the weather, not about Otto", "choosing what happened to the ferry, not what Otto did"] },
+      { "q": "Which one is a THEME of 'The Knot'?",
+        "choices": ["Slow, careful work can fix what pulling hard cannot.", "Ropes and knots.", "Otto unties a big knot before a storm.", "Always listen to the smallest person."], "answer": 0,
+        "why": "A theme is a whole idea the story shows. The sailors pulled hard and failed. Otto went slowly and it worked.",
+        "nudge": "A theme is a whole idea the story shows.", "show": "theme",
+        "reveals": ["correct", "naming the topic: a word or two, not a whole idea", "retelling what happened, which is a summary", "making a rule the story does not show: 'always' is too big"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build five step-on pads in the shape of a plot mountain, then read an original 200-word story, 'The Knot', aloud as ten scrambled pages and physically stand where each belongs: beginning, rising action, turning point, falling action, ending. With the story rebuilt they find text evidence for a character trait that is never named (a thought, a line of dialogue, an action), tell a theme from a topic and a summary, and retell the story in five spoken sentences while walking the mountain. PLAY happens in the 3D world on the lighthouse path. The Story Planner sheet is banked for ela-05 and the final show.",
+    "prep": "10 minutes before class to cut cardboard and spacers; 5 minutes on the day. One tray per crew: board, cable, 6 clips, 5 cardboard squares, foil, spacers, tape, marker, a Story Planner sheet. Each crew needs about 1.5 m of floor and its computer on a chair nearby; in a tight room, build the mountain along a table and press with hands. The pads are switch sandwiches, so shoes are fine and nobody holds EARTH. Optional: print 'The Knot' whole for a first read with the class.",
+    "launch": "Tell the class a 20-second story in the wrong order (ending first). Ask: 'What was wrong with my story? Were the words wrong?' Then: 'So what does a story need besides its events?' Play the scene.",
+    "facilitation": [
+      "Ask: read it once more out loud. Which words tell you where it goes?",
+      "Ask: is the problem starting, growing, turning, calming or finished on this page?",
+      "When a page is misplaced, ask the Guide, not the Climber: what clue word did you hear?",
+      "In the proof hunt, ask: does that sentence tell what happened, or does it show what Otto is like?",
+      "At the theme signs, ask: could that sentence be about a different story too? (A theme can. A summary cannot.)",
+      "On the retell climb, ask the Listener to read the five sentences back. Is anything important missing?"
+    ],
+    "lookFors": [
+      "The Climber reads each page aloud before stepping.",
+      "Students use beginning, rising action, turning point, falling action and ending when they argue about a page.",
+      "Students point to a sentence when they claim Otto is patient.",
+      "Students can say why 'Ropes and knots' is not a theme.",
+      "The spoken retell has five sentences in order, one per landing."
+    ],
+    "differentiation": {
+      "support": "Three pads: BEGINNING, MIDDLE, ENDING. Read 'The Knot' whole with the class first. Play levels 1 and 2 with clue words always on, then the retell climb with three sentences.",
+      "stretch": "Play the second book. Then compare: Otto and Bix both solve a problem. How are they different? (toward RL.5.3). In REMIX, plan a story with two turning points.",
+      "el": "Hear each page with CLICK before reading it. Picture cards for the five parts with the mountain shape. Retell frames on the lanterns: Somebody / Wanted / But / So / Then. Students may plan the REMIX story in a home language and say one English sentence per pad."
+    },
+    "roles": "BUILDER (the Guide: keeps the pads working and points to clue words), PLAYER (the Climber: reads each page aloud, then steps); a third child is the RECORDER (the Listener: writes the five-sentence retell). Swap BUILDER and PLAYER at the pit stop, and again at every level so everyone reads aloud and climbs; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "Listen on the retell climb: five ordered sentences that keep the problem and the turn (RL.4.2, SL.4.4). The exit ticket checks plot structure (item 1), trait evidence (item 2) and theme against topic and summary (item 3); 'reveals' names the idea behind each wrong choice. The Recorder's written retell and the journal are the writing sample.",
+    "rubric": [
+      "1 Places pages by guessing; retells events in any order; names a topic as the theme.",
+      "2 Finds the beginning and ending, and retells in order, but mixes rising action with the turning point.",
+      "3 Places all five parts, proves a trait with a specific thought, line or action, and states a theme that is not a topic or a summary.",
+      "4 Also explains how the turning point depends on the character's trait, and applies the mountain to a new story without clues."
+    ],
+    "extensions": [
+      "Climb a fable the class knows: Aesop's 'The Crow and the Pitcher' or 'The Lion and the Mouse' (public domain).",
+      "Hang the five part names on a classroom wall and pin events from the read-aloud book to them all week.",
+      "Write the missing page: one more rising-action event for 'The Knot' that makes the problem bigger."
+    ],
+    "sources": [
+      { "title": "ELA research: quest 2, Plot Mountain; 3.1 item 1 (a plot mountain you climb); 2.3 comprehension", "url": "docs/research/04-standards-ela.md" },
+      { "title": "Build patterns: switch sandwich; EARTH strip in the object; floor strip piano", "url": "docs/research/02-instructables.md" },
+      { "title": "In-world activity framework (activity mode, hints, access)", "url": "docs/curriculum/games/onboarding-world.md" }
+    ]
+  },
+  "reward": { "keycap": "▲", "name": "The Summit Cap", "line": "Quill: 'Low, up, turn, down, home. Now you know the shape.'" }
+}

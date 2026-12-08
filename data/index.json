@@ -1,0 +1,554 @@
+{
+ "pathways": {
+  "start": [
+   "start-01",
+   "start-02",
+   "start-03",
+   "start-04",
+   "start-05",
+   "start-06"
+  ],
+  "math": [
+   "math-01",
+   "math-02",
+   "math-03",
+   "math-04",
+   "math-05",
+   "math-06",
+   "math-07",
+   "math-08"
+  ],
+  "ela": [
+   "ela-01",
+   "ela-02",
+   "ela-03",
+   "ela-04",
+   "ela-05",
+   "ela-06",
+   "ela-07",
+   "ela-08"
+  ],
+  "sci": [
+   "sci-01",
+   "sci-02",
+   "sci-03",
+   "sci-04",
+   "sci-05",
+   "sci-06",
+   "sci-07",
+   "sci-08"
+  ],
+  "finale": []
+ },
+ "quests": {
+  "ela-01": {
+   "title": "Mic Check",
+   "tagline": "Be the voice of the harbor. Find the beat in a poem and tap it out.",
+   "minutes": 60,
+   "pathway": "ela",
+   "order": 1,
+   "game": "mic-check",
+   "where": "portal",
+   "keycap": "♪",
+   "standards": [
+    "RF.4.4b",
+    "RL.4.5",
+    "RF.3.4b",
+    "RL.3.5",
+    "RL.5.5",
+    "SL.4.5",
+    "L.4.3b"
+   ]
+  },
+  "ela-02": {
+   "title": "Plot Mountain",
+   "tagline": "A storm mixed up a story. Climb it back into order, then tell it.",
+   "minutes": 60,
+   "pathway": "ela",
+   "order": 2,
+   "game": "plot-mountain",
+   "where": "world",
+   "keycap": "▲",
+   "standards": [
+    "RL.4.3",
+    "RL.4.2",
+    "RL.4.1",
+    "RL.3.3",
+    "RL.3.5",
+    "RL.5.2",
+    "SL.4.4"
+   ]
+  },
+  "ela-03": {
+   "title": "The Word Works",
+   "tagline": "The type drawers spilled. Build words from parts, then name your invention.",
+   "minutes": 60,
+   "pathway": "ela",
+   "order": 3,
+   "game": "word-press",
+   "where": "portal",
+   "keycap": "Aa",
+   "standards": [
+    "L.4.4b",
+    "L.4.4a",
+    "RF.4.3a",
+    "L.3.4b",
+    "L.5.4b",
+    "L.4.6"
+   ]
+  },
+  "ela-04": {
+   "title": "Two Sides of the Story",
+   "tagline": "A clip went missing. Three tellers saw three different things.",
+   "minutes": 60,
+   "pathway": "ela",
+   "order": 4,
+   "game": "three-tellers",
+   "where": "world",
+   "keycap": "◐",
+   "standards": [
+    "RL.4.6",
+    "RL.4.1",
+    "W.4.3a",
+    "RL.3.6",
+    "RL.5.6",
+    "SL.4.1"
+   ]
+  },
+  "ela-05": {
+   "title": "Sound Stage",
+   "tagline": "A radio play has no pictures. Your words have to make them.",
+   "minutes": 60,
+   "pathway": "ela",
+   "order": 5,
+   "game": "sound-stage",
+   "where": "portal",
+   "keycap": "♫",
+   "standards": [
+    "W.4.3b",
+    "W.4.3d",
+    "RL.4.5",
+    "L.4.2b",
+    "W.3.3b",
+    "W.5.3b"
+   ]
+  },
+  "ela-06": {
+   "title": "The Lighthouse Files",
+   "tagline": "The lamp only shines on proof. Find the sentence that proves it.",
+   "minutes": 60,
+   "pathway": "ela",
+   "order": 6,
+   "game": "evidence-beam",
+   "where": "portal",
+   "keycap": "◉",
+   "standards": [
+    "RI.4.1",
+    "RI.4.2",
+    "RI.4.5",
+    "RI.3.1",
+    "RI.3.8",
+    "RI.5.5"
+   ]
+  },
+  "ela-07": {
+   "title": "The How-To Press",
+   "tagline": "The press prints any manual that works. Can a stranger build from your words?",
+   "minutes": 60,
+   "pathway": "ela",
+   "order": 7,
+   "game": "how-to-press",
+   "where": "portal",
+   "keycap": "①",
+   "standards": [
+    "W.4.2a",
+    "W.4.2b",
+    "W.4.2c",
+    "W.4.2d",
+    "W.4.2e",
+    "RI.4.3",
+    "W.4.4",
+    "W.3.2",
+    "W.5.2"
+   ]
+  },
+  "ela-08": {
+   "title": "In a Pickle",
+   "tagline": "Six real things, six sayings. Touch the one that fits the story.",
+   "minutes": 60,
+   "pathway": "ela",
+   "order": 8,
+   "game": "dock-market",
+   "where": "portal",
+   "keycap": "“”",
+   "standards": [
+    "L.4.5a",
+    "L.4.5b",
+    "RL.4.4",
+    "L.3.5a",
+    "L.5.5"
+   ]
+  },
+  "math-01": {
+   "title": "Light Up the Scoreboard",
+   "tagline": "Build any score with four pads. A digit's seat sets its worth.",
+   "minutes": 60,
+   "pathway": "math",
+   "order": 1,
+   "game": "tally-board",
+   "where": "portal",
+   "keycap": "x10",
+   "standards": [
+    "4.NBT.A.1",
+    "4.NBT.A.2",
+    "3.NBT.A.3",
+    "5.NBT.A.1",
+    "MP.7"
+   ]
+  },
+  "math-02": {
+   "title": "Times as Many",
+   "tagline": "'4 more' adds a little. '4 times as many' copies the whole thing.",
+   "minutes": 60,
+   "pathway": "math",
+   "order": 2,
+   "game": "ramp-stamp",
+   "where": "portal",
+   "keycap": "x4",
+   "standards": [
+    "4.OA.A.1",
+    "4.OA.A.2",
+    "3.OA.A.3",
+    "5.NF.B.5a",
+    "MP.2"
+   ]
+  },
+  "math-03": {
+   "title": "Pave the Park",
+   "tagline": "A big multiplication is a big floor. Saw it into easy rooms.",
+   "minutes": 60,
+   "pathway": "math",
+   "order": 3,
+   "game": "pave-park",
+   "where": "portal",
+   "keycap": "▦",
+   "standards": [
+    "4.NBT.B.5",
+    "4.MD.A.3",
+    "3.MD.C.7c",
+    "3.MD.D.8",
+    "5.NBT.B.5",
+    "MP.7"
+   ]
+  },
+  "math-04": {
+   "title": "Taco Trays",
+   "tagline": "Same tacos, different questions. What do the leftovers mean?",
+   "minutes": 60,
+   "pathway": "math",
+   "order": 4,
+   "game": "taco-trays",
+   "where": "portal",
+   "keycap": "÷",
+   "standards": [
+    "4.NBT.B.6",
+    "4.OA.A.3",
+    "3.OA.A.2",
+    "5.NF.B.3",
+    "MP.1"
+   ]
+  },
+  "math-05": {
+   "title": "The Fraction Rail",
+   "tagline": "The rail is dark between 0 and 1. Cut it, hop it, light it.",
+   "minutes": 60,
+   "pathway": "math",
+   "order": 5,
+   "game": "rail-hop",
+   "where": "world",
+   "keycap": "¾",
+   "standards": [
+    "4.NF.B.3a",
+    "4.NF.B.3b",
+    "4.NF.B.4a",
+    "3.NF.A.2a",
+    "3.NF.A.2b",
+    "5.NF.B.3",
+    "MP.8"
+   ]
+  },
+  "math-06": {
+   "title": "Same Spot, New Name",
+   "tagline": "Two orders, two names, one amount. Split the pieces and prove it.",
+   "minutes": 60,
+   "pathway": "math",
+   "order": 6,
+   "game": "split-serve",
+   "where": "portal",
+   "keycap": "½=",
+   "standards": [
+    "4.NF.A.1",
+    "4.NF.A.2",
+    "3.NF.A.3a",
+    "3.NF.A.3d",
+    "5.NF.A.1",
+    "MP.3"
+   ]
+  },
+  "math-07": {
+   "title": "Long Jump Line Plot",
+   "tagline": "The record board is blank. Jump, measure, and chalk an X for every jump.",
+   "minutes": 60,
+   "pathway": "math",
+   "order": 7,
+   "game": "jump-plot",
+   "where": "portal",
+   "keycap": "✕",
+   "standards": [
+    "4.MD.B.4",
+    "4.NF.B.3c",
+    "4.NF.B.3d",
+    "3.MD.B.4",
+    "5.MD.B.2",
+    "MP.4"
+   ]
+  },
+  "math-08": {
+   "title": "Blink Timer",
+   "tagline": "The lamp blinks, you slap. Where does 0.38 of a second live on the rail?",
+   "minutes": 60,
+   "pathway": "math",
+   "order": 8,
+   "game": "blink-timer",
+   "where": "portal",
+   "keycap": "0.1",
+   "standards": [
+    "4.NF.C.5",
+    "4.NF.C.6",
+    "4.NF.C.7",
+    "3.NF.A.2",
+    "5.NBT.A.3",
+    "MP.6"
+   ]
+  },
+  "sci-01": {
+   "title": "Close the Loop",
+   "tagline": "One wire is not enough. Find the path that comes all the way back.",
+   "minutes": 60,
+   "pathway": "sci",
+   "order": 1,
+   "game": "switchyard",
+   "where": "portal",
+   "keycap": "O",
+   "standards": [
+    "4-PS3-2",
+    "3-PS2-3",
+    "4-PS3-4",
+    "SEP-2",
+    "CCC-4"
+   ]
+  },
+  "sci-02": {
+   "title": "Will It Conduct?",
+   "tagline": "Some things conduct a lot, some a little, some hardly at all. Test them.",
+   "minutes": 60,
+   "pathway": "sci",
+   "order": 2,
+   "game": "bridge-the-gap",
+   "where": "portal",
+   "keycap": "=",
+   "standards": [
+    "5-PS1-3",
+    "3-5-ETS1-3",
+    "4-PS3-2",
+    "SEP-3",
+    "CCC-1"
+   ]
+  },
+  "sci-03": {
+   "title": "The Long Pencil Line",
+   "tagline": "How long can a pencil road be? Change one thing at a time and find out.",
+   "minutes": 60,
+   "pathway": "sci",
+   "order": 3,
+   "game": "graphite-bridge",
+   "where": "portal",
+   "keycap": "✎",
+   "standards": [
+    "3-5-ETS1-3",
+    "5-PS1-3",
+    "4-PS3-2",
+    "SEP-4",
+    "CCC-2"
+   ]
+  },
+  "sci-04": {
+   "title": "Energy on the Move",
+   "tagline": "Touch a leaf here, and rice jumps over there. What carried the energy?",
+   "minutes": 60,
+   "pathway": "sci",
+   "order": 4,
+   "game": "relay-yard",
+   "where": "portal",
+   "keycap": "E→",
+   "standards": [
+    "4-PS3-2",
+    "5-PS3-1",
+    "SEP-3",
+    "CCC-5"
+   ]
+  },
+  "sci-05": {
+   "title": "The Wake-Up Machine",
+   "tagline": "The morning chime is broken. Your switch must ring nine times in ten.",
+   "minutes": 60,
+   "pathway": "sci",
+   "order": 5,
+   "game": "night-shift",
+   "where": "portal",
+   "keycap": "⏰",
+   "standards": [
+    "4-PS3-4",
+    "3-5-ETS1-1",
+    "3-5-ETS1-3",
+    "SEP-6",
+    "CCC-5"
+   ]
+  },
+  "sci-06": {
+   "title": "Make Waves",
+   "tagline": "The tower wakes for one wave only. Tall is loud. Squeezed is high.",
+   "minutes": 60,
+   "pathway": "sci",
+   "order": 6,
+   "game": "tune-the-tower",
+   "where": "portal",
+   "keycap": "≈",
+   "standards": [
+    "4-PS4-1",
+    "4-PS3-2",
+    "SEP-2",
+    "CCC-1"
+   ]
+  },
+  "sci-07": {
+   "title": "Secret Signals",
+   "tagline": "One key. On and off. Can you send a word across the yard?",
+   "minutes": 60,
+   "pathway": "sci",
+   "order": 7,
+   "game": "tower-relay",
+   "where": "portal",
+   "keycap": "·–",
+   "standards": [
+    "4-PS4-3",
+    "3-5-ETS1-2",
+    "4-LS1-2",
+    "SEP-6",
+    "CCC-1"
+   ]
+  },
+  "sci-08": {
+   "title": "Sense, Think, Act",
+   "tagline": "The lamp lights. Your hand moves. What happens in between?",
+   "minutes": 60,
+   "pathway": "sci",
+   "order": 8,
+   "game": "reflex-garden",
+   "where": "portal",
+   "keycap": "●→●",
+   "standards": [
+    "4-LS1-2",
+    "4-PS4-3",
+    "SEP-2",
+    "SEP-5",
+    "CCC-4"
+   ]
+  },
+  "start-01": {
+   "title": "Plug In, Light Up",
+   "tagline": "Wake up Memo's truck with two fingers and six keys.",
+   "minutes": 15,
+   "pathway": "start",
+   "order": 1,
+   "game": "truck-plug-in",
+   "where": "world",
+   "keycap": "SPACE",
+   "standards": [
+    "4-PS3-2",
+    "RI.4.7"
+   ]
+  },
+  "start-02": {
+   "title": "Hold EARTH",
+   "tagline": "One wire is not enough. Be the part that brings the loop home.",
+   "minutes": 15,
+   "pathway": "start",
+   "order": 2,
+   "game": "truck-earth",
+   "where": "world",
+   "keycap": "EARTH",
+   "standards": [
+    "4-PS3-2",
+    "SEP-2"
+   ]
+  },
+  "start-03": {
+   "title": "Is It a Key?",
+   "tagline": "Guess, then test: what in the taco bins can carry a loop?",
+   "minutes": 15,
+   "pathway": "start",
+   "order": 3,
+   "game": "truck-bridges",
+   "where": "world",
+   "keycap": "?",
+   "standards": [
+    "5-PS1-3",
+    "4-PS3-2",
+    "SEP-3"
+   ]
+  },
+  "start-04": {
+   "title": "Four Arrows",
+   "tagline": "Build a four-pad controller and steer the spatula. Then fix a crossed wire.",
+   "minutes": 15,
+   "pathway": "start",
+   "order": 4,
+   "game": "truck-arrows",
+   "where": "world",
+   "keycap": "+",
+   "standards": [
+    "3-5-ETS1-3",
+    "MP.1"
+   ]
+  },
+  "start-05": {
+   "title": "The Secret Menu",
+   "tagline": "Space, Click, and six more keys hiding on the back of the board.",
+   "minutes": 15,
+   "pathway": "start",
+   "order": 5,
+   "game": "truck-secret-menu",
+   "where": "world",
+   "keycap": "F",
+   "standards": [
+    "4-PS3-2",
+    "RI.4.7"
+   ]
+  },
+  "start-06": {
+   "title": "The Secret Knock",
+   "tagline": "Quick, quick, slow. Tap the pattern that opens the washer.",
+   "minutes": 15,
+   "pathway": "start",
+   "order": 6,
+   "game": "truck-knock",
+   "where": "world",
+   "keycap": "KNOCK",
+   "standards": [
+    "4-PS4-3",
+    "CCC-1"
+   ]
+  }
+ }
+}

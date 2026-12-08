@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overworld style lab — throwaway (docs/design/08-OVERWORLD-RESTYLE.md)</title>
+<link rel="stylesheet" href="../shared/brand.css">
+<style>
+  /* THROWAWAY STYLE LAB. Not linked from the game. ?look=a|b|c  ?quality=low  ?view=board|swatch  ?chrome=0 */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--mm-night); font-family: var(--font-read); color: var(--mm-ink); }
+  * { box-sizing: border-box; }
+  #band { position: fixed; left: 0; right: 0; top: 0; height: 64px; background: var(--mm-red); border-bottom: 6px solid var(--mm-ink);
+    display: flex; align-items: center; gap: 18px; padding: 0 16px; z-index: 5; }
+  #badge { width: 44px; height: 44px; border-radius: 12px; background: #fff; border: 4px solid var(--mm-ink); transform: rotate(-6deg);
+    display: grid; place-items: center; font: 400 24px/1 var(--font-shout); color: var(--mm-red); box-shadow: 3px 3px 0 var(--mm-ink); }
+  #ttl { display: grid; line-height: 1; }
+  #ttl small { font: 400 15px/1.1 var(--font-label); letter-spacing: .06em; color: #ffd9de; text-transform: uppercase; }
+  #ttl b { font: 400 25px/1.05 var(--font-shout); color: #fff; text-shadow: 3px 3px 0 var(--mm-ink); }
+  #chips { display: flex; gap: 8px; margin: 0 auto; align-items: center; }
+  .chip { font: 400 19px/1 var(--font-label); letter-spacing: .04em; text-transform: uppercase; padding: 7px 14px 8px 8px; border-radius: 999px;
+    border: 3px solid var(--mm-ink); background: #fff; color: var(--mm-ink); display: flex; gap: 8px; align-items: center; box-shadow: 0 3px 0 var(--mm-ink); }
+  .chip i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--mm-ink); background: var(--c); display: block; }
+  .chip.on { background: var(--mm-ink); color: #fff; transform: translateY(2px); box-shadow: none; }
+  .chip.on i { border-color: #fff; }
+  .keys { display: flex; gap: 10px; }
+  .keybtn { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 7px; border-radius: 14px; background: #fff; border: 4px solid var(--mm-ink);
+    box-shadow: 0 4px 0 var(--mm-ink); font: 400 20px/1 var(--font-label); letter-spacing: .04em; }
+  .keybtn kbd { font: 400 17px/1 var(--font-shout); background: #ffd21a; border: 3px solid var(--mm-ink); border-radius: 8px; padding: 5px 8px 3px; }
+  #view { position: fixed; left: 0; right: 0; top: 64px; bottom: 0; overflow: hidden; }
+  body.nochrome #band { display: none; } body.nochrome #view { top: 0; }
+  body.nochrome #goal, body.nochrome #stickers { display: none; }
+  #c { width: 100%; height: 100%; display: block; }
+  #pins { position: absolute; inset: 0; pointer-events: none; }
+  .pin { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; }
+  .pill { font: 400 17px/1 var(--font-label); letter-spacing: .04em; text-transform: uppercase; background: #fff; color: var(--mm-ink);
+    border: 3px solid var(--mm-ink); border-radius: 999px; padding: 4px 11px 5px; box-shadow: 3px 3px 0 var(--mm-ink); }
+  .pill.shout { font: 400 19px/1 var(--font-shout); background: var(--mm-red); color: #fff; border-radius: 10px; transform: translate(-50%, -50%) rotate(-3deg); padding: 6px 12px 4px; }
+  .pill.go { background: #ffd21a; }
+  .digit { font: 400 22px/1 var(--font-shout); color: #173300; -webkit-text-stroke: 0; }
+  .hex { font: 700 13px/1.25 var(--font-read); text-align: center; background: #fff; border: 2px solid var(--mm-ink); border-radius: 8px; padding: 3px 7px; }
+  .hex b { font: 400 15px/1.1 var(--font-shout); display: block; }
+  .rowlab { font: 400 16px/1 var(--font-label); letter-spacing: .05em; text-transform: uppercase; background: var(--mm-ink); color: #fff; border-radius: 8px; padding: 5px 10px; transform: translate(0, -50%); }
+  #goal { position: absolute; left: 18px; bottom: 18px; display: flex; align-items: center; gap: 12px; background: #fff; border: 5px solid var(--mm-ink);
+    border-radius: 20px; box-shadow: 6px 6px 0 var(--mm-ink); padding: 10px 18px 10px 10px; font: 600 24px/1.2 var(--font-read); }
+  #goal em { font: 400 20px/1 var(--font-shout); font-style: normal; background: #8be12a; color: #173300; border: 3px solid var(--mm-ink); border-radius: 12px; padding: 8px 10px 6px; }
+  #stickers { position: absolute; right: 18px; top: 16px; display: flex; gap: 10px; }
+  .stk { width: 64px; height: 64px; border-radius: 50%; border: 4px solid var(--mm-ink); background: var(--c); box-shadow: 4px 4px 0 var(--mm-ink);
+    display: grid; place-items: center; align-content: center; font: 400 22px/0.95 var(--font-shout); color: var(--mm-ink); }
+  .stk small { font: 700 12px/1 var(--font-hud); }
+  #cap { position: absolute; right: 18px; bottom: 16px; font: 700 14px/1.2 var(--font-hud); background: var(--mm-ink); color: #fff; border-radius: 10px; padding: 7px 12px; }
+  #cap b { color: #ffd21a; font-weight: 700; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../vendor/three/three.module.js", "three/addons/": "../vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<div id="band">
+  <div id="badge">★</div>
+  <div id="ttl"><small>Makey Makey World</small><b>THE LOT</b></div>
+  <div id="chips">
+    <span class="chip on" style="--c:#e8112d"><i></i>Lot</span>
+    <span class="chip" style="--c:#e8112d"><i></i>Junction</span>
+    <span class="chip" style="--c:#ff6a13"><i></i>Angle Park</span>
+    <span class="chip" style="--c:#ffd21a"><i></i>Harbor</span>
+    <span class="chip" style="--c:#00b45a"><i></i>Spark Works</span>
+  </div>
+  <div class="keys"><span class="keybtn"><kbd>F</kbd>HINT</span><span class="keybtn"><kbd>G</kbd>MENU</span></div>
+</div>
+<div id="view">
+  <canvas id="c"></canvas>
+  <div id="pins"></div>
+  <div id="goal"><em>GOAL</em><span>Step on lime pad 1</span></div>
+  <div id="stickers">
+    <div class="stk" style="--c:#ff6a13">÷<small>0/10</small></div>
+    <div class="stk" style="--c:#ffd21a">¶<small>0/10</small></div>
+    <div class="stk" style="--c:#00b45a">Ω<small>0/10</small></div>
+  </div>
+  <div id="cap"></div>
+</div>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

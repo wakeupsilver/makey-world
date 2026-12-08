@@ -1,0 +1,166 @@
+{
+  "id": "start-06",
+  "pathway": "start",
+  "order": 6,
+  "title": "The Secret Knock",
+  "tagline": "Quick, quick, slow. Tap the pattern that opens the washer.",
+  "minutes": 15,
+  "standards": [
+    { "code": "4-PS4-3", "set": "NGSS", "role": "primary",
+      "text": "Generate and compare multiple solutions that use patterns to transfer information." },
+    { "code": "CCC-1", "set": "NGSS-CCC", "role": "practice", "text": "Patterns." }
+  ],
+  "bigIdea": "One key can carry a message if you tap it in a pattern. Everything is a key.",
+  "objectives": [
+    "I can make a knock pad out of something I choose.",
+    "I can tap a pattern of quick and slow taps."
+  ],
+  "vocabulary": [
+    { "word": "pattern", "kid": "something that repeats in a way you can learn" },
+    { "word": "rhythm", "kid": "a pattern of quick and slow in time" },
+    { "word": "echo", "kid": "do the same thing back" }
+  ],
+  "misconception": "One key can only say one thing. (A key can say a lot, with a pattern over time.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "2 alligator clips",
+      "one thing you choose as your knocker: a spoon, a foil ball, a piece of fruit, a leaf, a lump of dough"
+    ],
+    "prep": "Set out a table of possible knockers. Let crews choose.",
+    "noKit": "Tap the Space bar."
+  },
+  "crew": { "builder": "picks and clips the knocker", "player": "knocks the secret knock", "recorder": "says the words and watches the dots" },
+  "scene": {
+    "where": "Behind the truck, The Lot",
+    "minutes": 2,
+    "summary": "A washing machine sits in the back of the taco truck, where it should not be. Memo teaches the knock: quick, quick, slow, quick, quick, slow. The door opens onto a slide. It is not magic. It is a circuit, and you are part of it.",
+    "lines": [
+      { "who": "memo", "mood": "proud", "text": "You plugged in. You held EARTH. You made keys out of lunch." },
+      { "who": "memo", "mood": "warm", "text": "I think you're ready for the knock." },
+      { "who": "memo", "mood": "explaining", "text": "Pick anything that's a bridge. That's your knocker. Everything is a key." },
+      { "who": "memo", "mood": "hushed", "text": "Listen. Quick, quick, slow. Quick, quick, slow." },
+      { "who": "memo", "mood": "hushed", "text": "Say it with me. \"EV-ry-thing... IS a KEY.\"" },
+      { "who": "memo", "mood": "warm", "when": "afterKnock", "text": "It's not magic. It's a circuit. And you're part of it." },
+      { "who": "memo", "mood": "serious", "when": "afterKnock", "text": "Something popped down there tonight. The Great Loop went dark." },
+      { "who": "memo", "mood": "warm", "when": "afterKnock", "text": "They could use a new inventor. I'd come, but somebody has to watch the grill." },
+      { "who": "memo", "mood": "delighted", "when": "afterKnock", "text": "Go on. ¡Ándale!" }
+    ]
+  },
+  "build": {
+    "title": "Your Knocker",
+    "minutes": 5,
+    "what": "One key, made from anything you choose that is a bridge.",
+    "wiring": {
+      "earth": { "to": "you", "note": "Hold the EARTH clip, or wear your foil bracelet." },
+      "connections": [
+        { "key": "space", "to": "your knocker (you choose)", "thing": "fruit" }
+      ]
+    },
+    "steps": [
+      { "text": "Choose your knocker. It can be anything that is a bridge.", "tip": "Great bridge or so-so bridge. Both work." },
+      { "text": "Clip SPACE to your knocker. Hold EARTH in your other hand.", "earth": true },
+      { "text": "Tap your knocker. Lift your finger all the way off between taps.", "tip": "A tap is touch, then let go.", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Say 'EV-ry-thing IS a KEY.' Tap once for each part.", "tip": "Three taps, a wait, three taps." }
+    ],
+    "test": { "keys": ["space"], "say": "Hold EARTH. Tap your knocker three times. Does SPACE blink three times on the screen board?" },
+    "pitStop": "Can everyone in your crew make three clean taps? Then the BUILDER and the PLAYER switch jobs.",
+    "troubleshoot": [
+      { "if": "One tap counts as two", "try": "Lift your finger all the way off. Tap with one finger, not your whole hand." },
+      { "if": "Taps are missed", "try": "Touch a little longer each time. Dry fingers are shy: try a damp paper towel." },
+      { "if": "SPACE stays on", "try": "Are you resting your hand on the knocker? Lift off between taps." }
+    ],
+    "safety": ["Tap gently. Clips and boards do not like to be thumped.", "Tested food is not a snack."]
+  },
+  "play": {
+    "where": "world",
+    "game": "truck-knock",
+    "minutes": 5,
+    "pitch": "Echo Memo's knock on the washer door. One ring of light for each good tap.",
+    "mechanic": "Memo knocks a pattern and the student echoes it on one key. The washer door lights one ring per tap and shows the student's gaps as short and long spaces beside Memo's. Only the order of quick and slow matters, never the speed, so the student is learning that a pattern over time can carry a message with a single key.",
+    "controls": { "space": "knock" },
+    "levels": [
+      { "name": "Echo two", "goal": "Memo taps twice, quick. You tap twice. You cannot miss.", "content": { "gaps": ["S"] } },
+      { "name": "Echo three", "goal": "Quick, quick, slow: 'EV-ry-thing'. Three taps, then wait.", "content": { "gaps": ["S", "S"], "thenWait": true } },
+      { "name": "The whole knock", "goal": "Quick, quick, slow. Quick, quick, slow. Do it two times.", "content": { "gaps": ["S", "S", "L", "S", "S"], "times": 2 } }
+    ],
+    "win": "The whole knock, two times. The washer door opens.",
+    "feedback": "Your taps are drawn as dots on a line with their real spacing, right under Memo's dots. A gap that should be long but was short glows, with the words 'wait a little longer here'. Then Memo knocks it again and you echo.",
+    "config": {
+      "object": "washer",
+      "camera": "frame the washer door; rings of light around the porthole",
+      "knock": {
+        "taps": 6,
+        "gaps": ["S", "S", "L", "S", "S"],
+        "words": ["EV", "ry", "thing", "IS", "a", "KEY"],
+        "modelShortMs": 350,
+        "modelLongMs": 900
+      },
+      "judge": {
+        "rule": "Only the order of short and long gaps matters. Let m be the middle (median) of the four gaps that should be short. Each short gap must be between 120 ms and 900 ms. The long gap must be at least 1.5 times m and at most 3000 ms. No tempo is required.",
+        "shortMinMs": 120,
+        "shortMaxMs": 900,
+        "longMinRatio": 1.5,
+        "longMaxMs": 3000,
+        "endAfterSilenceMs": 1800,
+        "levelTwoWaitMs": 700
+      },
+      "levels": [
+        { "id": 1, "gaps": ["S"], "guided": true, "times": 1 },
+        { "id": 2, "gaps": ["S", "S"], "thenWaitMs": 700, "times": 1, "say": "EV-ry-thing..." },
+        { "id": 3, "gaps": ["S", "S", "L", "S", "S"], "times": 2, "say": "EV-ry-thing... IS a KEY." }
+      ],
+      "support": { "afterMisses": 2, "do": "Memo knocks along with you, one tap at a time, and the door counts each tap aloud." },
+      "feedbackLines": {
+        "shortWasLong": "Those two taps go close together. Quick, quick.",
+        "longWasShort": "Wait a little longer here, after 'thing'.",
+        "tooFew": "That was {n} taps. The knock has six.",
+        "tooMany": "That was {n} taps. The knock has six. Listen once more.",
+        "good": "Quick, quick, slow. Quick, quick, slow. That's the knock."
+      },
+      "hints": ["(Static taps its tail on the door, in time.)", "Say the words while you tap: EV-ry-thing... IS a KEY.", "Watch the dots: three close together, a space, three close together.", "Memo taps the first three with you. You tap the last three."],
+      "remix": { "mode": "crew-knock", "minTaps": 4, "maxTaps": 7, "saveKey": "crewKnock", "use": "Your crew knock is saved in your passport. Friends can echo it." },
+      "captions": { "tap": "knock", "ring": "one ring lights", "open": "clunk, whoosh: the washer door opens" },
+      "done": "The door swings open. A slide curls down into the dark. Next: The Junction."
+    }
+  },
+  "remix": {
+    "minutes": 2,
+    "prompts": ["Invent your own crew knock with 4 to 7 taps. Teach it to another crew.", "Try your knock on a different knocker. Does the pattern still work?"],
+    "inGame": "Crew Knock maker: tap your own pattern. The door draws it and saves it in your passport."
+  },
+  "reflect": {
+    "minutes": 1,
+    "journal": { "prompt": "How can one key send a message?", "model": "One key can send a message with long and short taps, like a code.", "frames": ["One key can...", "The pattern was..."] },
+    "exitTicket": [
+      { "q": "What is the secret knock?", "choices": ["A pattern of quick and slow taps", "A word you type", "A very loud sound", "A magic spell"], "answer": 0, "why": "It is a pattern. It is not magic. It is a circuit, and you are part of it." },
+      { "q": "How can ONE key send a message?", "choices": ["By its pattern of taps over time", "It cannot", "By pressing harder", "By using a longer wire"], "answer": 0, "why": "A key only says 'down' or 'up'. A pattern of downs and ups can carry a message." },
+      { "q": "Which one is quick, quick, slow?", "choices": ["tap, tap, tap, wait", "tap, wait, tap, tap", "tap, wait, tap, wait", "wait, tap, tap, tap"], "answer": 0, "why": "Two quick gaps, then a long one: EV-ry-thing... and wait." }
+    ]
+  },
+  "teacher": {
+    "overview": "The last training lesson. Students choose any conductive thing as a knocker and learn a six-tap pattern by echo. It is their first experience of a pattern over time carrying information through one key, an idea that returns in ela-01 (the beat of a poem) and sci-07 (codes). Then the washer opens and the story goes underground.",
+    "prep": "3 minutes. A table of possible knockers.",
+    "launch": "Knock quick-quick-slow on a desk. The class echoes. 'What did I just send you? Did I use any words?'",
+    "facilitation": [
+      "Ask: what is the same about your knock and mine? What is different?",
+      "Ask: does it matter how fast you go, or only the pattern?",
+      "If a child is frustrated, tap it together on the desk first, with the words."
+    ],
+    "lookFors": ["Clean taps with the finger lifted between them.", "Students say the words while tapping.", "Different crews chose different knockers."],
+    "differentiation": {
+      "support": "Stay with 'Echo three' as the passing knock; the door accepts it with the teacher switch. Tap along with Memo.",
+      "stretch": "Write your crew knock with dots and spaces so another crew can read it and play it.",
+      "el": "The knock needs no reading. Students may fit a phrase from their home language to the rhythm."
+    },
+    "roles": "BUILDER (picks and clips the knocker), PLAYER (knocks the secret knock); a third child is the RECORDER (says the words and watches the dots). Swap BUILDER and PLAYER at the pit stop so everyone knocks; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "Can the student echo a pattern and say that only the pattern matters? The exit ticket checks pattern, one-key messages and reading a simple rhythm in words.",
+    "rubric": ["1 Taps without a pattern.", "2 Echoes two or three taps.", "3 Performs the whole knock.", "4 Invents, writes down and teaches a new knock."],
+    "extensions": ["Wall check: list every different knocker the class used. That list is the lesson: everything is a key."],
+    "sources": [
+      { "title": "Misconceptions I1, I4; fact sheet 2.6 (what the board can time)", "url": "docs/research/05-standards-science.md" },
+      { "title": "Voice guide 3.5 rules 1, 10; design rule 7 (wide walls)", "url": "docs/research/06-ecosystem-and-pedagogy.md" }
+    ]
+  },
+  "reward": { "keycap": "KNOCK", "name": "The Knock", "line": "Memo: 'It only serves tacos... unless you know the knock.'" }
+}

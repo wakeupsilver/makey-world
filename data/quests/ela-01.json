@@ -1,0 +1,344 @@
+{
+  "id": "ela-01",
+  "pathway": "ela",
+  "order": 1,
+  "title": "Mic Check",
+  "tagline": "Be the voice of the harbor. Find the beat in a poem and tap it out.",
+  "minutes": 60,
+  "standards": [
+    { "code": "RF.4.4b", "set": "CCSS-ELA", "role": "primary",
+      "text": "Read grade-level prose and poetry orally with accuracy, appropriate rate, and expression on successive readings." },
+    { "code": "RL.4.5", "set": "CCSS-ELA", "role": "primary",
+      "text": "Explain major differences between poems, drama, and prose, and refer to the structural elements of poems (e.g., verse, rhythm, meter) when writing or speaking about a text." },
+    { "code": "RF.3.4b", "set": "CCSS-ELA", "role": "onramp",
+      "text": "Read grade-level prose and poetry orally with accuracy, appropriate rate, and expression on successive readings." },
+    { "code": "RL.3.5", "set": "CCSS-ELA", "role": "onramp",
+      "text": "Refer to parts of stories, dramas, and poems when writing or speaking about a text, using terms such as chapter, scene, and stanza." },
+    { "code": "RL.5.5", "set": "CCSS-ELA", "role": "stretch",
+      "text": "Explain how a series of chapters, scenes, or stanzas fits together to provide the overall structure of a particular story, drama, or poem." },
+    { "code": "SL.4.5", "set": "CCSS-ELA", "role": "practice",
+      "text": "Add audio recordings and visual displays to presentations when appropriate to enhance the development of main ideas or themes." },
+    { "code": "L.4.3b", "set": "CCSS-ELA", "role": "practice", "text": "Choose punctuation for effect." }
+  ],
+  "bigIdea": "A poem has a beat you can feel. Reading it again makes your voice smoother, so your listeners understand you.",
+  "objectives": [
+    "I can find the strong beats in a line of a poem and tap them.",
+    "I can read a poem aloud more smoothly on my second and third take.",
+    "I can use the words line, stanza, rhyme and rhythm to talk about a poem."
+  ],
+  "vocabulary": [
+    { "word": "line", "kid": "one row of words in a poem" },
+    { "word": "stanza", "kid": "a group of lines, like a paragraph in a poem" },
+    { "word": "rhyme", "kid": "words that end with the same sound, like bay and way" },
+    { "word": "rhythm", "kid": "the pattern of strong and soft beats" },
+    { "word": "beat", "kid": "one pulse you can tap" },
+    { "word": "syllable", "kid": "one chunk of a word, like har and bor in harbor" }
+  ],
+  "misconception": "Good readers read fast and get it right the first time. (Also: a poem is just sentences that rhyme.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "5 alligator clips",
+      "1 paper tube (from a paper-towel or toilet-paper roll)",
+      "aluminum foil",
+      "a ball of play dough the size of a ping-pong ball",
+      "cardboard about 20 x 20 cm",
+      "tape",
+      "marker"
+    ],
+    "prep": "Save paper tubes for a week. Bring or make salt dough (flour, salt, water; recipe in the teacher guide). Optional: print the poem 'Harbor Lights' large, one per crew.",
+    "noKit": "Use the keyboard: Space = STRONG beat, right arrow = soft beat, left arrow = back one, click or tap = ON AIR."
+  },
+  "crew": { "builder": "the Beat: builds the pads, keeps them working", "player": "the Voice: holds the mic, reads and taps", "recorder": "the Listener: answers the goal question" },
+  "scene": {
+    "where": "The radio boat, Story Harbor",
+    "minutes": 4,
+    "summary": "Quill's radio boat signs off every night with a poem, and the whole harbor waits for it. Tonight the mic is dead. A Makey Makey cannot carry a voice, but it can carry a beat. You will be the voice. Static listens from the antenna, without a word.",
+    "lines": [
+      { "who": "quill", "mood": "whisper", "text": "...testing? ...one... two..." },
+      { "who": "you", "mood": "action", "text": "(Quill holds up a card: HI. I'M QUILL. MIC IS BROKEN. You hold up your Makey Makey.)" },
+      { "who": "quill", "mood": "shy", "text": "Okay. Okay. I can talk. A little." },
+      { "who": "quill", "mood": "shy", "text": "Every night this boat signs off with a poem. The whole harbor waits for it." },
+      { "who": "quill", "mood": "worried", "text": "Tonight the lights popped. No mic. No poem. Nobody here can sleep." },
+      { "who": "quill", "mood": "explaining", "text": "A poem has a beat. Soft, STRONG, soft, STRONG. Like a knock on a door." },
+      { "who": "quill", "mood": "hopeful", "text": "A Makey Makey can't carry a voice. Only key down, key up. That's plenty for a beat!" },
+      { "who": "quill", "mood": "explaining", "text": "We'll make a mic from a paper tube and foil. Hold it, and you're the voice." },
+      { "who": "quill", "mood": "kind", "text": "Read it once and it's bumpy. Read it again and it's smoother. That's not cheating. That's how readers do it." },
+      { "who": "static", "mood": "crackle", "text": "Kssh." },
+      { "who": "quill", "mood": "gentle", "text": "Oh. Hello. No words tonight? Me neither, almost. That's okay. Stay and listen." },
+      { "who": "quill", "mood": "amused", "when": "otherReelStarted", "text": "You've seen it in other places? It always finds the highest seat." },
+      { "who": "quill", "mood": "brave", "text": "Ready? Mic check. One, two..." }
+    ]
+  },
+  "build": {
+    "title": "Foil Mic and Beat Pads",
+    "minutes": 18,
+    "what": "A foil-wrapped paper-tube microphone that is your EARTH, a big foil STRONG pad, a small play-dough soft pad, a BACK dot and an ON AIR button.",
+    "wiring": {
+      "earth": { "to": "the foil mic", "note": "Hold the mic in one hand. Your hand on the foil puts you on EARTH." },
+      "connections": [
+        { "key": "space", "to": "the big STRONG pad", "thing": "foil" },
+        { "key": "right", "to": "the small soft pad", "thing": "dough" },
+        { "key": "left", "to": "the BACK dot", "thing": "foil" },
+        { "key": "click", "to": "the ON AIR button", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Wrap the paper tube in foil. This is your mic. Clip EARTH to the foil.", "tip": "Squeeze the foil tight so it stays on.", "earth": true },
+      { "text": "Tape a big foil square to the cardboard. Label it STRONG. Clip it to SPACE.", "tip": "Hold the mic and touch STRONG.", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Roll a small ball of dough. Set it beside the foil, not touching.", "tip": "Each pad needs its own island." },
+      { "text": "Label the dough soft. Push the right-arrow clip into it.", "art": "tap", "check": { "keys": ["right"], "expect": "lit" } },
+      { "text": "Tape on a small foil dot. Label it BACK. Clip it to the left arrow.", "check": { "keys": ["left"], "expect": "lit" } },
+      { "text": "Draw an ON AIR sign. Tape a foil dot on it. Clip it to CLICK.", "check": { "keys": ["click"], "expect": "lit" } },
+      { "text": "Hold the mic. Slap STRONG with a flat hand. Tap soft with one fingertip.", "tip": "Big move for a strong beat. Small move for a soft beat." },
+      { "text": "Say your own name and tap its beats. Which part do you say stronger?", "tip": "Say it the way you say it. Your name, your beat." }
+    ],
+    "test": { "keys": ["space", "right", "left", "click"], "say": "Hold the mic. Touch each pad. Does the matching key light up on the screen board?" },
+    "pitStop": "All four keys light while you hold the mic? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "Nothing lights up", "try": "Are you holding the foil part of the mic? Is the EARTH clip on the foil?" },
+      { "if": "Soft and STRONG light together", "try": "The dough is touching the foil. Move it away. Each pad needs its own island." },
+      { "if": "The dough pad stopped working", "try": "Dough needs to stay soft to be a key. Squish in a few drops of water." },
+      { "if": "It works for my friend but not for me", "try": "Dry hands are shy. Touch a damp paper towel, then hold the mic again." },
+      { "if": "The wrong pad lights up", "try": "Good bug! Trace each wire with your finger. Which wire goes where?" }
+    ],
+    "safety": ["Foil edges can be sharp. Fold them under.", "Play dough is salty. It is not a snack.", "Keep damp towels away from the computer."]
+  },
+  "play": {
+    "where": "portal",
+    "game": "mic-check",
+    "minutes": 18,
+    "pitch": "Read each line out loud and tap its beats. Your beat is drawn right under the poem's beat.",
+    "showed": "Reading it again makes the beat steady.",
+    "starWords": ["finished levels 1 to 5", "recorded all three takes", "got steadier each take"],
+    "mechanic": "The poem is shown one line at a time, split into syllables. The player reads the line aloud and steps through it, tapping STRONG for a strong syllable and soft for a soft one. The game draws the tapped pattern as big and small dots under the poem's own pattern, so meter is something you make with your hands and then see. You cannot find the pattern without saying the words. Later levels turn the beat into a steady pulse to read along with, and then into three takes of the whole poem, where the game shows how your beat got steadier from take to take. Speed is never scored.",
+    "controls": {
+      "space": "STRONG beat (also: yes)",
+      "right": "soft beat (also: next choice)",
+      "left": "back one beat (also: last choice)",
+      "click": "ON AIR: start a take, or go on"
+    },
+    "levels": [
+      { "name": "Echo", "goal": "Quill reads a line and shows its beats. Tap along. You cannot miss.",
+        "content": { "poem": "harbor-lights", "lines": [1], "marks": "shown" } },
+      { "name": "Find the beat", "goal": "Read lines 2 to 4 aloud. Tap soft or STRONG for every syllable.",
+        "content": { "poem": "harbor-lights", "lines": [2, 3, 4], "marks": "faded then hidden" } },
+      { "name": "Question and shout", "goal": "Find the beat in stanza 2. Then choose how your voice should end each line.",
+        "content": { "poem": "harbor-lights", "lines": [5, 6, 7, 8], "voiceCards": true } },
+      { "name": "Ride the beat", "goal": "A lantern pulses. Read stanza 3 aloud and tap only the STRONG beats, on the pulse.",
+        "content": { "poem": "harbor-lights", "lines": [9, 10, 11, 12], "pulseBpm": 66 } },
+      { "name": "Take two, take three", "goal": "Pick one goal. Go ON AIR and read the whole poem three times. Watch your beat get steadier.",
+        "content": { "poem": "harbor-lights", "lines": "all", "takes": 3 } },
+      { "name": "A new beat", "goal": "Spicy: this poem gallops. Find its pattern. How is it different?",
+        "content": { "poem": "foghorn", "lines": [1, 2, 3, 4], "optional": true } }
+    ],
+    "win": "Finish levels 1 to 5. Stars are for doing all three takes and for a steadier beat, never for speed.",
+    "feedback": "Your pattern is drawn as big and small dots right under the poem's pattern. Where they differ, the two dots wobble and Quill reads just that word again, leaning on the strong part. Then you try the line again. In a take, the game never says a reading was bad. It shows two rows of dots and says which lines got steadier.",
+    "config": {
+      "seed": 12,
+      "poems": {
+        "harbor-lights": {
+          "title": "Harbor Lights",
+          "by": "written for Makey Makey World (original)",
+          "meter": "soft-STRONG, four strong beats in each line",
+          "pattern": "01010101",
+          "stanzas": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+          "lines": [
+            { "n": 1, "text": "The harbor sleeps, the boats are still,", "syl": ["The", "har-", "bor", "sleeps,", "the", "boats", "are", "still,"], "beat": "01010101", "rhyme": "A", "end": "comma" },
+            { "n": 2, "text": "The moon is up behind the hill.", "syl": ["The", "moon", "is", "up", "be-", "hind", "the", "hill."], "beat": "01010101", "rhyme": "A", "end": "period" },
+            { "n": 3, "text": "A light comes on across the bay,", "syl": ["A", "light", "comes", "on", "a-", "cross", "the", "bay,"], "beat": "01010101", "rhyme": "B", "end": "comma" },
+            { "n": 4, "text": "To show the ships the safest way.", "syl": ["To", "show", "the", "ships", "the", "saf-", "est", "way."], "beat": "01010101", "rhyme": "B", "end": "period" },
+            { "n": 5, "text": "Who taps the beat upon the pier?", "syl": ["Who", "taps", "the", "beat", "up-", "on", "the", "pier?"], "beat": "01010101", "rhyme": "C", "end": "question", "voice": "lift" },
+            { "n": 6, "text": "It's you! It's you! We know you're here.", "syl": ["It's", "you!", "It's", "you!", "We", "know", "you're", "here."], "beat": "01010101", "rhyme": "C", "end": "period", "voice": "jump" },
+            { "n": 7, "text": "So grab a clip and hold on tight,", "syl": ["So", "grab", "a", "clip", "and", "hold", "on", "tight,"], "beat": "01010101", "rhyme": "D", "end": "comma", "voice": "pause" },
+            { "n": 8, "text": "And tap your song to light the night.", "syl": ["And", "tap", "your", "song", "to", "light", "the", "night."], "beat": "01010101", "rhyme": "D", "end": "period", "voice": "drop" },
+            { "n": 9, "text": "Good night to gulls, good night to sea,", "syl": ["Good", "night", "to", "gulls,", "good", "night", "to", "sea,"], "beat": "01010101", "rhyme": "E", "end": "comma" },
+            { "n": 10, "text": "Good night from Quill, good night from me.", "syl": ["Good", "night", "from", "Quill,", "good", "night", "from", "me."], "beat": "01010101", "rhyme": "E", "end": "period" },
+            { "n": 11, "text": "The show is done, but don't forget:", "syl": ["The", "show", "is", "done,", "but", "don't", "for-", "get:"], "beat": "01010101", "rhyme": "F", "end": "colon" },
+            { "n": 12, "text": "The world has keys you haven't met.", "syl": ["The", "world", "has", "keys", "you", "hav-", "en't", "met."], "beat": "01010101", "rhyme": "F", "end": "period" }
+          ]
+        },
+        "foghorn": {
+          "title": "Foghorn",
+          "by": "written for Makey Makey World (original)",
+          "meter": "soft-soft-STRONG, three strong beats in each line",
+          "pattern": "001001001",
+          "stanzas": [[1, 2, 3, 4]],
+          "lines": [
+            { "n": 1, "text": "When the fog comes to sit on the bay,", "syl": ["When", "the", "fog", "comes", "to", "sit", "on", "the", "bay,"], "beat": "001001001", "rhyme": "A", "end": "comma" },
+            { "n": 2, "text": "And the gulls fly away for the day,", "syl": ["And", "the", "gulls", "fly", "a-", "way", "for", "the", "day,"], "beat": "001001001", "rhyme": "A", "end": "comma" },
+            { "n": 3, "text": "There's a horn that will call from the pier:", "syl": ["There's", "a", "horn", "that", "will", "call", "from", "the", "pier:"], "beat": "001001001", "rhyme": "B", "end": "colon" },
+            { "n": 4, "text": "I am here! I am here! I am here!", "syl": ["I", "am", "here!", "I", "am", "here!", "I", "am", "here!"], "beat": "001001001", "rhyme": "B", "end": "exclaim", "voice": "jump" }
+          ]
+        }
+      },
+      "sylNote": "A syllable ending in '-' joins the next syllable to make one word. '1' in beat = STRONG, '0' = soft.",
+      "levels": [
+        { "id": 1, "mode": "scan", "poem": "harbor-lights", "lines": [1], "marks": "shown", "model": true, "guided": true, "newIdea": "A line has soft and STRONG beats. Tap them as you say them.",
+          "intro": "Quill reads the line and each syllable bounces, small or big. Then you read it and tap: soft, STRONG." },
+        { "id": 2, "mode": "scan", "poem": "harbor-lights", "lines": [2, 3, 4], "marks": ["first-4", "first-2", "hidden"], "model": "on-request", "newIdea": "You can find the beat yourself by saying the words.",
+          "after": "Four lines make this stanza. Still and hill rhyme. Bay and way rhyme." },
+        { "id": 3, "mode": "scan+voice", "poem": "harbor-lights", "lines": [5, 6, 7, 8], "marks": "hidden", "newIdea": "Marks like ? and ! tell your voice what to do.",
+          "voiceCards": [
+            { "id": "lift", "label": "Voice lifts up", "icon": "arrow-up-right", "for": "a question" },
+            { "id": "jump", "label": "Voice jumps", "icon": "burst", "for": "a shout of joy" },
+            { "id": "pause", "label": "Tiny pause", "icon": "comma", "for": "a comma" },
+            { "id": "drop", "label": "Voice comes down", "icon": "arrow-down-right", "for": "the end of a thought" }
+          ],
+          "voiceAsk": "How should your voice end this line?" },
+        { "id": 4, "mode": "pulse", "poem": "harbor-lights", "lines": [9, 10, 11, 12], "bpm": 66, "slowBpm": 54, "windowMs": 350, "needPerLine": 3, "slowAfterTries": 2, "newIdea": "A steady beat helps your voice go smoothly.",
+          "intro": "The lantern pulses on every STRONG beat. Read along. Tap STRONG on the pulse. The soft beats fall in between." },
+        { "id": 5, "mode": "takes", "poem": "harbor-lights", "lines": "all", "takes": 3, "newIdea": "Every take gets a little smoother. That is what rehearsal is.",
+          "goalCards": [
+            { "id": "commas", "label": "Take a tiny pause at each comma", "listenerAsk": "Did you hear the tiny pauses?" },
+            { "id": "question", "label": "Make the question sound like a question", "listenerAsk": "Did line 5 sound like a question?" },
+            { "id": "joy", "label": "Make 'It's you!' sound glad", "listenerAsk": "Did line 6 sound glad?" },
+            { "id": "steady", "label": "Keep the beat steady, like a slow walk", "listenerAsk": "Did the beat stay steady?" }
+          ],
+          "steady": { "rule": "A line is steady when its longest gap between STRONG taps is no more than 1.6 times its shortest gap.", "maxRatio": 1.6, "tapsPerLine": 4 },
+          "takeCard": "Show each take as 12 rows of 4 dots, spaced the way they were tapped. Steady lines get a ring. Say which lines got steadier since the take before. Never show time or speed." },
+        { "id": 6, "mode": "scan", "poem": "foghorn", "lines": [1, 2, 3, 4], "marks": ["first-3", "hidden", "hidden", "hidden"], "optional": true, "spicy": true, "newIdea": "Poems can have different rhythms.",
+          "compareAsk": "Harbor Lights walks: soft, STRONG. How does Foghorn move?",
+          "compareChoices": ["It gallops: soft, soft, STRONG", "It walks the same way", "It has no beat"], "compareAnswer": 0 }
+      ],
+      "stars": { "one": "levels 1 to 5 finished", "two": "all three takes recorded in level 5", "three": "the last take has more steady lines than the first take, or 10 or more of 12 lines are steady" },
+      "feedbackLines": {
+        "mismatch": "Listen to '{word}' again. Which part is stronger?",
+        "match": "Your beat matches the line. Soft, STRONG, four times.",
+        "countOff": "This line has {n} syllables. You tapped {m}. Try it again.",
+        "pulseMiss": "So close! Listen for one more round.",
+        "pulseSlow": "Let's slow the lantern down a little.",
+        "takeBetter": "Lines {list} got steadier in this take.",
+        "takeSame": "Takes {a} and {b} look alike. Smooth out one line.",
+        "listenerNotYet": "Your Listener did not hear it yet. Try that line once more."
+      },
+      "hints": {
+        "scan": [
+          "(Static hops onto the syllable to look at.)",
+          "Say the word slowly. Clap it. Which part is louder?",
+          "Listen: be-HIND. Small dot, then big dot.",
+          "Static taps this word. You finish the line."
+        ],
+        "pulse": [
+          "(Static bounces in time with the lantern.)",
+          "Whisper the line first. Tap only on the big words.",
+          "In line 1 the big words are har, sleeps, boats, still.",
+          "The lantern slows down. Static taps two beats."
+        ],
+        "takes": [
+          "(Static points at the widest gap in your last take.)",
+          "Pick one line that felt bumpy. Read just that line three times.",
+          "Take a tiny breath at each comma.",
+          "Listen to the line. Say it back. Then try again."
+        ]
+      },
+      "remix": {
+        "mode": "line-maker",
+        "ask": "Make two new lines for the sign-off. They must fit the beat and rhyme.",
+        "slots": [
+          ["The gulls", "A bell", "My boat", "The fog", "One star", "The dock"],
+          ["are loud", "will ring", "is small", "rolls in", "comes out", "is wet"],
+          ["above", "beside", "tonight", "and then", "below", "across"],
+          [
+            { "text": "the sea.", "rhyme": "ee" }, { "text": "with me.", "rhyme": "ee" },
+            { "text": "the bay.", "rhyme": "ay" }, { "text": "to stay.", "rhyme": "ay" },
+            { "text": "the pier.", "rhyme": "eer" }, { "text": "I hear.", "rhyme": "eer" },
+            { "text": "the night.", "rhyme": "ite" }, { "text": "the light.", "rhyme": "ite" }
+          ]
+        ],
+        "slotNote": "Every tile is one soft beat then one STRONG beat, so any four tiles fit the meter. The game checks only the rhyme of the two line endings. Silly lines are welcome.",
+        "ownWords": "Or write your own line on paper or in the box. Then tap its beats. The game counts your STRONG taps: four means it fits.",
+        "saveKey": "signOffLines",
+        "banks": "The new lines are saved for the final show in ela-10."
+      },
+      "captions": {
+        "strong": "BOOM (strong beat)",
+        "soft": "tik (soft beat)",
+        "pulse": "lantern pulse",
+        "onAir": "ON AIR light comes on",
+        "lineLit": "one harbor light comes on",
+        "stanzaDone": "the lighthouse blinks once"
+      }
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Write two new lines for the sign-off that fit the beat and rhyme. Read them on air.",
+      "Swap your STRONG pad for something else that conducts. What makes the best drum?",
+      "Tap the beat of a song you know. Is it a walking beat or a galloping beat?"
+    ],
+    "inGame": "Line Maker: pick word tiles to build a line that fits the beat. Then make one that rhymes."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "What changed between your first take and your last take?",
+      "model": "On my first take I rushed. By my last take, my beat was steady.",
+      "frames": ["On my first take...", "By my last take...", "The line I worked on most was...", "A poem is different from a story because..."]
+    },
+    "exitTicket": [
+      { "q": "Which word names a group of lines in a poem?",
+        "choices": ["stanza", "rhythm", "rhyme", "beat"], "answer": 0,
+        "why": "A stanza is a group of lines, like a paragraph in a poem.",
+        "nudge": "Look at the poem's shape, not its sound.", "show": "stanza",
+        "reveals": ["correct", "thinking of a poem's sound, not its shape", "thinking of words that sound alike, not groups of lines", "thinking of the beat, not groups of lines"] },
+      { "q": "Say this line in your head: 'The show is done, but don't forget.' How many STRONG beats does it have?",
+        "choices": ["2", "4", "6", "8"], "answer": 1,
+        "why": "Show, done, don't, get. Four strong beats. There are eight syllables, but only every other one is strong.",
+        "nudge": "Say it softly. Tap only the STRONG beats.", "show": "beat",
+        "reveals": ["counting only the two halves of the line", "correct", "guessing without saying the line out loud", "counting every syllable, not just the strong ones"] },
+      { "q": "You read a poem out loud and it sounds bumpy. What do good readers do next?",
+        "choices": ["Read it again and listen for the beat", "Read it faster", "Skip the hard line", "Stop. It should be right the first time."], "answer": 0,
+        "why": "Reading it again makes your voice smoother. Even radio hosts rehearse.",
+        "nudge": "What helps a bumpy line get smooth?", "show": "reread",
+        "reveals": ["correct", "thinking good reading means fast reading", "skipping the hard part instead of practicing it", "thinking good readers get it right the first time"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build a foil microphone (which is their EARTH) and a two-pad beat machine, then read an original twelve-line poem aloud at least five times: scanning its meter syllable by syllable, reading with a steady pulse, and recording three takes with one chosen expression goal. The game makes rhythm visible and makes rereading the point. The sign-off lines students write are banked for their final radio show in ela-10.",
+    "prep": "5 minutes on the day. One tray per crew: board, cable, 5 clips, paper tube, foil, dough, cardboard, tape, marker. No microphone or recording permission is needed: the game records tap timing only, never sound. Spread crews out; this lesson is loud on purpose. Before the day: save paper tubes and make the salt dough.",
+    "launch": "Knock a rhythm on your desk and have the class echo it. Ask: 'Could you tell a poem from a story with your eyes closed? How?' Then play the scene.",
+    "facilitation": [
+      "Ask: say that word again slowly. Which part did your voice lean on?",
+      "Ask: what did you do differently in take 2? What will you try in take 3?",
+      "Ask the Listener, not the reader: what did you hear? Did the question sound like a question?",
+      "If a crew races, ask: is a steady beat the same as a fast beat? Show me a slow steady one.",
+      "Ask: which words rhyme in this stanza? Where do the rhymes sit in the line?",
+      "Wall check: name three different goals crews picked for their takes."
+    ],
+    "lookFors": [
+      "Students say the words aloud while tapping, not tapping in silence.",
+      "Students use line, stanza, rhyme, rhythm and beat correctly when they talk.",
+      "Students reread a line on their own after a bumpy try.",
+      "The third take sounds smoother than the first, and students can say why.",
+      "Voices lift for the question in line 5 and brighten for line 6."
+    ],
+    "differentiation": {
+      "support": "Keep Quill's model reading on for every line (echo reading). Stay with stanza 1 for all three takes. A partner may tap while the reader reads.",
+      "stretch": "Play level 6 and describe how the two rhythms differ. In REMIX, write a full four-line stanza in your own words and scan it. Compare with Stevenson's 'Windy Nights' (1885, public domain).",
+      "el": "Choral and echo reading first: Quill reads, the whole crew echoes. Picture cards for harbor, pier, gulls, bay. Students may tap the beat of a short rhyme in their home language in the last build step and teach it to the crew."
+    },
+    "roles": "BUILDER (the Beat: builds the pads, keeps them working), PLAYER (the Voice: holds the mic, reads and taps); a third child is the RECORDER (the Listener: answers the goal question). Swap BUILDER and PLAYER at the pit stop, and again at every level so everyone reads the poem aloud; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "Listen during level 5: accuracy, a steady rate and expression on the third take (RF.4.4b). The exit ticket checks poem vocabulary (item 1), meter (item 2) and the rereading habit (item 3). The journal shows whether the student can describe a change between takes.",
+    "rubric": [
+      "1 Reads word by word; taps without matching the words; not yet using poem terms.",
+      "2 Finds most strong beats with the model on; reads more smoothly on a second try.",
+      "3 Finds the beat independently, reads with a steady rate and fitting expression by take 3, and uses line, stanza, rhyme and rhythm.",
+      "4 Also explains how two poems differ in rhythm and writes new lines that fit the beat and rhyme."
+    ],
+    "extensions": [
+      "Perform the sign-off for another class with one crew as the beat section.",
+      "Scan a public-domain poem: Christina Rossetti, 'Who Has Seen the Wind?' (1872).",
+      "If your school allows recording, record take 3 with any voice recorder and play it at the gallery walk (SL.4.5)."
+    ],
+    "sources": [
+      { "title": "ELA research: quest 1, Mic Check; 3.1 poetry beat machine; 3.3 take-two studio", "url": "docs/research/04-standards-ela.md" },
+      { "title": "Design requirements DR-01, DR-07, DR-10, DR-16", "url": "docs/research/07-learning-game-design.md" },
+      { "title": "Troubleshooting rows 2, 7, 14, 15", "url": "docs/research/06-ecosystem-and-pedagogy.md" }
+    ]
+  },
+  "reward": { "keycap": "♪", "name": "The Beat Cap", "line": "Quill: 'The harbor heard you. Good night, and good reading.'" }
+}

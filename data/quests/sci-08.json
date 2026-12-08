@@ -1,0 +1,482 @@
+{
+  "id": "sci-08",
+  "pathway": "sci",
+  "order": 8,
+  "title": "Sense, Think, Act",
+  "tagline": "The lamp lights. Your hand moves. What happens in between?",
+  "minutes": 60,
+  "standards": [
+    { "code": "4-LS1-2", "set": "NGSS", "role": "primary",
+      "text": "Use a model to describe that animals receive different types of information through their senses, process the information in their brain, and respond to the information in different ways." },
+    { "code": "4-PS4-3", "set": "NGSS", "role": "onramp",
+      "text": "Generate and compare multiple solutions that use patterns to transfer information." },
+    { "code": "SEP-2", "set": "NGSS-SEP", "role": "practice", "text": "Developing and Using Models." },
+    { "code": "SEP-5", "set": "NGSS-SEP", "role": "practice", "text": "Using Mathematics and Computational Thinking." },
+    { "code": "CCC-4", "set": "NGSS-CCC", "role": "practice", "text": "Systems and System Models." }
+  ],
+  "bigIdea": "Animals take in information with their senses: light with eyes, sound with ears, touch with skin, smells with a nose or antennae. The information travels as a message to the brain. The brain works on it and sends a message to muscles, and the animal does something. Sense, brain, muscle: three stops on one path. A path takes time, so there is always a small wait between the lamp and your hand. When the brain has to choose, the wait is longer.",
+  "objectives": [
+    "I can lay out the path a message takes: sense organ, then brain, then muscles.",
+    "I can explain why nobody can tap at the very same moment the lamp lights, and why choosing between two pads takes longer.",
+    "I can show that different animals take in different kinds of information and respond in different ways."
+  ],
+  "vocabulary": [
+    { "word": "sense organ", "kid": "a body part that takes in information, like an eye, an ear, skin or a nose" },
+    { "word": "information", "kid": "news from the world around you: a light, a sound, a touch, a smell" },
+    { "word": "brain", "kid": "the part that works on the message and decides what to do" },
+    { "word": "muscle", "kid": "a body part that pulls to make you move" },
+    { "word": "response", "kid": "what an animal does about the information" },
+    { "word": "reaction time", "kid": "how long the whole path takes, from the lamp lighting to your hand landing" }
+  ],
+  "misconception": "Eyes see and ears hear all by themselves, and the brain is only for thinking and remembering. A reaction is instant: the lamp lights and the hand moves at the same moment. A nerve is just a wire with electricity in it. (Really: a sense organ only takes the information in, and nothing is seen, heard or felt until the brain has worked on the message; the path takes time, a few tenths of a second, and trying harder cannot make it zero; and a nerve is like a wire in one way, it carries a message along a path, but it is made of living cells, it is far slower, and it needs no loop back to a battery.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "5 alligator clips",
+      "aluminum foil, tape, scissors and a marker",
+      "1 piece of cardboard about the size of your hand (the big pad)",
+      "1 index card (two small pads) and 1 craft stick (the feeler)",
+      "1 sheet of paper with a body outline, or a big sheet to draw one on",
+      "5 small cards: EYE, EAR, SKIN, BRAIN, HAND MUSCLES, and about 1 meter of yarn",
+      "the garden log sheet and a pencil"
+    ],
+    "prep": "Bench-test one set first (10 min): a foil bracelet clipped to EARTH; a hand-sized foil pad on cardboard clipped to SPACE; two small foil pads on an index card clipped to LEFT and RIGHT; and a craft stick with foil wrapped around one end, clipped to CLICK. Wearing the bracelet, tap each pad with a flat hand, then have a partner touch the foil end of the stick gently to the underside of your forearm: the CLICK key should light. That last one works because the loop closes through your skin, from the feeler to the bracelet. Cut the five part cards, or let crews write their own. A simple body outline drawn on one sheet is enough: a head, a body, two arms.",
+    "noKit": "Use the keyboard: Space is the big pad, the left and right arrows are the small pads. For the touch round, the BUILDER taps the PLAYER's arm and presses the mouse button with the other hand at the same moment. Build the body outline, the cards and the yarn path just the same."
+  },
+  "crew": { "builder": "holds the feeler for the touch round, and lays each animal's path with yarn on the table", "player": "wears EARTH, lays the path on screen, and taps the pad in the timing rounds", "recorder": "reads Ohm's questions out loud and writes each middle time in the garden log" },
+  "scene": {
+    "where": "The Greenhouse, Spark Works",
+    "minutes": 4,
+    "summary": "The Greenhouse was too hot, so Ohm has opened the roof and come to check on the animals. Ohm touches a snail's feeler and, a moment later, the snail pulls into its shell. Ohm thinks the skin did that by itself, and instantly. Then a leaf drops, Ohm grabs for it and catches only air: something happened between seeing and moving. A rabbit's ears go up, there is a tiny wait, and it freezes. The message had to go somewhere. Ohm wants to measure the wait: not to find out who is quickest, but to find out what the wait is made of.",
+    "lines": [
+      { "who": "ohm", "mood": "polite", "text": "The Greenhouse. It was too hot, so I opened the roof. Now I check on the animals." },
+      { "who": "you", "mood": "action", "text": "(Ohm touches a snail's feeler. A moment later, the snail pulls into its shell.)" },
+      { "who": "ohm", "mood": "curious", "text": "It felt my finger. Its skin did that all by itself, I think. Instantly." },
+      { "who": "you", "mood": "action", "text": "(A leaf drops. Ohm grabs for it. Ohm's hand closes on air.)" },
+      { "who": "ohm", "mood": "puzzled", "text": "I saw the leaf. My hand moved. But not in time. Something came in between." },
+      { "who": "static", "mood": "crackle", "text": "Kssh!" },
+      { "who": "you", "mood": "action", "text": "(Static zaps a flower pot. A rabbit's ears go up. A tiny wait. Then it freezes.)" },
+      { "who": "ohm", "mood": "thinking", "text": "Ears first. Then a wait. Then the freeze. The message had to go somewhere." },
+      { "who": "ohm", "mood": "explaining", "text": "Sense, then brain, then muscle. Three stops on one path. A path takes time." },
+      { "who": "ohm", "mood": "curious", "when": "otherReelStarted", "text": "Does it make animals jump in the other districts too? I must ask." },
+      { "who": "ohm", "mood": "wondering", "text": "How much time? More than nothing. I would like to measure it." },
+      { "who": "ohm", "mood": "kind", "text": "Not to see who is quickest. To see what the wait is made of." },
+      { "who": "ohm", "mood": "calm", "text": "We will build a reaction pad and lay the path with yarn. Then we test it twice." }
+    ]
+  },
+  "build": {
+    "title": "Reaction Pad and Yarn Path",
+    "minutes": 18,
+    "what": "A reaction set and a model. The set: you wear EARTH as a foil bracelet; a big foil pad (SPACE) to tap; two small foil pads (LEFT and RIGHT) for when you have to choose; and a feeler, a craft stick with foil on its end (CLICK). When a partner touches the feeler to your arm, the loop closes through your skin, so the computer knows the very moment you were touched. The model: a body outline with five cards, EYE, EAR, SKIN, BRAIN and HAND MUSCLES, and a piece of yarn that you lay from a sense organ to the brain and on to the muscles. The yarn is the path a message takes.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "your foil bracelet", "note": "A foil strip around the PLAYER's wrist is clipped to EARTH. Tap a pad with either hand, or let the feeler touch your arm, and the loop closes through you. The board only tells the computer 'this key is down'. The computer's clock does the timing." },
+      "connections": [
+        { "key": "space", "to": "the big pad", "thing": "foil" },
+        { "key": "left", "to": "the LEFT small pad", "thing": "foil" },
+        { "key": "right", "to": "the RIGHT small pad", "thing": "foil" },
+        { "key": "click", "to": "the feeler", "thing": "craft stick" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Wrap a foil strip around your wrist. Clip EARTH to it.", "tip": "Snug, not tight. Now you are part of the loop.", "art": "earth", "earth": true },
+      { "text": "Tape a big foil square on cardboard. Clip SPACE to it. Tap it.", "tip": "A flat hand. Tap: lit. Hand up: dark.", "tipWhen": "ok", "art": "board", "wires": ["space"], "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Tape two small foil pads on a card. Clip LEFT and RIGHT. Tap each.", "tip": "Leave a gap between them. One pad at a time.", "art": "board", "wires": ["left", "right"], "check": { "keys": ["left", "right"], "expect": "lit" } },
+      { "text": "Wrap foil on one end of a craft stick. Clip CLICK. Touch your arm.", "tip": "This is the feeler. A gentle touch closes the loop through you.", "tipWhen": "ok", "art": "board", "wires": ["click"], "check": { "keys": ["click"], "expect": "lit" } },
+      { "text": "Lay five cards on the body outline: eye, ear, skin, brain, hand muscles.", "tip": "Put each card where that part is on a real body.", "art": "label" },
+      { "text": "Lay yarn from the EYE card to the BRAIN, then to the HAND MUSCLES.", "tip": "The yarn is the path a message takes. It is a model.", "art": "trail" },
+      { "text": "Predict: a lamp lights and you tap. Is there a wait in between?", "tip": "Say yes or no, and why. Then you will measure it.", "art": "predict" }
+    ],
+    "test": { "keys": ["space", "left", "right", "click"], "say": "Tap the big pad. Tap LEFT and RIGHT. Touch the feeler to your arm. Four keys light, one at a time. Let go: all dark." },
+    "pitStop": "Pads and feeler work? Take the BRAIN card off the outline. Can the yarn still get from the eye to the hand? What would be missing? Then the BUILDER and the PLAYER switch jobs, and the bracelet too.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "Nothing works at all", "try": "Is the foil bracelet on your wrist, touching skin? Is EARTH clipped to it?" },
+      { "if": "A pad does nothing", "try": "Is its clip biting foil, not cardboard? Tap with bare skin, not a sleeve." },
+      { "if": "The feeler does nothing", "try": "Touch foil to bare skin on the arm that wears the bracelet. Is CLICK clipped to the foil?" },
+      { "if": "LEFT and RIGHT light together", "try": "The two small pads are touching. Trim the foil so there is a gap." },
+      { "if": "You do not want to be timed", "try": "Choose 'Show Ms. Watt's times' when a timing round starts. The model works the same." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "The feeler is for one gentle touch on the forearm or the back of the hand. Never poke, and never near a face.",
+      "Tap the pads with a flat, open hand. A tap works as well as a smack.",
+      "Stay sitting down while your eyes are closed.",
+      "The garden lamp lights once for each try and stays on. If sudden lights or sounds bother you, tell your teacher: there is a calm way to play.",
+      "Scissors stay on the table when you are not cutting. Foil edges can be sharp: fold them under."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "reflex-garden",
+    "minutes": 18,
+    "pitch": "Lay each greenhouse animal's message path: sense organ, brain, muscles. Then be that animal for three tries, and measure the wait.",
+    "mechanic": "The Greenhouse at Spark Works, with one animal at a time on the big leaf table: you, a snail, a rabbit, a bee, a frog. Something happens to it: a lamp lights, a finger touches a feeler, a leaf rustles, a flower opens. A card says what the animal should end up doing. Your job is to lay the path with yarn. The animal is drawn large with five of its parts marked. LEFT and RIGHT move the end of the yarn from part to part, and a tap on the big pad ties it. Tie three stops: the sense organ that takes the information in, the brain, and the muscles that answer. Then tap the pad to send a message: a soft dot runs along your yarn, each stop glows in turn, and the animal responds. Miss a stop and the message goes somewhere silly. Then you play a timing round as that animal. The cue comes after a little wait, you tap the pad, and the garden clock shows the time in hundredths of a second while the dot runs your path again in slow motion. Three tries make three dots on a strip, and the middle one goes in the garden log. As the snail you are touched with the real feeler. As the frog you must choose: bug on the left, shadow on the right. Nobody's time is called good or bad. The clock is measuring the path, not you.",
+    "controls": {
+      "left": "LEFT pad: move the yarn end to the part before (in the frog round: bug; on a card: last choice)",
+      "right": "RIGHT pad: move the yarn end to the next part (in the frog round: shadow; on a card: next choice)",
+      "space": "BIG PAD: tie the yarn here; send the message; tap when the cue comes (on a card: choose)",
+      "click": "FEELER: in the snail round, a partner's gentle touch on your arm starts the clock"
+    },
+    "levels": [
+      { "name": "The wait", "goal": "Measure the wait. Then lay the path that explains it.",
+        "content": { "animal": "you", "cue": "light", "idea": "There is always a wait. A message is on its way." } },
+      { "name": "Snail: touch", "goal": "Lay the snail's touch path. Then be the snail.",
+        "content": { "animal": "snail", "cue": "touch", "twist": "Static borrows the yarn between skin and brain" } },
+      { "name": "Rabbit: sound", "goal": "Lay the rabbit's path. Then be the rabbit.",
+        "content": { "animal": "rabbit", "cue": "sound", "idea": "New information, new sense organ." } },
+      { "name": "Bee: sight and smell", "goal": "The bee finds a flower two ways. Where do they meet?",
+        "content": { "animal": "bee", "cue": "light", "idea": "Many senses, one brain." } },
+      { "name": "Frog: choose", "goal": "Bug or shadow? Lay the fork and find out what choosing costs.",
+        "content": { "animal": "frog", "cue": "choice", "idea": "Choosing is work, and work takes time." } },
+      { "name": "Garden path", "goal": "The sprinkler comes on. Three animals, three senses, three answers.",
+        "content": { "finale": true, "animals": ["snail", "rabbit", "bee"], "spicy": "the same three cards on your Makey Makey" } }
+    ],
+    "showed": "Sense, brain, muscle: three stops on one path. A path takes time.",
+    "starWords": ["the garden path is whole", "11 answers first try", "both big ideas, no hints"],
+    "win": "Lay the three sprinkler paths in the finale. Stars are for paths and answers that are right the first time and for the two big-idea cards answered without a hint. No star, sound or word in this game is ever given for a quick tap: the clock times the path, not you.",
+    "feedback": "A miss is funny, not a fail. Tie the rabbit's ears straight to its legs and the message arrives with a question mark on it: the legs do a little dance, because nobody worked out what the sound meant. Start the path at the ears when the news is a light, and the ear waits politely for a sound that never comes. Send the message to the stomach and the stomach gurgles. Then Ohm shows the model: the dot starts again at the place where the information comes in, and Ohm asks it as a question: 'Open circuit! The legs got a message. But who decided what it means?' The yarn end comes back so you can try again. In a timing round nothing is a miss at all. A tap before the cue just does not count, and the round waits for you.",
+    "config": {
+      "seed": 808,
+      "garden": "The inside of the Greenhouse at Spark Works, seen from the front: glass walls and a roof with one panel propped open, green plants along the back, and in the middle a big round leaf table where one animal sits at a time, drawn large. A garden lamp hangs over the table. On the right stands the garden clock, a round dial with a strip of paper under it. Ohm stands at the left with a watering can and a notebook. Static sits in a flower pot.",
+      "pads": {
+        "pad": "space", "left": "left", "right": "right", "feeler": "click",
+        "note": "All keys are first-press only; nothing is held. While laying a path, LEFT and RIGHT move the yarn end and the big pad ties. On a card, LEFT and RIGHT move the reading light and the big pad chooses. The feeler is used only in the touch round."
+      },
+      "path": {
+        "stops": 3,
+        "order": ["sense organ", "brain", "muscles"],
+        "rule": "Every animal is drawn with five marked parts, never more. The yarn starts at the cue (the lamp, the finger, the leaf). LEFT and RIGHT move the yarn end around the five parts and the big pad ties it to the lit one. After three ties the big pad sends a message along the yarn. A path is right when it goes from the sense organ that takes in this information, to the brain, to the muscles that make this response. Any other path still carries the dot, to a silly end. A part that is already tied is skipped by the yarn end."
+      },
+      "animals": {
+        "you": { "label": "YOU", "parts": [ { "id": "eyes", "label": "eyes", "role": "sense", "takes": "light" }, { "id": "ears", "label": "ears", "role": "sense", "takes": "sound" }, { "id": "brain", "label": "brain", "role": "brain" }, { "id": "handMuscles", "label": "hand muscles", "role": "muscle" }, { "id": "stomach", "label": "stomach", "role": "other" } ] },
+        "snail": { "label": "SNAIL", "parts": [ { "id": "skin", "label": "skin of the feeler", "role": "sense", "takes": "touch" }, { "id": "eyeSpots", "label": "eye spots", "role": "sense", "takes": "light" }, { "id": "brain", "label": "brain", "role": "brain" }, { "id": "bodyMuscles", "label": "body muscles", "role": "muscle" }, { "id": "shell", "label": "shell", "role": "other" } ] },
+        "rabbit": { "label": "RABBIT", "parts": [ { "id": "ears", "label": "ears", "role": "sense", "takes": "sound" }, { "id": "eyes", "label": "eyes", "role": "sense", "takes": "light" }, { "id": "brain", "label": "brain", "role": "brain" }, { "id": "legMuscles", "label": "leg muscles", "role": "muscle" }, { "id": "tail", "label": "tail", "role": "other" } ] },
+        "bee": { "label": "BEE", "parts": [ { "id": "eyes", "label": "eyes", "role": "sense", "takes": "light" }, { "id": "antennae", "label": "antennae", "role": "sense", "takes": "a smell" }, { "id": "brain", "label": "brain", "role": "brain" }, { "id": "wingMuscles", "label": "wing muscles", "role": "muscle" }, { "id": "stinger", "label": "stinger", "role": "other" } ] },
+        "frog": { "label": "FROG", "parts": [ { "id": "eyes", "label": "eyes", "role": "sense", "takes": "light" }, { "id": "brain", "label": "brain", "role": "brain" }, { "id": "tongueMuscle", "label": "tongue muscle", "role": "muscle" }, { "id": "legMuscles", "label": "leg muscles", "role": "muscle" }, { "id": "skin", "label": "skin", "role": "sense", "takes": "touch" } ] }
+      },
+      "timing": {
+        "unit": "hundredths of a second",
+        "trials": 3,
+        "waitMin": 1.5,
+        "waitMax": 4.0,
+        "tooSoonUnder": 0.1,
+        "tooLongFrom": 3.0,
+        "rule": "A timing round has three tries. Each try: the cue comes after a wait of between waitMin and waitMax seconds, a different wait each time; the child taps the big pad; the garden clock shows the time from the cue to the tap as a whole number of hundredths of a second ('34 hundredths'). A tap before the cue, or less than tooSoonUnder seconds after it, was a guess: it does not count and the try is simply run again, as many times as it takes. A wait of tooLongFrom seconds or more ends the try gently ('The message got lost on the way. Try that one again.'). Each try that counts drops a dot on the paper strip, and the dot runs the crew's own path once in slow motion, stretched so that every stop can be seen. After three tries the middle dot is ringed: that is the middle time, and it goes in the garden log. Every try gets the same soft sound, whatever its size. The clock never shows a best, a record or a rank.",
+        "cues": {
+          "light": "The garden lamp lights and stays lit (as the bee: a flower opens and stays open).",
+          "touch": "The BUILDER touches the feeler gently to the PLAYER's forearm. The PLAYER's eyes are closed. The touch itself closes the CLICK loop and starts the clock.",
+          "sound": "A leaf rustles: a soft, short sound from the speaker. Nothing on the screen moves until the tap. With 'Sound off or not heard' on, this round uses the touch cue.",
+          "choice": "A small bug appears on the LEFT, or a big shadow on the RIGHT. Bug: tap the LEFT pad (tongue). Shadow: tap the RIGHT pad (legs). The wrong pad makes the frog jump at a bug or lick a shadow, and that try is run again."
+        },
+        "calm": "When a timing round starts, a card offers two equal choices: 'We will time it' and 'Show Ms. Watt's times'. With the second, or with 'Calm rounds' on in the pause menu, no cue is sprung on anyone: the three times for that round come from wattLog, and the child taps the big pad to send each message along the path in slow motion. The strip, the middle time and every question work the same.",
+        "wattLog": { "light": [34, 29, 38], "touch": [27, 31, 25], "sound": [30, 26, 33], "bee": [33, 36, 30], "choice": [48, 55, 45] },
+        "honest": "Every time includes a small delay from the board, the cable, the screen and the speaker. On one computer and with one kind of cue the delay is the same every try, so one pad against two pads is a fair comparison. Light against sound against touch is not: each kind of cue has its own delay. The game never asks which sense is quickest."
+      },
+      "model": {
+        "yarn": "The yarn is a soft cord laid over the drawing of the animal, like the real yarn on the body outline. It is a model of the path a message takes. It is never called a wire.",
+        "dot": "A message is one soft round dot that travels along the yarn. It always takes time to arrive: even at full speed its journey can be seen. No sparks or lightning bolts are drawn inside an animal.",
+        "stops": "Each tied part has a small card: the sense organ's card says what it takes in (light, sound, touch, smell), the brain's card says 'works on it', the muscle's card says what it does.",
+        "strip": "The paper strip under the garden clock is a number line in hundredths of a second. Each try is a dot on it. Three dots show how the wait changes from try to try.",
+        "likeNotLike": "Like a real animal: information comes in at a sense organ, is worked on in the brain, and goes out to muscles, and all of that takes time. Not like a real animal: a real path is made of living cells, not yarn; it has a great many branches; and this model leaves out how a sense organ picks up a signal and how anything is remembered."
+      },
+      "stars": { "one": "the garden path is whole", "two": "11 or more of the 15 paths and answers right on the first try", "three": "you also got both big-idea cards right with no hint: there is always a wait, and a sense organ needs the brain" },
+      "levels": [
+        {
+          "id": 1, "name": "The wait", "newIdea": "From the lamp to your hand there is always a wait. A message is on its way.",
+          "items": [
+            { "type": "toy", "seconds": 15, "scored": false,
+              "prompt": "A lamp and a clock! Tap every pad. Touch the feeler too.", "after": "Every tap shows on the garden clock. Now let's catch a wait." },
+            { "type": "time", "as": "you", "cue": "light", "guided": true, "scored": false, "observe": true,
+              "prompt": "Wait for the lamp. When it lights, tap the big pad.",
+              "after": "Three waits, none zero. The middle one goes in the log." },
+            { "type": "idea", "scored": true, "starThree": "wait",
+              "ask": "Could anyone tap with no wait at all?",
+              "choices": ["Yes, if they try really hard.", "Yes. Eyes work instantly.", "No. The message has to travel and be worked on, and that takes time."], "answer": 2,
+              "after": "Seeing, deciding and moving take time. Trying harder never makes it zero." },
+            { "type": "wire", "scored": true, "animal": "you",
+              "cue": "The garden lamp lights.", "response": "Your hand taps the pad.",
+              "path": ["eyes", "brain", "handMuscles"],
+              "prompt": "Where does the message go first?",
+              "after": "Eyes, brain, hand muscles. That is where your wait went." }
+          ]
+        },
+        {
+          "id": 2, "name": "Snail: touch", "newIdea": "Skin is a sense organ too. It takes in touch and sends a message to the brain.",
+          "items": [
+            { "type": "wire", "scored": true, "animal": "snail", "twist": "ohmSkin",
+              "story": "Ohm: 'The snail's skin pulled it in all by itself.'",
+              "cue": "A finger touches the feeler.", "response": "The snail pulls into its shell.",
+              "path": ["skin", "brain", "bodyMuscles"],
+              "after": "Skin took in the touch. Brain worked on it. Muscles pulled." },
+            { "type": "time", "as": "snail", "cue": "touch", "scored": false, "observe": true,
+              "prompt": "PLAYER, eyes closed. BUILDER, touch the feeler to the PLAYER's arm.",
+              "after": "You felt it, then tapped. Skin, brain, hand muscles: your touch path." },
+            { "type": "cut", "scored": true, "starThree": "brain", "twist": "staticYarn", "animal": "snail", "between": ["skin", "brain"],
+              "story": "Static borrows the yarn between the snail's skin and brain.",
+              "ask": "Ohm touches the feeler again. What happens now?",
+              "choices": ["The snail pulls in anyway. Skin works by itself.", "Nothing. The message never reaches the brain.", "The snail pulls in twice as fast."], "answer": 1,
+              "after": "No path to the brain, so no muscle is told to pull." }
+          ]
+        },
+        {
+          "id": 3, "name": "Rabbit: sound", "newIdea": "Different senses take in different kinds of information. Ears take in sound.",
+          "items": [
+            { "type": "wire", "scored": true, "animal": "rabbit",
+              "cue": "A leaf rustles behind the rabbit.", "response": "The rabbit freezes: every leg muscle holds still.",
+              "path": ["ears", "brain", "legMuscles"],
+              "after": "Ears, brain, leg muscles. Holding still is a response too." },
+            { "type": "time", "as": "rabbit", "cue": "sound", "scored": false, "observe": true,
+              "prompt": "Be the rabbit. When you hear the rustle, tap the big pad.",
+              "after": "Ears this time, not eyes. The same brain in the middle." },
+            { "type": "card", "scored": true,
+              "story": "Same rabbit, new information: it SEES a carrot and hops over.",
+              "ask": "What changed on the path?",
+              "choices": ["The sense organ, and what the muscles do. The brain is still in the middle.", "Nothing changed at all.", "The brain is skipped, because carrots are easy."], "answer": 0,
+              "after": "Eyes, not ears. Hopping, not holding still. The brain is still between." },
+            { "type": "card", "scored": true, "extra": true,
+              "ask": "Which is information a rabbit takes in with a sense?",
+              "choices": ["the rabbit's own name", "the smell of a fox", "the rabbit's fur"], "answer": 1,
+              "after": "The nose takes in the smell. The brain works on it." }
+          ]
+        },
+        {
+          "id": 4, "name": "Bee: sight and smell", "newIdea": "One animal has many senses. Each one sends its own message to the same brain.",
+          "items": [
+            { "type": "wire", "scored": true, "animal": "bee",
+              "cue": "A flower opens. The bee sees its colors.", "response": "The bee flies to the flower.",
+              "path": ["eyes", "brain", "wingMuscles"],
+              "after": "Eyes, brain, wing muscles." },
+            { "type": "wire", "scored": true, "animal": "bee",
+              "story": "Now the flower hides under a leaf. The bee finds it anyway.",
+              "cue": "The smell of the flower drifts by.", "response": "The bee flies to the flower.",
+              "path": ["antennae", "brain", "wingMuscles"],
+              "after": "Antennae, brain, wing muscles. A bee smells with its antennae." },
+            { "type": "time", "as": "bee", "cue": "light", "scored": false, "observe": true,
+              "prompt": "Be the bee. When the flower opens, tap the big pad.",
+              "after": "Three more dots. The wait is a little different every try." },
+            { "type": "card", "scored": true,
+              "ask": "Seen and smelled: where do both messages go?",
+              "choices": ["Straight to the wings", "To the brain", "Back to the flower"], "answer": 1,
+              "after": "Both go to the brain, which tells the wing muscles." },
+            { "type": "card", "scored": true, "extra": true,
+              "ask": "Which one is a response?",
+              "choices": ["The flower is yellow.", "The bee has two antennae.", "The bee flies to the flower."], "answer": 2,
+              "after": "A response is what the animal does about the information." }
+          ]
+        },
+        {
+          "id": 5, "name": "Frog: choose", "newIdea": "Sometimes the brain must choose between two responses. Choosing is work, and work takes time.",
+          "items": [
+            { "type": "wire", "scored": true, "animal": "frog", "fork": true,
+              "story": "Bug: the frog flicks its tongue. Shadow: it jumps away. Same eyes.",
+              "cue": "A small bug buzzes by.", "response": "The frog flicks out its tongue.",
+              "path": ["eyes", "brain", "tongueMuscle"],
+              "fork2": { "cue": "A big shadow falls on the frog.", "response": "The frog jumps away.", "last": "legMuscles", "prompt": "Same eyes, same brain. Where does the message go now?" },
+              "after": "The eyes took in both. The brain picked the muscles." },
+            { "type": "time", "as": "frog", "cue": "choice", "scored": false, "observe": true,
+              "prompt": "Be the frog. A bug: tap LEFT. A shadow: tap RIGHT.",
+              "after": "You had to choose every time. Your brain had one more job." },
+            { "type": "card", "scored": true, "log": "watt",
+              "story": "One pad: 34, 29, 38. Two pads: 48, 55, 45.",
+              "ask": "Her middles: 34 with one pad, 48 with two. Why?",
+              "choices": ["Her hands got tired.", "Her brain had more work to do: it had to pick a pad.", "The lamp was slower that time."], "answer": 1,
+              "after": "Same eyes and lamp. Choosing was new, and the brain does that." },
+            { "type": "notice", "scored": false, "observe": true, "from": "own", "strips": ["you", "frog"],
+              "ask": "Look at your two strips. What do you notice?",
+              "choices": ["Two pads took longer.", "About the same.", "Two pads were quicker."],
+              "after": "Three tries can go any way. Most people take longer to choose." },
+            { "type": "card", "scored": true, "extra": true,
+              "ask": "Which two sets of times are fair to compare?",
+              "choices": ["My light times, and a friend's light times on another computer", "My one-pad times and my two-pad times, on this computer", "My sound times and my light times"], "answer": 1,
+              "after": "A fair test changes one thing: here, one pad or two." }
+          ]
+        },
+        {
+          "id": 6, "name": "Garden path", "newIdea": "One event, three animals: each takes in its own kind of information and responds in its own way.",
+          "items": [
+            { "type": "relay", "scored": true, "finale": true,
+              "story": "The greenhouse sprinkler comes on.",
+              "legs": [
+                { "animal": "snail", "cue": "Drops land on the snail's skin.", "response": "The snail comes OUT of its shell.", "path": ["skin", "brain", "bodyMuscles"], "say": "The snail feels the drops." },
+                { "animal": "rabbit", "cue": "The sprinkler hisses.", "response": "The rabbit hops away.", "path": ["ears", "brain", "legMuscles"], "say": "The rabbit hears the hiss." },
+                { "animal": "bee", "cue": "Drops fall past the bee.", "response": "The bee flies under a leaf.", "path": ["eyes", "brain", "wingMuscles"], "say": "The bee sees the drops." }
+              ],
+              "after": "One sprinkler, three kinds of information, three different answers." },
+            { "type": "card", "scored": true, "twist": "ohmWire",
+              "story": "Ohm: 'My arm has wires. So a message path is a wire!'",
+              "ask": "How is a message path NOT like Ohm's wire?",
+              "choices": ["It carries a message from one part to another.", "It is alive: it is made of living cells, and its messages travel much slower.", "It joins a sense organ to the brain."], "answer": 1,
+              "after": "It carries messages like a wire, but it is alive and slower." },
+            { "type": "card", "scored": false, "spicy": true,
+              "story": "Lay the three cards on your own Makey Makey setup.",
+              "ask": "Which part does the brain's job?",
+              "choices": ["The foil pad", "The computer", "The speaker"], "answer": 1,
+              "after": "The pad takes in the touch. The computer works on it." }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "yarn": "{part}.",
+        "tied": "Tied to the {part}.",
+        "send": "Path laid. Tap the big pad to send a message.",
+        "arrived": "{sense}, brain, {muscle}. The message arrived.",
+        "skipBrain": "Open circuit! The muscles got a message. Who decided what it means?",
+        "wrongSense": "Open circuit! The {part}: waiting for {takes}. What came in?",
+        "brainFirst": "Open circuit! Nothing reached the brain yet. Where does information come in?",
+        "wrongMuscle": "Open circuit! The message reached the {part}. Is that what happened?",
+        "notOnPath": "Open circuit! The {part} has no idea what to do.",
+        "wait": "Wait for it...",
+        "tooSoon": "Too soon! That was a guess. Wait for the cue.",
+        "tooLong": "The message got lost on the way. Try that one again.",
+        "time": "{n} hundredths of a second.",
+        "middle": "Three tries: {a}, {b}, {c}. The middle one is {m}.",
+        "wrongPad": "The frog licked a shadow! Bug: LEFT. Shadow: RIGHT.",
+        "leg": "Path {n} of 3.",
+        "cardOff": "Open circuit! Trace the path. Which stop does the question point at?",
+        "predictRight": "You predicted it. What made you think so?",
+        "predictSurprise": "A surprise! That is the good part. Look at the path again.",
+        "observed": "Thank you. That goes in the garden log."
+      },
+      "hints": {
+        "wire": [
+          "(Static sniffs the cue, then points at the animal's head.)",
+          "Light, sound, touch or smell? Which part takes that in?",
+          "Doorbell: you hear it, think 'someone's here', walk over. Ears, brain, legs.",
+          "Static ties the first stop for you. You tie the next two."
+        ],
+        "idea": [
+          "(Static stares at the lamp, then at its own paw, then at the gap between the dots on the strip.)",
+          "Look at your three dots. Is any of them at zero?",
+          "Catching a ball: see, think, move. It all takes a moment.",
+          "Static crosses out one answer. You choose."
+        ],
+        "cut": [
+          "(Static holds the borrowed piece of yarn and looks at the gap it left.)",
+          "Which two stops did that piece join? What can't get across?",
+          "Cut a doorbell's cord: push the button, and the bell never knows.",
+          "Static crosses out one answer. You choose."
+        ],
+        "card": [
+          "(Static runs a paw along the yarn, stop by stop.)",
+          "Which stop takes it in? Which works on it? Which does something?",
+          "Smell toast, think 'breakfast', walk to the kitchen. Nose, brain, legs.",
+          "Static crosses out one answer. You choose."
+        ],
+        "compare": [
+          "(Static lays the two paper strips one above the other and looks at the ringed dots.)",
+          "What stayed the same? What was the one thing that changed?",
+          "Walking to the door, or choosing shoes first. Which takes longer?",
+          "Static points at the one thing that changed. You choose why."
+        ]
+      },
+      "remix": {
+        "mode": "test-lab",
+        "ask": "Change one thing. Five tries before and after. Compare the strips.",
+        "rule": "The crew picks one thing to change from the list and says what will stay the same. Five tries the plain way make five green dots on the top strip; five tries with the change make five yellow dots on the bottom strip. The middle dot of each five is ringed. Then Ohm asks two questions: what was the one thing you changed, and what do you notice about the two middles? There is no right answer to the second. The game compares two ways of testing, never two people, and saves the numbers and the change, never a name. Ms. Watt's times can stand in for either strip.",
+        "changes": ["the other hand", "eyes closed, sound only", "after ten jumping jacks", "the feeler on your shoulder", "something else"],
+        "saveKey": "myTrials",
+        "maxSaved": 5
+      },
+      "noKitNote": "With no kit the Space bar is the big pad and the arrows are the small pads. For the touch round Ohm asks the BUILDER to tap the PLAYER's arm and click the mouse at the same moment, so the touch is still a real one.",
+      "captions": {
+        "yarn": "tik: the yarn end moves",
+        "tie": "tok: the yarn is tied",
+        "send": "pip: a message sets off",
+        "stop": "plink: the message reaches a stop",
+        "respond": "ta-da: the animal responds",
+        "dance": "boing boing: the legs dance by themselves",
+        "gurgle": "glorp: the stomach gurgles",
+        "lamp": "ding: the garden lamp is on",
+        "rustle": "shhk: a leaf rustles",
+        "touch": "tap: the feeler touches",
+        "clock": "tick: a dot lands on the strip",
+        "middle": "ring: the middle dot is ringed",
+        "tooSoon": "whoops: that was a guess",
+        "sprinkler": "tss tss tss: the sprinkler comes on",
+        "static": "kssh: Static borrows a piece of yarn"
+      },
+      "done": "The sprinkler stops. A snail, a rabbit and a bee go back to what they were doing. Ohm lights the garden lamp one more time, and Static jumps: 9 hundredths of a second. Ohm writes it in the garden log. Very quick. But not instant. Even a zap takes time. Static reads the number upside down, and looks rather proud of it."
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Change one thing about the test: the other hand, eyes closed, or after ten jumping jacks. Five tries each way.",
+      "Lay the path for a new animal on paper. What information comes in? Which sense organ? What does it do?",
+      "Lay the same three cards on your Makey Makey setup. Fill in the like and not like table."
+    ],
+    "inGame": "Test lab: change one thing, do five tries each way, and compare the two strips."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "What happens between the lamp lighting and your hand tapping?",
+      "model": "My eyes take in the light, my brain works on the message, and my hand muscles move.",
+      "frames": ["First my ___ took in the ___. Then...", "There is always a wait because...", "Choosing between two pads took longer because...", "A message path is like a wire because... It is not like a wire because..."]
+    },
+    "exitTicket": [
+      { "q": "A dog hears its name and runs to you. Which path does the message take?",
+        "choices": ["ears → leg muscles → brain", "ears → brain → leg muscles", "brain → ears → leg muscles", "leg muscles → brain → ears"], "answer": 1,
+        "why": "The ears take in the sound. The message goes to the brain, which works out what it means. Then the brain sends a message to the leg muscles.",
+        "nudge": "Where does the sound come in?",
+        "reveals": ["sending the message to the legs before the brain has worked on it", "correct", "starting at the brain, before any information has come in", "running the path backward, from the answer to the sound"] },
+      { "q": "With one pad, the middle time was 31 hundredths of a second. With two pads to choose from, it was 46. Why did the second test take longer?",
+        "choices": ["The brain had to choose, and choosing takes time.", "The second pad was heavier.", "Eyes get slower when there are two pads.", "It was only bad luck."], "answer": 0,
+        "why": "The eyes, the hands and the lamp were the same in both tests. The one new job was choosing a pad, and that work is done in the brain.",
+        "nudge": "What was the one new job in the second test?",
+        "reveals": ["correct", "looking for a reason in the pad and not in the path", "putting the extra time in the eyes, when the eyes did the same job both times", "giving up on a reason when the data shows a pattern"] },
+      { "q": "Ohm says: 'My eye sees the leaf all by itself. A brain is only for remembering.' What would you tell Ohm?",
+        "choices": ["Ohm is right. Eyes see by themselves.", "The brain sees. Eyes are not needed.", "The eye takes in the light. The brain works on the message. You need both.", "Seeing happens when the hand moves."], "answer": 2,
+        "why": "A sense organ takes information in, but nothing is seen until the brain has worked on the message. Cut the path between them and the animal cannot respond.",
+        "nudge": "Think of the snail when Static took the yarn.",
+        "reveals": ["thinking a sense organ can do the whole job with no brain", "leaving out the part that takes the information in", "correct", "mixing up the response with the sensing"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Students build and use a model of an animal's information system: a sense organ receives information, the brain processes it, and muscles respond (4-LS1-2). The model exists twice. On the table it is a body outline with five cards and a piece of yarn laid from sense organ to brain to muscles. On screen, in the game, crews lay the same path over five animals: themselves (light to eyes), a snail (touch to skin), a rabbit (sound to ears), a bee (light to eyes, and smell to antennae) and a frog whose brain must choose between two responses. After each path is laid, the crew plays a short timing round as that animal, and the computer's clock shows the wait in hundredths of a second. The wait is the phenomenon: nobody can tap at the same moment as the lamp, and the path is the explanation. The round where the crew must choose between two pads takes longer, which is evidence that processing happens and takes time. The reaction pad is also an honest instrument for this board: a Makey Makey reports only that a loop closed, and the computer time-stamps it. In the touch round the loop closes through the child's own skin, between a foil feeler and a foil bracelet, so the touch is its own time stamp. Three misconceptions are designed against: senses work without the brain (the cut-yarn card), reactions are instant (the first timing round), and a nerve is just a wire (the like and not like card in the finale). The lesson stays inside the standard's boundary: no mechanisms of sensory receptors, and nothing about how memories are stored.",
+    "prep": "10 minutes to bench-test one set, and 5 minutes to cut part cards and yarn. Per crew: 5 clips, foil, tape, a hand-sized piece of cardboard, an index card, a craft stick, a sheet with a body outline, five part cards, a meter of yarn, the garden log. A light touch of the foil feeler on a forearm closes the CLICK loop as long as hair does not get in the way, so touch the underside of the forearm, not the hairy top side. Times shown include a constant delay from the board, USB, the screen and the speaker (some hundredths of a second), so they are a little long, and the delay for sound differs from the delay for light [UNVERIFIED]: compare one pad with two pads on one computer, and never compare senses, computers or children. The waits before a cue (1.5 to 4 seconds), the 'too soon' line (0.1 seconds) and three tries per round are first guesses that have not been tried with children [UNVERIFIED]. Decide before class how you will speak about speed. Say out loud that the clock is timing the path, that every person's times wobble, and that 'Show Ms. Watt's times' is an equal choice that nobody has to explain. Never post children's times by name; if you make a class graph, graph conditions (one pad, two pads), not people. For adults: some very fast protective responses, like pulling a hand away from something hot, are handled in the spinal cord before the brain joins in. This lesson keeps to responses that go through the brain, and its child-facing text never says 'every' or 'always' about that. The tiny sensing current passes through the child's skin, as in every Makey Makey lesson: a family or the school nurse may opt any child onto the keyboard path, no questions asked. The garden log and the body outline are not in the print pack yet: until they are, a hand-drawn outline and a table with one row per round (animal, three times, middle time) will do.",
+    "launch": "Hold a ruler by its top end. Ask a volunteer to hold two fingers open at the bottom, without touching it, and to catch it when you let go. Drop it. It always falls a little way first. Ask: 'Your eyes were open. Your fingers were ready. Why can nobody catch it at the very top?' Take ideas, do not settle it, and play the scene.",
+    "facilitation": [
+      "Before a path is laid, ask: what kind of information is this? Which part of this animal takes that in?",
+      "When a child ties a sense organ straight to a muscle, ask: who decided what the sound means?",
+      "After a timing round, ask: are any of your dots at zero? Where did the time go?",
+      "When a child says 'I'm slow', say: the clock is timing the path. Look how your three dots wobble. Everyone's do.",
+      "At the frog round, ask before they look: what new job does the brain have this time? What do you predict?",
+      "At the yarn model, take one card away and ask: what could this animal no longer do?"
+    ],
+    "lookFors": [
+      "Students lay every path in the order sense organ, brain, muscles, and name what each stop does.",
+      "Students match the kind of information (light, sound, touch, smell) to the sense organ that takes it in.",
+      "Students say a reaction takes time and can say where the time goes.",
+      "Students explain the longer two-pad time by the brain's extra job, and say what stayed the same.",
+      "Students say one way a message path is like a wire and one way it is not."
+    ],
+    "differentiation": {
+      "support": "Stay with the one-pad rounds and the three animals of levels 1 to 3. Use the yarn and cards on the table for every path before laying it on screen. Turn on 'labels on' in the pause menu so every part keeps its job card (takes in light, works on it, pulls). Read times as whole numbers of hundredths: '34'.",
+      "stretch": "Play the spicy card and fill in a like and not like table for three systems: an animal, Ohm the robot (sensor, wires, processor, motor) and the Makey Makey setup (pad, board, computer, speaker). In the test lab, do five tries each way and find the range as well as the middle. Ask whether five tries are enough to be sure.",
+      "el": "The part cards carry a picture as well as a word. Add a hand sign for each stop: point to the eye for 'takes in', tap the head for 'works on it', flex an arm for 'responds'. Frames: 'The ___ takes in ___.' 'The message goes to the ___.' 'Then the ___ muscles ___.' Let crews name animals and senses in any language first."
+    },
+    "roles": "BUILDER (holds the feeler for the touch round, and lays each animal's path with yarn on the table), PLAYER (wears the EARTH bracelet, lays the path on screen, and taps the pad in the timing rounds); a third child is the RECORDER (reads Ohm's questions out loud and writes each middle time in the garden log). Swap BUILDER and PLAYER at the pit stop and again every level, passing the bracelet, so every child lays paths and every child may be timed; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER. A child who would rather not be timed chooses 'Show Ms. Watt's times' on their turn, or trades turns: the model and every question work the same.",
+    "assessment": "The exit ticket checks the order of the system model (item 1, 4-LS1-2), using data as evidence that processing takes time (item 2, 4-LS1-2 with Using Mathematics) and that a sense organ needs the brain (item 3, 4-LS1-2). 'reveals' names the idea behind each wrong choice: senses that act alone, a path that skips or misplaces the brain, and a reason looked for in the equipment and not in the system. The garden log is the main evidence: a filled-in path for three animals (information, sense organ, brain, muscles, response), a middle time for the one-pad and two-pad rounds with one sentence about the difference, and a like and not like table for a message path and a wire.",
+    "rubric": [
+      "1 Says the eye or ear does the whole job; leaves the brain out of the path or puts it last; says a reaction takes no time.",
+      "2 Lays sense organ, brain, muscles in order for a familiar case, but cannot change the path for a new sense or a new response, or cannot say why the wait exists.",
+      "3 Uses the model to describe how different animals take in different information, process it in the brain and respond in different ways, and uses the timing data as evidence that processing takes time.",
+      "4 Also explains what the model leaves out, compares it with a robot or the Makey Makey setup, and designs a fair test that changes one thing."
+    ],
+    "extensions": [
+      "Ruler drop: catch a dropped ruler five times with one hand. Read the centimeter mark each time. Find the middle. Change one thing and test again.",
+      "Animal card: choose any animal. Draw one piece of information it takes in, the sense organ, and what it does. Lay the yarn.",
+      "Class graph with no names: one bar for the middle of all one-pad middles, one for two-pad. What does the class data say about choosing?"
+    ],
+    "sources": [
+      { "title": "Science research: quest 8, Sense, Think, Act; misconceptions L1 to L3 (living systems); method M14 (reaction timer and nervous-system model)", "url": "docs/research/05-standards-science.md" },
+      { "title": "NGSS 4-LS1-2 with its clarification statement (systems of information transfer) and assessment boundary (no mechanisms of memory or of sensory receptors), as listed in the science research, section 1.2", "url": "docs/research/05-standards-science.md" },
+      { "title": "What the board can and cannot do as an instrument (section 2.6): it time-stamps a closed loop; absolute times run a little long", "url": "docs/research/05-standards-science.md" },
+      { "title": "Build patterns: flat foil pads as islands; a foil wrist strip for EARTH", "url": "docs/research/02-instructables.md" }
+    ]
+  },
+  "reward": { "keycap": "●→●", "name": "The Path Cap", "line": "Ohm: 'Sense. Brain. Muscle. A path takes time. Even for a zap. Tested twice.'" }
+}

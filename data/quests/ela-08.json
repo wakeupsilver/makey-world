@@ -1,0 +1,549 @@
+{
+  "id": "ela-08",
+  "pathway": "ela",
+  "order": 8,
+  "title": "In a Pickle",
+  "tagline": "Six real things, six sayings. Touch the one that fits the story.",
+  "minutes": 60,
+  "standards": [
+    { "code": "L.4.5a", "set": "CCSS-ELA", "role": "primary",
+      "text": "Explain the meaning of simple similes and metaphors (e.g., as pretty as a picture) in context." },
+    { "code": "L.4.5b", "set": "CCSS-ELA", "role": "primary",
+      "text": "Recognize and explain the meaning of common idioms, adages, and proverbs." },
+    { "code": "RL.4.4", "set": "CCSS-ELA", "role": "primary",
+      "text": "Determine the meaning of words and phrases as they are used in a text, including those that allude to significant characters found in mythology (e.g., Herculean)." },
+    { "code": "L.3.5a", "set": "CCSS-ELA", "role": "onramp",
+      "text": "Distinguish the literal and nonliteral meanings of words and phrases in context (e.g., take steps)." },
+    { "code": "L.5.5", "set": "CCSS-ELA", "role": "stretch",
+      "text": "Demonstrate understanding of figurative language, word relationships, and nuances in word meanings (L.5.5a: interpret figurative language, including similes and metaphors, in context; L.5.5b: recognize and explain the meaning of common idioms, adages, and proverbs)." }
+  ],
+  "bigIdea": "Sometimes words do not mean exactly what they say. A simile compares two things with like or as. A metaphor says one thing is another. An idiom is a saying whose meaning you cannot get by adding up its words, and an adage is an old saying that gives advice. Writers use them to put a picture in your mind. To find out what a saying really means, look at the story around it.",
+  "objectives": [
+    "I can tell when words mean just what they say and when they paint a picture.",
+    "I can explain what a simile or a metaphor means, using the story around it.",
+    "I can say what a common idiom or an old saying really means, and when I would use it."
+  ],
+  "vocabulary": [
+    { "word": "saying", "kid": "a group of words people use together, like 'in a pickle', that means something special" },
+    { "word": "word for word", "kid": "meaning exactly what the words say, like a real pickle in a real jar (grown-ups say literal)" },
+    { "word": "simile", "kid": "words that compare two things with like or as: as cool as a cucumber" },
+    { "word": "metaphor", "kid": "words that say one thing IS another: the harbor was a mirror" },
+    { "word": "idiom", "kid": "a saying that means something different from its words: in hot water" },
+    { "word": "adage", "kid": "an old saying that gives advice: many hands make light work (also called a proverb)" }
+  ],
+  "misconception": "Words always mean exactly what they say, so 'in a pickle' has to be about a pickle. If I know every word, I know the saying. A simile and a metaphor are just decoration and do not tell me anything. Really: a saying has a silly word-for-word picture and a real meaning, and they are different; you learn the real meaning from the story around it; and a good simile or metaphor tells the reader something true, fast: how still the water was, how calm Wren stayed.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "7 alligator clips",
+      "1 tray or sturdy paper plate, lined with a paper towel",
+      "6 real things: a small pickle on a dish, a piece of cucumber, an apple, a banana, a small potato, and a small cup half full of room-temperature water",
+      "a strip of aluminum foil as long as your hand (your EARTH bracelet), tape and a marker",
+      "6 small label cards",
+      "the saying log sheet and a pencil"
+    ],
+    "prep": "Check for food allergies first, and tell the class that today's food is for touching, not eating. Bench-test one tray (10 min): push a clip's metal jaw a little way into each food so it touches the wet inside, hang one clip in the water with its jaw under the surface, wear a foil bracelet clipped to EARTH, and touch each thing. The banana and the pickle work at a light touch. If the apple, the cucumber or the potato is weak through its skin, touch it near the clip, or with a slightly damp fingertip. An adult does any cutting: a chunk of cucumber and a whole small pickle on its own dish are enough. Keep the tray on the side of the table away from the computer. No food allowed in your room? Use six balls of play dough shaped and labelled as the six things, or six picture cards with a foil dot on each.",
+    "noKit": "Use the keyboard: the left arrow is the pickle, up is the cucumber, down is the apple, right is the banana, Space is the potato and a mouse click is the water. Draw the six things on cards and lay them in the same places, so you still point at the thing before you press its key."
+  },
+  "crew": { "builder": "keeps the six things working, and acts out the silly word-for-word picture", "player": "wears EARTH and touches the thing whose saying fits the story", "recorder": "reads every story out loud and writes each saying and its real meaning in the saying log" },
+  "scene": {
+    "where": "The dock market, Story Harbor",
+    "minutes": 4,
+    "summary": "At the dock market, two days before the show, Quill tells Static: I'm in a pickle. Static, who built exactly what the manual said last time, runs to a stall and tries to fit Quill into a pickle jar. Keeper Wren calls out to stay cool as a cucumber, and Static presses a cucumber to Quill's head. Quill sees it: for a manual, words must say exactly what they mean, but some words paint a picture instead. Static is not wrong. It just needs the story around the words.",
+    "lines": [
+      { "who": "quill", "mood": "excited", "text": "The dock market! Everything for the show is sold here. Even sayings." },
+      { "who": "quill", "mood": "worried", "text": "The show is in two days and my script is flat. Static, I'm in a pickle." },
+      { "who": "you", "mood": "action", "text": "(Static runs to a stall, brings back a pickle jar, and tries to fit Quill inside.)" },
+      { "who": "quill", "mood": "amused", "text": "No, no! Not IN a pickle. I mean I'm stuck, with no easy way out." },
+      { "who": "static", "mood": "crackle", "text": "Kssh?" },
+      { "who": "quill", "mood": "explaining", "text": "Last time you built just what the words said. For a manual, that is perfect." },
+      { "who": "quill", "mood": "thinking", "text": "But some words don't mean exactly what they say. They paint a picture instead." },
+      { "who": "you", "mood": "action", "text": "(Wren calls: 'Stay cool as a cucumber!' Static presses one to Quill's head.)" },
+      { "who": "quill", "mood": "amused", "text": "Cool as a cucumber means calm. See the word 'as'? It compares two things." },
+      { "who": "quill", "mood": "kind", "text": "You're not wrong, Static. You just need the story around the words." },
+      { "who": "quill", "mood": "amused", "when": "otherReelStarted", "text": "Do they talk in pictures in the other districts too? I bet they do." },
+      { "who": "quill", "mood": "hopeful", "text": "A script full of sayings like these would wake up the whole harbor." },
+      { "who": "quill", "mood": "brave", "text": "Six real things, six sayings. Touch the one that fits the story." }
+    ]
+  },
+  "build": {
+    "title": "The Saying Tray",
+    "minutes": 18,
+    "what": "A tray of six real things, each clipped to its own key: a pickle (LEFT), a piece of cucumber (UP), an apple (DOWN), a banana (RIGHT), a potato (SPACE) and a small cup of water (CLICK). You wear EARTH as a foil bracelet, so when you touch a thing, the loop closes through you. Each thing is one half of a saying: the thing you touch is the silly word-for-word picture, and the words you say mean something else.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "your foil bracelet", "note": "A foil strip around the PLAYER's wrist is clipped to EARTH. Touch a thing with either hand and you close the loop: board, bracelet, you, the thing, its clip, and back to the board. The food is only a path. The computer powers the board." },
+      "connections": [
+        { "key": "left", "to": "the pickle", "thing": "fruit" },
+        { "key": "up", "to": "the cucumber", "thing": "fruit" },
+        { "key": "down", "to": "the apple", "thing": "fruit" },
+        { "key": "right", "to": "the banana", "thing": "fruit" },
+        { "key": "space", "to": "the potato", "thing": "fruit" },
+        { "key": "click", "to": "the cup of water", "thing": "water" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Tear a foil strip as long as your hand. Wrap it around your wrist.", "tip": "Snug, not tight. Leave a little tail for the clip.", "art": "foil" },
+      { "text": "Clip EARTH to your foil bracelet.", "tip": "Now you are part of the loop. Every thing you touch can be a key.", "art": "earth", "earth": true },
+      { "text": "Label six spots on the tray. Set each real thing on its label.", "tip": "Pickle, cucumber, apple, banana in a row. Potato and water in front.", "art": "label" },
+      { "text": "Clip LEFT to the pickle and UP to the cucumber. Touch each one.", "tip": "Push the clip in a little, so metal meets the wet inside.", "art": "board", "wires": ["left", "up"], "check": { "keys": ["left", "up"], "expect": "lit" } },
+      { "text": "Clip DOWN to the apple and RIGHT to the banana. Touch each one.", "tip": "One thing at a time. Hand off: dark.", "art": "board", "wires": ["down", "right"], "check": { "keys": ["down", "right"], "expect": "lit" } },
+      { "text": "Clip SPACE to the potato. Hang the CLICK clip in the water. Touch each.", "tip": "Dip one fingertip. The cup stays on the tray.", "art": "board", "wires": ["space", "click"], "check": { "keys": ["space", "click"], "expect": "lit" } },
+      { "text": "Predict: which of these six things is in a saying you know?", "tip": "Say it to your crew. What does it really mean?", "art": "predict" }
+    ],
+    "test": { "keys": ["left", "up", "down", "right", "space", "click"], "say": "Touch the pickle, the cucumber, the apple, the banana, the potato and the water. Six keys light, one at a time. Hand off: all dark." },
+    "pitStop": "All six things work? Pick up the pickle. Say one sentence where it is a real pickle, and one where it is not. Then the BUILDER and the PLAYER switch jobs, and the bracelet too.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "Nothing works at all", "try": "Is the foil bracelet on your wrist, touching skin? Is EARTH clipped to it?" },
+      { "if": "One thing does nothing", "try": "Push its clip in a little deeper, so the metal touches the wet inside." },
+      { "if": "The apple or cucumber is weak", "try": "Touch it close to the clip, or dampen your fingertip a tiny bit." },
+      { "if": "Two things light together", "try": "They are touching, or sitting in one puddle. Move them apart and dry the tray." },
+      { "if": "The water does nothing", "try": "Is the clip's metal jaw under the water? Dip just one fingertip." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "This food is for touching, not eating. Wash your hands when you finish.",
+      "Tell your teacher about any food allergy before you touch the tray. You can use the keyboard or play dough instead.",
+      "The water stays in its cup, on the tray, away from the computer and the board. Room-temperature water only: 'hot water' is just a saying.",
+      "Alligator clips pinch. Push them into food gently. A grown-up does any cutting.",
+      "Foil edges can be sharp. Fold them under."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "dock-market",
+    "minutes": 18,
+    "pitch": "Work the saying stall at the dock market. Read the story, touch the real thing whose saying fits, then choose what the words really mean.",
+    "mechanic": "A stall at the Story Harbor dock market. Six things sit on the counter in the same places as on your tray, and each has a price tag with a saying on it. A story card hangs over the stall: two or three sentences with a gap in them. The RECORDER reads it out loud. The PLAYER touches a real thing, and its saying drops into the gap so the whole story can be read with it. Touch the same thing again to choose it. Then Static, who does exactly what words say, acts out the saying word for word: for 'in a pickle' it tries to squeeze Quill into a pickle jar. That is the silly picture. Now three meaning cards slide out, and one of them is always the silly picture. The pickle moves the reading light back, the banana moves it on, and the potato chooses. Pick the real meaning and the saying is sold: it flies into Quill's script. Level by level the sayings change: plain idioms, then similes with like or as, then metaphors, then a whole story where the sentences around a saying are the clue, then old sayings that give advice. At the end you fill the five gaps in Quill's script for the show, and Quill reads it on the air.",
+    "controls": {
+      "left": "the PICKLE: try its saying in the story; touch again to choose it (on a card: last choice)",
+      "up": "the CUCUMBER: try its saying; touch again to choose it",
+      "down": "the APPLE: try its saying; touch again to choose it",
+      "right": "the BANANA: try its saying; touch again to choose it (on a card: next choice)",
+      "space": "the POTATO: try its saying; touch again to choose it (on a card: choose, next)",
+      "click": "the CUP OF WATER: try its saying; touch again to choose it"
+    },
+    "levels": [
+      { "name": "Not what it says", "goal": "Play with the stall. Then find the saying that fits the story, and what it really means.",
+        "content": { "sayings": ["in a pickle", "go bananas"], "idea": "A saying has a silly picture and a real meaning." } },
+      { "name": "Like or as", "goal": "Similes compare two things with like or as. What is the writer telling you?",
+        "content": { "sayings": ["as cool as a cucumber", "like a fish out of water"], "twist": "a blanket that is not warm" } },
+      { "name": "Is, not like", "goal": "A metaphor says one thing IS another. Work out what it means.",
+        "content": { "sayings": ["a couch potato", "the apple of her eye"], "twist": "Static looks for itself in the harbor" } },
+      { "name": "The story decides", "goal": "Read The Missing Mic out loud. Then use the lines around a saying to tell what it means.",
+        "content": { "text": "mic", "idea": "The sentences near a saying are the clue." } },
+      { "name": "Old sayings", "goal": "An adage is an old saying that gives advice. Which story does it fit?",
+        "content": { "sayings": ["Many hands make light work.", "Don't count your chickens before they hatch."], "idea": "Old words, new story." } },
+      { "name": "On the air", "goal": "Quill's script has five gaps. Fill each one with the saying that fits. Then Quill reads it.",
+        "content": { "finale": true, "text": "script", "repairs": 5, "spicy": "a foghorn that clears its throat" } }
+    ],
+    "showed": "A saying has a silly picture and a real meaning. The story tells you which.",
+    "starWords": ["the script is ready", "15 sayings first try", "story clues, no hints"],
+    "win": "Fill the five gaps in Quill's script so the show can go on the air. Stars are for sayings and meanings that are right the first time and for using the story's clues without a hint, never for speed.",
+    "feedback": "A miss is funny, not a fail. Whatever saying you choose, Static acts it out word for word, and then the story plays with your saying in it. Say that Wren, who just smiled at a soaked script, is 'going bananas', and a calm, smiling Wren stands in a rain of bananas, still smiling. Pick the silly picture as the real meaning and Static brings it to life, a potato wearing slippers on a tiny sofa, and Quill asks: 'Open circuit! Is there a real potato in this story?' Then Quill sets the story beside the picture and points at the clue words, which glow. Nothing says wrong. The saying goes back on its tag so you can try again. Static is never the fool here: it reads word for word, which was exactly right for a manual. It is learning, with you, when words mean more.",
+    "config": {
+      "seed": 808,
+      "market": "A saying stall at the Story Harbor dock market, seen from the front: a banana-yellow awning, a wooden counter with six things on it, each with a white price tag on a string, and a story card on a clothesline above. The radio boat rocks at the dock behind the stall. Quill stands at the left with a script on a clipboard. Static sits on a crate at the right, next to a small stage made from an upturned fish box.",
+      "pads": {
+        "pickle": "left", "cucumber": "up", "apple": "down", "banana": "right", "potato": "space", "water": "click",
+        "note": "Six things, six keys. All keys are first-press only; nothing is held. On the counter, the first touch of a thing tries its saying in the story and the second touch of the same thing chooses it. On a meaning card, the pickle is back, the banana is next and the potato chooses; the other three things do nothing there."
+      },
+      "things": [
+        { "id": "pickle", "key": "left", "label": "PICKLE", "place": "back row, far left" },
+        { "id": "cucumber", "key": "up", "label": "CUCUMBER", "place": "back row, second" },
+        { "id": "apple", "key": "down", "label": "APPLE", "place": "back row, third" },
+        { "id": "banana", "key": "right", "label": "BANANA", "place": "back row, far right" },
+        { "id": "potato", "key": "space", "label": "POTATO", "place": "front, left" },
+        { "id": "water", "key": "click", "label": "WATER", "place": "front, right" }
+      ],
+      "sayings": {
+        "inPickle": { "thing": "pickle", "text": "in a pickle", "kind": "idiom", "means": "stuck in a tricky spot, with no easy way out", "picture": "sitting inside a giant pickle", "when": "when you have a problem and cannot see how to fix it" },
+        "coolCucumber": { "thing": "cucumber", "text": "as cool as a cucumber", "kind": "simile", "means": "calm, and not worried at all", "picture": "cold and green, like a cucumber", "when": "when someone stays calm while everyone else is upset" },
+        "goBananas": { "thing": "banana", "text": "go bananas", "kind": "idiom", "means": "get wild with excitement", "picture": "turn into a bunch of bananas", "when": "when a crowd cheers, jumps and shouts" },
+        "appleEye": { "thing": "apple", "text": "the apple of my eye", "kind": "idiom", "means": "the one I love most", "picture": "an apple stuck in my eye", "when": "when you talk about someone or something you treasure" },
+        "badApple": { "thing": "apple", "text": "One bad apple can spoil the whole barrel.", "kind": "adage", "means": "one person behaving badly can spoil things for the whole group", "picture": "a barrel of apples going brown", "when": "when one person's bad choice is spreading to others" },
+        "couchPotato": { "thing": "potato", "text": "a couch potato", "kind": "metaphor", "means": "someone who sits around and hardly moves", "picture": "a potato sitting on a sofa", "when": "when someone has not left the sofa all day" },
+        "hotPotato": { "thing": "potato", "text": "a hot potato", "kind": "idiom", "means": "a problem that nobody wants to be the one holding", "picture": "a potato too hot to hold", "when": "when everyone passes a hard job to someone else" },
+        "biteOff": { "thing": "potato", "text": "Don't bite off more than you can chew.", "kind": "adage", "means": "do not take on a job that is too big for you", "picture": "a mouth too full of potato", "when": "when someone says yes to too many things" },
+        "hotWater": { "thing": "water", "text": "in hot water", "kind": "idiom", "means": "in trouble for something you did", "picture": "standing in a tub of hot water", "when": "when someone has broken a rule and been found out" },
+        "fishOut": { "thing": "water", "text": "like a fish out of water", "kind": "simile", "means": "out of place somewhere new and strange", "picture": "a fish flopping on the dock", "when": "on your first day somewhere, not knowing what to do" },
+        "horseWater": { "thing": "water", "text": "You can lead a horse to water, but you can't make it drink.", "kind": "adage", "means": "you can give someone a chance, but not make them take it", "picture": "a horse standing by a pond, not drinking", "when": "when you offer help and the other person will not use it" }
+      },
+      "kinds": {
+        "simile": "compares two things with like or as",
+        "metaphor": "says one thing IS another",
+        "idiom": "a saying that means something different from its words",
+        "adage": "an old saying that gives advice",
+        "note": "Kinds overlap in real life: 'a couch potato' is an idiom built on a metaphor, and 'the apple of my eye' is an idiom too. The game only asks a child to name a kind on clean cases (like or as, against IS), and never marks a child down for calling a metaphor a saying."
+      },
+      "texts": {
+        "mic": {
+          "title": "The Missing Mic",
+          "words": 124,
+          "lines": [
+            { "n": 1, "t": "The show was one hour away, and Quill's mic was gone." },
+            { "n": 2, "t": "\"I am in a pickle,\" said Quill. \"No mic, no show.\"", "saying": "inPickle" },
+            { "n": 3, "t": "The crew went bananas. Ropes flew. Buckets rolled.", "saying": "goBananas" },
+            { "n": 4, "t": "Only Keeper Wren stayed as cool as a cucumber.", "saying": "coolCucumber" },
+            { "n": 5, "t": "\"Who had the mic last?\" she asked." },
+            { "n": 6, "t": "Static looked at the deck. Static was in hot water,", "saying": "hotWater" },
+            { "n": 7, "t": "because it had borrowed the mic to listen to the sea." },
+            { "n": 8, "t": "Static ran off and came back with it, safe and dry." },
+            { "n": 9, "t": "With everyone staring, it felt like a fish out of water.", "saying": "fishOut" },
+            { "n": 10, "t": "\"You are no couch potato,\" said Wren. \"You ran the whole dock.\"", "saying": "couchPotato" },
+            { "n": 11, "t": "Quill laughed. \"This mic is the apple of my eye. Thank you.\"", "saying": "appleEye" },
+            { "n": 12, "t": "All's well that ends well, and the show began on time." }
+          ]
+        },
+        "script": {
+          "title": "On the Radio Boat Today",
+          "say": "Quill's script for the show. Its five gaps are the finale's five repairs, in order.",
+          "lines": [
+            "Our first story: the mic went missing, and I was ___.",
+            "But Keeper Wren stayed ___.",
+            "When we found the mic, the whole crew ___ with joy.",
+            "This old radio boat is ___. I would not trade her for anything.",
+            "Static would not come out to take a bow. I asked three times. Oh well. ___"
+          ]
+        }
+      },
+      "model": {
+        "tag": "Each thing has a white price tag. For each story the tag shows the words that thing would put in the gap. Things that are not for sale in this story have their tags turned over and look dimmer.",
+        "gap": "The story card has one gap, drawn as a slot. The first touch of a thing drops its words into the slot, so the story can always be read out loud whole. The second touch of the same thing chooses it.",
+        "stage": "Static's fish-box stage shows the silly word-for-word picture of the chosen saying, built from a few toy props. After the real meaning is chosen, the stage shows the story instead, and the two pictures sit side by side for a moment.",
+        "card": "A three-part saying card is filled in for every saying sold: SILLY PICTURE, REAL MEANING, WHEN TO SAY IT. The cards collect on a string along the top of the stall.",
+        "likeNotLike": "Like real reading: you meet a saying inside a story, and the sentences around it tell you what it means. Not like real reading: no price tag will tell you that a saying is coming. You have to notice that the words cannot mean what they say."
+      },
+      "stars": { "one": "the script is ready", "two": "15 or more of the 20 sayings right on the first try", "three": "you also answered both story-clue questions in level 4 with no hint" },
+      "levels": [
+        {
+          "id": 1, "name": "Not what it says", "newIdea": "A saying has a silly picture and a real meaning.",
+          "items": [
+            { "type": "toy", "seconds": 15, "scored": false,
+              "prompt": "A saying stall! Touch each real thing. Read its tag out loud.", "after": "Static acts out just what the words say: the silly picture." },
+            { "type": "fit", "guided": true, "scored": false, "saying": "inPickle",
+              "story": "The show starts in one minute, and the mic is missing. Quill is ___.",
+              "open": { "pickle": "in a pickle", "cucumber": "as cool as a cucumber", "apple": "the apple of my eye" }, "answer": "pickle",
+              "staticDoes": { "pickle": "Static squeezes Quill into a pickle jar. Only the hat fits.", "cucumber": "Static holds a cucumber to Quill's head. Quill is still worried.", "apple": "Static looks very closely into Quill's eye for an apple." },
+              "means": { "choices": ["sitting inside a giant pickle", "stuck in a tricky spot", "hungry for a snack"], "answer": 1, "silly": 0 },
+              "prompt": "Touch a thing to try its saying. Touch again to choose.",
+              "sayIt": "When were YOU in a pickle? Tell your crew in one sentence.",
+              "after": "In a pickle: stuck in a tricky spot. No real pickle here." },
+            { "type": "fit", "scored": true, "saying": "goBananas",
+              "story": "The band plays Static's favorite song. When the drum starts, Static ___.",
+              "open": { "banana": "goes bananas", "cucumber": "is as cool as a cucumber", "pickle": "is in a pickle" }, "answer": "banana",
+              "staticDoes": { "banana": "Static turns into a bunch of bananas. One of them crackles.", "cucumber": "Static lies down among the cucumbers and does not move.", "pickle": "Static climbs into the pickle jar and shuts the lid." },
+              "means": { "choices": ["gets very hungry", "turns into a bunch of bananas", "gets wild with excitement"], "answer": 2, "silly": 1 },
+              "sayIt": "What makes YOU go bananas? Tell your crew.",
+              "after": "Go bananas: get wild with excitement. The song and drum are clues." },
+            { "type": "card", "scored": true,
+              "ask": "Which sentence means exactly what its words say?",
+              "choices": ["Quill is in a pickle.", "Wren put a pickle in the jar.", "The crowd went bananas."], "answer": 1,
+              "after": "A real pickle in a real jar. The other two paint pictures." }
+          ]
+        },
+        {
+          "id": 2, "name": "Like or as", "newIdea": "A simile compares two things with like or as.",
+          "items": [
+            { "type": "fit", "scored": true, "saying": "coolCucumber",
+              "story": "A wave soaks the script. The crew gasps. Wren just smiles and hangs the pages up to dry. Wren is ___.",
+              "open": { "cucumber": "as cool as a cucumber", "banana": "going bananas", "water": "in hot water" }, "answer": "cucumber",
+              "staticDoes": { "cucumber": "Static paints Wren green and stands her in the cucumber crate.", "banana": "A calm, smiling Wren stands in a rain of bananas.", "water": "Static rolls a tub of steaming water under Wren." },
+              "means": { "choices": ["calm, and not worried at all", "cold and green", "feeling sick"], "answer": 0, "silly": 1 },
+              "sayIt": "Who stays as cool as a cucumber? Tell your crew.",
+              "after": "Wren smiled when others gasped. As cool as a cucumber means calm." },
+            { "type": "fit", "scored": true, "saying": "fishOut",
+              "story": "It is Static's first time on a stage. The lights are bright. Static does not know where to stand. Static feels ___.",
+              "open": { "water": "like a fish out of water", "potato": "like a couch potato", "apple": "like the apple of my eye" }, "answer": "water",
+              "staticDoes": { "water": "A fish flops across the stage in a tiny bow tie.", "potato": "A potato in slippers settles onto a tiny sofa on the stage.", "apple": "Static holds an apple to its eye and bumps into the mic." },
+              "means": { "choices": ["wet and slippery", "very thirsty", "out of place somewhere new and strange"], "answer": 2, "silly": 0 },
+              "sayIt": "When did YOU feel like a fish out of water?",
+              "after": "A fish out of water feels strange. 'Like' compares two things." },
+            { "type": "card", "scored": true, "kind": "simile", "twist": "staticBlanket",
+              "text": "The fog rolled in like a gray blanket. Nobody could see the lighthouse.",
+              "ask": "What does the simile say about the fog?",
+              "choices": ["It was warm and cozy.", "It was thick and covered everything.", "It was made of wool."], "answer": 1,
+              "staticDoes": "Static tucks itself in under the fog and shivers.",
+              "after": "Nobody could see: the fog was thick like a blanket, not warm." },
+            { "type": "card", "scored": true, "extra": true, "kind": "simile",
+              "text": "Quill read the poem in a voice as smooth as glass. Nobody wanted it to stop.",
+              "ask": "What does the simile say about Quill's voice?",
+              "choices": ["It could break.", "You could see through it.", "It was even and lovely to listen to."], "answer": 2,
+              "after": "Glass is smooth. Nobody wanted it to stop, so smooth is good." }
+          ]
+        },
+        {
+          "id": 3, "name": "Is, not like", "newIdea": "A metaphor says one thing IS another. No like, no as.",
+          "items": [
+            { "type": "card", "scored": true, "kind": "metaphor", "twist": "staticMirror",
+              "text": "This morning the harbor was a mirror. Every boat sat on top of its own picture.",
+              "ask": "What does the writer mean?",
+              "choices": ["The water was so still that it showed every boat.", "Somebody put a giant mirror in the harbor.", "The harbor was broken into pieces."], "answer": 0,
+              "staticDoes": "Static leans over to fix its fuzz in the mirror, and falls in.",
+              "after": "No like, no as: the harbor WAS a mirror. Still and shiny." },
+            { "type": "fit", "scored": true, "saying": "couchPotato",
+              "story": "Mo stayed on the sofa all Sunday with the radio on. Mo did not get up once. On Sundays, Mo is ___.",
+              "open": { "potato": "a couch potato", "banana": "going bananas", "pickle": "in a pickle" }, "answer": "potato",
+              "staticDoes": { "potato": "A potato in slippers sits on a tiny sofa with a radio.", "banana": "Mo's sofa fills up with bananas. Mo does not move.", "pickle": "Static slides a pickle jar over the sofa, with Mo on it." },
+              "means": { "choices": ["someone who cooks potatoes", "someone who sits around and hardly moves", "a potato sitting on a sofa"], "answer": 1, "silly": 2 },
+              "sayIt": "Finish it out loud: 'I am a couch potato when...'",
+              "after": "A potato just sits there. So did Mo: a couch potato." },
+            { "type": "card", "scored": true, "kind": "which",
+              "ask": "Which is a metaphor: one thing IS another?",
+              "choices": ["Static is as quick as a spark.", "Static ran across the dock.", "Static is a little storm cloud."], "answer": 2,
+              "after": "Static IS a storm cloud: small, dark and crackly. A metaphor." },
+            { "type": "fit", "scored": true, "saying": "appleEye",
+              "story": "Wren polishes the great lamp every single day. She would not trade it for anything in the harbor. That lamp is ___.",
+              "open": { "apple": "the apple of her eye", "potato": "a hot potato", "water": "a fish out of water" }, "answer": "apple",
+              "staticDoes": { "apple": "Static sets an apple in the lighthouse window. It does not light.", "potato": "Wren juggles the great lamp, blowing on her fingers.", "water": "The great lamp flops on the dock like a fish." },
+              "means": { "choices": ["the thing she loves most", "an apple stuck in her eye", "a round, red lamp"], "answer": 0, "silly": 1 },
+              "sayIt": "What is the apple of YOUR eye? Tell your crew.",
+              "after": "She polishes it daily and won't trade it: she loves it most." }
+          ]
+        },
+        {
+          "id": 4, "name": "The story decides", "newIdea": "The sentences around a saying are clues to what it means.",
+          "items": [
+            { "type": "clue", "scored": true, "starThree": true, "text": "mic", "readFirst": true, "line": 6,
+              "prompt": "Read The Missing Mic out loud. Take turns, three lines each.",
+              "ask": "What does 'in hot water' mean here?",
+              "choices": ["Static fell into a hot bath.", "Static was very thirsty.", "Static was in trouble for something it did."], "answer": 2,
+              "proof": { "ask": "Which line tells you why?", "lines": [5, 7, 12], "answer": 7 },
+              "after": "Line 7 says why: Static had borrowed the mic." },
+            { "type": "clue", "scored": true, "starThree": true, "text": "mic", "line": 3,
+              "ask": "Which words show the crew going bananas?",
+              "choices": ["The show was one hour away.", "Ropes flew. Buckets rolled.", "Thank you."], "answer": 1,
+              "after": "Flying ropes, rolling buckets: wild and noisy. That is going bananas." },
+            { "type": "fit", "scored": true, "saying": "hotWater",
+              "story": "Static chewed a hole in Wren's best map. Wren has just found the hole. Static is ___.",
+              "open": { "water": "in hot water", "cucumber": "as cool as a cucumber", "apple": "the apple of her eye" }, "answer": "water",
+              "staticDoes": { "water": "Static sits in a steaming teacup, wearing a tiny towel.", "cucumber": "Static lies in the cucumber crate, whistling. Wren is not whistling.", "apple": "Static holds up an apple. Wren peeks through the map's hole." },
+              "means": { "choices": ["in trouble for something it did", "taking a warm bath", "very clean"], "answer": 0, "silly": 1 },
+              "after": "A chewed map, and Wren found it. Same saying, same meaning." },
+            { "type": "card", "scored": true, "extra": true,
+              "ask": "Which sentence uses 'hot potato' as a saying?",
+              "choices": ["Wren dropped a hot potato on her foot.", "Nobody wanted to tell Quill, so the bad news was a hot potato.", "Mo baked a hot potato for lunch."], "answer": 1,
+              "after": "Bad news is not a potato. It is a problem nobody wants." }
+          ]
+        },
+        {
+          "id": 5, "name": "Old sayings", "newIdea": "An adage, or proverb, is an old saying that gives advice.",
+          "items": [
+            { "type": "adage", "scored": true,
+              "saying": "Many hands make light work.",
+              "ask": "Which story fits this old saying?",
+              "choices": ["One friend turns on a bright lamp to work by.", "A friend with big hands lifts a box alone.", "Six friends carry the stage boxes together and finish fast."], "answer": 2,
+              "means": "A job is easier when many people share it.",
+              "after": "'Light' means easy, not bright. Many people make a job easier." },
+            { "type": "adage", "scored": true,
+              "saying": "Don't count your chickens before they hatch.",
+              "ask": "Which story fits this old saying?",
+              "choices": ["Quill prints WE WON posters before the contest starts.", "Wren counts her hens every morning.", "Static claps when the show is over."], "answer": 0,
+              "means": "Do not plan on something good until it has really happened.",
+              "after": "No chickens in Quill's story. Don't count on a win too soon." },
+            { "type": "fit", "scored": true, "saying": "horseWater",
+              "story": "Wren set a new book in front of Static and opened it to page one. Static turned around and went to sleep. Wren sighed: ___",
+              "open": { "water": "You can lead a horse to water, but you can't make it drink.", "apple": "One bad apple can spoil the whole barrel.", "potato": "Don't bite off more than you can chew." }, "answer": "water",
+              "staticDoes": { "water": "Static leads a toy horse to water. The horse looks away.", "apple": "One brown apple rolls into a barrel. Static holds its nose.", "potato": "Static tries to fit a whole potato in its mouth." },
+              "means": { "choices": ["Horses do not like water.", "You can give someone a chance, but you can't make them take it.", "Always carry water for your horse."], "answer": 1, "silly": 0 },
+              "after": "Wren gave Static a chance to read. She could not make it." },
+            { "type": "adage", "scored": true, "extra": true,
+              "saying": "Actions speak louder than words.",
+              "ask": "Which story fits this old saying?",
+              "choices": ["Bo says sorry, and then mops up the spill too.", "Bo shouts sorry as loud as a foghorn.", "Bo writes SORRY in very big letters."], "answer": 0,
+              "means": "What you do shows more than what you say.",
+              "after": "Mopping up is an action. Doing shows more than saying." }
+          ]
+        },
+        {
+          "id": 6, "name": "On the air", "newIdea": "Read the story, pick the saying, know what it means.",
+          "items": [
+            { "type": "script", "scored": true, "finale": true, "text": "script",
+              "story": "Quill's script for the show has five gaps. Fill each one, and Static acts it out as you go.",
+              "repairs": [
+                { "line": "Our first story: the mic went missing, and I was ___.",
+                  "open": { "pickle": "in a pickle", "apple": "the apple of my eye", "potato": "a couch potato" }, "answer": "pickle", "saying": "inPickle" },
+                { "line": "But Keeper Wren stayed ___.",
+                  "open": { "water": "in hot water", "cucumber": "as cool as a cucumber", "potato": "a hot potato" }, "answer": "cucumber", "saying": "coolCucumber" },
+                { "line": "When we found the mic, the whole crew ___ with joy.",
+                  "open": { "banana": "went bananas", "pickle": "was in a pickle", "potato": "was a couch potato" }, "answer": "banana", "saying": "goBananas" },
+                { "line": "This old radio boat is ___. I would not trade her for anything.",
+                  "open": { "apple": "the apple of my eye", "potato": "a hot potato", "water": "a fish out of water" }, "answer": "apple", "saying": "appleEye",
+                  "means": { "choices": ["the thing I love most", "shaped like an apple", "something I want to give away"], "answer": 0, "silly": 1 } },
+                { "line": "Static would not come out to take a bow. I asked three times. Oh well. ___",
+                  "open": { "water": "You can lead a horse to water, but you can't make it drink.", "apple": "One bad apple can spoil the whole barrel.", "potato": "Don't bite off more than you can chew." }, "answer": "water", "saying": "horseWater",
+                  "means": { "choices": ["Static should drink more water.", "You can offer a chance, but you can't make someone take it.", "Never ask a horse to take a bow."], "answer": 1, "silly": 2 } }
+              ],
+              "after": "Five sayings, five pictures. Every listener knows what Quill means." },
+            { "type": "card", "scored": false, "spicy": true, "kind": "personification",
+              "text": "The old foghorn cleared its throat and grumbled at the fog.",
+              "story": "Spicy! Here is one more way that words paint a picture.",
+              "ask": "A foghorn has no throat. What is the writer doing?",
+              "choices": ["Making a mistake", "Giving a thing the actions of a person", "Telling how a foghorn is built"], "answer": 1,
+              "after": "That is personification. The foghorn sounds low, rough and grumpy." }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "tried": "'{words}'. Read the story out loud with it. Does it fit?",
+        "chosen": "Chosen. Watch Static act it out, word for word.",
+        "closed": "That tag is turned over. Not for sale in this story.",
+        "sold": "Sold! '{saying}' really means: {means}.",
+        "fitOff": "Open circuit! Read the story once more. What is happening to {who}?",
+        "meansSilly": "Open circuit! That is the silly picture. Is a real {thing} here?",
+        "meansOff": "Open circuit! Which words in the story are the clue?",
+        "cardOff": "Open circuit! Read the sentence after it. What does it tell you?",
+        "kindOff": "Open circuit! Look for like or as. Is one there?",
+        "clueOff": "Open circuit! Read the lines before and after it, out loud.",
+        "proofOff": "That line is true. Does it tell why Static was in trouble?",
+        "adageOff": "Open circuit! The advice is not about the things in it.",
+        "repair": "Gap {n} of 5.",
+        "sayIt": "Tell your crew. Then touch the potato.",
+        "onAir": "The script is ready. Quill is on the air!",
+        "predictRight": "You predicted it. What made you think so?",
+        "predictSurprise": "A surprise! Read the story around it once more."
+      },
+      "hints": {
+        "fit": [
+          "(Static reads the story with a paw, then looks at the tags.)",
+          "What is happening? Is somebody calm, stuck, excited, or in trouble?",
+          "'Raining cats and dogs!' Quill grabs an umbrella: that means hard rain.",
+          "Static turns over one tag that does not fit. Choose from two."
+        ],
+        "means": [
+          "(Static looks from its silly picture to the story, puzzled.)",
+          "Which card is the silly picture? Is that thing in the story?",
+          "'Break a leg!' before a show means good luck, not a broken leg.",
+          "Static takes away the silly picture. You choose from two."
+        ],
+        "picture": [
+          "(Static points at the two things in the sentence, one per paw.)",
+          "Which two things are put together? How are they alike?",
+          "'Her smile was sunshine.' Not the sun: warm and bright, like it.",
+          "Static makes the clue sentence glow. You read it and choose."
+        ],
+        "clue": [
+          "(Static runs a paw down the story and stops near a line.)",
+          "Read the lines before and after the saying. What happened?",
+          "'Bo was under the weather, so he stayed in bed.' Bo felt sick.",
+          "Static lights two lines. One of them is the clue. You choose."
+        ],
+        "adage": [
+          "(Static holds the old saying beside each story, one at a time.)",
+          "What is the saying's advice? Say it in your own words first.",
+          "'The early bird gets the worm': Bo came first, got the best seat.",
+          "Static crosses out one story. You choose from two."
+        ]
+      },
+      "remix": {
+        "mode": "saying-stand",
+        "ask": "Make a new saying-thing for the stall. Write its three-part card. Then write two vivid lines for the show.",
+        "rule": "Part 1, the makers: pick a saying from the list or bring your own, make its silly picture from classroom materials, and write its three-part card on paper: the silly picture, the real meaning, and when you would say it. Part 2, the writers: write two lines about the harbor, one with like or as and one that says one thing IS another. The parts strip asks for each part in turn. Read the part out loud, then the banana means we have it and the pickle means not yet. The game counts parts; it never judges the writing. Part 3, the listeners: trade with another crew. Read them your sentence with the saying in it, but not its meaning. If they can say what it really means, the stall bell rings. If they cannot, add a clue sentence and try again.",
+        "list": ["a piece of cake", "all ears", "butterflies in my stomach", "hold your horses", "a bright idea", "raining cats and dogs"],
+        "parts": ["a saying-thing you made", "its silly picture", "its real meaning", "when you would say it", "a line with like or as", "a line that says one thing IS another"],
+        "saveKey": "myLines",
+        "maxSaved": 5,
+        "banks": "Your two vivid lines are kept for your radio show (ela-10)."
+      },
+      "noKitNote": "With no kit the keys do the same jobs. Quill asks the BUILDER to act out each silly picture with the picture cards, so the saying is still something you point at.",
+      "captions": {
+        "touch": "plink: a tag flips up",
+        "tried": "shick: the saying drops into the story",
+        "chosen": "tok: the saying is chosen",
+        "closed": "bump: that tag is turned over",
+        "pickle": "squeak: Quill does not fit in the pickle jar",
+        "bananas": "pop pop pop: a rain of bananas",
+        "potato": "flomp: a potato on a tiny sofa",
+        "fish": "flap flap: a fish in a bow tie",
+        "splash": "splash: Static falls into the mirror",
+        "horse": "clop: the horse looks the other way",
+        "glow": "shimmer: the clue words glow",
+        "sold": "ding: sold to the radio boat",
+        "card": "fwip: a saying card joins the string",
+        "onAir": "ding-ding: Quill is on the air",
+        "static": "kssh: Static reads it word for word"
+      },
+      "done": "Quill is on the air. Static leaves the pickle jar alone, at last."
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Make a new saying-thing from classroom materials. Write its card: silly picture, real meaning, when you would say it.",
+      "Write two lines about the harbor for the show. One uses like or as. One says a thing IS another.",
+      "Read your saying in a sentence to another crew. Can they tell what it really means from your clues?"
+    ],
+    "inGame": "Saying stand: count the parts of your saying card and your two lines, then try them on another crew."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "How can you tell what a saying really means?",
+      "model": "I look at the story around it. The sentences nearby are clues to the real meaning.",
+      "frames": ["'In a pickle' does not mean... It really means...", "I knew the saying was not word for word because...", "My simile is ___. It tells the reader that...", "I would say ___ when..."]
+    },
+    "exitTicket": [
+      { "q": "Read: 'Bo left the gate open and all six ducks walked out. Now Bo is in hot water with Keeper Wren.' What does 'in hot water' mean here?",
+        "choices": ["standing in a warm puddle", "in trouble for something he did", "feeling too hot", "giving the ducks a bath"], "answer": 1,
+        "why": "Bo left the gate open and the ducks got out. That is the clue: Bo did something he should not have, so he is in trouble with Wren.",
+        "nudge": "What did Bo do? How might Wren feel?",
+        "reveals": ["reading the words one by one, as if the water were real", "correct", "guessing from the word 'hot' and not from the story", "mixing the ducks from the story into the saying"] },
+      { "q": "Read: 'After the storm, the dock was a skating rink. Pip slid all the way to the boat.' What does the writer mean?",
+        "choices": ["The dock was wet and very slippery.", "People were ice skating on the dock.", "The dock was shaped like a circle.", "The dock was closed for the winter."], "answer": 0,
+        "why": "The writer says the dock WAS a skating rink: a metaphor. Pip slid, and that is the clue. The dock was slippery, like ice.",
+        "nudge": "What happened to Pip on the dock?",
+        "reveals": ["correct", "reading the metaphor as if it were really true", "picking something about a rink that the story never talks about", "thinking about when rinks are open and not about Pip sliding"] },
+      { "q": "An old saying: 'Don't judge a book by its cover.' Which story fits it?",
+        "choices": ["Pip buys the book with the shiniest cover.", "Wren puts a new cover on an old book.", "The plain little boat turns out to be the fastest in the harbor.", "Mo reads the last page first."], "answer": 2,
+        "why": "The saying means: do not decide what something is like from how it looks. The plain little boat looked slow and was the fastest. No book needed.",
+        "nudge": "What is the saying's advice? It is not about books.",
+        "reveals": ["doing just what the saying tells you not to do", "picking a story because it has a book and a cover in it", "correct", "picking a story about books and not about how things look"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Six real, conductive things on a tray are six sayings: a pickle (in a pickle), a cucumber (as cool as a cucumber), a banana (go bananas), an apple (the apple of my eye), a potato (a couch potato) and a cup of water (in hot water, like a fish out of water). The thing a child touches is the literal picture; the words mean something else, and that gap is the lesson (L.3.5a on-ramp). In the game the crew works a saying stall. A short story with a gap is read out loud, the PLAYER touches a thing to try its saying in the story and touches it again to choose it, Static acts out the saying word for word, and then the crew chooses the real meaning from three cards that always include the silly literal picture. Levels move from plain idioms (L.4.5b) to similes with like or as and metaphors (L.4.5a), to a 124-word story, The Missing Mic, in which the sentences around each saying are the evidence for its meaning (RL.4.4), to adages and proverbs matched to new situations (L.4.5b). The research behind the design is that children understand an unfamiliar idiom far better inside a supportive story than alone, so no saying is ever shown without a context, and the hint ladder always sends a child back to the sentences nearby. Every saying is taught as a three-part card: the silly picture, the real meaning, and when you would say it. The writing happens on paper in REMIX: a three-part card for a saying-thing the crew makes, and two vivid lines about the harbor, a simile and a metaphor, banked for the final show.",
+    "prep": "15 minutes. Check allergies and your school's food rules first. Per crew: a tray or sturdy paper plate with a paper towel, a small pickle on a dish, a chunk of cucumber, an apple, a banana, a small potato, a small cup half full of room-temperature water, 7 clips, a hand-long foil strip, six label cards; per child: the saying log and a pencil. An adult does all cutting before class. Bench-test one tray on your own board: potatoes and cucumbers usually work whole, and whole apples sometimes do. When an apple does not work it is usually a waxed (not organic) one: pierce the wax with a fingernail where the finger will touch and it works. The same fingernail trick fixes a stubborn potato or cucumber. Keep trays on the side of the table away from the computer, and have paper towels ready: pickle juice travels. If food is not possible, six labelled play-dough shapes or six picture cards with foil dots work the same way, and the keyboard path needs nothing at all. English learners need the most support in this lesson: idioms do not translate word for word, so plan to pair children and to invite sayings from home languages (see differentiation). The Missing Mic and all the story cards were written for this lesson; no reading-level score has been measured [UNVERIFIED]. The saying log is not in the print pack yet: until it is, a sheet with six rows (the saying, the silly picture, the real meaning, when I would say it) will do.",
+    "launch": "Say to the class, with a straight face: 'Before we start, I need everyone to hold their horses.' Wait. Ask: 'Where are the horses? What did I really ask you to do? How did you know?' Take two or three answers, do not settle it, and play the scene.",
+    "facilitation": [
+      "Before any touch, ask the RECORDER to read the whole story card out loud.",
+      "After the first touch, ask: read it with the saying in it. Does that fit what is happening?",
+      "When Static acts out the silly picture, ask: is that thing really in this story? So what could the words mean?",
+      "On a simile or a metaphor, ask: which two things are put together? How is the first one like the second?",
+      "On a meaning, ask: which words in the story told you? Put your finger on them.",
+      "After a saying is sold, ask one child: when would you say it? Use it in a sentence about your own day."
+    ],
+    "lookFors": [
+      "Students say a saying's silly word-for-word picture and its real meaning, and can tell them apart.",
+      "Students point to the words in the story that are the clue to the meaning.",
+      "Students explain a simile or metaphor by saying how the two things are alike in this story.",
+      "Students match an adage to a new situation that has none of the adage's own things in it.",
+      "Students use a saying correctly in a sentence of their own."
+    ],
+    "differentiation": {
+      "support": "Stay with levels 1 to 3 and the three plainest sayings (in a pickle, go bananas, as cool as a cucumber). Turn on 'pictures on' in the pause menu, so every meaning card has a small picture. Do the three-part card as a drawing with labels (grade 3 band: L.3.5a, word-for-word against not word-for-word).",
+      "stretch": "Play the spicy card, then find the personification in a poem such as Carl Sandburg's 'Fog'. Write an extended metaphor of three lines about the harbor fog, the tide or the lighthouse lamp. Collect two adages from Benjamin Franklin's Poor Richard's Almanack and write a new situation for each (toward L.5.5a, L.5.5b).",
+      "el": "Idioms are the hardest part of a new language, because they cannot be translated word for word. Pair each English learner with a partner for the story cards, and keep 'pictures on'. Invite sayings from home languages: say it, give its word-for-word picture in English, then its real meaning. Many families have their own saying for 'in a pickle'. Frames: 'It says ___, but it really means ___.' 'I would say it when ___.' Texas classrooms: the spicy card names personification; alliteration can be added with one more card ('six slippery sardines')."
+    },
+    "roles": "BUILDER (keeps the six things working, and acts out the silly word-for-word picture), PLAYER (wears the EARTH bracelet and touches the thing whose saying fits); a third child is the RECORDER (reads every story out loud and writes each saying and its real meaning in the saying log). Swap BUILDER and PLAYER at the pit stop and again every level, passing the bracelet; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER. A child who cannot or should not touch the food plays from the keyboard and points at the thing.",
+    "assessment": "The exit ticket checks the meaning of an idiom from context (item 1, L.4.5b, RL.4.4), the meaning of a metaphor from context (item 2, L.4.5a) and matching an adage to a situation (item 3, L.4.5b). 'reveals' names the idea behind each wrong choice: reading word for word, guessing from one word, and choosing a story because it shares the saying's objects. The saying log (six sayings, each with its silly picture, its real meaning and a time to say it) and the child's two vivid lines are the main evidence that a child can explain figurative language and use it.",
+    "rubric": [
+      "1 Reads sayings word for word; picks the silly picture as the meaning; cannot say what a simile compares.",
+      "2 Knows that a saying is not word for word and gives the meaning of familiar ones, but guesses on unfamiliar ones without using the story.",
+      "3 Explains the meaning of similes, metaphors, idioms and adages in context, points to the clue words, and can say when to use a saying.",
+      "4 Also writes a simile and a metaphor of their own that tell the reader something true, and gives a new situation for an adage."
+    ],
+    "extensions": [
+      "Saying wall: each child draws one saying two ways on a folded paper, the silly picture outside and the real meaning inside.",
+      "Read Christina Rossetti's poem that begins 'White sheep, white sheep, on a blue hill'. What are the sheep? Which words are the clues?",
+      "Ask someone at home for a saying they heard as a child, in any language. Bring back its word-for-word picture and its real meaning."
+    ],
+    "sources": [
+      { "title": "ELA research: quest 8, In a Pickle; figurative language is learned in context (2.4); idiom and simile objects (3.6 #2); the three-part saying card", "url": "docs/research/04-standards-ela.md" },
+      { "title": "Cain, Towse and Knight (2009), The development of idiom comprehension: context helps most with unfamiliar idioms (as cited in the ELA research)", "url": "docs/research/04-standards-ela.md" },
+      { "title": "What to say about food on a Makey Makey: the food is a path, not a battery (section 2.4); water and the board (section 2.5)", "url": "docs/research/05-standards-science.md" }
+    ]
+  },
+  "reward": { "keycap": "“”", "name": "The Pickle Cap", "line": "Quill: 'Words can say one thing and mean another. The story tells you which.'" }
+}

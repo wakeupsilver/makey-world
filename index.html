@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makey Makey World — a playriculum</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔑</text></svg>">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/brand.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body class="mm at-title" data-mode="boot">
+<canvas id="c" aria-label="The 3D world. Arrows or W A S D walk up, down, left and right on the screen. Space or Click to use, F for a hint, G for the menu."></canvas>
+<div id="pins" aria-hidden="true"></div>
+<div id="hud"></div>
+<div id="act" hidden><div class="txt"></div><div class="keys"></div><div class="dots"></div></div>
+<div id="touch"></div>
+<div id="overlay" hidden></div>
+
+<div id="title" hidden>
+  <div class="t-inner">
+    <h1><span class="shade">MAKEY MAKEY</span><span class="band">WORLD</span><span class="play-sub">a playriculum</span></h1>
+    <div id="titleMenu" role="menu"></div>
+  </div>
+</div>
+
+<div id="loading">Warming up the grill…</div>
+<div id="nogl" hidden>
+  <h2>This computer cannot draw the 3D world.</h2>
+  <p>No problem: every lesson also works in 2D. <a href="quest/index.html?id=start-01">Start with lesson 1</a>, or try another browser.</p>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

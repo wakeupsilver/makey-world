@@ -1,0 +1,439 @@
+{
+  "id": "sci-04",
+  "pathway": "sci",
+  "order": 4,
+  "title": "Energy on the Move",
+  "tagline": "Touch a leaf here, and rice jumps over there. What carried the energy?",
+  "minutes": 60,
+  "standards": [
+    { "code": "4-PS3-2", "set": "NGSS", "role": "primary",
+      "text": "Make observations to provide evidence that energy can be transferred from place to place by sound, light, heat, and electric currents." },
+    { "code": "5-PS3-1", "set": "NGSS", "role": "stretch",
+      "text": "Use models to describe that energy in animals' food (used for body repair, growth, motion, and to maintain body warmth) was once energy from the sun." },
+    { "code": "SEP-3", "set": "NGSS-SEP", "role": "practice", "text": "Planning and Carrying Out Investigations." },
+    { "code": "CCC-5", "set": "NGSS-CCC", "role": "practice", "text": "Energy and Matter: Flows, Cycles, and Conservation." }
+  ],
+  "bigIdea": "Energy moves from place to place: by electric current, sound, light and heat. It always starts in a store, like the computer's battery. Your key is a gate, not a source: the loop is the messenger, the computer is the muscle. Energy never just vanishes. It moves on and spreads out.",
+  "objectives": [
+    "I can find where energy started and trace how it traveled: by current, sound, light or heat.",
+    "I can use evidence to show my key does not power the sound: the computer's battery does.",
+    "I can explain that energy is never used up and gone: it moves on and spreads out."
+  ],
+  "vocabulary": [
+    { "word": "energy", "kid": "what it takes to make things move, light up, warm up or make a sound" },
+    { "word": "store", "kid": "where energy waits before it moves, like a battery or the sun" },
+    { "word": "transfer", "kid": "move energy from one place to another" },
+    { "word": "electric current", "kid": "energy carried around a loop of wire" },
+    { "word": "device", "kid": "a thing that changes energy from one kind to another; it never makes energy" },
+    { "word": "evidence", "kid": "what you saw, heard or felt that shows something is true" }
+  ],
+  "misconception": "My touch (or the leaf, or a banana) powers the sound. Energy gets used up and disappears. Energy, electricity and current are all one thing. (Really: the computer's battery is the store, the key only opens a gate, and energy moves on and spreads out; it never vanishes.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "3 alligator clips",
+      "a small plug-in speaker for the computer",
+      "1 bowl, plastic wrap and a rubber band (the rice drum)",
+      "a pinch of dry rice, about a spoonful",
+      "aluminum foil, an index card and tape (the leaf key)",
+      "a foil bracelet (or foil to make one)",
+      "the evidence table sheet and a pencil"
+    ],
+    "prep": "Bench-test a rice drum first (10 min): small laptop speakers often cannot move rice, so use a plug-in speaker at about half volume and check the game's hum makes rice jump. Set up three stations for the class: (1) an adult-built, closed 2 x AA battery holder with an LED on long leads; (2) a flashlight and a solar calculator or solar toy; (3) a cup of cool water and a strip thermometer to hold in warm hands. No coin cells anywhere.",
+    "noKit": "Use the keyboard: Space is the leaf key, the arrows move along the relay track and change tiles, click chooses. The game's hum bench plays the hum while Space is held, so the rice drum still works. Visit the three stations the same way."
+  },
+  "crew": { "builder": "builds the rice drum and the leaf key, and watches the rice", "player": "touches the leaf and runs the relays", "recorder": "fills in the evidence table: started, carried by, arrived, noticed" },
+  "scene": {
+    "where": "The Power Station floor, Spark Works",
+    "minutes": 4,
+    "summary": "When the lights popped, the relay tiles on the Power Station floor scattered, and no energy reaches the lamps, bells or warmers. To fix a relay, Ohm must know where energy starts and how it travels. You touch a foil leaf at one end of the room and rice jumps on a drum at the other. Did the energy come from the leaf? Static thinks so, and hugs it.",
+    "lines": [
+      { "who": "ohm", "mood": "polite", "text": "Welcome to the Power Station floor. Mind the tiles. They used to carry energy." },
+      { "who": "ohm", "mood": "worried", "text": "When the lights popped, the relay tiles scattered. Now no energy reaches the lamps, the bells or the warmers." },
+      { "who": "ohm", "mood": "thinking", "text": "To fix a relay, I must know two things. Where does energy start? How does it travel?" },
+      { "who": "you", "mood": "action", "text": "(You clip a foil leaf to your Makey Makey. Far across the room, a bowl of rice sits on a speaker.)" },
+      { "who": "ohm", "mood": "curious", "text": "Touch the leaf, please. I will watch the rice." },
+      { "who": "you", "mood": "action", "text": "(You touch the leaf. A low hum. Across the room, the rice jumps and dances.)" },
+      { "who": "ohm", "mood": "surprised", "text": "Your finger is here. The rice is over there. Something carried energy across the room." },
+      { "who": "static", "mood": "crackle", "text": "Kssh!" },
+      { "who": "ohm", "mood": "amused", "text": "Ah. Our small friend is hugging the leaf. It thinks the leaf is full of energy." },
+      { "who": "ohm", "mood": "wondering", "text": "Is it the leaf? Your finger? Something else? I will not guess. We will test." },
+      { "who": "ohm", "mood": "curious", "when": "otherReelStarted", "text": "It visits other districts too? Perhaps it hugs things there as well." },
+      { "who": "ohm", "mood": "calm", "text": "Three questions, every time. Where did it start? How did it travel? Where did it go next?" }
+    ]
+  },
+  "build": {
+    "title": "Rice Drum Relay",
+    "minutes": 18,
+    "what": "A rice drum (plastic wrap stretched over a bowl, a pinch of rice on top) sitting on the speaker, and a foil leaf key on SPACE at the far end of the table. Then three quick evidence stations: a battery lamp, the sun and a solar calculator, and warm hands on cool water.",
+    "wiring": {
+      "earth": { "to": "you", "note": "Wear a foil bracelet clipped to EARTH. Your hand on the leaf closes the loop." },
+      "connections": [
+        { "key": "space", "to": "the foil leaf", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Stretch plastic wrap over a bowl. Snap a rubber band around it.", "tip": "Tight as a drum. Tap it: does it boom?", "art": "drum" },
+      { "text": "Set the drum on the speaker. Sprinkle a pinch of rice on top.", "tip": "Rice stays on the drum, far from the computer's keys.", "art": "drum" },
+      { "text": "Cut a foil leaf. Tape it to a card at the table's far end.", "tip": "Your finger at one end, the rice at the other.", "art": "foil" },
+      { "text": "Put on your foil bracelet. Clip it to EARTH. Foil touches skin.", "tip": "EARTH first. Now the leaf can be tested right away.", "art": "earth", "earth": true },
+      { "text": "Clip SPACE to the leaf. Join two clips if one can't reach. Touch it.", "tip": "Lit? The loop is board, clip, leaf, you, bracelet, EARTH.", "tipWhen": "ok", "art": "board", "wires": ["space"], "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Visit the lamp station. Where did its energy start? Where did it go?", "tip": "Write a row: started, carried by, arrived, noticed.", "art": "station" },
+      { "text": "Visit the sun and warm-cup stations. Fill in two more rows.", "tip": "Predict first: where did each one's energy start?", "art": "station" }
+    ],
+    "test": { "keys": ["space"], "say": "Touch the leaf: SPACE lights. Let go: dark. Your finger is at one end of the table, the rice at the other." },
+    "pitStop": "SPACE lights? Three rows in your table? Predict: when the computer hums, where will the rice's energy come from? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "SPACE never lights", "try": "Is your bracelet on skin? Does the clip bite the foil leaf, not the card?" },
+      { "if": "The rice doesn't jump in the game's hum", "try": "Turn the volume up a little. Is the wrap tight? Does the drum sit right on the speaker?" },
+      { "if": "The rice jumps right off the drum", "try": "Turn the volume down. A pinch of rice is plenty." },
+      { "if": "The two joined clips come apart", "try": "Bite jaw to jaw, then wrap tape around the joint." },
+      { "if": "SPACE lights when nobody touches the leaf", "try": "A sneaky second path! Is the leaf touching a metal table leg or a damp spot?" }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "The station batteries stay closed in their holder. Only an adult opens it.",
+      "Rice is for the drum, not for eating. Keep it away from the computer's keys.",
+      "Water stays in its cup, far from the computer.",
+      "Foil edges can be sharp. Fold them under."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "relay-yard",
+    "minutes": 18,
+    "pitch": "Rebuild the Power Station's relays. Carry energy from a store to a target with wire, air, beam and bar tiles, and find where it really comes from.",
+    "mechanic": "Each relay is a track of tile slots on the Power Station floor, from a STORE (a battery, the sun, a wound spring, the computer's battery) to a TARGET (a lamp, a doorbell, the rice drum, Ohm's fern, a cocoa mug). Every carrier tile carries one kind of energy: WIRE carries electric current (always drawn as a loop, out and back), AIR carries sound, BEAM carries light and BAR carries heat. DEVICES change one kind into another: a speaker, a lamp, a solar cell, a heater, a dynamo. You move along the track, set each empty slot, and press RUN with your leaf: a glowing bundle leaves the store and rides the tiles. A tile that can't carry what arrives is a dead end: the bundle bonks and puffs out as a little warmth. The ENERGY LEDGER, four bins with no numbers (STORE, MOVING, ARRIVED, SPREAD OUT), always adds up to the same total, so you can see that energy is never just gone. Later a KEY tile closes a gap only while you hold SPACE, a relay with no store never runs no matter how hard Static jumps on the key, and the last relay is your real rice drum: the computer's battery, the USB wire, the speaker, the air, the rice.",
+    "controls": {
+      "left": "move one slot back along the track (also: last choice)",
+      "right": "move one slot on along the track (also: next choice)",
+      "up": "change the tile in this slot (next kind; on the volume knob: louder)",
+      "down": "change the tile in this slot (last kind; on the volume knob: softer)",
+      "space": "RUN: your leaf key (hold it while a KEY tile is in the relay)",
+      "click": "choose (also: yes, next)"
+    },
+    "levels": [
+      { "name": "Carry it", "goal": "Play with the toy yard. Then finish one relay and try the hum bench with your real rice drum.",
+        "content": { "relays": 1, "bench": true, "idea": "Energy leaves a store and rides the tiles." } },
+      { "name": "Four carriers", "goal": "Wire for current, air for sound, beam for light, bar for heat.",
+        "content": { "relays": 4, "twist": "a cardboard wall stops the beam" } },
+      { "name": "Change it", "goal": "Pick the device that changes one kind of energy into the next.",
+        "content": { "relays": 4, "twist": "a wound spring turns a dynamo" } },
+      { "name": "Where did it go?", "goal": "Read the ledger. Where did the rest of the energy go?",
+        "content": { "relays": 3, "idea": "Energy moves on and spreads out. It never vanishes." } },
+      { "name": "A key is a gate", "goal": "Hold SPACE to close the KEY. Then try a relay with no store.",
+        "content": { "relays": 3, "twist": "Static jumps on a key with no store behind it" } },
+      { "name": "The rice drum relay", "goal": "Rebuild your real rice drum's relay. Static put a banana in the store.",
+        "content": { "finale": true, "spicy": "sun to fern to snail" } }
+    ],
+    "showed": "The battery is the muscle. The loop is the messenger. Nothing vanishes.",
+    "starWords": ["the rice drum ran", "8 relays first RUN", "followed every last bit"],
+    "win": "Run the rice drum relay in level 6 with the real store in its socket. Stars are for relays that run on the first RUN and for saying where the rest of the energy went, never for speed.",
+    "feedback": "A dead end is funny, not a fail. The bundle zooms up to a tile that can't carry it, bonks like a ball on a window, and puffs into a little warm cloud; Static runs into the cloud and warms its paws, very pleased. A relay with no store does nothing at all: Static jumps on the KEY, then jumps harder, then sits on it, and the ledger stays empty. Then Ohm says what the model shows: 'The bundle could not ride that tile. It did not vanish. It spread out here as a little warmth.' The ledger points at SPREAD OUT, the tile wobbles, and you change it.",
+    "config": {
+      "seed": 404,
+      "carriers": {
+        "wire": { "label": "WIRE", "carries": "current", "look": "a twin copper cable: out and back, always part of a loop", "spread": 1 },
+        "air": { "label": "AIR", "carries": "sound", "look": "a ripple tile; little air puffs bob in place while the shaking moves on", "spread": 2 },
+        "beam": { "label": "BEAM", "carries": "light", "look": "a clear glass channel; needs a straight, open line", "spread": 1 },
+        "bar": { "label": "BAR", "carries": "heat", "look": "a metal bar that glows warm along its length", "spread": 2 }
+      },
+      "devices": {
+        "speaker": { "label": "SPEAKER", "in": "current", "out": "sound" },
+        "lamp": { "label": "LAMP", "in": "current", "out": "light" },
+        "solar": { "label": "SOLAR CELL", "in": "light", "out": "current" },
+        "heater": { "label": "HEATER", "in": "current", "out": "heat" },
+        "dynamo": { "label": "DYNAMO", "in": "motion", "out": "current" },
+        "computer": { "label": "COMPUTER", "in": "current", "out": "current", "note": "runs the speaker when the board says a key is down; holds the volume knob" },
+        "fern-food": { "label": "FERN", "in": "light", "out": "food", "note": "a living thing: it stores light energy as food", "spicyOnly": true }
+      },
+      "stores": {
+        "battery": { "label": "BATTERY", "out": "current" },
+        "sun": { "label": "SUN", "out": "light" },
+        "spring": { "label": "WOUND SPRING", "out": "motion" },
+        "laptop": { "label": "COMPUTER BATTERY", "out": "current" }
+      },
+      "notStores": {
+        "banana": { "label": "BANANA", "say": "A banana is a bridge, not a store!" },
+        "leaf": { "label": "FOIL LEAF", "say": "Your leaf is a key. It only says yes." },
+        "hand": { "label": "YOUR HAND", "say": "Your touch closes the loop. It's not a store!" }
+      },
+      "targets": {
+        "lamp-post": { "label": "LAMP POST", "needs": "current" },
+        "doorbell": { "label": "DOORBELL", "needs": "current" },
+        "drum": { "label": "RICE DRUM", "needs": "sound" },
+        "fern": { "label": "OHM'S FERN", "needs": "light" },
+        "mug": { "label": "COCOA MUG", "needs": "heat" },
+        "snail": { "label": "SNAIL", "needs": "food", "spicyOnly": true }
+      },
+      "trackKey": { "_": "an empty carrier slot", "_d": "an empty device slot", "_s": "the store socket (up/down picks a store or a not-store)", "KEY": "a gate: a gap in a WIRE line that closes only while SPACE is held", "wall": "cardboard: light can't pass", "usb": "the USB cable: a WIRE tile" },
+      "ledger": {
+        "blocks": 12,
+        "bins": ["STORE", "MOVING", "ARRIVED", "SPREAD OUT"],
+        "rule": "A run starts with 12 blocks in STORE. Each carrier tile moves its 'spread' in blocks to SPREAD OUT, each device moves 1, and whatever reaches the target lands in ARRIVED. At a dead end everything still MOVING goes to SPREAD OUT. The four bins always add to 12. No numbers are shown: only block stacks and the bin words.",
+        "shape": "Four clear jars on a shelf beside the track. Blocks hop jar to jar as the bundle moves. The outline of the full 12 never changes. SPREAD OUT is a jar of little warm wisps, never an empty or a 'lost' jar."
+      },
+      "gate": { "tile": "KEY", "key": "space", "rule": "A KEY tile closes its gap only while SPACE is held. Holding longer or harder changes nothing. A KEY adds nothing to STORE." },
+      "volume": { "on": "computer or speaker", "steps": ["LOW", "MID", "HIGH"], "rule": "Up and down on the knob set the volume. HIGH moves blocks out of STORE faster each second and the hum is louder. The key changes nothing." },
+      "hum": { "hz": 90, "note": "While SPACE is held on the hum bench and in the finale, the game plays a low hum through the computer's speaker so the real rice drum jumps." },
+      "model": {
+        "bundle": "Energy rides the tiles as one glowing bundle that moves one way, store to target. It is never called electricity, and it never comes back along the wire.",
+        "loop": "WIRE tiles are drawn as a loop, out and back. Little current dots go all the way round and come home; the energy bundle goes one way. Two different pictures, side by side (current loops, energy moves on).",
+        "message": "In the finale the Makey Makey's own loop (board, leaf, you, EARTH) is drawn as a thin dashed ring off to the side, labelled MESSAGE. It never touches the energy track. When SPACE is down it sends a small 'SPACE is down' note to the COMPUTER.",
+        "likeNotLike": "Like your rice drum, the parts are real, but real energy is not a glowing ball you can count."
+      },
+      "levels": [
+        {
+          "id": 1, "name": "Carry it", "newIdea": "Energy leaves a store, rides the tiles and arrives at a target.",
+          "relays": [
+            { "type": "toy", "seconds": 15, "scored": false,
+              "track": ["battery", "wire", "air", "beam", "bar", "wire", "lamp-post"],
+              "say": "A toy yard! Change the tiles. Then run it with your leaf." },
+            { "type": "relay", "guided": true, "scored": false,
+              "track": ["battery", "wire", "wire", "_", "lamp-post"], "answer": { "3": "wire" },
+              "script": [
+                { "say": "Move right to the empty slot.", "wait": "at:3" },
+                { "say": "Change it until it says WIRE.", "wait": "tile:wire" },
+                { "say": "Now tap your leaf to run it!", "wait": "run" }
+              ],
+              "after": "The energy left the battery, rode the wire and lit the lamp." },
+            { "type": "bench", "scored": false,
+              "say": "The hum bench. Your real rice drum is on your table. Hold your leaf and watch it.",
+              "steps": [
+                { "say": "Hold the leaf softly. Watch the real rice.", "wait": "hold" },
+                { "ask": "Now press the leaf firmly. Did the rice jump higher?", "choices": ["Higher", "The same", "Lower"], "answer": 1, "observe": true },
+                { "say": "Turn the computer's volume up a little. Hold the leaf again.", "wait": "hold" },
+                { "ask": "Did the rice jump higher this time?", "choices": ["Yes, higher", "The same", "Lower"], "answer": 0, "observe": true }
+              ],
+              "after": "Pressing harder changed nothing. The computer's volume knob did!" }
+          ]
+        },
+        {
+          "id": 2, "name": "Four carriers", "newIdea": "Wire carries current and air carries sound. Beam carries light and bar carries heat.",
+          "relays": [
+            { "type": "relay", "scored": true, "track": ["sun", "_", "_", "fern"], "answer": { "1": "beam", "2": "beam" },
+              "story": "My fern needs light!", "after": "Light rode the beam from the sun to the fern." },
+            { "type": "relay", "scored": true, "twist": "airStays", "track": ["battery", "wire", "speaker", "_", "_", "drum"], "answer": { "3": "air", "4": "air" },
+              "story": "The rice drum needs sound.", "after": "The air puffs stayed put. The shaking moved on to the drum." },
+            { "type": "relay", "scored": true, "track": ["battery", "wire", "heater", "_", "_", "mug"], "answer": { "3": "bar", "4": "bar" },
+              "story": "My cocoa mug needs heat!", "after": "The bar warmed all along. Heat moved down it to the mug." },
+            { "type": "route", "scored": true, "twist": "wall",
+              "routes": { "A": ["sun", "beam", "wall", "fern"], "B": ["sun", "beam", "_", "beam", "fern"] }, "answer": { "route": "B", "2": "beam" },
+              "story": "Two ways to the fern. One has a cardboard wall.", "after": "Light needs a clear, straight path. Cardboard stops it." }
+          ]
+        },
+        {
+          "id": 3, "name": "Change it", "newIdea": "A device changes energy from one kind to another. It never makes energy.",
+          "relays": [
+            { "type": "relay", "scored": true, "track": ["sun", "beam", "_d", "wire", "doorbell"], "answer": { "2": "solar" },
+              "story": "The doorbell needs current. The store is the sun.", "after": "The solar cell changed light into current." },
+            { "type": "relay", "scored": true, "track": ["battery", "wire", "_d", "beam", "fern"], "answer": { "2": "lamp" },
+              "story": "A cloudy night. The fern still needs light.", "after": "The lamp changed current into light. It got a little warm, too." },
+            { "type": "relay", "scored": true, "track": ["battery", "wire", "_d", "air", "drum"], "answer": { "2": "speaker" },
+              "predict": { "ask": "Could a SOLAR CELL go here?", "choices": ["Yes", "No. A solar cell takes in light, and this is current."], "answer": 1 },
+              "story": "The rice drum needs sound.", "after": "The speaker changed current into sound." },
+            { "type": "relay", "scored": true, "twist": "spring", "track": ["spring", "_d", "wire", "lamp-post"], "answer": { "1": "dynamo" },
+              "story": "No battery. Only a wound-up spring.", "after": "The spring turned the dynamo. Motion became current, then light." }
+          ]
+        },
+        {
+          "id": 4, "name": "Where did it go?", "newIdea": "Energy never vanishes: some always spreads out as a little warmth.",
+          "relays": [
+            { "type": "ledger", "scored": true, "prefilled": true, "track": ["battery", "wire", "lamp", "beam", "beam", "fern"],
+              "ask": "Only part of the energy reached the fern. Where is the rest?",
+              "choices": ["Used up and gone", "Spread out, warming the yard a tiny bit", "Back in the battery"], "answer": 1,
+              "after": "The wires and the lamp got a little warm. That energy spread into the air. None of it vanished." },
+            { "type": "route", "scored": true,
+              "routes": { "A": ["battery", "wire", "wire", "wire", "wire", "wire", "wire", "speaker", "air", "drum"], "B": ["battery", "wire", "speaker", "air", "drum"] },
+              "ask": "Which route gets more energy to the drum?", "choices": ["The long route", "The short route", "Both the same"], "answer": 1,
+              "after": "Fewer tiles, less spread out on the way. The short route gets more to the drum." },
+            { "type": "mismatch", "scored": true, "prefilled": true, "track": ["battery", "wire", "lamp", "air", "drum"],
+              "ask": "Light can't ride AIR. Run it anyway. Where does the energy go?",
+              "choices": ["It disappears", "It spreads out as a little warmth at the dead end", "It waits at the lamp forever"], "answer": 1,
+              "then": "fix", "answer2": { "2": "speaker" },
+              "after": "It warmed the lamp and the air around it. Now swap the lamp for a speaker, and the rice dances." }
+          ]
+        },
+        {
+          "id": 5, "name": "A key is a gate", "newIdea": "A key opens and closes the way. It is a gate, never a source.",
+          "relays": [
+            { "type": "relay", "scored": true, "gate": true, "prefilled": true, "track": ["battery", "wire", "KEY", "wire", "lamp-post"],
+              "say": "Hold your leaf: the KEY closes the gap. Let go. Hold again.",
+              "after": "Hold: the lamp lights. Let go: it stops. Nothing is lost while it waits." },
+            { "type": "noStore", "scored": true, "gate": true, "prefilled": true, "track": ["KEY", "wire", "lamp-post"], "staticJumps": true,
+              "predict": { "ask": "No store this time. Will the lamp light if you hold your leaf?", "choices": ["Yes, if I hold it long enough", "Yes, if I press really hard", "No. There is no store."], "answer": 2 },
+              "after": "Static jumped on the key. Nothing! A key is a gate, never a source." },
+            { "type": "volume", "scored": true, "gate": true, "prefilled": true, "track": ["battery", "wire", "KEY", "wire", "speaker", "air", "drum"], "knob": "speaker",
+              "ask": "Which one makes the hum louder?",
+              "choices": ["Pressing the leaf harder", "Turning the volume knob up", "Holding the leaf longer"], "answer": 1,
+              "after": "Louder means more energy out of the battery each second. The knob does that. The key just says yes." }
+          ]
+        },
+        {
+          "id": 6, "name": "The rice drum relay", "newIdea": "The battery is the store, the loop is the messenger, and the computer is the muscle.",
+          "relays": [
+            { "type": "finale", "scored": true, "finale": true, "gate": "message",
+              "track": ["_s", "usb", "computer", "wire", "speaker", "air", "drum"],
+              "message": { "loop": ["board", "leaf", "you", "EARTH"], "key": "space", "to": "computer" },
+              "storeChoices": ["banana", "leaf", "hand", "laptop"], "staticStore": "banana", "answer": { "0": "laptop" },
+              "say": "Static put a banana in the socket! Fix it. Hold your leaf.",
+              "after": "The computer's battery is the store. Your loop sent the message. The computer did the work. The rice dances, here and on your table." },
+            { "type": "chain", "scored": false, "spicy": true, "prefilled": true,
+              "track": ["sun", "beam", "fern-food", "snail"],
+              "say": "Spicy! The fern turns light into food. A snail eats the fern and crawls.",
+              "ask": "Where did the snail's crawling energy first come from?",
+              "choices": ["From the snail itself", "From the sun, stored in the fern's food", "From the fern's roots"], "answer": 1,
+              "after": "Sun, then fern, then snail. Food energy was once sunlight." }
+          ]
+        }
+      ],
+      "stars": { "one": "the rice drum relay ran with the real store", "two": "8 or more relays ran on the first RUN", "three": "you also said where the rest went every time, before any hint" },
+      "feedbackLines": {
+        "arrived": "It arrived! The {target} got its {kind}.",
+        "deadEnd": "Bonk! {kind} can't ride {tile}. It spread out as warmth.",
+        "wrongDevice": "A {device} takes in {in}, not {kind}.",
+        "wall": "Cardboard stops light. Light needs a clear, straight path.",
+        "noStore": "Nothing to move. A relay needs a store.",
+        "notStore": "{thing} is not a store. It can't fill the relay.",
+        "gateOpen": "You let go. The gate is open. Nothing moves, nothing is lost.",
+        "harder": "Pressing harder changed nothing. The key only says yes.",
+        "louder": "Louder! More energy out of the battery each second.",
+        "spread": "The rest spread out as a little warmth. Nothing vanished.",
+        "testTwice": "Not what you thought? Test it twice.",
+        "predictRight": "You predicted it. What made you think so?",
+        "predictSurprise": "A surprise! That is the good part. Test it once more to be sure."
+      },
+      "hints": {
+        "relay": [
+          "(Static sits on the empty slot and points back at the tile before it.)",
+          "What kind of energy leaves the tile before this one? What carries that kind?",
+          "Watch Ohm: SUN, then BEAM. The sun sends light, and a beam carries light.",
+          "I set one tile for you. You run it!"
+        ],
+        "device": [
+          "(Static sits on the device slot, holding up two little signs.)",
+          "What comes in? What has to go out?",
+          "Watch: a flashlight. Battery current goes in. Light comes out. That's a lamp.",
+          "I take away two devices that can't fit. You choose."
+        ],
+        "ledger": [
+          "(Static runs along the track, sniffing the warm spots.)",
+          "Did the energy stop, or did it go somewhere?",
+          "Watch: rub your hands fast. You can feel where that energy went.",
+          "Look at the SPREAD OUT jar. You choose."
+        ],
+        "gate": [
+          "(Static jumps up and down on the KEY.)",
+          "Is there anything in the store? What does the key do by itself?",
+          "Watch: a light switch when the power is out. Flip it. Nothing happens.",
+          "I pull out one fake store. You choose the real one."
+        ]
+      },
+      "remix": {
+        "mode": "relay-maker",
+        "ask": "Build a relay for a friend: pick a store and a target, lay some tiles and leave gaps. Your friend fills the gaps.",
+        "rule": "The game checks that some chain of carriers and devices can join the store to the target in the slots you left. If none can, it says which kind of energy gets stuck.",
+        "saveKey": "myRelays",
+        "maxSaved": 5
+      },
+      "captions": {
+        "run": "hmmm, the relay hums",
+        "wire": "zip, along the wire",
+        "air": "brrr, the air shakes",
+        "beam": "shing, a beam of light",
+        "bar": "tsss, the bar warms",
+        "bonk": "bonk, a dead end",
+        "puff": "fff, a warm puff",
+        "drum": "tikka-tikka, the rice dances",
+        "bell": "ding-ding, the doorbell",
+        "fern": "the fern unfolds",
+        "mug": "steam curls up from the mug",
+        "gate": "click, the gate closes",
+        "static": "boing, boing, kssh",
+        "hum": "a low hum"
+      }
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Draw the energy chain for something at home. Start at its store. Never let an arrow just stop.",
+      "Swap the leaf for a different key: a spoon, a pencil line, a friend's hand. Does the rice jump higher?",
+      "Put the leaf even farther away with more clips. Predict: will the rice jump less?"
+    ],
+    "inGame": "Relay maker: pick a store and a target, lay tiles, leave gaps. A friend fills the gaps."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "Where did the energy that made the rice jump really come from?",
+      "model": "It came from the computer's battery. My touch on the leaf only told the computer to hum.",
+      "frames": ["The energy started in...", "It was carried by... and then by...", "My key was a gate, not a source, because...", "The energy did not vanish. It..."]
+    },
+    "exitTicket": [
+      { "q": "You touch the foil leaf, and the rice jumps across the room. Where did the energy for the sound come from?",
+        "choices": ["The foil leaf", "Your finger", "The computer's battery", "The rice"], "answer": 2, "show": "energy",
+        "why": "The computer's battery is the store. Your touch closed the loop, so the board told the computer 'SPACE is down'. The computer ran the speaker with its own energy.",
+        "nudge": "Did pressing harder make the rice jump higher?",
+        "reveals": ["thinking the leaf is a power source, when it is only a bridge", "thinking your touch powers the sound, when pressing harder changes nothing", "correct", "thinking the rice makes the energy, when it is where the energy arrives"] },
+      { "q": "The speaker's sound shakes the rice. A minute later, everything is still. Where is that energy now?",
+        "choices": ["Used up and gone.", "Spread out as a tiny bit of warming in the air, the bowl and the rice.", "Back inside the computer.", "Saved inside the rice for later."], "answer": 1,
+        "show": "chain",
+        "why": "Energy is never used up and gone. It moves on and spreads out, mostly as a tiny bit of warming you can't feel.",
+        "nudge": "Can energy just vanish, or does it go somewhere?",
+        "reveals": ["thinking energy can vanish, when it only moves and spreads out", "correct", "thinking energy travels back through the loop the way current does", "thinking it stays stored in the rice, ready to jump again"] },
+      { "q": "Which change makes the hum louder?",
+        "choices": ["Turning up the computer's volume", "Pressing the leaf harder", "Holding the leaf longer", "Using a bigger leaf"], "answer": 0,
+        "show": "volume",
+        "why": "The volume knob is on the computer: the muscle. The leaf is a key. It only says yes or no.",
+        "nudge": "Is the leaf the muscle, or the messenger?",
+        "reveals": ["correct", "thinking a harder press sends more energy, when the key only says yes", "thinking a longer hold builds up energy in the key", "thinking a bigger key adds energy, when it is still only a yes"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build a rice drum (plastic wrap over a bowl, rice on top) on a speaker and a foil leaf key at the far end of the table, then visit three teacher stations for evidence that energy moves by electric current (a battery lamp on long leads), light (flashlight to solar calculator) and heat (warm hands on cool water). In the game they rebuild energy relays tile by tile, from a store through carriers and devices to a target, with a ledger that shows energy is never just gone, and they find out with a fair test that pressing harder changes nothing while the volume knob does: the loop is the messenger and the computer's battery is the muscle.",
+    "prep": "10 minutes before class to bench-test one rice drum on your speaker and to set up the three stations; 5 minutes on the day. One tray per crew: board, cable, 3 clips, a plug-in speaker, a bowl, plastic wrap, a rubber band, a spoonful of rice, foil, a card, tape, a bracelet, the evidence table. The station battery holder is closed and adult-built; no coin cells anywhere.",
+    "launch": "At the front, touch a foil leaf and let a rice drum dance across the room. Ask: 'Where did the energy for that come from? How did it get over there?' List every idea, including 'from my finger'. Do not settle it. Play the scene.",
+    "facilitation": [
+      "At every station, ask the three questions: where did it start? How did it travel? Where did it go next?",
+      "When a crew says 'my finger powers it', ask: how could we test that? (Press softly, then firmly. Then turn the volume.)",
+      "Ask: what does the leaf do? What does the computer do? Which one is the messenger and which one is the muscle?",
+      "When the rice stops, ask: where did that energy go? Can anything just vanish?",
+      "Ask: is the energy the same thing as the current? (Current goes round the loop and comes back. Energy moves on.)",
+      "Keep it honest: the Makey Makey only says yes or no. Ask: so who decides how loud the hum is?"
+    ],
+    "lookFors": [
+      "Students name a store at the start of every chain (battery, sun, spring, the computer's battery).",
+      "The evidence table has a row each for current, sound, light and heat, with what they saw, heard or felt.",
+      "Students run the soft-versus-firm test and the volume test, and say only the volume changed the hum.",
+      "Students say the leaf (or banana, or hand) is a bridge or a gate, not a source.",
+      "Students say the energy 'spread out' or 'warmed things up', not 'got used up'."
+    ],
+    "differentiation": {
+      "support": "Do the stations as a class, one at a time, and fill the table together with picture cards. Play levels 1, 2 and 5. Use the frame: 'It started in __. It was carried by __. It ended up in __.'",
+      "stretch": "Play the spicy sun-to-snail chain, then draw a food chain with energy arrows that never stop (toward 5-PS3-1). Design a test: does the leaf's distance from the drum change how high the rice jumps? Explain the result.",
+      "el": "Picture cards for store, carrier, target and the four carriers (a wire loop, sound waves, a light beam, a warm bar). Sentence frames: 'The energy started in __.' 'It moved by __.' 'My key is a gate because __.'"
+    },
+    "roles": "BUILDER (builds the rice drum and the leaf key, and watches the rice), PLAYER (touches the leaf and runs the relays); a third child is the RECORDER (fills in the evidence table). Swap BUILDER and PLAYER at the pit stop so each gets to touch the leaf and watch the rice; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket checks the source of the sound's energy (item 1, the 'my touch powers it' idea), where energy goes when the motion stops (item 2, the 'used up' idea) and what controls loudness (item 3, signal versus power). 'reveals' names the idea behind each wrong choice. The four-row evidence table and the soft/firm and volume test are the investigation record for 4-PS3-2.",
+    "rubric": [
+      "1 Says the finger, the leaf or the banana powers the sound; says energy gets used up.",
+      "2 Names the computer as the source, but cannot give evidence, or describes only one way energy travels.",
+      "3 Gives evidence for current, sound, light and heat transfers, names a store for each, and uses the soft/firm and volume test to show the key is not the source.",
+      "4 Also explains that energy spreads out rather than vanishing, and tells the current (a loop that comes back) apart from the energy (which moves on)."
+    ],
+    "extensions": [
+      "Energy hunt: find five things in the classroom that change energy. Draw each chain from its store.",
+      "Feel the speaker cone or the laptop case while it hums. Then touch your throat while you hum. What is the same?",
+      "Turn the volume to zero and hold the leaf. What does the board still do? What does the computer not do?"
+    ],
+    "sources": [
+      { "title": "Science research: quest 4, Energy on the Move; method M8 (energy relay); misconceptions E1, E3, E4, E5 and S1; safety section 7", "url": "docs/research/05-standards-science.md" },
+      { "title": "Fact sheet 2.2 to 2.4: the computer powers the board; the banana is a bridge; nothing is used up", "url": "docs/research/05-standards-science.md" },
+      { "title": "Official FAQ safety wording ('like 3 AA batteries'); the Makey Makey as a switch for a computer", "url": "docs/research/01-makeymakey-official.md" }
+    ]
+  },
+  "reward": { "keycap": "E→", "name": "The Relay Cap", "line": "Ohm: 'The loop is the messenger. The battery is the muscle. Nothing just vanishes.'" }
+}

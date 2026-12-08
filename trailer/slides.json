@@ -1,0 +1,290 @@
+[
+ {
+  "img": "img/01.png",
+  "title": "Makey Makey World",
+  "sub": "Everything is a key.",
+  "say": "Welcome to Makey Makey World, where everything is a key."
+ },
+ {
+  "img": "img/02.png",
+  "title": "Pick your crew",
+  "sub": "Keys only — a Makey Makey is the controller.",
+  "say": "Pick your crew. Your controller is a Makey Makey, a banana, foil, even you."
+ },
+ {
+  "img": "img/03.png",
+  "title": "The Lot",
+  "sub": "Follow the lime arrows to Memo's taco truck.",
+  "say": "Start in the Lot. Follow the arrows to Memo's taco truck."
+ },
+ {
+  "img": "img/04.png",
+  "title": "Truck Stop Training",
+  "sub": "Six lessons at Memo's truck, all in 3D.",
+  "say": "Six training lessons happen right here, in 3D."
+ },
+ {
+  "img": "img/05.png",
+  "title": "Learn by playing",
+  "sub": "The grill, the bell, the secret knock.",
+  "say": "Ring the bell, flip on the grill, and learn the secret knock."
+ },
+ {
+  "img": "img/06.png",
+  "title": "Every lesson is a comic",
+  "sub": "SCENE · BUILD · PLAY · REMIX · REFLECT",
+  "say": "Every lesson plays like a comic book."
+ },
+ {
+  "img": "img/07.png",
+  "title": "BUILD with your hands",
+  "sub": "Picture-first steps for the real board.",
+  "say": "Then you build it for real, with clips, foil, and your own two hands."
+ },
+ {
+  "img": "img/08.png",
+  "title": "It checks itself",
+  "sub": "Each wire ticks when your real key arrives.",
+  "say": "Each wire checks itself the moment your real key arrives."
+ },
+ {
+  "img": "img/09.png",
+  "title": "CHECKED!",
+  "sub": "Hold EARTH, touch the foil, watch it light.",
+  "say": "Hold Earth, touch the foil, and it lights up. Checked!"
+ },
+ {
+  "img": "img/10.png",
+  "title": "Pit stop",
+  "sub": "BUILDER and PLAYER swap jobs.",
+  "say": "Pit stop! Builder and player swap jobs."
+ },
+ {
+  "img": "img/11.png",
+  "title": "The Junction",
+  "sub": "Ride the current to three districts.",
+  "say": "From the Junction, ride the current to three districts."
+ },
+ {
+  "img": "img/12.png",
+  "title": "Angle Park · Math",
+  "sub": "Tally's skate park.",
+  "say": "Angle Park is math, with Tally."
+ },
+ {
+  "img": "img/13.png",
+  "title": "Light Up the Scoreboard",
+  "sub": "Ten critters SNAP into the next place.",
+  "say": "Light up the scoreboard. Ten critters snap into the next place."
+ },
+ {
+  "img": "img/14.png",
+  "title": "Wrong is funny",
+  "sub": "Then the model shows why.",
+  "say": "Wrong answers are funny, and then the game shows you why."
+ },
+ {
+  "img": "img/15.png",
+  "title": "Times as Many",
+  "sub": "STAMP a copy or NUDGE a plank.",
+  "say": "Times as many? Stamp a whole copy, or nudge one plank."
+ },
+ {
+  "img": "img/16.png",
+  "title": "Too short?",
+  "sub": "Into the foam pit — try again.",
+  "say": "Too short, and Tally lands in the foam pit."
+ },
+ {
+  "img": "img/17.png",
+  "title": "Pave the Park",
+  "sub": "Saw the floor at the tens line.",
+  "say": "Pave the park: saw the floor at the tens line."
+ },
+ {
+  "img": "img/18.png",
+  "title": "Static's fast way",
+  "sub": "…leaves two holes.",
+  "say": "Static's fast way leaves two holes."
+ },
+ {
+  "img": "img/19.png",
+  "title": "Taco Trays",
+  "sub": "What do the leftovers mean for THIS customer?",
+  "say": "Taco trays: what do the leftovers mean for this customer?"
+ },
+ {
+  "img": "img/20.png",
+  "title": "312 ÷ 3",
+  "sub": "The zero holds the tens seat.",
+  "say": "The zero keeps the tens seat warm."
+ },
+ {
+  "img": "img/21.png",
+  "title": "Story Harbor · ELA",
+  "sub": "Quill's radio boat and Keeper Wren's lighthouse.",
+  "say": "Story Harbor is reading and writing, with Quill and Keeper Wren."
+ },
+ {
+  "img": "img/22.png",
+  "title": "Mic Check",
+  "sub": "Read aloud and tap the beat on your foil mic.",
+  "say": "Mic check: read aloud, and tap the beat on your foil mic."
+ },
+ {
+  "img": "img/23.png",
+  "title": "Off the beat?",
+  "sub": "A gull squawks. Static plays kazoo.",
+  "say": "Miss the beat, and a gull squawks."
+ },
+ {
+  "img": "img/24.png",
+  "title": "Plot Mountain",
+  "sub": "Step on the story's mountain — in 3D.",
+  "say": "Plot Mountain: step onto the shape of the story."
+ },
+ {
+  "img": "img/25.png",
+  "title": "The Word Works",
+  "sub": "Snap word parts. Pull the press.",
+  "say": "The Word Works: snap word parts together, and pull the press."
+ },
+ {
+  "img": "img/26.png",
+  "title": "NOT A WORD YET",
+  "sub": "Static wears it as a cape.",
+  "say": "Not a word yet? Static wears it as a cape."
+ },
+ {
+  "img": "img/27.png",
+  "title": "Two Sides of the Story",
+  "sub": "Three tellers. One dock. Who saw what?",
+  "say": "Two sides of the story: three tellers, one dock."
+ },
+ {
+  "img": "img/28.png",
+  "title": "Through Wren's telescope",
+  "sub": "Inside vs outside the story.",
+  "say": "Look through Wren's telescope. Who saw what?"
+ },
+ {
+  "img": "img/29.png",
+  "title": "Spark Works · Science",
+  "sub": "Ohm's power station.",
+  "say": "Spark Works is science, with Ohm."
+ },
+ {
+  "img": "img/30.png",
+  "title": "Close the Loop",
+  "sub": "Fill the gaps. Hold your key. LIT!",
+  "say": "Close the loop, hold your key, and the lamp wakes up."
+ },
+ {
+  "img": "img/31.png",
+  "title": "A gap anywhere…",
+  "sub": "…stops it everywhere.",
+  "say": "A gap anywhere stops it everywhere."
+ },
+ {
+  "img": "img/32.png",
+  "title": "Will It Conduct?",
+  "sub": "The same foil bench you build for real.",
+  "say": "Will it conduct? It's the same foil bench you build for real."
+ },
+ {
+  "img": "img/33.png",
+  "title": "Fair test?",
+  "sub": "The finger was the bridge!",
+  "say": "Was it a fair test? The finger was the bridge!"
+ },
+ {
+  "img": "img/34.png",
+  "title": "The Long Pencil Line",
+  "sub": "Thin or fat? Long or short?",
+  "say": "The long pencil line: thin or fat? Long or short?"
+ },
+ {
+  "img": "img/35.png",
+  "title": "Draw a shorter road",
+  "sub": "Static's door finally opens.",
+  "say": "Draw a shorter road, and Static's door finally opens."
+ },
+ {
+  "img": "img/36.png",
+  "title": "Energy on the Move",
+  "sub": "The jars always add up.",
+  "say": "Energy on the move: the jars always add up."
+ },
+ {
+  "img": "img/37.png",
+  "title": "A banana is not a battery",
+  "sub": "The key is a gate, never a source.",
+  "say": "A banana is not a battery. The key is a gate, not a source."
+ },
+ {
+  "img": "img/38.png",
+  "title": "What you just showed",
+  "sub": "Stars that mean something.",
+  "say": "After you play, see what you just showed."
+ },
+ {
+  "img": "img/39.png",
+  "title": "REMIX",
+  "sub": "Make it yours — at your table or in the game.",
+  "say": "Remix it, at your table or in the game."
+ },
+ {
+  "img": "img/40.png",
+  "title": "REFLECT",
+  "sub": "One question. A model sentence.",
+  "say": "Reflect with one question and a model sentence."
+ },
+ {
+  "img": "img/41.png",
+  "title": "Look again",
+  "sub": "Wrong answers show why, with a picture.",
+  "say": "Wrong? Look again, with a picture of why."
+ },
+ {
+  "img": "img/42.png",
+  "title": "Keycap earned",
+  "sub": "Plus a short save code a kid can copy.",
+  "say": "Earn your keycap, and a short save code you can copy."
+ },
+ {
+  "img": "img/43.png",
+  "title": "Save codes",
+  "sub": "Pick up where you left off on any computer.",
+  "say": "Pick up where you left off, on any computer."
+ },
+ {
+  "img": "img/44.png",
+  "title": "Easier controls",
+  "sub": "Tap to latch · one switch · slower · less motion.",
+  "say": "Easier controls: tap to latch, one switch, slower, less motion."
+ },
+ {
+  "img": "img/45.png",
+  "title": "One switch",
+  "sub": "Every game playable with a single key.",
+  "say": "Every game can be played with a single key."
+ },
+ {
+  "img": "img/46.png",
+  "title": "Travel anywhere",
+  "sub": "Even without number keys.",
+  "say": "Travel anywhere, even without number keys."
+ },
+ {
+  "img": "img/47.png",
+  "title": "30 hours of curriculum",
+  "sub": "Math · ELA · Science, grades 3–5.",
+  "say": "Thirty hours of math, reading, and science for grades three to five."
+ },
+ {
+  "img": "img/48.png",
+  "title": "Makey Makey World",
+  "sub": "Everything is a key.",
+  "say": "Makey Makey World. Everything is a key."
+ }
+]

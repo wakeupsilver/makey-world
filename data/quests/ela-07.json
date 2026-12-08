@@ -1,0 +1,544 @@
+{
+  "id": "ela-07",
+  "pathway": "ela",
+  "order": 7,
+  "title": "The How-To Press",
+  "tagline": "The press prints any manual that works. Can a stranger build from your words?",
+  "minutes": 60,
+  "standards": [
+    { "code": "W.4.2a", "set": "CCSS-ELA", "role": "primary",
+      "text": "Introduce a topic clearly and group related information in paragraphs and sections; include formatting (e.g., headings), illustrations, and multimedia when useful to aiding comprehension." },
+    { "code": "W.4.2b", "set": "CCSS-ELA", "role": "primary",
+      "text": "Develop the topic with facts, definitions, concrete details, quotations, or other information and examples related to the topic." },
+    { "code": "W.4.2c", "set": "CCSS-ELA", "role": "primary",
+      "text": "Link ideas within categories of information using words and phrases (e.g., another, for example, also, because)." },
+    { "code": "W.4.2d", "set": "CCSS-ELA", "role": "primary",
+      "text": "Use precise language and domain-specific vocabulary to inform about or explain the topic." },
+    { "code": "W.4.2e", "set": "CCSS-ELA", "role": "primary",
+      "text": "Provide a concluding statement or section related to the information or explanation presented." },
+    { "code": "RI.4.3", "set": "CCSS-ELA", "role": "primary",
+      "text": "Explain events, procedures, ideas, or concepts in a historical, scientific, or technical text, including what happened and why, based on specific information in the text." },
+    { "code": "W.4.4", "set": "CCSS-ELA", "role": "primary",
+      "text": "Produce clear and coherent writing in which the development and organization are appropriate to task, purpose, and audience." },
+    { "code": "W.3.2", "set": "CCSS-ELA", "role": "onramp",
+      "text": "Write informative/explanatory texts to examine a topic and convey ideas and information clearly (W.3.2a to d: introduce a topic and group related information; develop it with facts, definitions and details; use linking words; provide a concluding statement)." },
+    { "code": "W.5.2", "set": "CCSS-ELA", "role": "stretch",
+      "text": "Write informative/explanatory texts to examine a topic and convey ideas and information clearly." }
+  ],
+  "bigIdea": "When you explain how to make something, your reader cannot see inside your head. They only have your words. Steps in order, exact names for every part, and little linking words like because and so let someone else build what you built. The test of a how-to is simple: can a stranger follow it?",
+  "objectives": [
+    "I can put the steps of a how-to in order and use order words like first, next and last.",
+    "I can swap a fuzzy word like 'thing' for the exact word, and join two ideas with because, so, also or for example.",
+    "I can write a how-to with a title, a list, steps and an ending that another crew can build from, and explain why its steps work."
+  ],
+  "vocabulary": [
+    { "word": "manual", "kid": "a text that tells how to make or use something (a how-to)" },
+    { "word": "step", "kid": "one thing to do, in its place in the order" },
+    { "word": "order word", "kid": "a word like first, next, then or last that tells when to do a step" },
+    { "word": "exact", "kid": "saying just which thing, how many, and where, so nobody has to guess" },
+    { "word": "linking word", "kid": "a word like because, so, also or for example that ties two ideas together" },
+    { "word": "heading", "kid": "a short title over one part of a text, like STEPS" }
+  ],
+  "misconception": "My reader knows what I mean, because I do. If the writing makes sense to me, it is clear. Longer and fancier is better. Really: the reader has only the page; words like 'thing', 'it' and 'there' point at something the reader cannot see; and the best how-to is the one a stranger can follow, which is often short and plain.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "5 alligator clips",
+      "1 piece of thin cardboard about the size of a book cover",
+      "aluminum foil, tape, scissors and a marker",
+      "switch parts to choose from: 2 index cards, 2 craft sticks, a rubber band, a bottle cap, a paper clip",
+      "the How-To Press sheet for each child (the model manual on the front, My Manual on the back) and a pencil"
+    ],
+    "prep": "Print one How-To Press sheet per child: 'How to Build a Flap Switch' on the front, one numbered line per row, and the My Manual frame with its count-your-parts list on the back. Put a small tray of switch parts on each table. Build one simple switch yourself first, so you can show the one rule: two pieces of foil that touch when something moves, and come apart again.",
+    "noKit": "Use the keyboard: the left arrow is BACK, the right arrow is NEXT and Space is the PRESS. Still invent a switch from card and foil and write its manual. Your reader tests it by closing the two foils and saying 'click'."
+  },
+  "crew": { "builder": "keeps the switch working and acts out each printed step with real card and foil", "player": "picks the type and pulls the press with your switch", "recorder": "reads every printed line out loud and writes the crew's manual" },
+  "scene": {
+    "where": "The print shop, Story Harbor",
+    "minutes": 4,
+    "summary": "The old press in the print shop prints manuals for the whole harbor, and it has one rule: it only prints a manual that works. Quill wants to tell listeners how to build a switch, and dictates: put the thing on the other thing. Static reads the page and does exactly what it says, with a boot and a sandwich. The press stamps OPEN CIRCUIT. Quill knew just what Quill meant. Static had only the words.",
+    "lines": [
+      { "who": "quill", "mood": "excited", "text": "The print shop! This old press prints manuals. How-to pages for the whole harbor." },
+      { "who": "quill", "mood": "explaining", "text": "It has one rule. It only prints a manual that works." },
+      { "who": "quill", "mood": "hopeful", "text": "Listeners want to build a switch. I'll tell them how. Ready, press?" },
+      { "who": "quill", "mood": "excited", "text": "Put the thing on the other thing. Then do the next part. Done!" },
+      { "who": "you", "mood": "action", "text": "(The press hums. Static reads the page, and puts a boot on a sandwich.)" },
+      { "who": "static", "mood": "crackle", "text": "Kssh?" },
+      { "who": "quill", "mood": "puzzled", "text": "No, no. The foil thing. On the card thing. I know just what I meant!" },
+      { "who": "you", "mood": "action", "text": "(The press stamps the page: OPEN CIRCUIT. It will not print.)" },
+      { "who": "quill", "mood": "surprised", "text": "Oh. Static can't see inside my head. All it has is my words." },
+      { "who": "quill", "mood": "amused", "when": "otherReelStarted", "text": "It does just what it's told in other districts too? Good luck to them." },
+      { "who": "quill", "mood": "thinking", "text": "So the words have to do all the work. Which thing? Where? In what order?" },
+      { "who": "quill", "mood": "kind", "text": "Static did exactly what the page said. That makes it a perfect test builder." },
+      { "who": "quill", "mood": "brave", "text": "First, you invent a switch. Then we write a manual a stranger could build from." }
+    ]
+  },
+  "build": {
+    "title": "Your Own Switch",
+    "minutes": 18,
+    "what": "A cardboard press bed with a long foil EARTH strip and two foil pads above it, BACK (LEFT) and NEXT (RIGHT): rest your thumb on the strip and touch a pad. And a switch that you invent: two pieces of foil that touch when something moves, a flap, a slide, a roll or a squeeze, and come apart again. One foil is clipped to the EARTH strip and the other to SPACE, so your switch pulls the press. Nobody else in the room has one like it, so nobody else can write its manual.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "the EARTH strip", "note": "A long foil strip on the press bed is clipped to EARTH. Rest your thumb on it when you touch BACK or NEXT. A second clip joins the strip to one foil of your switch, so the switch closes the loop by itself." },
+      "connections": [
+        { "key": "left", "to": "the BACK pad", "thing": "foil" },
+        { "key": "right", "to": "the NEXT pad", "thing": "foil" },
+        { "key": "space", "to": "one foil of your switch (the PRESS)", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Tape a long foil strip along the bottom of the cardboard.", "tip": "This is your EARTH strip. Your thumb will rest on it.", "art": "foil" },
+      { "text": "Clip EARTH to one end of the strip.", "tip": "EARTH first. Now every pad can be tested right away.", "art": "foil", "earth": true },
+      { "text": "Tape two foil pads above the strip. Label them BACK and NEXT.", "tip": "BACK on the left, NEXT on the right, with a gap between.", "art": "label" },
+      { "text": "Clip LEFT to BACK and RIGHT to NEXT. Touch a pad and the strip.", "tip": "Thumb on the strip, finger on a pad. One pad at a time.", "art": "board", "wires": ["left", "right"], "check": { "keys": ["left", "right"], "expect": "lit" } },
+      { "text": "Invent a switch: two foil pieces that touch when something moves.", "tip": "A flap, a slide, a roll, a squeeze. Your move, your idea.", "art": "fold" },
+      { "text": "Clip the EARTH strip to one foil piece and SPACE to the other. Close it.", "tip": "Closed: lit. Open: dark. That is a switch.", "tipWhen": "ok", "art": "board", "wires": ["space"], "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Name your switch. Predict: could a stranger build it from words alone?", "tip": "Write the name on your sheet. What would be hardest to explain?", "art": "predict" }
+    ],
+    "test": { "keys": ["left", "right", "space"], "say": "Touch BACK, then NEXT, then close your switch. Three keys light, one at a time. Open it: all dark." },
+    "pitStop": "Pads and switch work? Close your switch three times for your crew. Say what moves and what touches. Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "A pad does nothing", "try": "Is your thumb on the EARTH strip? Is the clip biting foil, not cardboard?" },
+      { "if": "Your switch does nothing", "try": "Does foil touch foil when it closes? Is one foil clipped to the EARTH strip and one to SPACE?" },
+      { "if": "Your switch stays on", "try": "The two foils touch all the time. Add a gap, a fold or a spacer so they spring apart." },
+      { "if": "BACK and NEXT light together", "try": "The two pads are touching. Trim the foil so there is a gap between them." },
+      { "if": "No idea for a switch yet", "try": "Fold a card with foil inside each half. That is a flap. Now change one thing." },
+      { "if": "Your switch is fussy in the game", "try": "Pull the press with the Space bar for now. Save your switch for the last big print." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Foil edges can be sharp. Fold them under.",
+      "Alligator clips pinch. Open them wide and clip the foil, not a finger.",
+      "Scissors stay on the table when you are not cutting.",
+      "Keep switches dry today. No water in this build."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "how-to-press",
+    "minutes": 18,
+    "pitch": "Fix a muddled manual at the print shop. Every line you print, Static builds, doing exactly what the words say and nothing more.",
+    "mechanic": "The print shop's proof press stands in the middle, a workbench on the right. A muddled manual lies on the press bed, one line at a time, with a hole in it: a step out of order, a fuzzy word, two choppy sentences, a list with no heading. Type blocks wait in the tray. BACK and NEXT slide a block over the hole, and the RECORDER reads the line out loud with that block in it. Then pull the PRESS: close the switch you invented. The line prints, and Static, the test builder, does exactly what the printed words say at the workbench, with real card, foil and clips. If the words are exact and in order, the flap switch grows, one right step at a time. If the words are fuzzy, Static still does just what they say: 'the thing' becomes a boot, 'some foil' becomes one crumb. Then Quill sets the line beside what Static built and asks which word the builder could not see. Level by level the manual gets its steps in order, its exact words, its linking words, its headings and its ending. At the end you repair a whole new manual, Static builds from it start to finish, the shop lamp lights, and the press prints.",
+    "controls": {
+      "left": "BACK: slide the type block before (on a list: the line above; on a card: last choice)",
+      "right": "NEXT: slide the next type block (on a list: the line below; on a card: next choice)",
+      "space": "PRESS: close your switch to print the line (also: choose, next)"
+    },
+    "levels": [
+      { "name": "Step by step", "goal": "Play with the press. Then print the steps in an order a builder can follow.",
+        "content": { "text": "flap", "idea": "Order words tell the builder what to do when." } },
+      { "name": "Exact words", "goal": "Swap each fuzzy word for the exact one. Which thing? How many? Where?",
+        "content": { "text": "flap", "twist": "Static builds 'the thing' out of a boot" } },
+      { "name": "Join them up", "goal": "Join two choppy sentences with the linking word that fits: because, so, also, for example.",
+        "content": { "text": "flap", "links": ["so", "because", "for example", "also"] } },
+      { "name": "Sections", "goal": "Give the manual a first sentence, headings and an ending. Toss the line that does not belong.",
+        "content": { "text": "flap", "twist": "a dog named Biscuit wanders into the steps" } },
+      { "name": "Why it works", "goal": "Read the finished manual out loud. Then explain why its steps work, from the page.",
+        "content": { "text": "flap", "idea": "A good how-to tells why as well as what." } },
+      { "name": "Print it", "goal": "A whole new manual, all muddled. Make five repairs and let Static build from it.",
+        "content": { "finale": true, "text": "slide", "repairs": 5, "spicy": "the same step for a first grader" } }
+    ],
+    "showed": "Steps in order, exact words and linking words let a stranger build it.",
+    "starWords": ["the manual printed", "14 fixes first try", "exact words, no hints"],
+    "win": "Repair the slide switch manual so that Static can build it from the page, and the press prints it. Stars are for fixes that are right on the first pull of the press and for choosing the exact words without a hint, never for speed.",
+    "feedback": "A miss is funny, not a fail. Print 'the thing' and Static tapes a boot inside the card, steps back, and looks proud. Print 'some foil' and Static brings one crumb of foil on a pillow. Print the last step first and Static shuts an empty card and waits, tail wagging, for a key press that never comes. Join two ideas with the wrong linking word and the two halves of the sentence bump into each other like carts. Then Quill sets the printed line beside what Static built and asks one question: 'Open circuit! Which word could Static not see?' The fuzzy word wobbles. The press bed slides back out so you can set the line again. Static is never wrong. It did what the page said.",
+    "config": {
+      "seed": 707,
+      "shop": "The print shop at Story Harbor: a big banana-yellow proof press in the middle with a flat bed and a long lever, a tray of white type blocks in front of it, a string across the back wall where printed pages hang, and a workbench on the right where Static stands on a crate in safety goggles, with index cards, foil, tape and clips. A dark shop lamp hangs over the bench. Quill leans on the press with a pencil.",
+      "pads": { "back": "left", "next": "right", "press": "space", "note": "Two pads and the crew's own switch. All keys are first-press only; nothing is held. A switch that stays closed counts as one pull." },
+      "builder": {
+        "who": "static",
+        "rule": "Static builds only what the printed words say. A right line adds one correct part to the switch on the bench. A fuzzy or out-of-order line is acted out exactly, and looks silly. Static never makes the mistake. The words do.",
+        "bench": "The switch on the bench is built up from real-looking parts: card, foil squares, tape, two clips. When the last right step is done and the flap shuts, the shop lamp lights."
+      },
+      "texts": {
+        "flap": {
+          "title": "How to Build a Flap Switch",
+          "words": 205,
+          "sections": [
+            { "id": "what", "heading": "WHAT IT IS", "lines": [
+              { "n": 1, "t": "A flap switch is a paper door that opens and closes a circuit." },
+              { "n": 2, "t": "When the flap shuts, two foil squares touch, and the computer gets a key press." }
+            ] },
+            { "id": "need", "heading": "YOU WILL NEED", "list": true, "lines": [
+              { "n": 3, "t": "1 index card" },
+              { "n": 4, "t": "2 foil squares, each about two fingers wide" },
+              { "n": 5, "t": "tape" },
+              { "n": 6, "t": "2 alligator clips" },
+              { "n": 7, "t": "1 Makey Makey, plugged in" }
+            ] },
+            { "id": "steps", "heading": "STEPS", "lines": [
+              { "n": 8, "t": "First, fold the index card in half like a book.", "order": "First" },
+              { "n": 9, "t": "Next, tape one foil square inside the front cover. Let one corner stick out past the edge, because a clip needs something to bite.", "order": "Next", "link": "because" },
+              { "n": 10, "t": "Then, tape the other square inside the back cover the same way, so that the two squares face each other.", "order": "Then", "link": "so that" },
+              { "n": 11, "t": "After that, clip EARTH to one foil corner and SPACE to the other.", "order": "After that" },
+              { "n": 12, "t": "Last, shut the card so that the two foil squares touch.", "order": "Last", "link": "so that" }
+            ] },
+            { "id": "why", "heading": "WHY IT WORKS", "lines": [
+              { "n": 13, "t": "The open card is a gap in the circuit, so the key stays off.", "link": "so" },
+              { "n": 14, "t": "The shut card is a bridge: foil touches foil, and the circuit closes." }
+            ] },
+            { "id": "end", "heading": "ONE LAST TIP", "lines": [
+              { "n": 15, "t": "If the key does not light, check that foil is touching foil, not tape." },
+              { "n": 16, "t": "Now your flap switch is ready. You can also hide it: for example, tape it inside a book cover.", "link": "also, for example" }
+            ] }
+          ]
+        },
+        "slide": {
+          "title": "How to Build a Slide Switch",
+          "words": 149,
+          "sections": [
+            { "id": "what", "heading": "WHAT IT IS", "lines": [
+              { "n": 1, "t": "A slide switch is a bridge that you slide across a gap to close a circuit." }
+            ] },
+            { "id": "need", "heading": "YOU WILL NEED", "list": true, "lines": [
+              { "n": 2, "t": "1 piece of cardboard, as big as your hand" },
+              { "n": 3, "t": "2 foil squares, and a little more foil" },
+              { "n": 4, "t": "1 craft stick" },
+              { "n": 5, "t": "tape" },
+              { "n": 6, "t": "2 alligator clips" },
+              { "n": 7, "t": "1 Makey Makey, plugged in" }
+            ] },
+            { "id": "steps", "heading": "STEPS", "lines": [
+              { "n": 8, "t": "First, tape the two foil squares on the cardboard. Leave a gap as wide as your finger between them.", "order": "First" },
+              { "n": 9, "t": "Next, wrap foil around one end of the craft stick.", "order": "Next" },
+              { "n": 10, "t": "Then, clip EARTH to one foil square and SPACE to the other.", "order": "Then" },
+              { "n": 11, "t": "Last, slide the foil end of the stick across the gap so that it touches both squares.", "order": "Last", "link": "so that" }
+            ] },
+            { "id": "why", "heading": "WHY IT WORKS", "lines": [
+              { "n": 12, "t": "The stick is a bridge. The circuit closes because the foil on the stick joins the two squares.", "link": "because" }
+            ] },
+            { "id": "end", "heading": "ONE LAST TIP", "lines": [
+              { "n": 13, "t": "Now you can slide your key on and off." }
+            ] }
+          ]
+        },
+        "muddled": {
+          "title": "Flap Thing",
+          "say": "The wreck the level items are cut from. It is printed on the sheet for marking up, and shown whole once, in level 1.",
+          "lines": ["Last, shut it.", "Put the thing on the other thing.", "Use some foil.", "Do the card.", "My cousin has a dog named Biscuit.", "Clip it to the side.", "The end."]
+        }
+      },
+      "model": {
+        "line": "One line of the manual lies on the press bed in large type, with a hole where a block is missing. The block over the hole is part of the line, so the line can always be read aloud whole.",
+        "print": "A pull of the press rolls the line onto a page that slides out toward the workbench. Static reads it with a paw under each word, then builds.",
+        "side": "After a miss, the printed line and Static's build are set side by side. The word the builder could not see wobbles: thing, it, some, there. Words that are exact have a small picture of what they name.",
+        "parts": "A count-your-parts strip along the top fills as the manual grows: TITLE, WHAT IT IS, YOU WILL NEED, STEPS, ORDER WORDS, WHY IT WORKS, ENDING.",
+        "likeNotLike": "Like real writing: a reader has only your words, and a test with a real reader shows what is missing. Not like real writing: your real reader will not build a boot switch to show you the fuzzy word. You have to hunt for it yourself, or ask a friend to try your steps."
+      },
+      "stars": { "one": "the manual printed", "two": "14 or more of the 19 fixes right on the first pull of the press", "three": "you also chose the exact words all four times with no hint" },
+      "levels": [
+        {
+          "id": 1, "name": "Step by step", "newIdea": "A how-to goes in order. Order words tell the builder when: first, next, then, after that, last.",
+          "items": [
+            { "type": "toy", "seconds": 15, "scored": false,
+              "prompt": "A printing press! BACK and NEXT slide the type. Close your switch to print.", "after": "Your own switch pulls the press. Whatever you print, Static will build." },
+            { "type": "order", "guided": true, "scored": false, "title": "How to Wear EARTH",
+              "cards": ["Last, clip EARTH to the strip.", "First, tear off a strip of foil as long as your hand.", "Next, wrap the strip around your wrist."],
+              "answerOrder": [1, 2, 0],
+              "prompt": "Which step goes first? Slide it over the hole. Pull the PRESS.",
+              "wrongDoes": "Static clips EARTH to a strip that is not there yet. The clip bites the air.",
+              "after": "First, next, last. Static is wearing EARTH, and looks very pleased." },
+            { "type": "order", "scored": true, "text": "flap", "lines": [12, 9, 8, 11, 10],
+              "answerOrder": [2, 1, 4, 3, 0],
+              "story": "The five steps of the flap switch got mixed up. Print them in order.",
+              "wrongDoes": "Static shuts a card with no foil in it. Then it waits for a key press. And waits.",
+              "after": "First, next, then, after that, last. Five steps, and a builder can follow every one." },
+            { "type": "logic", "scored": true,
+              "story": "The order words have rubbed off two steps. One says: tape the foil squares inside the card. The other says: clip EARTH and SPACE to the foil corners.",
+              "ask": "Which step has to come first? Why?",
+              "choices": ["Clip the wires first. Wires always come first.", "Tape the foil in first. You cannot clip foil that is not there yet.", "It does not matter. Steps can go in any order."], "answer": 1,
+              "after": "The order comes from what the builder needs. The order words just make it easy to see." }
+          ]
+        },
+        {
+          "id": 2, "name": "Exact words", "newIdea": "Fuzzy words like thing, it and some make the reader guess. Exact words say which one, how many and where.",
+          "items": [
+            { "type": "exact", "guided": true, "scored": false,
+              "story": "The page said: 'Put the thing on the other thing.' Static put a boot on a sandwich. Fix the first part.",
+              "line": "Tape ___ inside the front cover.",
+              "choices": ["the thing", "one foil square", "something shiny"], "answer": 1,
+              "staticDoes": ["Static tapes a boot inside the card and steps back, proud.", null, "Static tapes a spoon inside the card. It is very shiny."],
+              "prompt": "Slide the exact words over the hole. Read the line out loud. Pull the PRESS.",
+              "after": "'One foil square.' Now Static knows which thing, and how many." },
+            { "type": "exact", "scored": true, "starThree": true,
+              "line": "First, ___ the index card in half like a book.",
+              "choices": ["do", "fix", "fold"], "answer": 2,
+              "staticDoes": ["Static stares at the card. Then it bows to the card.", "Static puts a bandage on the card.", null],
+              "after": "'Fold' is an action a builder can do. 'Do' could be anything." },
+            { "type": "exact", "scored": true, "starThree": true,
+              "line": "You will need ___.",
+              "choices": ["2 foil squares, each about two fingers wide", "some foil", "lots and lots of foil"], "answer": 0,
+              "staticDoes": [null, "Static brings one crumb of foil, on a pillow.", "Static rolls in a ball of foil as big as the press."],
+              "after": "How many, and how big. Now nobody has to guess." },
+            { "type": "exact", "scored": true, "starThree": true,
+              "line": "After that, clip EARTH to ___.",
+              "choices": ["it", "one foil corner", "the side"], "answer": 1,
+              "staticDoes": ["Static clips EARTH to its own ear. Kssh!", null, "Static clips EARTH to the side of the press."],
+              "after": "'It' and 'the side' point at something only the writer can see. 'One foil corner' is on the page." }
+          ]
+        },
+        {
+          "id": 3, "name": "Join them up", "newIdea": "Linking words tie ideas together. \"Because\" gives a reason, \"so\" tells what happens next, \"for example\" shows one, and \"also\" adds more.",
+          "items": [
+            { "type": "link", "scored": true,
+              "parts": ["The foil squares touch.", "The circuit closes."],
+              "line": "The foil squares touch, ___ the circuit closes.",
+              "choices": ["so", "but", "for example"], "answer": 0,
+              "wrongSay": ["", "'But' says something got in the way. Did anything stop the circuit?", "'For example' brings an example. Is the second part an example of the first?"],
+              "after": "The touch comes first. 'So' brings what happens because of it." },
+            { "type": "link", "scored": true,
+              "parts": ["Let one corner stick out.", "A clip needs something to bite."],
+              "line": "Let one corner stick out, ___ a clip needs something to bite.",
+              "choices": ["but", "because", "also"], "answer": 1,
+              "wrongSay": ["'But' turns the idea around. Does the second part fight the first?", "", "'Also' adds one more thing to do. Is the second part a thing to do, or a reason?"],
+              "after": "'Because' gives the reason. A builder who knows why makes fewer mistakes." },
+            { "type": "link", "scored": true,
+              "parts": ["You can hide a flap switch.", "Tape it inside a book cover."],
+              "line": "You can hide a flap switch. ___, tape it inside a book cover.",
+              "choices": ["Because", "So that", "For example"], "answer": 2,
+              "wrongSay": ["'Because' needs a reason after it. Is a book cover a reason, or one way to do it?", "'So that' needs what you want to happen. Is that what comes next?", ""],
+              "after": "A book cover is one way to hide it. 'For example' shows the reader one." },
+            { "type": "link", "scored": true, "extra": true,
+              "parts": ["Clip one wire to EARTH.", "Clip another wire to SPACE."],
+              "line": "Clip one wire to EARTH. ___ clip another wire to SPACE.",
+              "choices": ["Also,", "For example,", "Because"], "answer": 0,
+              "wrongSay": ["", "Is the second wire an example of the first one, or one more thing to do?", "'Because' needs a reason after it. Is 'clip another wire' a reason?"],
+              "after": "'Also' adds one more thing of the same kind." }
+          ]
+        },
+        {
+          "id": 4, "name": "Sections", "newIdea": "A manual has parts: what it is, what you need, the steps, an ending. Headings help a reader find each part.",
+          "items": [
+            { "type": "intro", "scored": true,
+              "ask": "A reader may not know what a flap switch is. Which first sentence helps most?",
+              "choices": ["A flap switch is really cool.", "This is about a flap switch.", "A flap switch is a paper door that opens and closes a circuit."], "answer": 2,
+              "staticDoes": ["Static puts sunglasses on the card. Really cool.", "Static nods, and has no idea what to build.", null],
+              "after": "It tells what the thing is and what it does. That is a definition." },
+            { "type": "heading", "scored": true, "text": "flap", "section": "need",
+              "ask": "This group has no heading. Which heading goes over it?",
+              "choices": ["STEPS", "YOU WILL NEED", "WHY IT WORKS"], "answer": 1,
+              "staticDoes": ["Static tries to DO the list. It 'does' one index card. Nothing happens.", null, "Static reads the list as a reason and scratches its head."],
+              "after": "A list of things to gather goes under YOU WILL NEED. Now the builder can check it before starting." },
+            { "type": "cut", "scored": true, "twist": "staticBiscuit",
+              "story": "Something wandered into the STEPS. Sweep to the line that does not belong. Pull the PRESS to toss it.",
+              "lines": ["First, fold the index card in half like a book.", "My cousin has a dog named Biscuit.", "Next, tape one foil square inside the front cover.", "Then, tape the other square inside the back cover."],
+              "answer": 1,
+              "staticDoes": "Static draws a very good dog on the index card.",
+              "after": "Biscuit is a good dog. But every line of a how-to has to help the builder build." },
+            { "type": "ending", "scored": true,
+              "ask": "The manual just stops. Which ending fits it?",
+              "choices": ["Now your flap switch is ready: shut it to press the key, open it to let go.", "The end.", "Foil is shiny and I like it."], "answer": 0,
+              "after": "A good ending tells the reader what they have now, and how to use it." },
+            { "type": "label", "scored": true, "extra": true,
+              "ask": "A picture needs labels. The arrow points at the foil that sticks out past the edge. Which label goes there?",
+              "choices": ["wire", "fold", "foil corner"], "answer": 2,
+              "after": "The label uses the same exact words as the steps: foil corner. Now the picture and the words agree." }
+          ]
+        },
+        {
+          "id": 5, "name": "Why it works", "newIdea": "A good how-to tells why, not just what. You can explain a step by pointing to the words on the page.",
+          "items": [
+            { "type": "why", "scored": true, "text": "flap", "readFirst": true, "proof": [10, 12],
+              "prompt": "The whole manual is on the wall. Read it out loud, taking turns by section.",
+              "ask": "Why must the two foil squares face each other?",
+              "choices": ["So that the card looks neat.", "So that they touch when the card is shut.", "The manual does not say."], "answer": 1,
+              "after": "Line 10 says they face each other. Line 12 says why: so that they touch when the card shuts." },
+            { "type": "why", "scored": true, "text": "flap", "proof": [11, 14], "twist": "staticSkips",
+              "story": "Static skips line 11, the clip step. It shuts the flap anyway.",
+              "ask": "What happens, and why?",
+              "choices": ["Nothing. The foil squares touch, but no wire joins them to the board.", "The key is pressed. Foil is touching foil.", "The key is pressed twice as hard."], "answer": 0,
+              "after": "A circuit needs the whole path. Line 11 is the step that puts the board in the loop." },
+            { "type": "why", "scored": true, "extra": true, "text": "flap", "proof": [15],
+              "story": "A reader's key will not light.",
+              "ask": "Which part of the manual helps most?",
+              "choices": ["ONE LAST TIP", "YOU WILL NEED", "The title"], "answer": 0,
+              "after": "'Check that foil is touching foil, not tape.' Headings help a reader find the right part fast." }
+          ]
+        },
+        {
+          "id": 6, "name": "Print it", "newIdea": "Put it all together: steps in order, exact words, linking words, headings and an ending.",
+          "items": [
+            { "type": "manual", "scored": true, "finale": true, "text": "slide",
+              "story": "A brand new manual, all muddled: How to Build a Slide Switch. Five repairs, and Static builds as you go.",
+              "repairs": [
+                { "kind": "order", "ask": "Which step goes first?",
+                  "choices": ["Last, slide the foil end of the stick across the gap.", "Then, clip EARTH to one foil square and SPACE to the other.", "First, tape the two foil squares on the cardboard."], "answer": 2,
+                  "staticDoes": ["Static slides a bare stick across a bare card. Nothing.", "Static holds two clips and looks for foil that is not there.", null] },
+                { "kind": "exact", "starThree": true, "line": "Leave ___ between them.",
+                  "choices": ["some room", "a gap as wide as your finger", "a thing"], "answer": 1,
+                  "staticDoes": ["Static leaves a whole room between them. With a sofa in it.", null, "Static puts a boot between them."] },
+                { "kind": "link", "line": "The circuit closes ___ the foil on the stick joins the two squares.",
+                  "choices": ["because", "but", "for example"], "answer": 0 },
+                { "kind": "heading", "section": "need", "ask": "Which heading goes over this list?",
+                  "choices": ["WHY IT WORKS", "STEPS", "YOU WILL NEED"], "answer": 2 },
+                { "kind": "ending", "ask": "Which ending fits?",
+                  "choices": ["Sticks come from trees.", "Now you can slide your key on and off.", "That is all I know."], "answer": 1 }
+              ],
+              "after": "Static slides the stick across the gap. The shop lamp lights. The press prints the whole manual, and it works." },
+            { "type": "audience", "scored": false, "spicy": true,
+              "story": "This manual is going to a first grader.",
+              "ask": "Which way of writing the first step fits that reader best?",
+              "choices": ["Affix the conductive squares to the substrate, leaving a small gap.", "Tape the two foil squares down. Leave a gap as wide as your finger.", "Do the foil part."], "answer": 1,
+              "after": "Short, exact and friendly. A good writer thinks about who will read the page." }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "slide": "'{block}'",
+        "printed": "Printed! Static reads it and gets to work.",
+        "built": "Static built it, just as the page says.",
+        "orderOff": "Open circuit! Static did that step. But was the builder ready for it yet?",
+        "fuzzy": "Open circuit! Which word could Static not see?",
+        "linkOff": "Open circuit! Read it out loud again. What job should the linking word do?",
+        "headingOff": "Open circuit! Is this part things to gather, things to do, or reasons?",
+        "cutOff": "That line helps the builder. Which line is about something else?",
+        "endingOff": "Open circuit! Does that ending tell the reader what they have now?",
+        "whyOff": "Open circuit! Find the line that says so. Read it out loud.",
+        "repair": "Repair {n} of 5.",
+        "lamp": "The shop lamp is on. The manual works!",
+        "predictRight": "You predicted it. What made you think so?",
+        "predictSurprise": "A surprise! Watch Static build it."
+      },
+      "hints": {
+        "order": [
+          "(Static holds up the first word of each step, one by one.)",
+          "What must the builder have in hand before they can do this step?",
+          "Watch Quill: socks, then shoes. 'First, put on socks. Next, put on shoes.'",
+          "Static prints the first step for you. You print the rest."
+        ],
+        "exact": [
+          "(Static points at the fuzzy word and shrugs with both paws.)",
+          "Which thing? How many? Where? Which block answers those questions?",
+          "Watch Quill: 'Get the stuff.' Or: 'Get two eggs and a bowl.' Which one can you do?",
+          "Static crosses out one fuzzy block. You choose from two."
+        ],
+        "link": [
+          "(Static holds the two sentences apart, then pushes them together.)",
+          "Is the second part a reason, a result, an example, or one more thing?",
+          "Watch Quill: 'I wore a coat because it was cold.' 'It was cold, so I wore a coat.'",
+          "Static crosses out one linking word. You choose from two."
+        ],
+        "section": [
+          "(Static sorts three piles on the bench: things, steps, reasons.)",
+          "What is this part for? What would a reader look for it under?",
+          "Watch Quill: a recipe. INGREDIENTS on top, then STEPS. You gather, then you cook.",
+          "Static crosses out one choice. You choose from two."
+        ],
+        "why": [
+          "(Static runs a paw down the manual and stops near a line.)",
+          "Which line of the manual is about this? What does it say happens?",
+          "Watch Quill: 'Shake the bottle so that the paint mixes.' Why shake? So that it mixes.",
+          "Static lights the two lines that hold the answer. You read them and choose."
+        ]
+      },
+      "remix": {
+        "mode": "reader-test",
+        "ask": "Count the parts of your own manual. Then trade: another crew builds your switch from your words alone.",
+        "rule": "Part 1, the writers: the count-your-parts strip asks for each part of the paper manual in turn. Read the part out loud, then NEXT means we have it and BACK means not yet. The game counts parts; it never judges the writing. Part 2, the readers: trade manuals and build from the words alone, with no talking, on your own press bed. If the switch you built closes the circuit, the press prints. If you are stuck, press BACK, pick the number of the step that stopped you, and the screen shows OPEN CIRCUIT AT STEP 3 to copy onto the manual. The writers fix that step and trade again.",
+        "parts": ["a title", "a sentence that says what it is", "a list: YOU WILL NEED", "4 or more steps", "3 or more order words", "no 'thing' or 'stuff'", "a picture with labels", "an ending"],
+        "saveKey": "myManuals",
+        "maxSaved": 5,
+        "banks": "Your tested manual is kept as the 'how it works' part of your radio show (ela-10)."
+      },
+      "noKitNote": "With no kit the keys do the same jobs. Quill asks the BUILDER to act out each printed line with real card and foil, so the words are still tested by hand.",
+      "captions": {
+        "slide": "shick: a type block slides",
+        "set": "tok: the block drops into the line",
+        "press": "ka-CHUNK: the press comes down",
+        "page": "fwip: a page slides out",
+        "build": "tap tap: Static builds",
+        "boot": "flomp: a boot",
+        "crumb": "tink: one crumb of foil",
+        "bump": "bonk: two sentences bump",
+        "wobble": "wub-wub: the fuzzy word wobbles",
+        "biscuit": "woof: a dog named Biscuit",
+        "stamp": "thump: OPEN CIRCUIT",
+        "lamp": "ding: the shop lamp lights",
+        "print": "ka-chunk ka-chunk: the manual prints",
+        "static": "kssh: Static adjusts its goggles"
+      },
+      "done": "The slide switch manual hangs on the string to dry, every line in order. Static slides the stick back and forth, lamp on, lamp off, lamp on. Quill reads the page into the mic and stops at the end, pleased: 'Nobody had to see inside my head.'"
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Write the manual for your switch. Count your parts: title, list, four steps, three order words, an ending.",
+      "Trade manuals with another crew. Build their switch from the words alone. No talking.",
+      "Your reader marked an open circuit. Fix that step with exact words. Then trade again."
+    ],
+    "inGame": "Reader test: build another crew's switch from their words alone. If it closes, the press prints."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "What makes a how-to easy for a stranger to follow?",
+      "model": "Steps in order with order words, exact names for every part, and nothing the reader has to guess.",
+      "frames": ["My reader could not see... so I wrote...", "I changed the fuzzy word ___ to ___ because...", "The step that was hardest to explain was... because...", "I used the linking word ___ to show..."]
+    },
+    "exitTicket": [
+      { "q": "A reader has to build from your words alone. Which step is the clearest?",
+        "choices": ["Put the thing on the other thing.", "Tape one foil square inside the front cover of the card.", "Tape it on there.", "Do the foil part now."], "answer": 1,
+        "why": "It names the action (tape), the exact part (one foil square) and the exact place (inside the front cover). The reader does not have to guess anything.",
+        "nudge": "Which one tells what, how many and where?",
+        "reveals": ["choosing words like 'thing' that the reader cannot see", "correct", "using 'it' and 'there' without saying what or where", "naming the part but not what to do with it"] },
+      { "q": "Which linking word fits? 'Let one foil corner stick out, ___ a clip needs something to bite.'",
+        "choices": ["but", "for example", "because", "first"], "answer": 2,
+        "why": "The second part is the reason for the first part. 'Because' is the linking word that gives a reason.",
+        "nudge": "Is the second part a reason, or an example?",
+        "reveals": ["picking a word that turns the idea around when nothing is in the way", "picking a word that brings an example when the second part is a reason", "correct", "picking an order word when the sentence needs a reason"] },
+      { "q": "Read: 'First, wrap foil around both handle ends of a clothespin. Next, clip one wire to each foil. Last, squeeze the handles so that the two foils touch. The lamp lights.' Why does the lamp light?",
+        "choices": ["Squeezing makes the two foils touch.", "The clothespin is made of wood.", "The wires are clipped on.", "The text does not tell us."], "answer": 0,
+        "why": "The last step says to squeeze so that the two foils touch. When foil touches foil the circuit closes, and the lamp lights.",
+        "nudge": "Read the last step again. What touches what?",
+        "reveals": ["correct", "picking a detail about the clothespin that is not the reason", "picking a true step that comes before the one that lights the lamp", "skipping the words 'so that', which tell why you squeeze"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Each crew invents one new switch (two pieces of foil that touch when something moves) and that switch becomes the lever of a printing press. If a crew's switch is too fussy to close forty times, let them pull the press with the Space bar and save the switch for the finale. In the game the crew repairs a muddled manual, 'How to Build a Flap Switch', one line at a time: steps in order with order words (RI.4.3, W.4.2c), fuzzy words swapped for exact ones (W.4.2d), choppy sentences joined with because, so, also and for example (W.4.2c), a defining first sentence (W.4.2a, W.4.2b), headings over the right groups and a line that does not belong tossed out (W.4.2a, W.4.4), and an ending (W.4.2e). Every printed line is built at once by Static, a perfectly literal test builder, so a vague word has a visible and funny result, and the reader, not the writer, is the judge. Level 5 asks why the steps work, from the text (RI.4.3). The finale repairs a second manual. The writing itself happens on paper in REMIX: each child writes the manual for the crew's own switch against a countable list of parts, crews trade, and the readers build from the words alone. The game counts parts; it never judges the quality of a child's writing.",
+    "prep": "10 minutes. Per crew: thin cardboard, foil, tape, scissors, a marker, 5 clips and a tray of switch parts (index cards, craft sticks, a rubber band, a bottle cap, a paper clip); per child: one How-To Press sheet and a pencil. The sheet is not in the print pack yet: until it is, copy the model manual from this quest's game settings, one numbered line per row, and draw the My Manual frame on the back (title; what it is; YOU WILL NEED; steps 1 to 5; one last tip; a box for a labelled picture; a box marked READER'S TEST). Both model manuals were written for this lesson and the flap and slide switches they describe are standard builds, but neither text has been bench-tested by a child working from the words alone [UNVERIFIED], and no reading-level score has been measured [UNVERIFIED]. Ten minutes of REMIX is enough for a first draft and one trade. Plan a second sitting for the full 100 to 150 word manual, the revision and the re-test: the writing is what earns the standard, and paper counts.",
+    "launch": "Ask a volunteer to tell you how to put on a jacket, and do exactly what the words say, nothing more ('pick it up': pick up a book). After three tries, ask: 'What did my helper know that I did not?' Do not settle it, and play the scene.",
+    "facilitation": [
+      "Before each pull of the press, ask the RECORDER to read the whole line out loud with the new block in it.",
+      "On a fuzzy word, ask: which thing? How many? Where? Could Static point to it?",
+      "On an order item, ask: what must the builder have in hand before this step can be done?",
+      "On a linking word, ask: is the second part a reason, a result, an example, or one more thing?",
+      "During the paper draft, ask: read me step 2. What would Static do with those words?",
+      "At the trade, hold the no-talking rule kindly. If a reader is stuck, ask them to mark the step, not to ask the writer."
+    ],
+    "lookFors": [
+      "Students put steps in an order a builder can follow and use at least three order words.",
+      "Students replace 'thing', 'it', 'some' and 'there' with the name of the part, the number and the place.",
+      "Students choose a linking word for its job, and can say what the job is.",
+      "Students group a manual into parts with headings: what it is, what you need, steps, an ending.",
+      "Readers build from the words alone and mark the first step that stopped them; writers revise that step."
+    ],
+    "differentiation": {
+      "support": "Build the flap switch from the model as the crew's own switch, and write the manual with the sentence starters on the sheet: 'First, ___. Next, ___. Last, ___.' (grade 3 band: W.3.2a to d). Turn on 'pictures on' in the pause menu so every exact word keeps its small picture.",
+      "stretch": "Play the spicy card, then rewrite one step of your manual for a first grader and for a grown-up engineer. Add a WHY IT WORKS section with 'because' in it, and a troubleshooting tip (toward W.5.2 and RI.5.3).",
+      "el": "Picture word bank on the sheet: fold, tape, clip, wrap, slide, shut; foil square, index card, corner, gap. Order-word strip: first, next, then, after that, last. Frames: 'First, ___ the ___.' 'Clip ___ to ___.' 'It works because ___.' Let crews tell the steps aloud in any language before writing them in English."
+    },
+    "roles": "BUILDER (keeps the switch working and acts out each printed step with real card and foil), PLAYER (picks the type and pulls the press with the crew's switch); a third child is the RECORDER (reads every printed line out loud and writes the crew's manual). Swap BUILDER and PLAYER at the pit stop and again every level; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER. In REMIX every child writes; the crew chooses one manual to trade.",
+    "assessment": "The exit ticket checks choosing precise language over vague language (item 1, W.4.2d), choosing a linking word by its job (item 2, W.4.2c) and explaining why a step in a short new procedure works, from the text (item 3, RI.4.3). 'reveals' names the idea behind each wrong choice. The main evidence is the child's own paper manual: count its parts against the list (title, a defining sentence, a materials list, four or more steps, three or more order words, no 'thing' or 'stuff', a labelled picture, an ending), and look at the reader's test box: did another crew's switch close, and if not, was the marked step revised? That manual is the evidence for W.4.2a to e and W.4.4.",
+    "rubric": [
+      "1 Writes steps as one block with no order; uses 'thing', 'it' and 'there'; a reader cannot build from it.",
+      "2 Lists steps in order with some order words, but leaves out a part or uses fuzzy words in a key step; the reader gets stuck once.",
+      "3 Writes a how-to with a title, a defining sentence, a materials list, ordered steps with order words, exact words and an ending; a reader builds the switch from it.",
+      "4 Also links ideas with because, so or for example, explains why the switch works, and revises a step after the reader's test."
+    ],
+    "extensions": [
+      "Exact Instructions: one child reads their steps for drawing a simple shape. The class draws exactly what they hear. Compare the drawings.",
+      "Read a page from Daniel Carter Beard's American Boy's Handy Book of 1882. Which of its words are exact? Which would a reader today have to guess?",
+      "Bring a how-to from home: a recipe, a game's rules, a kit's instructions. Find its headings, its order words and one fuzzy word."
+    ],
+    "sources": [
+      { "title": "ELA research: quest 7, The How-To Press; writing research (2.4: countable goals, strategy instruction, sentence combining, real audiences); how-to you must hand to another builder (3.4 #2)", "url": "docs/research/04-standards-ela.md" },
+      { "title": "Graham et al., Teaching Elementary School Students to Be Effective Writers (IES practice guide, 2012; revised 2018)", "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/17" },
+      { "title": "Build patterns: folded-card and slide switches; foil pads as islands; a foil EARTH strip", "url": "docs/research/02-instructables.md" }
+    ]
+  },
+  "reward": { "keycap": "①", "name": "The Manual Cap", "line": "Quill: 'My reader can't see inside my head. So I put it all on the page.'" }
+}

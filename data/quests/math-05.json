@@ -1,0 +1,435 @@
+{
+  "id": "math-05",
+  "pathway": "math",
+  "order": 5,
+  "title": "The Fraction Rail",
+  "tagline": "The rail is dark between 0 and 1. Cut it, hop it, light it.",
+  "minutes": 60,
+  "standards": [
+    { "code": "4.NF.B.3a", "set": "CCSS-M", "role": "primary",
+      "text": "Understand addition and subtraction of fractions as joining and separating parts referring to the same whole." },
+    { "code": "4.NF.B.3b", "set": "CCSS-M", "role": "primary",
+      "text": "Decompose a fraction into a sum of fractions with the same denominator in more than one way, recording each decomposition by an equation. Justify decompositions, e.g., by using a visual fraction model. Examples: 3/8 = 1/8 + 1/8 + 1/8 ; 3/8 = 1/8 + 2/8 ; 2 1/8 = 1 + 1 + 1/8 = 8/8 + 8/8 + 1/8." },
+    { "code": "4.NF.B.4a", "set": "CCSS-M", "role": "primary",
+      "text": "Understand a fraction a/b as a multiple of 1/b. For example, use a visual fraction model to represent 5/4 as the product 5 × (1/4), recording the conclusion by the equation 5/4 = 5 × (1/4)." },
+    { "code": "3.NF.A.2a", "set": "CCSS-M", "role": "onramp",
+      "text": "Represent a fraction 1/b on a number line diagram by defining the interval from 0 to 1 as the whole and partitioning it into b equal parts. Recognize that each part has size 1/b and that the endpoint of the part based at 0 locates the number 1/b on the number line." },
+    { "code": "3.NF.A.2b", "set": "CCSS-M", "role": "onramp",
+      "text": "Represent a fraction a/b on a number line diagram by marking off a lengths 1/b from 0. Recognize that the resulting interval has size a/b and that its endpoint locates the number a/b on the number line." },
+    { "code": "5.NF.B.3", "set": "CCSS-M", "role": "stretch",
+      "text": "Interpret a fraction as division of the numerator by the denominator (a/b = a ÷ b). Solve word problems involving division of whole numbers leading to answers in the form of fractions or mixed numbers, e.g., by using visual fraction models or equations to represent the problem." },
+    { "code": "MP.8", "set": "CCSS-MP", "role": "practice", "text": "Look for and express regularity in repeated reasoning." }
+  ],
+  "bigIdea": "A fraction is a number with its own spot on the line. Cut the space from 0 to 1 into equal parts. Each part is one hop. Count hops from 0: five hops of one fourth land on 5/4, past 1. Hops join and come apart, so one spot can be reached in more than one way.",
+  "objectives": [
+    "I can cut 0 to 1 into equal parts and name one part as a unit fraction.",
+    "I can find a fraction on the line by hopping from 0, even past 1, and write it as hops: 5/4 = 5 × 1/4.",
+    "I can reach the same spot two different ways and write each way as an equation."
+  ],
+  "vocabulary": [
+    { "word": "number line", "kid": "a line where every number has its own spot, in order" },
+    { "word": "unit", "kid": "the space from 0 to 1: one whole" },
+    { "word": "unit fraction", "kid": "one equal part of the unit, like 1/4: one hop" },
+    { "word": "numerator", "kid": "the top number: how many hops" },
+    { "word": "denominator", "kid": "the bottom number: how many equal parts the unit is cut into" },
+    { "word": "decompose", "kid": "break a number into parts that add back up to it" }
+  ],
+  "misconception": "A fraction is two separate whole numbers, and fractions stop at 1. Also: count the tick marks, not the spaces (three marks between 0 and 1 make thirds). Really: the marks cut the unit into spaces; three marks make four equal spaces, so each hop is 1/4, and hops keep going past 1.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "4 alligator clips",
+      "1 cardboard strip about 50 x 10 cm (the base)",
+      "3 index cards",
+      "aluminum foil and tape",
+      "foam strips or folded card strips (the spacers)",
+      "1 paper strip about 30 cm long and a marker"
+    ],
+    "prep": "Cut one 50 x 10 cm cardboard strip and one 30 cm paper strip per crew. Bench-test one hop pad: press it, SPACE-style keys light; let go, dark. If the card is floppy, a thicker spacer fixes it.",
+    "noKit": "Use the keyboard: right arrow is HOP, left is BACK, up is CUT, down is CUT BACK, click is LAND. Fold the paper strip the same way and point to each hop on it."
+  },
+  "crew": { "builder": "keeps the paper strip and points to each hop on it", "player": "presses HOP, BACK and CUT and lands Pip", "recorder": "writes each landing as hops: 5/4 = 5 × 1/4" },
+  "scene": {
+    "where": "The grind rail, Angle Park",
+    "minutes": 4,
+    "summary": "Pip wants to grind the long rail tonight, but the rail is dark between its three posts: 0, 1 and 2. A lamp hangs halfway between 0 and 1, and Tally says nothing lives there. Not 0, not 1. Unless you cut the space into equal parts and count hops. Static is sitting on post 1 as if it were the end of the world.",
+    "lines": [
+      { "who": "tally", "mood": "counting", "text": "Post zero. Post one. Post two. Three posts. That's the whole rail." },
+      { "who": "tally", "mood": "worried", "text": "Pip wants to grind it tonight. But it's dark between the posts." },
+      { "who": "tally", "mood": "explaining", "text": "Lamps go on numbers. And between 0 and 1 there aren't any numbers. Right?" },
+      { "who": "you", "mood": "action", "text": "(Pip rolls up. A dark lamp hangs halfway between 0 and 1.)" },
+      { "who": "tally", "mood": "puzzled", "text": "A lamp halfway? It's not 0. It's not 1. So what is it?" },
+      { "who": "tally", "mood": "thinking", "text": "Unless... we cut the space from 0 to 1 into equal parts." },
+      { "who": "tally", "mood": "surprised", "text": "Two equal parts. One hop is one half. That lamp is one hop from 0!" },
+      { "who": "static", "mood": "crackle", "text": "Kssh!" },
+      { "who": "tally", "mood": "sly", "text": "Clip number nine, fuzzball. And you're sitting on post 1 like it's the end." },
+      { "who": "tally", "mood": "amused", "when": "otherReelStarted", "text": "Sitting on things in the other districts too? Counted." },
+      { "who": "tally", "mood": "cheering", "when": "afterFirstKey", "text": "One hop! Count them out loud with me." },
+      { "who": "tally", "mood": "daring", "text": "Three pads: HOP, BACK and CUT. Let's light the whole rail. Even past 1." }
+    ]
+  },
+  "build": {
+    "title": "Hop Board",
+    "minutes": 18,
+    "what": "A long cardboard base with one foil strip down the middle (the rail, clipped to EARTH). Three folded index cards stand over it on spacers, foil side down: BACK, CUT and HOP. Press a card and its foil touches the rail strip: the loop closes. Plus a paper strip folded into equal parts.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "the rail strip", "note": "The long foil strip on the base is clipped to EARTH. Nobody holds EARTH: each card closes the loop when it is pressed onto the strip." },
+      "connections": [
+        { "key": "left", "to": "the BACK card", "thing": "foil" },
+        { "key": "up", "to": "the CUT card", "thing": "foil" },
+        { "key": "right", "to": "the HOP card", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Tape a long foil strip down the middle of the cardboard base.", "tip": "This strip is the rail. All three cards press onto it.", "art": "foil" },
+      { "text": "Clip EARTH to one end of the foil strip.", "tip": "EARTH first. Now every card can be tested right away.", "art": "earth", "earth": true },
+      { "text": "Fold three index cards in half. Foil the inside of each top half.", "tip": "Leave a foil tab sticking out of each one for a clip.", "art": "fold" },
+      { "text": "Tape the cards over the rail on spacers. Foil faces down.", "tip": "Press: the foils touch. Let go: they spring apart.", "art": "cards-strip" },
+      { "text": "Label them BACK, CUT, HOP from left to right.", "tip": "BACK on the left, HOP on the right, like the rail.", "art": "label" },
+      { "text": "Clip LEFT to BACK, UP to CUT, RIGHT to HOP. Press each.", "tip": "One card at a time. Let go: all dark.", "art": "board", "wires": ["left", "up", "right"], "check": { "keys": ["left", "up", "right"], "expect": "lit" } },
+      { "text": "Fold a paper strip in half, then half again. Predict: how many parts?", "tip": "Unfold it. Count the spaces, not the fold lines. Are they equal?", "art": "predict" }
+    ],
+    "test": { "keys": ["left", "up", "right"], "say": "Press BACK, CUT and HOP. Three keys light, one at a time. Let go: all dark." },
+    "pitStop": "Three cards work? Your strip has 3 fold lines. Why does it have 4 parts, not 3? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "A card does nothing", "try": "Press harder in the middle. Is the clip biting the foil tab? Is EARTH on the rail strip?" },
+      { "if": "A card stays lit after you let go", "try": "The spacer is too thin. Add a second strip so the foils spring apart." },
+      { "if": "Two cards light together", "try": "Their foil tabs are touching. Trim them so each card is its own island." },
+      { "if": "The wrong key lights", "try": "Good bug! Trace each wire. BACK is LEFT, CUT is UP, HOP is RIGHT." },
+      { "if": "A clip keeps popping off", "try": "Fold a thick foil tab for it to bite. Tape the wire down a hand-width away." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Foil edges can be sharp. Fold them under.",
+      "Alligator clips pinch. Open them wide and clip the foil, not a finger."
+    ]
+  },
+  "play": {
+    "where": "world",
+    "game": "rail-hop",
+    "minutes": 18,
+    "pitch": "Light the dark grind rail. Cut each unit into equal parts, hop Pip from 0, and land on every lamp, even the ones past 1.",
+    "mechanic": "The long grind rail by the bowl has posts at 0, 1 and 2 and dark lamps hanging between them. CUT slices every unit into equal parts at once (halves, thirds, fourths, sixths, eighths, later fifths, tenths and twelfths) and the cut marks glow on the rail. HOP grinds Pip one part to the right and BACK one part to the left, always starting from 0, while Tally counts out loud: one fourth, two fourths, three fourths. LAND drops Pip onto the spot. Land on a lamp's spot and it lights; a lamp past 1 is just more hops. Later lamps have no label, so you count spaces to name them; Static paints marks that are not equal; equation chips show the hops you made (5/4 = 5 × 1/4, 2/6 + 3/6 = 5/6); and a STALL splits one ride into two jumps, so the same lamp can be reached in two ways. Last, a long rail from 0 to 4 with no post at 1: you find the unit first.",
+    "controls": {
+      "right": "HOP: one part right (also: next choice)",
+      "left": "BACK: one part left (also: last choice)",
+      "up": "CUT: more equal parts in every unit",
+      "down": "CUT BACK: fewer parts (keyboard only)",
+      "click": "LAND here (also: choose, next; in level 5: STALL mid-ride)"
+    },
+    "levels": [
+      { "name": "Cut and hop", "goal": "Play with the dark rail. Then cut it, hop from 0 and light your first lamps.",
+        "content": { "lamps": [[1, 2], [3, 4], [5, 4], [2, 3]], "idea": "Each equal part is one hop." } },
+      { "name": "Count the spaces", "goal": "Some lamps have no number. Count the spaces between marks to name them.",
+        "content": { "twist": "Static paints marks that are not equal" } },
+      { "name": "Past 1", "goal": "Static says 1 is the end. Hop past it and light the far lamps.",
+        "content": { "lamps": [[7, 4], [3, 2], [6, 3], [11, 8]], "twist": "6/3 lands right on post 2" } },
+      { "name": "Hops add up", "goal": "Every landing is a sum of hops. Join hops, take some back, and pick the equation.",
+        "content": { "idea": "5/4 = 5 × 1/4" } },
+      { "name": "Two ways to land", "goal": "Reach the same lamp with two jumps. Then do it a different way.",
+        "content": { "lamps": [[5, 8], [17, 8]], "twist": "2 1/8 = 8/8 + 8/8 + 1/8" } },
+      { "name": "The long rail", "goal": "A rail from 0 to 4 with no post at 1. Find the unit, then light it all.",
+        "content": { "finale": true, "spicy": "3 tacos shared by 4 friends" } }
+    ],
+    "showed": "A fraction is a spot on the line. Count equal hops from 0.",
+    "starWords": ["the long rail lit", "10 lamps first try", "two ways, no hints"],
+    "win": "Finish all six levels and the whole rail lights for Pip's big grind. Stars are for lamps lit on the first LAND and for the two-way rides done without a hint, never for speed.",
+    "feedback": "A miss is funny, not a fail. Land short and Pip wobbles off the rail into the foam pit with a sploof, while the lamp ahead blinks over here. Hop too far and the lamp turns round to watch Pip sail past, and Static catches Pip's helmet. Use the wrong cut and the lamp hangs between two marks, so no number of hops reaches it; Pip hops back and forth under it, shrugging. Then the model: Tally brackets 0 to 1 in light, the equal spaces flash one at a time as she counts them, and the lamp's spot is shown as hops: 3 hops of 1/4. The cut and Pip reset so you can try again.",
+    "config": {
+      "seed": 505,
+      "object": "grind-rail",
+      "camera": "a low side view along the grind rail by the bowl, posts 0, 1 and 2 left to right; the camera rides with Pip and pulls back to show the whole rail on each LAND",
+      "padHint": "Lime circle 5, on the Great Loop. Step on it and the camera takes you to the long grind rail.",
+      "pads": {
+        "hop": "right", "back": "left", "cut": "up", "cutBack": "down", "land": "click",
+        "note": "All keys are first-press only; nothing is held. During a choice card, left and right move the reading light and click chooses."
+      },
+      "names": { "2": ["half", "halves"], "3": ["third", "thirds"], "4": ["fourth", "fourths"], "5": ["fifth", "fifths"], "6": ["sixth", "sixths"], "8": ["eighth", "eighths"], "10": ["tenth", "tenths"], "12": ["twelfth", "twelfths"] },
+      "cuts": [1, 2, 3, 4, 6, 8],
+      "cutsLate": [1, 2, 3, 4, 5, 6, 8, 10, 12],
+      "rail": { "posts": [0, 1, 2], "unitMeters": 4 },
+      "model": {
+        "rail": "A long steel grind rail. Posts stand at the whole numbers; between them the rail is dark until it is cut. Cut marks glow as thin rings around the rail, the same in every unit.",
+        "hops": "Each HOP is one equal part. A short chalk arc is drawn above the rail for every hop, so the hops stay visible as a row of equal arcs from 0. The landing spot is the end of the last arc.",
+        "count": "Tally counts every hop out loud with the unit name: one fourth, two fourths, three fourths, four fourths (that's 1!), five fourths.",
+        "lamps": "Lamps hang over spots. A lamp lights only when Pip lands on its exact spot; an equal spot with another name (2/4 on a 1/2 lamp) also lights it, and Tally says 'same spot, new name'.",
+        "likeNotLike": "Like a number line: 0 is the start, the unit is the space from 0 to 1, and every fraction is a distance from 0. Not like a real rail: nobody grinds in fourths, and real lamps don't need to be on a mark."
+      },
+      "stars": { "one": "the long rail lit", "two": "10 or more lamps lit on the first LAND", "three": "you also did both two-way rides with no hint" },
+      "levels": [
+        {
+          "id": 1, "name": "Cut and hop", "newIdea": "Cut the space from 0 to 1 into equal parts. Each part is one hop.",
+          "items": [
+            { "type": "toy", "seconds": 15, "scored": false,
+              "prompt": "A dark rail! CUT makes marks. HOP and BACK move Pip.", "after": "CUT cuts every unit into equal parts. Each part is one hop." },
+            { "type": "light", "lamp": [1, 2], "guided": true, "scored": false,
+              "story": "The first lamp says 1/2.", "prompt": "Press CUT until each unit has 2 parts. HOP once. Then LAND.",
+              "after": "One hop of one half. The lamp lives at 1/2." },
+            { "type": "light", "lamp": [3, 4], "guided": true, "scored": false,
+              "story": "This lamp says 3/4.", "prompt": "Cut each unit into 4 parts. HOP three times. LAND.",
+              "after": "One fourth, two fourths, three fourths. 3 hops of 1/4." },
+            { "type": "light", "lamp": [5, 4], "scored": true,
+              "story": "This lamp hangs past post 1. It says 5/4.",
+              "after": "Four fourths make 1. One more hop: 5/4. Past 1, and still a spot on the line." },
+            { "type": "light", "lamp": [2, 3], "scored": true,
+              "story": "Light the lamp at 2/3.",
+              "after": "Thirds: 3 parts in each unit. 2 hops of 1/3." }
+          ]
+        },
+        {
+          "id": 2, "name": "Count the spaces", "newIdea": "The marks cut the unit into spaces. Count the spaces to name a hop.",
+          "items": [
+            { "type": "name", "scored": true, "marks": 3, "lampAt": 1,
+              "ask": "This lamp has no number. There are 3 marks between 0 and 1. What is the lamp?",
+              "choices": ["1/3", "1/5", "1/4"], "answer": 2,
+              "after": "3 marks make 4 equal spaces. One space is 1/4." },
+            { "type": "name", "scored": true, "marks": 5, "lampAt": 4,
+              "ask": "5 marks between 0 and 1. The lamp is 4 spaces from 0. What is it?",
+              "choices": ["4/6", "4/5", "5/4"], "answer": 0,
+              "after": "5 marks, 6 spaces. 4 hops of 1/6: 4/6." },
+            { "type": "equal", "scored": true, "twist": "staticMarks", "staticMarks": [0.2, 0.3, 0.8],
+              "ask": "Static painted 3 marks between 0 and 1. Are these fourths?",
+              "choices": ["No, the spaces are not equal", "Yes, 3 marks make fourths"], "answer": 0,
+              "after": "Fourths must be 4 equal spaces. Static's spaces are all different sizes." },
+            { "type": "light", "scored": true, "lamp": [3, 6], "hideLabel": true, "marks": 5,
+              "story": "No label again. Count the spaces, cut to match, and land on the lamp.",
+              "after": "Sixths. 3 hops of 1/6. That's halfway, too: Tally writes that down." }
+          ]
+        },
+        {
+          "id": 3, "name": "Past 1", "newIdea": "Fractions don't stop at 1. Keep hopping and the numbers keep going.",
+          "items": [
+            { "type": "predict", "scored": false, "twist": "staticEnd",
+              "ask": "Static sits on post 1 with a sign: THE END. Can a lamp live past 1?",
+              "choices": ["No, 1 is the end", "Yes, the rail keeps going"], "answer": 1,
+              "after": "Static hops off. The rail keeps going, and so do the numbers." },
+            { "type": "light", "lamp": [7, 4], "scored": true,
+              "after": "Seven fourths. Four of them make 1, three more make 7/4." },
+            { "type": "light", "lamp": [3, 2], "scored": true,
+              "after": "Three halves: 1 and one more half." },
+            { "type": "light", "lamp": [6, 3], "scored": true, "twist": "onPost",
+              "after": "6 hops of 1/3 land right on post 2. 6/3 is another name for 2." },
+            { "type": "light", "lamp": [11, 8], "scored": true,
+              "after": "Eighths are tiny hops. 8 make 1, then 3 more: 11/8." }
+          ]
+        },
+        {
+          "id": 4, "name": "Hops add up", "newIdea": "A landing is hops added up. Hops join, and hops come apart.",
+          "items": [
+            { "type": "equation", "scored": true, "lamp": [5, 4],
+              "ask": "Pip landed on 5/4 with 5 hops. Which equation tells the ride?",
+              "choices": ["5/4 = 5 + 4", "5/4 = 5 × 1/4", "5/4 = 1/4 + 1/4"], "answer": 1,
+              "after": "5 hops of 1/4. 5/4 = 5 × 1/4." },
+            { "type": "join", "scored": true, "start": [2, 6], "hops": 3,
+              "story": "Pip is on 2/6. HOP 3 more, then LAND.",
+              "ask": "2/6 + 3/6 = ?", "choices": ["5/12", "6/6", "5/6"], "answer": 2,
+              "after": "Same size hops join: 2 sixths and 3 sixths make 5 sixths. The bottom stays 6." },
+            { "type": "separate", "scored": true, "start": [7, 8], "back": 3,
+              "story": "Pip is on 7/8. Press BACK 3 times, then LAND.",
+              "ask": "7/8 − 3/8 = ?", "choices": ["4/8", "4/0", "10/8"], "answer": 0,
+              "after": "3 eighths came off. 4/8 are left." },
+            { "type": "missing", "scored": true, "start": [1, 4], "lamp": [3, 4],
+              "story": "Pip starts on the 1/4 lamp. Hop to the 3/4 lamp.",
+              "ask": "3/4 = 1/4 + ?", "choices": ["2/4", "3/4", "2/0"], "answer": 0,
+              "after": "2 more hops of 1/4. 3/4 = 1/4 + 2/4." }
+          ]
+        },
+        {
+          "id": 5, "name": "Two ways to land", "newIdea": "One spot can be reached in more than one way. Each way is an equation.",
+          "items": [
+            { "type": "combo", "scored": true, "lamp": [5, 8], "rides": 2, "guided": true,
+              "story": "Ride to 5/8 in two jumps. Press LAND once mid-ride to STALL.",
+              "prompt": "HOP, then LAND to stall, then HOP on, then LAND on the lamp.",
+              "after": "Two jumps make 5/8. Now ride it a different way." },
+            { "type": "combo", "scored": true, "lamp": [7, 10], "rides": 2,
+              "story": "Tenths! Ride to 7/10 two different ways.",
+              "after": "Two different rides, one spot. Both equations are true." },
+            { "type": "combo", "scored": true, "lamp": [17, 8], "stallAt": "posts", "twist": "mixed",
+              "story": "This lamp says 2 1/8. Stall on every post you pass.",
+              "after": "2 1/8 = 8/8 + 8/8 + 1/8. Two whole units and one eighth." },
+            { "type": "sum", "scored": true,
+              "ask": "Which sum lands on 4/6?",
+              "choices": ["2/6 + 1/6", "1/6 + 3/6", "1/3 + 3/3"], "answer": 1,
+              "after": "1 hop and 3 hops of 1/6 make 4/6." }
+          ]
+        },
+        {
+          "id": 6, "name": "The long rail", "newIdea": "If there is no post at 1, find the unit first. Then cut and hop.",
+          "items": [
+            { "type": "unit", "scored": true, "rail": { "posts": [0, 4] },
+              "ask": "This rail runs from 0 to 4. Where does post 1 go?",
+              "choices": ["At the far end of the rail", "One fourth of the way along", "Halfway along"], "answer": 1,
+              "after": "0 to 4 is 4 units. One unit is one fourth of the rail. Post 1 lights up there." },
+            { "type": "light", "scored": true, "finale": true, "rail": { "posts": [0, 4] }, "lamps": [[3, 4], [9, 4], [5, 2], [10, 3]],
+              "story": "Pip's big grind. Light every lamp on the long rail.",
+              "after": "Every lamp lit. Pip grinds 0 to 4 in one long run, and the whole rail glows." },
+            { "type": "share", "scored": false, "spicy": true, "lamp": [3, 4],
+              "story": "Spicy! 3 tacos, 4 friends, every bit shared. Where does one share land?",
+              "after": "3 ÷ 4 = 3/4. Each friend gets 3 fourths of a taco." }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "hop": "{n} {name}.",
+        "whole": "{n} {name}. That's {w}!",
+        "cut": "Every unit is cut into {d} equal parts. One hop is 1/{d}.",
+        "lit": "Lit! {a}/{d} is {a} hops of 1/{d}.",
+        "sameSpot": "Same spot, new name! {a}/{d} lands on {lamp}.",
+        "short": "Sploof! Pip landed on {a}/{d}. The lamp is a little farther on.",
+        "long": "Whoa! Pip sailed past the lamp. Hop back, or start from 0 again.",
+        "betweenMarks": "Open circuit! The lamp hangs between two marks. Try a different cut.",
+        "notEqual": "Open circuit! Count the spaces, not the marks. Are they equal?",
+        "wrongName": "Open circuit! {marks} marks make {spaces} spaces. Count the spaces from 0.",
+        "wrongEquation": "Open circuit! Look at the hops. How many? How big is each one?",
+        "addBottoms": "Open circuit! Same size hops join. Does the size of a hop change?",
+        "stall": "Stall! First jump: {a}/{d}.",
+        "sameWay": "That's the same two jumps. Try different jump sizes.",
+        "comboDone": "{eq}. Both jumps land on {lamp}!",
+        "unitFound": "Post 1 lights up. Now every unit can be cut.",
+        "predictRight": "You predicted it. What made you think so?",
+        "predictSurprise": "A surprise! Watch where Pip lands."
+      },
+      "hints": {
+        "hop": [
+          "(Static sits on post 0 and points along the rail.)",
+          "How many equal parts are in each unit? Start counting from 0.",
+          "Watch Tally: a chocolate bar snapped into 3 equal pieces. 2 pieces is 2/3.",
+          "Static sets the cut for you. You hop and land."
+        ],
+        "name": [
+          "(Static hops along the marks, one space at a time.)",
+          "Count the spaces between 0 and 1, not the marks.",
+          "Watch: a fence with 2 posts in the middle has 3 gaps. 3 gaps, thirds.",
+          "Static covers one choice that counts marks. You choose from two."
+        ],
+        "past": [
+          "(Static hops off post 1 and keeps going.)",
+          "How many hops make 1? Then how many more?",
+          "Watch: 4 quarters make a dollar. 5 quarters is a dollar and a quarter.",
+          "Static lights post 1. You hop the rest."
+        ],
+        "add": [
+          "(Static draws a chalk arc over each hop.)",
+          "How big is each hop? Did the hop size change?",
+          "Watch: 1 slice of a 6-slice pizza, then 2 more slices. 3 slices of 6.",
+          "Static crosses out the choice that adds the bottoms. You choose."
+        ],
+        "combo": [
+          "(Static drops a little cone in the middle of the rail.)",
+          "Can you stop partway, then jump the rest?",
+          "Watch: 4/6 is 1/6 + 3/6. It is also 2/6 + 2/6. Two rides, one spot.",
+          "Static places the stall cone. You ride the rest."
+        ],
+        "unit": [
+          "(Static walks the long rail and counts on its paws: 1, 2, 3, 4.)",
+          "How many units fit from 0 to 4?",
+          "Watch: a 4-lap race. One lap is one fourth of the whole race.",
+          "Static crosses out the far end. You choose."
+        ]
+      },
+      "remix": {
+        "mode": "lamp-setter",
+        "ask": "Hang three lamps for a partner: pick a cut, hop to a spot, and LAND to hang a lamp. Your partner lights them.",
+        "rule": "At least one lamp past 1. The game keeps each lamp's fraction hidden from the partner until it is lit.",
+        "saveKey": "myLamps",
+        "maxSaved": 5
+      },
+      "noKitNote": "With no kit the keys do the same jobs. Tally asks the Builder to point at each hop on the folded paper strip, so the hop is still seen and counted.",
+      "captions": {
+        "cut": "tink, tink: the cut marks glow",
+        "hop": "tk: Pip hops one part",
+        "back": "kt: Pip hops back",
+        "land": "clack: Pip lands",
+        "lamp": "fwoom: a lamp lights",
+        "sploof": "sploof: into the foam pit",
+        "whoosh": "whoosh: past the lamp",
+        "post": "ding: Pip passes a post",
+        "stall": "skrrt: a stall",
+        "static": "kssh: Static giggles",
+        "grind": "shhhhh: the long grind"
+      },
+      "done": "The whole rail glows from 0 to 4. Pip grinds it end to end, and Tally counts every hop. Static rides the last lamp."
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Hang three lamps for a partner, one past 1. Your partner lights them with HOP, BACK and CUT.",
+      "Fold a paper strip into thirds. Is it harder than fourths? Why?",
+      "Find two ways to ride to 7/8. Write each way as an equation."
+    ],
+    "inGame": "Lamp setter: pick a cut, hop to a spot, hang a lamp. Your partner lights it."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "How did you find where 5/4 lives on the rail?",
+      "model": "I cut each unit into 4 equal spaces and hopped five fourths from 0, past 1.",
+      "frames": ["I cut the unit into... because...", "Each hop was... so 5 hops...", "I counted the spaces, not the marks, because...", "Another way to land on 5/8 is..."]
+    },
+    "exitTicket": [
+      { "q": "A rail goes from 0 to 1. Three marks sit between 0 and 1, evenly spaced. What number is at the first mark after 0?",
+        "choices": ["1/3", "1/5", "1/4", "1"], "answer": 2, "show": "numberline:0-1/4@1",
+        "why": "Three marks cut the space from 0 to 1 into four equal spaces. The first mark is one hop of 1/4 from 0.",
+        "nudge": "Count the spaces between 0 and 1, not the marks.",
+        "reveals": ["counting the marks instead of the spaces", "counting every mark, even the ones at 0 and 1", "correct", "thinking the first mark is the number 1"] },
+      { "q": "You take 5 hops. Each hop is 1/4 long. Where do you land?",
+        "choices": ["5/4", "4/5", "5/20", "1/4"], "answer": 0, "show": "numberline:0-2/4@5",
+        "why": "5 hops of 1/4 is 5/4: four of them reach 1, one more goes past it. 5/4 = 5 × 1/4.",
+        "nudge": "Picture the rail. Does Pip stop at 1?",
+        "reveals": ["correct", "flipping the numbers because the top can't be bigger", "multiplying the top and the bottom by 5", "naming the size of one hop, not where you land"] },
+      { "q": "Which sum equals 5/6?",
+        "choices": ["2/3 + 3/3", "1/6 + 1/6 + 1/6", "5/3 + 5/3", "2/6 + 3/6"], "answer": 3, "show": "numberline:0-1/6@2+3",
+        "why": "2 hops of 1/6 and 3 more hops of 1/6 make 5 hops of 1/6: 5/6. The hop size stays sixths.",
+        "nudge": "Are all the hops the same size? How many?",
+        "reveals": ["splitting the bottom number as well as the top", "stopping after 3 hops instead of 5", "cutting the bottom number in half", "correct"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build a three-card Hop Board (BACK, CUT, HOP pressing onto one EARTH rail strip) and fold a paper strip into equal parts. In Angle Park they light the dark grind rail: CUT partitions every unit into b equal parts, HOP marks off lengths of 1/b from 0, and LAND names the spot a/b. Lamps past 1 come from the first level, unlabelled lamps make children count spaces rather than marks, equation chips record hops as joining, separating and as a multiple of a unit fraction (5/4 = 5 × 1/4), and a STALL splits one ride into two jumps so a fraction is decomposed in more than one way. The finale rail runs 0 to 4 with no post at 1, so the unit must be found first.",
+    "prep": "10 minutes before class. Per crew: a 50 x 10 cm cardboard strip, 3 index cards, foil, tape, spacer strips, 4 clips and a 30 cm paper strip. Build one Hop Board yourself first so you can show how a card springs back.",
+    "launch": "Hold up the folded paper strip with its three fold lines showing. Ask: 'Three lines. How many parts?' Take answers, do not settle it, and play the scene.",
+    "facilitation": [
+      "Before a cut, ask: how many equal parts will each unit have? What is one hop called?",
+      "As Pip hops, have the whole crew count with Tally: one fourth, two fourths, three fourths.",
+      "On an unlabelled lamp, ask the PLAYER to point at each space on the paper strip before choosing.",
+      "When Static says 1 is the end, ask: how many fourths make 1? What would one more be?",
+      "Ask the RECORDER to write each landing two ways: as hops (5 × 1/4) and as a sum (1/4 + 1/4 + ...).",
+      "On a two-way ride, ask: is your second ride really different? How do you know they land on the same spot?"
+    ],
+    "lookFors": [
+      "Students count spaces, not marks, and say why ('three lines make four parts').",
+      "Students place fractions greater than 1 without hesitation and say how many hops make 1.",
+      "Students keep the denominator the same when hops join (2/6 + 3/6 = 5/6) and explain that the hop size did not change.",
+      "Students write two different equations for one landing (5/8 = 2/8 + 3/8 = 1/8 + 4/8).",
+      "On the 0 to 4 rail, students find the unit before cutting."
+    ],
+    "differentiation": {
+      "support": "Stay with halves, fourths and eighths on a 0 to 1 rail first, folding the paper strip for each cut (grade 3 band: 3.NF.A.2a, 3.NF.A.2b). Count every hop aloud. Turn on 'labels on' in the pause menu so the cut name stays on screen.",
+      "stretch": "Play the spicy taco share: 3 ÷ 4 = 3/4 (toward 5.NF.B.3). Then find three different ways to ride to 9/8 and write a rule for 'five hops of one-over-anything' (MP.8).",
+      "el": "Picture card: a rail with posts 0 and 1, the spaces shaded, one hop arc labelled 'one hop = 1/4'. Sentence frames: 'I cut the unit into __ equal parts.' '__ hops of 1/__ land on __.'"
+    },
+    "roles": "BUILDER (keeps the paper strip and points to each hop on it), PLAYER (presses HOP, BACK and CUT and lands Pip); a third child is the RECORDER (writes each landing as hops: 5/4 = 5 × 1/4). Swap BUILDER and PLAYER at the pit stop and again every level; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket checks naming a unit fraction from marks (item 1, 3.NF.A.2a), a fraction as a multiple of a unit fraction past 1 (item 2, 4.NF.B.4a), and decomposing a fraction as a sum (item 3, 4.NF.B.3b). 'reveals' names the idea behind each wrong choice: counting marks, flipping a fraction greater than 1, adding or splitting denominators. The Recorder's equations and the folded strip are evidence for 4.NF.B.3a and 4.NF.B.3b.",
+    "rubric": [
+      "1 Counts marks instead of spaces; places fractions only between 0 and 1.",
+      "2 Cuts and hops correctly between 0 and 1, but stalls past 1 or adds the denominators when hops join.",
+      "3 Places any fraction (including past 1) by hops from 0, writes a/b = a × 1/b, and joins and separates same-size hops.",
+      "4 Also decomposes one fraction in two different ways, finds the unit on a 0 to 4 rail, and states the pattern for 'n hops of 1/b'."
+    ],
+    "extensions": [
+      "Tape a number line on the floor from 0 to 2. Children hop it in fourths and land on a called fraction.",
+      "Measure a real skateboard ride (or a hallway walk) in fourths of a meter. Where is 7/4 m?",
+      "Write a fraction past 1 three ways: 9/8, 1 1/8, and 8/8 + 1/8."
+    ],
+    "sources": [
+      { "title": "Math research: quest 5, The Fraction Rail; hard spot 3.1 (fractions as numbers on a number line); MP8 at the workbench", "url": "docs/research/03-standards-math.md" },
+      { "title": "Exit-ticket items 5.1 to 5.3", "url": "docs/research/03-standards-math.md" },
+      { "title": "Build patterns: the switch sandwich (foil, spacer, one clip to EARTH); foil pads as islands", "url": "docs/research/02-instructables.md" }
+    ]
+  },
+  "reward": { "keycap": "¾", "name": "The Hop Cap", "line": "Tally: 'One fourth, two fourths, three fourths. Every spot has a number. Counted!'" }
+}

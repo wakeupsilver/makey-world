@@ -1,0 +1,482 @@
+{
+  "id": "sci-05",
+  "pathway": "sci",
+  "order": 5,
+  "title": "The Wake-Up Machine",
+  "tagline": "The morning chime is broken. Your switch must ring nine times in ten.",
+  "minutes": 60,
+  "standards": [
+    { "code": "4-PS3-4", "set": "NGSS", "role": "primary",
+      "text": "Apply scientific ideas to design, test, and refine a device that converts energy from one form to another." },
+    { "code": "3-5-ETS1-1", "set": "NGSS", "role": "primary",
+      "text": "Define a simple design problem reflecting a need or a want that includes specified criteria for success and constraints on materials, time, or cost." },
+    { "code": "3-5-ETS1-3", "set": "NGSS", "role": "onramp",
+      "text": "Plan and carry out fair tests in which variables are controlled and failure points are considered to identify aspects of a model or prototype that can be improved." },
+    { "code": "SEP-6", "set": "NGSS-SEP", "role": "practice", "text": "Constructing Explanations and Designing Solutions." },
+    { "code": "CCC-5", "set": "NGSS-CCC", "role": "practice", "text": "Energy and Matter: Flows, Cycles, and Conservation." }
+  ],
+  "bigIdea": "Devices change energy from one form to another. They never make it. The chime changes electric current into sound; the current's energy comes from a store, the computer's battery. Your switch is the control, not the source: it only opens and closes the gate. And one ring is not 'it works': a good design meets its criteria every time you test it.",
+  "objectives": [
+    "I can name the criteria (what my machine must do) and the constraints (my limits) of a design problem.",
+    "I can test my switch ten times, find its failure point, change one thing and test again.",
+    "I can explain where the chime's energy comes from and what the chime changes it into."
+  ],
+  "vocabulary": [
+    { "word": "criteria", "kid": "what a design must do to count as a success" },
+    { "word": "constraint", "kid": "a limit you must design inside: materials, time or cost" },
+    { "word": "trial", "kid": "one test run; many trials show if it really works" },
+    { "word": "failure point", "kid": "the exact place or reason a design stops working" },
+    { "word": "false ring", "kid": "a ring when nobody opened the door" },
+    { "word": "convert", "kid": "change energy from one form to another" }
+  ],
+  "misconception": "The switch (or my push on the door) makes the energy for the ring, and a device can make energy. One success means it works. (Really: the computer's battery is the store, the chime only changes current into sound, and the switch is a gate. A design works when it meets the criteria trial after trial.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "2 alligator clips",
+      "2 index cards",
+      "aluminum foil and tape",
+      "a thin sponge or foam strip (the spacer)",
+      "a small cardboard box or cereal box (the greenhouse) and scissors",
+      "the Wake-Up Card and the test log sheet, and a pencil"
+    ],
+    "prep": "Cut a door flap in each box ahead of time (an adult job): three sides cut, one side left as the hinge. Print one Wake-Up Card and one test log per crew. Optional stand-alone version for the teacher table: an adult-built, closed 2 x AA holder with a buzzer on long leads. No coin cells anywhere.",
+    "noKit": "Use the keyboard: Space is your switch, the arrows move along the bench and change parts, click runs the trials and chooses. On the real bench, press Space each time your partner opens the box door."
+  },
+  "crew": { "builder": "builds the switch and opens the door for each trial", "player": "runs the bench and picks the parts", "recorder": "fills in the test log: rings, misses, false rings, one change" },
+  "scene": {
+    "where": "The night bench, Power Station, Spark Works",
+    "minutes": 4,
+    "summary": "In the dark, Ohm cannot tell night from morning, and the Power Station's morning chime is broken. Ohm needs a wake-up machine that rings and lights up when the greenhouse door opens: nine times in ten, and never by itself. Your first switch rings once and Static declares it works. Then Static tiptoes past and the chime rings with nobody touching it. Ohm is delighted: that is data.",
+    "lines": [
+      { "who": "ohm", "mood": "polite", "text": "Good evening. Or good morning. In the dark, I cannot tell which." },
+      { "who": "ohm", "mood": "worried", "text": "That is the trouble. The morning chime is broken. Nobody at Spark Works wakes up on time." },
+      { "who": "ohm", "mood": "explaining", "text": "I need a wake-up machine. When the greenhouse door opens, it rings and lights up." },
+      { "who": "ohm", "mood": "thinking", "text": "My rules for a good chime: ring nine times in ten. And never ring by itself." },
+      { "who": "you", "mood": "action", "text": "(You fold a card, add foil and squeeze it shut. The chime rings once.)" },
+      { "who": "static", "mood": "crackle", "text": "Kssh!" },
+      { "who": "ohm", "mood": "amused", "text": "Our small friend says it works. It rang once. Once is a start, not an answer." },
+      { "who": "you", "mood": "action", "text": "(Static tiptoes past the bench. The chime rings again. Nobody touched it.)" },
+      { "who": "ohm", "mood": "surprised", "text": "Ah! It rang by itself. That is not a failure. That is data." },
+      { "who": "ohm", "mood": "wondering", "text": "And where does the ring's energy come from? Your squeeze? The card? I will not guess." },
+      { "who": "ohm", "mood": "curious", "when": "otherReelStarted", "text": "It visits other districts too? Does it set off their bells as well?" },
+      { "who": "ohm", "mood": "calm", "text": "Let us build a switch, test it ten times, and fix what fails." }
+    ]
+  },
+  "build": {
+    "title": "Door Switch",
+    "minutes": 18,
+    "what": "A folded index card with foil on both inside jaws and a sponge spacer between them: a switch that closes when it is squeezed. One jaw is clipped to EARTH and the other to SPACE, so the switch closes the loop by itself. It is taped inside a cardboard 'greenhouse' where the door stops, so opening the door squeezes it and the computer chimes. Then ten real trials and one quiet minute.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "the bottom jaw", "note": "The bottom jaw's foil is clipped to EARTH. Nobody holds EARTH: the door squeezes the jaws and closes the loop." },
+      "connections": [
+        { "key": "space", "to": "the top jaw", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Fold an index card in half. Foil the inside of both halves.", "tip": "Two jaws. Leave a foil tab on each one for a clip.", "art": "fold" },
+      { "text": "Tape a thin sponge strip inside, so the jaws stay apart.", "tip": "The sponge is the gap. A squeeze closes it.", "art": "sandwich" },
+      { "text": "Clip EARTH to the bottom jaw's tab.", "tip": "Nobody holds EARTH. The switch closes the loop by itself.", "art": "earth", "earth": true },
+      { "text": "Clip SPACE to the top jaw. Squeeze the jaws together.", "tip": "Lit? The loop is board, top jaw, bottom jaw, EARTH.", "tipWhen": "ok", "art": "board", "wires": ["space"], "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Tape the switch inside the box, where the door stops when it opens.", "tip": "Open the door. Does it squeeze the jaws shut?", "art": "doorstop" },
+      { "text": "Predict: in 10 openings, how many rings? Write it on the test log.", "tip": "Also predict: will it ever ring by itself?", "art": "predict" },
+      { "text": "Open the door 10 times. Count rings. Then wait one quiet minute.", "tip": "A ring in the quiet minute is a false ring. Write it down too.", "art": "doorstop" }
+    ],
+    "test": { "keys": ["space"], "say": "Open the door: SPACE lights. Close it: dark. Nobody touches the switch." },
+    "pitStop": "SPACE lights when the door opens? Look at your log. How many rings out of 10? Did it meet the card? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "SPACE never lights", "try": "Squeeze the jaws by hand. Do the two foils touch? Is each clip biting its own foil tab?" },
+      { "if": "SPACE stays lit all the time", "try": "The jaws touch with no squeeze. Use a thicker sponge strip, or trim the foil back from the fold." },
+      { "if": "It rings on some openings, not others", "try": "That's a failure point. Watch the jaws as the door opens. Do they meet every time?" },
+      { "if": "It rings when the table is bumped", "try": "A false ring! The spacer is too thin. Try a thicker one, and test again." },
+      { "if": "A clip keeps popping off", "try": "Fold a thick foil tab for it to bite. Tape the wire to the box a hand-width away." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Box cutters and craft knives are for adults only. Use scissors.",
+      "Foil edges can be sharp. Fold them under.",
+      "Any battery on the teacher table stays closed in its holder. Only an adult opens it. No coin cells."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "night-shift",
+    "minutes": 18,
+    "pitch": "Build Ohm a wake-up machine on the night bench. Pick a store, a switch and an output, run ten trials, find the failure point, and fix it.",
+    "mechanic": "The night bench in the Power Station has four slots: STORE, SWITCH, OUTPUT and the SPACER knob, wired to a little greenhouse door. You pick a part for each slot and press RUN: the door swings open ten times while a trial strip fills with rings and misses, then the bench sits through a quiet minute (sped up) while Static wanders past, and any ring then is a false ring. The Wake-Up Card on the wall shows the criteria and the constraints, and a check lights for each one the run met. When a run fails, a slow-motion replay shows the failure point: jaws that never meet, jaws that touch when Static tiptoes by, no store, a sun panel at night, a 'generator box' with nothing going in. You change one thing and run again. An energy strip under the bench shows where the ring's energy really goes: STORE, then current, then the chime and the lamp, then spread out. Your real door switch is SPACE: on the real bench, the game times ten real trials and a real quiet minute and fills in your log.",
+    "controls": {
+      "left": "move one slot back along the bench (also: last choice)",
+      "right": "move one slot on along the bench (also: next choice)",
+      "up": "change the part in this slot (next; on the SPACER knob: thicker)",
+      "down": "change the part in this slot (last; on the SPACER knob: thinner)",
+      "click": "RUN ten trials (also: choose, next)",
+      "space": "your real door switch (the toy, the real bench and the finale)"
+    },
+    "levels": [
+      { "name": "Ring it", "goal": "Play with the bench. Build one machine, run ten trials, then test your real switch.",
+        "content": { "runs": 1, "realBench": true, "idea": "One store, one switch, one output." } },
+      { "name": "The Wake-Up Card", "goal": "Sort criteria from constraints. Then find the test log that meets the card.",
+        "content": { "idea": "Criteria say what it must do. Constraints say your limits." } },
+      { "name": "Once is not 'it works'", "goal": "Static's machine rang once. Run ten trials, find the failure point, change one thing.",
+        "content": { "twist": "two changes at once: which one fixed it?" } },
+      { "name": "Where does the ring come from?", "goal": "Try every store. Pick the energy chain that is true.",
+        "content": { "twist": "a generator box that says it makes energy from nothing" } },
+      { "name": "Static walks past", "goal": "Too thin rings by itself. Too thick never rings. Find the spacer that meets the card.",
+        "content": { "twist": "Ohm's heavier greenhouse door moves the sweet spot" } },
+      { "name": "Night shift", "goal": "Design Ohm's wake-up machine, version 1 and version 2. Then test your real switch again.",
+        "content": { "finale": true, "spicy": "a cat flap that only pushes softly" } }
+    ],
+    "showed": "The chime changes the battery's energy into sound. The switch is the gate.",
+    "starWords": ["Ohm woke up on time", "card met in 2 runs", "said where energy went"],
+    "win": "Build a machine that meets the Wake-Up Card for Ohm's greenhouse door, and log your real switch twice. Stars are for meeting the card within two runs by changing one thing at a time, and for naming the energy chain before any hint, never for speed.",
+    "feedback": "A failed run is funny, not a fail. Jaws that never meet: Ohm sleeps through the miss and snores a long zzz. Jaws that are too loose: Static tiptoes past at three in the morning and Ohm springs awake in a nightcap. A generator box: it shakes, hums and puffs one sad cloud, its FREE ENERGY sign flips over to read NOTHING IN, and Static pats it kindly. A sun panel at night: the panel yawns. Then Ohm says what the model shows: 'The chime changes current into sound. The current's energy came from a store. The switch only opens and closes the gate.' The failure point stays circled so you can change one thing.",
+    "config": {
+      "seed": 505,
+      "bench": "The night bench in the Power Station: a long workbench under one hanging bulb, a little cardboard greenhouse with a swinging door at the left, four slots along the bench, the Wake-Up Card pinned on the wall, Ohm's bed in the corner.",
+      "slots": ["store", "switch", "output", "spacer"],
+      "stores": {
+        "laptop": { "label": "COMPUTER BATTERY", "works": "always" },
+        "pack": { "label": "BATTERY PACK", "works": "always", "note": "an adult-built, closed holder" },
+        "sun": { "label": "SUN PANEL", "works": "day", "say": "The sun panel needs light. At night there is none to change." },
+        "generator": { "label": "GENERATOR BOX", "works": "never", "trap": true, "say": "Nothing goes in, so nothing can come out. A device can only change energy, never make it." },
+        "none": { "label": "EMPTY", "works": "never", "say": "No store, no ring." }
+      },
+      "switches": {
+        "hinge": { "label": "CARD HINGE", "extra": 1, "look": "a folded card with foil jaws; springy" },
+        "sponge": { "label": "SPONGE PAD", "extra": 0, "look": "two foil cards with a sponge spacer between" },
+        "wiper": { "label": "DOOR WIPER", "extra": 0, "look": "a foil strip on the door edge wipes past a foil pad", "short": true }
+      },
+      "outputs": {
+        "chime": { "label": "CHIME", "in": "current", "out": "sound" },
+        "lamp": { "label": "LAMP", "in": "current", "out": "light" },
+        "both": { "label": "CHIME + LAMP", "in": "current", "out": "sound and light" },
+        "none": { "label": "NOTHING", "in": null, "out": null }
+      },
+      "spacer": { "min": 1, "max": 5, "start": 3, "label": "SPACER" },
+      "sim": {
+        "rule": "A trial rings when the door's push is at least the switch's need, and need = spacer + the switch's extra. A false ring happens when one of Static's bumps is at least the need. The store must work at this time of day, and the output must take in current. Pushes and bumps are fixed lists, so every run is the same and can be checked.",
+        "doors": {
+          "bench": { "label": "TEST DOOR", "pushes": [5, 4, 5, 5, 3, 5, 4, 5, 4, 5], "bumps": [1, 2, 2, 1, 3, 1] },
+          "greenhouse": { "label": "OHM'S GREENHOUSE DOOR", "pushes": [6, 5, 6, 6, 4, 6, 5, 6, 5, 6], "bumps": [1, 2, 2, 1, 3, 1] },
+          "catflap": { "label": "CAT FLAP", "pushes": [3, 3, 3, 2, 3, 3, 3, 3, 3, 3], "bumps": [1, 2, 2, 1, 3, 1], "spicyOnly": true }
+        },
+        "places": { "near": { "label": "NEAR THE HINGE", "push": 0 }, "edge": { "label": "AT THE DOOR'S EDGE", "push": 1 } },
+        "quietSeconds": 6
+      },
+      "card": {
+        "criteria": [
+          { "id": "rings", "text": "Rings when the greenhouse door opens: 9 times out of 10 or more" },
+          { "id": "quiet", "text": "Never rings by itself in a quiet minute" },
+          { "id": "both", "text": "Rings and lights up" }
+        ],
+        "constraints": [
+          { "id": "materials", "text": "Six materials or fewer" },
+          { "id": "time", "text": "Built in 15 minutes" }
+        ]
+      },
+      "realBench": {
+        "key": "space",
+        "trials": 10,
+        "windowSeconds": 5,
+        "debounceMs": 300,
+        "quietSeconds": 60,
+        "rule": "The game says 'Open the door now' for each trial and listens for SPACE in that window. A press in the window is a ring; no press is a miss. Presses closer than 300 ms count once. Any press outside a window, or in the quiet minute, is a false ring. If SPACE is down for 3 seconds before a window opens, the game says the switch is stuck closed.",
+        "latch": "Tap-to-latch is off on the real bench: a latched key would look like a switch stuck closed."
+      },
+      "energy": {
+        "strip": ["STORE", "CURRENT", "CHIME / LAMP", "SPREAD OUT"],
+        "rule": "On every ring a glowing bundle leaves the STORE, rides the wire as current, and the chime changes it into sound and the lamp into light; then it spreads out as a little warmth. The switch sits on the wire as a GATE. It is never drawn as a store, and the door's push never joins the strip."
+      },
+      "model": {
+        "trials": "A strip of ten boxes under the bench. Each door opening fills one: a bell for a ring, an empty circle for a miss. A red star marks any false ring in the quiet minute. The card's checks light from the strip.",
+        "failure": "After a failed run, the bench replays the worst trial in slow motion with the camera close on the switch: the jaws stopping short, or touching as Static tiptoes by. A circle stays on the failure point.",
+        "likeNotLike": "This is like your real switch, but real doors push a little differently every time."
+      },
+      "stars": { "one": "the greenhouse machine met the Wake-Up Card", "two": "you met the card within two runs, changing one thing at a time", "three": "you also picked the true energy chain before any hint" },
+      "levels": [
+        {
+          "id": 1, "name": "Ring it", "newIdea": "A wake-up machine has a store, a switch and an output.",
+          "items": [
+            { "type": "toy", "seconds": 15, "scored": false,
+              "say": "A night bench! Tap your own switch and hear the chime.",
+              "after": "Each ring, energy leaves the store. The chime changes it into sound." },
+            { "type": "machine", "guided": true, "scored": false, "door": "bench", "time": "night",
+              "start": { "store": "none", "switch": "sponge", "output": "none", "spacer": 4 },
+              "script": [
+                { "say": "My machine needs a store. That is where its energy starts.", "wait": "store:laptop" },
+                { "say": "A store! Now it needs a chime to change energy into sound.", "wait": "output:chime" },
+                { "say": "Store, switch, chime. Now test it ten times!", "wait": "run" }
+              ],
+              "expect": { "rings": 9, "falseRings": 0 },
+              "after": "9 of 10, and never by itself. It meets the card!" },
+            { "type": "real", "scored": false, "trials": 10, "quiet": true,
+              "say": "Your BUILDER opens the box door each time the game says NOW.",
+              "after": "Write the rings, misses and false rings on your test log." }
+          ]
+        },
+        {
+          "id": 2, "name": "The Wake-Up Card", "newIdea": "Criteria are what it must do, and constraints are the limits you design inside.",
+          "items": [
+            { "type": "sort", "scored": true, "line": "Rings 9 times out of 10 or more",
+              "choices": ["CRITERION: it must do this", "CONSTRAINT: a limit"], "answer": 0,
+              "after": "That's a success rule. It's a criterion." },
+            { "type": "sort", "scored": true, "line": "Use six materials or fewer",
+              "choices": ["CRITERION: it must do this", "CONSTRAINT: a limit"], "answer": 1,
+              "after": "That's a limit on what you build with. A constraint." },
+            { "type": "sort", "scored": true, "line": "Never rings by itself in a quiet minute",
+              "choices": ["CRITERION: it must do this", "CONSTRAINT: a limit"], "answer": 0,
+              "after": "Another success rule. A good chime stays quiet until the door opens." },
+            { "type": "sort", "scored": true, "line": "Built in 15 minutes",
+              "choices": ["CRITERION: it must do this", "CONSTRAINT: a limit"], "answer": 1,
+              "after": "Time is a limit. A constraint." },
+            { "type": "logs", "scored": true,
+              "ask": "Three crews tested their machines. Which one meets the whole card?",
+              "choices": ["Rang 10 of 10, and rang 4 times by itself", "Rang 7 of 10, never by itself", "Rang 9 of 10, never by itself, 5 materials"], "answer": 2,
+              "after": "Only the third meets every criterion and the constraint. 10 of 10 isn't enough if it rings by itself." }
+          ]
+        },
+        {
+          "id": 3, "name": "Once is not 'it works'", "newIdea": "One ring could be luck, but ten trials find the failure point.",
+          "items": [
+            { "type": "predict", "scored": false, "twist": "staticOnce",
+              "story": "Static's machine rang on the very first try. Look at it dance!",
+              "ask": "Will it ring 9 times out of 10?",
+              "choices": ["Yes, it rang once, so it works", "We can't tell until we test it more"], "answer": 1,
+              "after": "Run it ten times and see." },
+            { "type": "machine", "scored": true, "door": "bench", "time": "night",
+              "start": { "store": "laptop", "switch": "sponge", "output": "chime", "spacer": 5 },
+              "locked": ["store", "switch", "output"],
+              "expect": { "rings": 6, "falseRings": 0 },
+              "ask": "Only 6 rings out of 10. What is the failure point?",
+              "choices": ["There is no store", "The jaws never meet on a soft push", "The chime is broken"], "answer": 1,
+              "after": "On a soft push the thick spacer keeps the jaws apart. Change one thing: the spacer." },
+            { "type": "fix", "scored": true, "door": "bench", "time": "night",
+              "start": { "store": "laptop", "switch": "sponge", "output": "chime", "spacer": 5 },
+              "locked": ["store", "switch", "output"],
+              "goal": { "rings": 9, "falseRings": 0 },
+              "answerSpacer": 4,
+              "after": "Spacer 4: 9 of 10, and quiet! One change, so you know what worked." },
+            { "type": "fairTest", "scored": true,
+              "story": "Ohm's helper changed the spacer AND moved the switch. 10 of 10!",
+              "ask": "Which change fixed it?",
+              "choices": ["The spacer", "Moving the switch", "We can't tell. Two things changed."], "answer": 2,
+              "after": "Change one thing at a time. Then you know what made the difference." }
+          ]
+        },
+        {
+          "id": 4, "name": "Where does the ring come from?", "newIdea": "Energy starts in the store, and devices change it but never make it.",
+          "items": [
+            { "type": "store", "scored": true, "door": "bench", "time": "night", "store": "generator",
+              "predict": { "ask": "The GENERATOR BOX says FREE ENERGY. Nothing goes in. Will the chime ring?", "choices": ["Yes, it makes energy", "No, nothing goes in"], "answer": 1 },
+              "after": "Nothing in, nothing out. No device makes energy from nothing." },
+            { "type": "store", "scored": true, "door": "bench", "time": "night", "store": "sun",
+              "predict": { "ask": "It is night. Will the SUN PANEL ring the chime?", "choices": ["Yes", "No"], "answer": 1 },
+              "after": "At night there is no light for the panel to change. In the morning it would work." },
+            { "type": "store", "scored": true, "door": "bench", "time": "night", "store": "pack",
+              "predict": { "ask": "Now the closed BATTERY PACK. Will it ring?", "choices": ["Yes, it is a store", "No"], "answer": 0 },
+              "after": "A battery pack is a store, like the computer's battery." },
+            { "type": "chain", "scored": true,
+              "ask": "Which energy chain is true for your door chime?",
+              "choices": ["Your push on the door → the switch → sound", "Computer battery → current → chime → sound", "The switch makes energy → sound"], "answer": 1,
+              "after": "The battery is the store. The chime changes current into sound. Your push only closed the gate." }
+          ]
+        },
+        {
+          "id": 5, "name": "Static walks past", "newIdea": "Too thin rings by itself and too thick never rings, so test for the spot between.",
+          "items": [
+            { "type": "machine", "scored": true, "door": "bench", "time": "night",
+              "start": { "store": "laptop", "switch": "sponge", "output": "chime", "spacer": 2 },
+              "locked": ["store", "switch", "output"],
+              "expect": { "rings": 10, "falseRings": 3 },
+              "ask": "10 of 10! But it rang 3 times while Static walked past. Does it meet the card?",
+              "choices": ["Yes, 10 of 10", "No, it rings by itself"], "answer": 1,
+              "after": "A false ring is data. The spacer is too thin." },
+            { "type": "fix", "scored": true, "door": "bench", "time": "night",
+              "start": { "store": "laptop", "switch": "sponge", "output": "chime", "spacer": 2 },
+              "locked": ["store", "switch", "output"],
+              "goal": { "rings": 9, "falseRings": 0 },
+              "answerSpacer": 4,
+              "after": "Spacer 4 meets both rules. Spacer 3 still rang once by itself. Spacer 5 missed four openings." },
+            { "type": "fix", "scored": true, "door": "greenhouse", "time": "night", "twist": "heavierDoor",
+              "start": { "store": "laptop", "switch": "sponge", "output": "chime", "spacer": 4 },
+              "locked": ["store", "switch", "output"],
+              "goal": { "rings": 9, "falseRings": 0 },
+              "accept": [4, 5],
+              "after": "Ohm's door pushes harder, so spacer 4 or 5 both work here. A new door means a new test." }
+          ]
+        },
+        {
+          "id": 6, "name": "Night shift", "newIdea": "Design, test, find the failure point, change one thing, test again.",
+          "items": [
+            { "type": "design", "scored": true, "finale": true, "door": "greenhouse", "time": "night",
+              "start": { "store": "none", "switch": "hinge", "output": "none", "spacer": 1 },
+              "goal": { "rings": 9, "falseRings": 0, "output": "both" },
+              "versions": 2,
+              "after": "Version 2 meets the card. At dawn the chime rings, the lamp flashes, and Ohm wakes up on time." },
+            { "type": "real", "scored": false, "trials": 10, "quiet": true, "version": 2,
+              "say": "Change one thing on your real switch, then test it again.",
+              "after": "What changed from version 1 to version 2, and did it meet the card?" },
+            { "type": "design", "scored": false, "spicy": true, "door": "catflap", "time": "night", "places": true,
+              "start": { "store": "laptop", "switch": "sponge", "output": "chime", "spacer": 3 },
+              "goal": { "rings": 9, "falseRings": 0 },
+              "answer": { "place": "edge", "spacer": 4 },
+              "after": "No spacer works near the hinge. At the door's edge, the flap pushes harder. Sometimes you move the switch, not just the spacer." }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "ring": "Ring! {n} of 10.",
+        "miss": "Miss. The jaws didn't meet.",
+        "falseRing": "Ring! Nobody opened the door. A false ring.",
+        "meets": "It meets the card! {rings} of 10, no false rings.",
+        "notYet": "{rings} of 10, {falseRings} false. Watch the replay. What failed?",
+        "tooStiff": "Zzz. The jaws never met on that push. Is the spacer too thick?",
+        "tooLoose": "Static tiptoed past and it rang. Is the spacer too thin?",
+        "noStore": "No store, no ring. Energy needs a place to start.",
+        "generator": "Nothing goes in, so nothing comes out. A device only changes energy.",
+        "sunNight": "The sun panel yawns. At night there is no light to change.",
+        "noOutput": "The energy reaches the end. Nothing changes it into sound.",
+        "twoChanges": "You changed {n} things. Change one, so you know which one worked.",
+        "stuck": "Your switch is stuck closed. Open the jaws, then try again.",
+        "realRing": "Ring! Trial {n}.",
+        "realMiss": "No ring on trial {n}. Write it as a miss.",
+        "realFalse": "A ring with no trial. Write it as a false ring.",
+        "predictRight": "You guessed it! What made you think so?",
+        "predictSurprise": "A surprise! That's the fun part. Test it again to be sure."
+      },
+      "hints": {
+        "machine": [
+          "(Static sits in the empty slot and taps it.)",
+          "Does your machine have a store, a switch and an output?",
+          "A flashlight has a battery, a button and a bulb. Three parts.",
+          "Static fills one slot for you. You fill the rest."
+        ],
+        "failure": [
+          "(Static points at the switch in the replay.)",
+          "In the slow-motion miss, do the jaws touch?",
+          "Watch: a door that sticks. Push harder, or plane the edge thinner.",
+          "Static crosses out one failure point that can't be it. You choose."
+        ],
+        "spacer": [
+          "(Static tiptoes past the bench, very carefully.)",
+          "Did it miss real openings, or ring when nobody opened it?",
+          "Watch: a squeaky floorboard. Too loose, it squeaks when a cat walks by.",
+          "Static turns the knob one step the right way. You run it."
+        ],
+        "energy": [
+          "(Static pats the generator box. Nothing happens.)",
+          "Where does the energy start? What does the chime change it into?",
+          "Watch: a flashlight. The battery is the store. The bulb changes current into light.",
+          "Static crosses out one chain that starts with no store. You choose."
+        ]
+      },
+      "remix": {
+        "mode": "trigger-swap",
+        "ask": "Change the trigger: a step on a mat, a lifted lid or a rolling ball. Pick a door, a switch and a spacer that meet the card.",
+        "doors": ["mat", "lid", "ball"],
+        "rule": "Each trigger has its own pushes and bumps. The game runs ten trials and a quiet minute and lights the card. Saved machines show their spacer and their log.",
+        "saveKey": "myMachines",
+        "maxSaved": 5
+      },
+      "noKitNote": "With no kit the keys do the same jobs. On the real bench, the PLAYER presses Space each time the BUILDER opens the box door, so the log still comes from real openings.",
+      "captions": {
+        "door": "creak: the door swings open",
+        "chime": "ding-ding: the wake-up chime",
+        "lamp": "the lamp flashes",
+        "miss": "thup: the jaws stop short",
+        "snore": "zzz: Ohm sleeps through it",
+        "falseRing": "ding! nobody opened the door",
+        "tiptoe": "tip, tip, tip: Static tiptoes past",
+        "generator": "hmmm... pfft: the generator box puffs",
+        "yawn": "the sun panel yawns",
+        "run": "whirr: ten trials start",
+        "card": "tick: a criterion is met",
+        "dawn": "the sun comes up"
+      },
+      "done": "Dawn at Spark Works. The greenhouse door opens, the chime rings and the lamp flashes. Ohm sits up, wide awake, and writes '9 of 10' in a small notebook. Static is asleep on the bench."
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Change the trigger: a step on a mat, a lifted lid or a rolling ball. Test it ten times.",
+      "Add rubber bands around your switch. How many make it ring for a push but not a bump?",
+      "Draw your machine's energy chain. Label the store, the gate and what the chime changes."
+    ],
+    "inGame": "Trigger swap: pick a new trigger, a switch and a spacer. Ten trials and a quiet minute."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "Why is one ring not enough to say your machine works?",
+      "model": "One ring could be luck. Ten trials show if it rings 9 times and never by itself.",
+      "frames": ["My first version rang ___ out of 10 because...", "The failure point was... so I changed...", "The energy for the ring started in... and the chime changed it into...", "My switch is a gate, not a source, because..."]
+    },
+    "exitTicket": [
+      { "q": "Your chime rings when the door opens. Where does the energy for the ring come from?",
+        "choices": ["Your push on the door", "The switch", "The computer's battery", "The foil"], "answer": 2,
+        "show": "energy",
+        "why": "The computer's battery is the store. The switch only closes the gate, and the chime changes the current into sound.",
+        "nudge": "Did pushing the door harder make the ring louder?",
+        "reveals": ["thinking your push on the door becomes the sound", "thinking the switch makes the energy, when it only opens and closes the gate", "correct", "thinking the foil stores energy, when it only carries current"] },
+      { "q": "The Wake-Up Card says: ring 9 or more times out of 10, and never by itself. Which test log meets it?",
+        "choices": ["Rang 1 time out of 1 try", "Rang 6 times out of 10 tries", "Rang 10 of 10, plus 5 times by itself", "Rang 9 of 10, never by itself"], "answer": 3, "show": "trials:9/10",
+        "why": "Only the last log meets both criteria. One try is not enough trials, 6 is too few rings, and ringing by itself breaks the second rule.",
+        "nudge": "Check every rule on the card, one at a time.",
+        "reveals": ["trusting one ring as proof it works", "counting some rings as good enough without checking the number", "looking only at the rings and forgetting the false rings", "correct"] },
+      { "q": "A 'generator box' says it makes energy from nothing. Nothing goes into it. You wire it to the chime. What happens?",
+        "choices": ["It rings forever", "Nothing rings: a device can only change energy, never make it", "It rings only at night", "It rings louder than a battery"], "answer": 1,
+        "show": "chain",
+        "why": "Every device changes energy from one form to another. With nothing going in, there is nothing to change, so the chime stays silent.",
+        "nudge": "Where would its energy start?",
+        "reveals": ["believing a machine can make energy from nothing", "correct", "mixing it up with the sun panel, which needs light", "thinking a bigger claim means more energy"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews define the design problem from Ohm's Wake-Up Card (criteria: ring 9 of 10 times and never by itself; constraints: six materials, 15 minutes), build a folded-card door switch with a sponge spacer, and test it on a real cardboard door: ten trials and a quiet minute, logged. In the game they assemble a wake-up machine from a store, a switch and an output, run ten trials, read the failure point from a slow-motion replay, change one thing and re-run; they sort criteria from constraints; and they meet a generator box that claims to make energy from nothing. The energy story is the same every time: the store (the computer's battery) supplies the energy, the chime changes current into sound and the lamp into light, and the switch is the control, never the source. Within the boundary of 4-PS3-4, the device uses stored energy to produce sound and light; the door's push is never described as becoming the sound.",
+    "prep": "10 minutes before class, plus cutting a door flap in each box (adult job, 15 minutes for a class). Per crew: 2 index cards, foil, tape, a thin sponge or foam strip, 2 clips, a box with a door flap, the Wake-Up Card and a test log. Optional: an adult-built, closed 2 x AA holder with a buzzer on long leads for a stand-alone demo; never coin cells.",
+    "launch": "Ring a bell once. Ask: 'Does my bell work?' Then ask: 'How would you know it works every morning?' Take answers, do not settle it, and play the scene.",
+    "facilitation": [
+      "Before building, ask the crew to read the Wake-Up Card aloud and point to one criterion and one constraint.",
+      "Before every run, ask for a prediction: how many rings out of 10? Any false rings?",
+      "After a failed run, ask: what is the failure point? What one thing will you change?",
+      "When a crew changes two things, ask: if it works now, which change did it?",
+      "Ask the RECORDER to read the energy chain aloud: where it starts, what carries it, what the chime changes it into.",
+      "On the generator box, ask: what goes into it? If nothing goes in, what can come out?"
+    ],
+    "lookFors": [
+      "Students separate criteria from constraints and use the card to judge a design.",
+      "Students run ten trials and a quiet minute before calling a design 'working', and record misses and false rings.",
+      "Students name a failure point from evidence (the jaws stop short, it rings when bumped) and change one variable.",
+      "Students say the battery is the store, the chime converts current into sound, and the switch is a gate.",
+      "Students reject the generator box because a device cannot make energy."
+    ],
+    "differentiation": {
+      "support": "Pre-fold the cards and pre-cut the spacers. Use only the sponge pad switch and spacer settings 3, 4 and 5. Read the card aloud together and tick each criterion with a finger (grade 3 band: 3-5-ETS1-1).",
+      "stretch": "Play the spicy cat flap: no spacer works near the hinge, so the switch must move. Then design a version that works for two different doors and explain the trade-off (toward 3-5-ETS1-3).",
+      "el": "Picture cards: STORE (a battery), GATE (a switch), CHANGER (a chime with a sound wave), and the two card columns MUST DO and LIMITS. Frames: 'It rang ___ out of 10.' 'The failure point was ___, so I changed ___.'"
+    },
+    "roles": "BUILDER (builds the switch and opens the door for each trial), PLAYER (runs the bench and picks the parts); a third child is the RECORDER (fills in the test log: rings, misses, false rings, one change). Swap BUILDER and PLAYER at the pit stop and again every level; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket checks where the device's energy comes from (item 1, 4-PS3-4), judging a design against criteria with repeated trials (item 2, 3-5-ETS1-1, 3-5-ETS1-3) and that devices change energy rather than make it (item 3). 'reveals' names the idea behind each wrong choice. The test log with version 1, the failure point, one change and version 2 is the main evidence for 4-PS3-4's 'design, test, and refine'.",
+    "rubric": [
+      "1 Calls the machine working after one ring; says the switch or the push powers the chime.",
+      "2 Runs several trials but changes more than one thing, or names the store but calls the switch a source.",
+      "3 Defines criteria and constraints, logs ten trials and a quiet minute, finds a failure point, changes one thing, and explains the energy chain from store to sound.",
+      "4 Also explains a trade-off (too thin rings by itself, too thick misses) and adapts the design to a new door or trigger."
+    ],
+    "extensions": [
+      "Wire the switch to a closed battery-and-buzzer holder (adult-built) so the machine stands alone. Where is the store now?",
+      "Survey real wake-up devices at school: the bell, a door chime, an alarm clock. Name each one's store, gate and output.",
+      "Run a class data table: each crew's spacer and rings out of 10. What pattern shows?"
+    ],
+    "sources": [
+      { "title": "Science research: quest 5, The Wake-Up Machine; misconceptions E2 (devices make energy), D2 (one success means it works), D3; boundary of 4-PS3-4; safety section 7", "url": "docs/research/05-standards-science.md" },
+      { "title": "Build patterns: the switch sandwich and pressure switch (foil jaws, sponge spacer, one clip to EARTH); the Size-of-Push scale", "url": "docs/research/02-instructables.md" },
+      { "title": "Official FAQ safety wording ('like 3 AA batteries'); the Makey Makey as a switch for a computer", "url": "docs/research/01-makeymakey-official.md" }
+    ]
+  },
+  "reward": { "keycap": "⏰", "name": "The Wake-Up Cap", "line": "Ohm: 'Nine times in ten, and quiet the rest. That is not luck. That is a design.'" }
+}

@@ -1,0 +1,451 @@
+{
+  "id": "math-03",
+  "pathway": "math",
+  "order": 3,
+  "title": "Pave the Park",
+  "tagline": "A big multiplication is a big floor. Saw it into easy rooms.",
+  "minutes": 60,
+  "standards": [
+    { "code": "4.NBT.B.5", "set": "CCSS-M", "role": "primary",
+      "text": "Multiply a whole number of up to four digits by a one-digit whole number, and multiply two two-digit numbers, using strategies based on place value and the properties of operations. Illustrate and explain the calculation by using equations, rectangular arrays, and/or area models." },
+    { "code": "4.MD.A.3", "set": "CCSS-M", "role": "primary",
+      "text": "Apply the area and perimeter formulas for rectangles in real world and mathematical problems. For example, find the width of a rectangular room given the area of the flooring and the length, by viewing the area formula as a multiplication equation with an unknown factor." },
+    { "code": "3.MD.C.7c", "set": "CCSS-M", "role": "onramp",
+      "text": "Use tiling to show in a concrete case that the area of a rectangle with whole-number side lengths a and b + c is the sum of a x b and a x c. Use area models to represent the distributive property in mathematical reasoning." },
+    { "code": "3.MD.D.8", "set": "CCSS-M", "role": "onramp",
+      "text": "Solve real world and mathematical problems involving perimeters of polygons, including finding the perimeter given the side lengths, finding an unknown side length, and exhibiting rectangles with the same perimeter and different areas or with the same area and different perimeters." },
+    { "code": "5.NBT.B.5", "set": "CCSS-M", "role": "stretch",
+      "text": "Fluently multiply multi-digit whole numbers using the standard algorithm." },
+    { "code": "MP.7", "set": "CCSS-MP", "role": "practice", "text": "Look for and make use of structure." }
+  ],
+  "bigIdea": "A big multiplication is a big rectangle. Saw it into easy rooms, count each room, and add the rooms up. Tiles cover the floor. Fence goes around it.",
+  "objectives": [
+    "I can saw a floor at the tens line and find the tiles in each room.",
+    "I can add the rooms to multiply, like 6 x 14 = 60 + 24.",
+    "I can tell tiles from fence, and find a missing side when I know the tiles."
+  ],
+  "vocabulary": [
+    { "word": "area", "kid": "how many square tiles cover a floor" },
+    { "word": "perimeter", "kid": "how far it is all the way around the edge: the fence" },
+    { "word": "square unit", "kid": "one tile" },
+    { "word": "area model", "kid": "a rectangle sawed into rooms to help you multiply" },
+    { "word": "partial product", "kid": "the tiles in one room" },
+    { "word": "side length", "kid": "how many tiles long one edge is" }
+  ],
+  "misconception": "23 x 15 is just 20 x 10 and 3 x 5, so 215. (That leaves two rooms with no floor.) Also: tiles and fence are the same thing, and the same tiles always need the same fence.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "7 alligator clips",
+      "the foil bracelet from the Pocket Scoreboard (or foil to make one)",
+      "1 cardboard square about 30 x 30 cm (the blueprint)",
+      "play dough: 4 balls about the size of a walnut",
+      "aluminum foil and tape",
+      "2 sheets of square grid paper (1 cm squares)",
+      "scissors, a marker and a pencil"
+    ],
+    "prep": "Cut the cardboard squares ahead (5 min). Keep the dough in a sealed bag so it stays soft; store dough or cooked salt dough both work. Check wheat allergies: four foil squares can stand in for the dough. Print grid paper.",
+    "noKit": "Use the keyboard: the arrows stretch the floor, Space = SAW, click or tap = PAVE. Draw and cut the paper floors at your desk the same way."
+  },
+  "crew": { "builder": "builds the blueprint and cuts the paper floors", "player": "stretches, saws and paves", "recorder": "writes each room's tiles and adds the rooms up" },
+  "scene": {
+    "where": "The skate bowls, Angle Park",
+    "minutes": 4,
+    "summary": "The bowl floors cracked when the lights popped, and new tiles must be ordered by sunrise. Tally is counting a 23 by 15 floor one tile at a time. You saw the job into easy rooms instead: count each room, then add. Static hides in the cracks, hoping to be counted too.",
+    "lines": [
+      { "who": "tally", "mood": "counting", "text": "Seventeen tiles. Eighteen tiles. Nineteen... Don't step there! Hi." },
+      { "who": "tally", "mood": "worried", "text": "The bowl floors cracked when the lights popped. I have to order new tiles by sunrise." },
+      { "who": "tally", "mood": "explaining", "text": "This floor is 23 tiles long and 15 tiles wide. I need the exact number." },
+      { "who": "tally", "mood": "puzzled", "text": "So I'm counting. I'm still on row one. There are fifteen rows." },
+      { "who": "you", "mood": "action", "text": "(You hold up your Makey Makey and a pair of scissors.)" },
+      { "who": "tally", "mood": "surprised", "text": "Scissors? You want to cut the floor? Into what?" },
+      { "who": "tally", "mood": "thinking", "text": "Oh. Into rooms. A room 20 long and 10 wide is easy. Ten rows of twenty. 200!" },
+      { "who": "tally", "mood": "excited", "text": "Then the smaller rooms. Count each room, then add them up. That's way faster than one by one." },
+      { "who": "static", "mood": "crackle", "text": "Kssh!" },
+      { "who": "tally", "mood": "sly", "text": "Clip number seven, and now you're hiding in the cracks. You want to be counted, fuzzball?" },
+      { "who": "tally", "mood": "amused", "when": "otherReelStarted", "text": "Hiding here, hiding in other districts. I'll count you everywhere, fuzzball." },
+      { "who": "tally", "mood": "daring", "text": "Tiles cover the floor. Fence goes around it. Let's build a blueprint and pave this park." }
+    ]
+  },
+  "build": {
+    "title": "Blueprint Controller",
+    "minutes": 18,
+    "what": "A cardboard blueprint with four dough arrow pads in a plus shape to stretch the floor, a foil SAW and a foil PAVE. Plus a paper floor you really cut at the tens line.",
+    "wiring": {
+      "earth": { "to": "you", "note": "Wear the foil bracelet from the Pocket Scoreboard, clipped to EARTH. Both hands stay free." },
+      "connections": [
+        { "key": "up", "to": "the UP dough ball", "thing": "play-dough" },
+        { "key": "down", "to": "the DOWN dough ball", "thing": "play-dough" },
+        { "key": "left", "to": "the LEFT dough ball", "thing": "play-dough" },
+        { "key": "right", "to": "the RIGHT dough ball", "thing": "play-dough" },
+        { "key": "space", "to": "the SAW", "thing": "foil" },
+        { "key": "click", "to": "the PAVE pad", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Put on your foil bracelet. Clip it to EARTH. Foil touches skin.", "tip": "EARTH first. Now every pad can be tested right away.", "art": "earth", "earth": true },
+      { "text": "Draw a big plus on the cardboard. Press a dough ball onto each arm.", "tip": "Keep the balls apart. Each one needs its own island.", "art": "tap" },
+      { "text": "Clip UP, DOWN, LEFT and RIGHT to the dough balls. Touch each one.", "tip": "Push each clip deep into its dough ball.", "art": "board", "wires": ["up", "down", "left", "right"], "check": { "keys": ["up", "down", "left", "right"], "expect": "lit" } },
+      { "text": "Cut a zig-zag saw from foil. Tape it down. Label it SAW.", "tip": "Fold the sharp points under. Leave a foil tab for a clip." },
+      { "text": "Tape a foil square beside it. Label it PAVE.", "tip": "SAW and PAVE are two islands. They must not touch." },
+      { "text": "Clip SPACE to the SAW and CLICK to PAVE. Touch each one.", "art": "board", "wires": ["space", "click"], "check": { "keys": ["space", "click"], "expect": "lit" } },
+      { "text": "Draw a 6 by 14 floor on grid paper. Cut it at the tens line.", "tip": "Predict first: how many tiles in each piece? Write it inside." }
+    ],
+    "test": { "keys": ["up", "down", "left", "right", "space", "click"], "say": "Touch each dough ball, the SAW and PAVE. Six keys light, one at a time. Let go: all dark." },
+    "pitStop": "Six keys work? Look at your two paper rooms. How many tiles in each one? How many in all? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "A dough ball does nothing", "try": "Is your bracelet touching skin? Push the clip deeper into the dough." },
+      { "if": "Two arrows light together", "try": "Two dough balls are touching, or a crumb joins them. Pull them apart." },
+      { "if": "A dough ball worked, then stopped", "try": "Dry dough hardly conducts. Knead in one drop of water, or use a fresh ball." },
+      { "if": "SAW and PAVE light together", "try": "The two foils are touching. Each one needs its own island." },
+      { "if": "The floor stretches the wrong way", "try": "Good bug! Trace each wire with your finger. Which ball is UP?" }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Dough is for building, not for eating.",
+      "Foil edges can be sharp. Fold them under.",
+      "Scissors cut paper only."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "pave-park",
+    "minutes": 18,
+    "pitch": "Stretch each bowl floor to the order, saw it into easy rooms, and pave every room before sunrise.",
+    "mechanic": "The floor is a grid of square tiles in a skate bowl. The arrows stretch it to the size on the order card, and two counters never turn off: TILES (what covers the floor) and FENCE (what goes around it). A chalk line slides along the floor and SAW cuts there; a cut at a tens line makes an easy room with a gold edge. Then each room needs its tiles: three tile pallets roll up and PAVE pours one. The right pallet fills the room exactly, the room's tiles add to the total, and the equation writes itself (6 x 14 = 60 + 24 = 84). Later floors have four rooms, Static's 'fast way' leaves two holes, and the last levels turn it around: you know the tiles and one side, and you stretch the floor to find the missing side and the fence.",
+    "controls": {
+      "right": "floor longer; chalk line right (also: next pallet)",
+      "left": "floor shorter; chalk line left (also: last pallet)",
+      "up": "floor wider; chalk line up",
+      "down": "floor narrower; chalk line down",
+      "space": "SAW along the chalk line (also: yes)",
+      "click": "PAVE: pour the chosen pallet (also: next)"
+    },
+    "levels": [
+      { "name": "Stretch a floor", "goal": "Play with the floor. Then stretch two floors to their orders. Watch TILES and FENCE.",
+        "content": { "floors": [[3, 4], [4, 6]], "idea": "Tiles cover. Fence goes around." } },
+      { "name": "Two easy rooms", "goal": "Stretch, saw at the tens line, and pave two rooms.",
+        "content": { "floors": [[6, 14], [4, 13], [7, 12], [3, 25]], "twist": "two floors with the same tiles and different fence" } },
+      { "name": "The long boardwalk", "goal": "One side is in the hundreds. Saw at the hundreds and the tens.",
+        "content": { "floors": [[3, 124], [4, 152], [6, 213]], "spicy": [2, 1342] } },
+      { "name": "Four rooms", "goal": "Saw both ways. Pave all four rooms. Static has a 'fast way'.",
+        "content": { "floors": [[12, 14], [15, 23], [13, 21], [16, 25]], "twist": "Static paves only two corners" } },
+      { "name": "Tiles or fence?", "goal": "Read the order. Does it want tiles or fence? Then find the best floors.",
+        "content": { "asks": 2, "best": ["24 tiles, shortest fence", "fence of 20, most tiles"] } },
+      { "name": "The missing side", "goal": "You know the tiles and one side. Stretch to find the other side, then the fence.",
+        "content": { "missing": [[48, 6], [72, 8], [60, 3]], "finale": [90, 6] } }
+    ],
+    "showed": "A big multiplication is easy rooms added up.",
+    "starWords": ["paved the big bowl", "10 rooms first pour", "found the best fences"],
+    "win": "Finish all six levels and the park's big bowl is paved by sunrise. Stars are for rooms paved on the first pour, never for speed.",
+    "feedback": "A wrong pallet is funny, not a fail. Too few tiles and the room keeps a hole: Tally skates in, a wheel drops through with a plunk, and she pops back up wearing a tile like a hat. Too many and the extra tiles pile into a wobbly mountain that Static surfs down. Then the room shows its rows ('6 rows of 10'), Tally says what the model shows, and the pallet rolls back so you can choose again.",
+    "config": {
+      "seed": 315,
+      "floorNote": "A floor is written [w, l]: w rows across (up/down), l tiles in each row (left/right). Equations read w x l.",
+      "grid": { "maxW": 20, "maxL": 30, "drawToScaleUpTo": 30, "holdRepeatPerSecond": 6 },
+      "keys": { "saw": "space", "pave": "click" },
+      "model": {
+        "floor": "Square toy tiles on a grid in the bowl. Each tile is one square unit.",
+        "counters": "TILES counts the squares inside the floor (area, square units). FENCE counts the tile edges all the way around the outside (perimeter, units). Both show at all times, in two different shapes: a tile stack and a fence ring.",
+        "saw": "A chalk line runs the whole way across the floor. SAW cuts along it. Rooms are never cut in half twice in one place. A room with a side of 10, 20, 100 and so on gets a gold edge: an easy room.",
+        "pave": "Each room is paved by one pallet. The pallets show only a number of tiles, never a hint.",
+        "likeNotLike": "Like an area model: a rectangle sawed into rooms, and the rooms add up to the whole. Not like a real floor: real tilers do not saw floors at the tens line."
+      },
+      "pallets": {
+        "count": 3,
+        "decoys": ["addSides", "dropZero", "oneRowMore", "fence"],
+        "rules": {
+          "addSides": "w + l (adding the sides instead of filling the room)",
+          "dropZero": "the room's tiles with the tens or hundreds read as ones (6 x 10 read as 6 x 1)",
+          "oneRowMore": "w x l + l (one row too many)",
+          "fence": "2 x (w + l) (the fence around the room, not the tiles in it)"
+        },
+        "note": "Take the first two decoys in this order that differ from the answer and from each other. An item's own 'pallets' (room index → [answer, decoy, decoy]) wins when it has one. The game shuffles where the answer sits."
+      },
+      "stars": { "one": "all six levels finished", "two": "10 or more rooms paved on the first pour", "three": "you also found the shortest fence for 24 tiles and the most tiles for a fence of 20 before any hint" },
+      "levels": [
+        {
+          "id": 1, "name": "Stretch a floor", "newIdea": "Tiles cover the floor. Fence goes all the way around.",
+          "items": [
+            { "type": "toy", "start": [3, 3], "seconds": 15, "scored": false,
+              "prompt": "A toy floor! Stretch it. Squash it. Watch both counters.", "after": "A wider, longer floor needs more tiles and more fence." },
+            { "type": "stretch", "w": 3, "l": 4, "guided": true, "scored": false,
+              "story": "The snack patio is 3 tiles wide and 4 long.", "prompt": "Make it WIDER until it is 3 wide. Then LONGER until 4 long.",
+              "equation": "3 x 4 = 12", "after": "12 tiles cover it. 14 fence pieces go around it." },
+            { "type": "stretch", "w": 4, "l": 6, "scored": true,
+              "story": "Pip's practice pad is 4 tiles wide and 6 long.", "equation": "4 x 6 = 24", "after": "4 rows of 6. 24 tiles. The fence is 20." }
+          ]
+        },
+        {
+          "id": 2, "name": "Two easy rooms", "newIdea": "Saw at the tens line. Then every room is easy.",
+          "items": [
+            { "type": "pave", "w": 6, "l": 14, "guided": true, "scored": false,
+              "story": "The little bowl is 6 wide and 14 long.", "prompt": "Slide the chalk line to the 10. Saw there. Then pave each room.",
+              "cuts": [{ "axis": "l", "at": 10 }], "rooms": [[6, 10], [6, 4]],
+              "equation": "6 x 14 = 60 + 24 = 84", "after": "60 and 24 make 84 tiles." },
+            { "type": "pave", "w": 4, "l": 13, "scored": true,
+              "story": "The ramp landing is 4 wide and 13 long.",
+              "cuts": [{ "axis": "l", "at": 10 }], "rooms": [[4, 10], [4, 3]],
+              "equation": "4 x 13 = 40 + 12 = 52", "after": "40 and 12. Two easy rooms." },
+            { "type": "pave", "w": 7, "l": 12, "scored": true, "twist": "sameTiles",
+              "story": "The taco-line floor is 7 wide and 12 long.",
+              "cuts": [{ "axis": "l", "at": 10 }], "rooms": [[7, 10], [7, 2]],
+              "equation": "7 x 12 = 70 + 14 = 84", "compareWith": [6, 14],
+              "after": "84 tiles again! But the fence is 38, not 40." },
+            { "type": "pave", "w": 3, "l": 25, "scored": true,
+              "story": "The skinny rail path is 3 wide and 25 long.",
+              "cuts": [{ "axis": "l", "at": 20 }], "rooms": [[3, 20], [3, 5]], "alsoOk": "cuts at 10 and 20 (three rooms)",
+              "equation": "3 x 25 = 60 + 15 = 75", "after": "Saw at 20: 3 rows of 20 is 60. Plus 15. 75." }
+          ]
+        },
+        {
+          "id": 3, "name": "The long boardwalk", "newIdea": "Hundreds, tens, ones: saw at each place.",
+          "note": "These floors arrive already stretched (Tally rolls them out). Past 30 long the boardwalk is drawn with break marks and each room shows its size on a pill.",
+          "items": [
+            { "type": "pave", "w": 3, "l": 124, "prestretched": true, "guided": true, "scored": false,
+              "story": "The boardwalk is 3 wide and 124 long.", "prompt": "Saw at 100. Then saw at 120. Pave three rooms.",
+              "cuts": [{ "axis": "l", "at": 100 }, { "axis": "l", "at": 120 }], "rooms": [[3, 100], [3, 20], [3, 4]],
+              "equation": "3 x 124 = 300 + 60 + 12 = 372", "after": "One room for each place. 300, 60 and 12." },
+            { "type": "pave", "w": 4, "l": 152, "prestretched": true, "scored": true,
+              "story": "The bleacher row is 4 wide and 152 long.",
+              "cuts": [{ "axis": "l", "at": 100 }, { "axis": "l", "at": 150 }], "rooms": [[4, 100], [4, 50], [4, 2]],
+              "equation": "4 x 152 = 400 + 200 + 8 = 608", "after": "4 rows of 50 is 200. The rooms add to 608." },
+            { "type": "pave", "w": 6, "l": 213, "prestretched": true, "scored": true,
+              "story": "The arcade hallway is 6 wide and 213 long.",
+              "cuts": [{ "axis": "l", "at": 200 }, { "axis": "l", "at": 210 }], "rooms": [[6, 200], [6, 10], [6, 3]],
+              "pallets": { "0": [1200, 120, 206], "1": [60, 6, 16], "2": [18, 9, 21] },
+              "equation": "6 x 213 = 1,200 + 60 + 18 = 1,278", "after": "6 rows of 200 is 1,200. Big room, easy room." },
+            { "type": "pave", "w": 2, "l": 1342, "prestretched": true, "scored": false, "spicy": true,
+              "story": "The whole beach path is 2 wide and 1,342 long.",
+              "cuts": [{ "axis": "l", "at": 1000 }, { "axis": "l", "at": 1300 }, { "axis": "l", "at": 1340 }], "rooms": [[2, 1000], [2, 300], [2, 40], [2, 2]],
+              "equation": "2 x 1,342 = 2,000 + 600 + 80 + 4 = 2,684", "after": "Four places, four rooms. 2,684 tiles." }
+          ]
+        },
+        {
+          "id": 4, "name": "Four rooms", "newIdea": "Saw both ways. Four rooms, four counts, one total.",
+          "items": [
+            { "type": "pave", "w": 12, "l": 14, "guided": true, "scored": false,
+              "story": "The mini bowl is 12 wide and 14 long.", "prompt": "Saw at 10 along. Then turn the chalk line and saw at 10 across.",
+              "cuts": [{ "axis": "l", "at": 10 }, { "axis": "w", "at": 10 }], "rooms": [[10, 10], [10, 4], [2, 10], [2, 4]],
+              "equation": "12 x 14 = 100 + 40 + 20 + 8 = 168", "after": "Four rooms: 100, 40, 20 and 8. 168 tiles." },
+            { "type": "pave", "w": 15, "l": 23, "scored": true, "twist": "staticFastWay",
+              "story": "The big bowl: 15 wide, 23 long. Static has a plan!",
+              "staticPaves": [[10, 20], [5, 3]],
+              "predict": { "ask": "Static paved two rooms: 200 + 15 = 215. Is the floor done?", "choices": ["Yes, 215 tiles cover it", "No, two rooms are empty"], "answer": 1 },
+              "cuts": [{ "axis": "l", "at": 20 }, { "axis": "w", "at": 10 }], "rooms": [[10, 20], [10, 3], [5, 20], [5, 3]],
+              "equation": "15 x 23 = 200 + 30 + 100 + 15 = 345",
+              "after": "Static skipped two rooms: 30 and 100. The whole floor is 345." },
+            { "type": "pave", "w": 13, "l": 21, "scored": true,
+              "story": "The half-pipe deck is 13 wide and 21 long.",
+              "cuts": [{ "axis": "l", "at": 20 }, { "axis": "w", "at": 10 }], "rooms": [[10, 20], [10, 1], [3, 20], [3, 1]],
+              "equation": "13 x 21 = 200 + 10 + 60 + 3 = 273", "after": "Even the skinny room counts: 10 rows of 1." },
+            { "type": "pave", "w": 16, "l": 25, "scored": true,
+              "story": "The competition bowl is 16 wide and 25 long.",
+              "cuts": [{ "axis": "l", "at": 20 }, { "axis": "w", "at": 10 }], "rooms": [[10, 20], [10, 5], [6, 20], [6, 5]],
+              "equation": "16 x 25 = 200 + 50 + 120 + 30 = 400", "after": "Four messy rooms, one round number: 400." }
+          ]
+        },
+        {
+          "id": 5, "name": "Tiles or fence?", "newIdea": "Tiles fill the inside and fence goes around the edge. Which one do we need?",
+          "items": [
+            { "type": "ask", "w": 6, "l": 8, "scored": true, "asks": "fence",
+              "story": "The 6 by 8 bowl needs a fence all the way around. How much fence?",
+              "choices": ["48", "28", "14"], "answer": 1,
+              "after": "Fence goes around: 6 + 8 + 6 + 8 = 28." },
+            { "type": "ask", "w": 5, "l": 9, "scored": true, "asks": "tiles",
+              "story": "How many tiles cover the 5 by 9 snack patio?",
+              "choices": ["45", "28", "14"], "answer": 0,
+              "after": "Tiles cover: 5 rows of 9. 45. The 28 is the fence." },
+            { "type": "best", "tiles": 24, "goal": "shortestFence", "scored": true,
+              "story": "Tally has 24 tiles. Make the floor with the least fence.",
+              "floors": [[1, 24], [2, 12], [3, 8], [4, 6]], "answer": [4, 6],
+              "after": "Same 24 tiles. Closest to a square needs the least fence." },
+            { "type": "best", "fence": 20, "goal": "mostTiles", "scored": true,
+              "story": "Tally has 20 fence pieces. Make the floor with the most tiles.",
+              "floors": [[1, 9], [2, 8], [3, 7], [4, 6], [5, 5]], "answer": [5, 5],
+              "after": "Same fence, but the 5 by 5 square holds the most tiles!" }
+          ]
+        },
+        {
+          "id": 6, "name": "The missing side", "newIdea": "Tiles = one side x the other side. If you know two, you can find the third.",
+          "items": [
+            { "type": "missing", "tiles": 48, "side": 6, "answer": 8, "guided": true, "scored": false,
+              "story": "This bowl needs 48 tiles. It is 6 wide. How long is it?",
+              "prompt": "It is 6 wide. Make it LONGER until TILES says 48.",
+              "fence": { "choices": ["28", "14", "54"], "answer": 0 },
+              "equation": "6 x 8 = 48", "after": "6 x 8 = 48, so it is 8 long." },
+            { "type": "missing", "tiles": 72, "side": 8, "answer": 9, "scored": true,
+              "story": "The pump track needs 72 tiles. It is 8 wide. How long is it?",
+              "fence": { "choices": ["17", "34", "80"], "answer": 1 },
+              "equation": "8 x 9 = 72", "after": "8 times 9 is 72. The fence is 34." },
+            { "type": "missing", "tiles": 60, "side": 3, "answer": 20, "scored": true,
+              "story": "The rail path needs 60 tiles. It is 3 wide. How long is it?",
+              "fence": { "choices": ["46", "23", "63"], "answer": 0 },
+              "equation": "3 x 20 = 60", "after": "3 rows of 20 is 60. The fence is 46." },
+            { "type": "missing", "tiles": 90, "side": 6, "answer": 15, "scored": true, "finale": true, "then": "pave",
+              "story": "The big bowl: 90 tiles, 6 wide. How long? Then pave it!",
+              "cuts": [{ "axis": "l", "at": 10 }], "rooms": [[6, 10], [6, 5]],
+              "equation": "6 x 15 = 60 + 30 = 90",
+              "after": "15 long! 60 and 30 make 90 tiles. The park is done!" }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "tooFew": "The tiles ran out! This room is {w} rows of {l}.",
+        "tooMany": "Whoa, a tile mountain! This room is only {w} rows of {l}.",
+        "addSides": "You added the sides. Fill the whole room: {w} rows of {l}.",
+        "dropZero": "Look at the side again: {l}, not {short}. Count the tens.",
+        "fence": "That is the fence around the room. We need the tiles inside.",
+        "paved": "Paved! {w} x {l} = {tiles}.",
+        "floorDone": "Floor done! {equation}",
+        "easyRoom": "Easy room! A tens side.",
+        "notEasy": "That works! Is there a tens line that makes easier rooms?",
+        "holes": "{tiles} tiles, and two rooms have no floor at all!",
+        "sameTiles": "Same tiles as the {other} floor. Different fence!",
+        "shortest": "Shortest fence for {tiles} tiles: {w} by {l}!",
+        "mostTiles": "Most tiles inside a fence of {fence}: {w} by {l}!",
+        "tryAnother": "That floor fits. Is there one with {goal}?",
+        "wrongSize": "This floor has {tiles} tiles. We need {target}.",
+        "predictRight": "You saw it! What made you think so?",
+        "predictSurprise": "Surprise! Look at the empty rooms. They count too."
+      },
+      "hints": {
+        "stretch": [
+          "(Static runs along the edge of the floor, counting.)",
+          "Which side is the width? Which side is the length?",
+          "Watch: a 2 by 3 floor. 2 wide, 3 long. Six tiles.",
+          "I made it the right width. You stretch the length!"
+        ],
+        "saw": [
+          "(Static sits on the tens line and waves.)",
+          "Where is a ten hiding in this side?",
+          "Watch: a 5 by 12 floor. Saw at 10. Rooms: 5 by 10 and 5 by 2.",
+          "I slid the chalk to the tens line. You saw it!"
+        ],
+        "pave": [
+          "(Static lies down in the room to measure it. It is much too small.)",
+          "How many rows? How many tiles in each row?",
+          "Watch: a 3 by 10 room is 3 rows of ten. 30 tiles.",
+          "I rolled one pallet away. You pick from the last two."
+        ],
+        "ask": [
+          "(Static walks all the way around the edge, then sits in the middle.)",
+          "Do we need what is inside, or what goes around?",
+          "Watch: a 2 by 3 floor. Fence: 2 + 3 + 2 + 3 = 10. Tiles: 6.",
+          "I lit up the counter we need. You pick the number."
+        ],
+        "best": [
+          "(Static stretches a floor long and skinny, then frowns at the fence.)",
+          "Long and skinny, or close to a square? Which needs less fence?",
+          "Watch: 12 tiles. 1 by 12 needs 26 fence. 3 by 4 needs 14.",
+          "I tried one floor for you. You try the next one."
+        ],
+        "missing": [
+          "(Static stands on the side you already know.)",
+          "Which number times the side makes the tiles?",
+          "Watch: 20 tiles, 4 wide. Stretch: 4, 8, 12, 16, 20. Five long.",
+          "I stretched it almost all the way. You finish it!"
+        ]
+      },
+      "remix": {
+        "mode": "bowl-maker",
+        "ask": "Make a bowl for a friend. Pick how many tiles it needs.",
+        "tiles": { "min": 12, "max": 100 },
+        "rule": "The game lists every floor that fits the tiles (up to 20 wide and 30 long). It needs at least two floors, so the puzzle has a choice.",
+        "saveKey": "myBowls",
+        "maxSaved": 5
+      },
+      "captions": {
+        "stretch": "skrrt, the floor stretches",
+        "chalk": "squeak, the chalk line slides",
+        "saw": "zzzip! the saw cuts",
+        "pave": "shhhk, tiles pour in",
+        "fit": "clack! a perfect fit",
+        "hole": "plunk, a wheel in a hole",
+        "pile": "rumble, a tile mountain",
+        "fence": "tink tink tink, the fence goes around",
+        "sunrise": "the sky turns pink: sunrise"
+      }
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Design a bowl with 36 tiles for another crew. Can they find the floor with the shortest fence?",
+      "Cut a paper floor at a different line, not the tens. Do the rooms still add up?",
+      "Swap one dough ball for something else that conducts. Which makes the best arrow pad?"
+    ],
+    "inGame": "Bowl maker: pick how many tiles. A friend stretches a floor that fits and hunts for the shortest fence."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "How did sawing the floor into rooms make counting faster?",
+      "model": "We sawed 23 by 15 at the tens lines, so we added 200, 30, 100 and 15.",
+      "frames": ["I sawed the floor at ___ because...", "The rooms had ___ and ___ tiles, so...", "Tiles are... Fence is...", "At first I thought... Now I think..."]
+    },
+    "exitTicket": [
+      { "q": "Which shows a way to find 6 x 14?",
+        "choices": ["(6 x 10) + 4", "(6 x 10) + (6 x 4)", "(6 x 1) + (6 x 4)", "(6 + 10) x (6 + 4)"], "answer": 1, "show": "area:6x14",
+        "why": "Saw 14 into 10 and 4. One room is 6 x 10, the other is 6 x 4. Add the rooms: 60 + 24 = 84.",
+        "nudge": "Picture the floor. Did both rooms get all their tiles?",
+        "reveals": ["paving the big room but giving the small room only one row", "correct", "reading the 1 in 14 as one, when it is one ten", "adding the sides before multiplying, so no rooms at all"] },
+      { "q": "A skate floor is 23 tiles long and 15 tiles wide. How many tiles cover it?",
+        "choices": ["38", "76", "215", "345"], "answer": 3, "show": "area:15x23",
+        "why": "Saw it into four rooms: 200, 30, 100 and 15. All four together: 345.",
+        "nudge": "Saw at both tens lines. How many rooms do you get?",
+        "reveals": ["adding the two sides instead of covering the floor", "finding the fence all the way around, not the tiles inside", "paving only two corners and leaving two rooms empty", "correct"] },
+      { "q": "A bowl has 48 tiles. One side is 6 tiles long. How long is the fence all the way around?",
+        "choices": ["28", "8", "14", "54"], "answer": 0, "show": "fence:6x8",
+        "why": "6 times 8 is 48, so the other side is 8. Fence: 6 + 8 + 6 + 8 = 28.",
+        "nudge": "Find the missing side first. Then walk all four sides.",
+        "reveals": ["correct", "finding the missing side and stopping before the fence", "adding only two of the four sides", "adding the tiles to a side, mixing up tiles and fence"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build a blueprint controller: four play-dough arrow pads, a foil SAW and a foil PAVE. In the game they stretch a bowl floor to an ordered size, saw it at the tens line into easy rooms, and pave each room, so a two-digit by two-digit product (and a three-digit by one-digit one) is built as an area model and added up from partial products. TILES and FENCE counters stay on together, the last levels put the unknown on a side length, and a paper floor cut with real scissors makes the distributive property something students hold.",
+    "prep": "10 minutes before class, 5 on the day. One tray per crew: board, cable, 7 clips, the foil bracelet from math-01, a 30 x 30 cm cardboard square, 4 walnut-size dough balls in a bag, foil, tape, grid paper, scissors, a marker. Check wheat allergies; foil squares replace dough. Dough dries out in an hour in the open: keep it bagged until the build.",
+    "launch": "Show a 6 by 14 rectangle on grid paper. Ask: 'How many squares? Don't count one by one.' Take two strategies, do not settle which is best, and play the scene.",
+    "facilitation": [
+      "Ask: where would you saw this floor so every room is easy? Why there?",
+      "Ask the Recorder to read each room aloud as a multiplication: '6 rows of 10 is 60.'",
+      "When Static's fast way leaves holes, ask: which rooms did Static skip? How do you know they need tiles?",
+      "Point at the two counters: which one grew when you stretched one tile longer? By how much? Why are they different?",
+      "In the 24-tile puzzle, ask: what stayed the same each time? What changed?",
+      "In the missing-side level, ask: what multiplication sentence is hiding here? Which number is missing?"
+    ],
+    "lookFors": [
+      "Students saw at a tens (or hundreds) line and name each room as a product.",
+      "Students cut their paper 6 by 14 floor at 10 and write 60 and 24 inside the pieces.",
+      "Students say why 200 + 15 is not the whole 23 by 15 floor, pointing at the missing rooms.",
+      "Students use 'tiles' or 'area' for inside and 'fence' or 'perimeter' for around, and do not mix the units.",
+      "Students find a missing side by asking 'what times this side makes the tiles?'"
+    ],
+    "differentiation": {
+      "support": "Stay in levels 1, 2 and 5. Draw and cut every floor on grid paper first, then pave it in the game. Use floors with one side under 10 (grade 3 band: 3.MD.C.7c).",
+      "stretch": "Play the spicy 2 x 1,342 boardwalk. Then write 23 x 15 in the standard algorithm and find each of the four rooms inside it (toward 5.NBT.B.5).",
+      "el": "Picture cards: TILES with a filled square, FENCE with a ring around it. Sentence frames: 'This room is __ rows of __. That is __ tiles.' 'The fence is __ + __ + __ + __.' Students may count in a home language first."
+    },
+    "roles": "BUILDER (builds the blueprint and cuts the paper floors), PLAYER (stretches, saws and paves); a third child is the RECORDER (writes each room's tiles and adds the rooms up). Swap BUILDER and PLAYER at the pit stop, and again every couple of levels; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket checks the area model for 6 x 14 (item 1), a four-room product (item 2) and a missing side followed by perimeter (item 3). 'reveals' names the idea behind each wrong choice: tens-by-tens-and-ones-by-ones, adding sides, and mixing tiles with fence. The cut paper floor and the Recorder's room sums are evidence for 4.NBT.B.5.",
+    "rubric": [
+      "1 Counts tiles one by one or adds the side lengths; mixes up tiles and fence.",
+      "2 Saws a one-digit by two-digit floor into two rooms, but pairs only tens with tens and ones with ones on a two-digit by two-digit floor.",
+      "3 Finds all partial products for a two-digit by two-digit floor, keeps tiles and fence apart, and finds a missing side from the tiles.",
+      "4 Also explains why any cut gives the same total, and relates the four rooms to the steps of the standard algorithm."
+    ],
+    "extensions": [
+      "Measure the real classroom rug in floor tiles or meter sticks. Saw it on paper and find the area.",
+      "Same tiles, different fence: every crew builds a different 36-tile floor and the class orders them by fence.",
+      "Read a room from the other side: a 12 by 14 floor is also 14 by 12. Do the rooms change?"
+    ],
+    "sources": [
+      { "title": "Math research: quest 3, Pave the Park; hard spot 3.5 (area versus perimeter); grade 4 makey-able ideas", "url": "docs/research/03-standards-math.md" },
+      { "title": "Exit-ticket items 3.1 to 3.3", "url": "docs/research/03-standards-math.md" },
+      { "title": "Build patterns: play-dough pads on islands; foil pad on cardboard; foil bracelet", "url": "docs/research/02-instructables.md" }
+    ]
+  },
+  "reward": { "keycap": "▦", "name": "The Floor Cap", "line": "Tally: 'Four rooms. Three hundred forty-five tiles. One fuzzball. All counted!'" }
+}

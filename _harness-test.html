@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>harness-test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Throwaway self-test page for tools/ (dev server + headless harness). Not part of the game.
+    /_harness-test.html         spinning WebGL2 triangle, key listener, iframe with its own key listener
+    /_harness-test.html?bad     also does a console.error, a console.warn and a fetch that 404s
+    /_harness-test.html?throw   also throws an uncaught exception
+    /_harness-test.html?slow    sets window.__ready only after 1.5 s
+    /_harness-test.html?xframe  loads the iframe from the other loopback name (a cross-site, out-of-process iframe)
+  State for tests is exposed on window.__harness; window.__ready becomes true after the first drawn frame.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #14161c; color: #e8e8f0; font: 14px/1.4 Menlo, monospace; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #hud { position: fixed; left: 12px; top: 10px; white-space: pre; text-shadow: 0 1px 2px #000; }
+  #pad { position: fixed; right: 12px; top: 10px; width: 120px; height: 60px; background: #2b3350;
+         border: 2px solid #8fa0ff; display: flex; align-items: center; justify-content: center; user-select: none; }
+  iframe { position: fixed; right: 12px; bottom: 12px; width: 300px; height: 110px; border: 2px solid #ffd166; background: #fff; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud">loading</div>
+<div id="pad">clicks: 0</div>
+<iframe id="child" title="child frame"></iframe>
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search);
+  var H = window.__harness = {
+    renderer: null, vendor: null, version: null, webgl2: false,
+    frames: 0, fps: 0, lastKey: null, keys: [], clicks: 0, lastClick: null, moves: 0, drag: null
+  };
+  window.__ready = false;
+
+  // ---- iframe: same-origin by default, cross-site (other loopback name) with ?xframe ----
+  var frameSrc = '_harness-test-frame.html';
+  if (q.has('xframe')) {
+    var other = location.hostname === 'localhost' ? '127.0.0.1' : 'localhost';
+    frameSrc = location.protocol + '//' + other + ':' + location.port + '/_harness-test-frame.html';
+  }
+  document.getElementById('child').src = frameSrc;
+
+  // ---- input listeners ----
+  addEventListener('keydown', function (e) {
+    H.lastKey = e.code;
+    H.keys.push({ type: 'down', code: e.code, key: e.key, keyCode: e.keyCode, repeat: e.repeat, t: Math.round(performance.now()) });
+    document.title = e.code;
+    if (e.code === 'Tab' || e.code === 'Space' || e.code.indexOf('Arrow') === 0) e.preventDefault();
+  });
+  addEventListener('keyup', function (e) {
+    H.keys.push({ type: 'up', code: e.code, key: e.key, keyCode: e.keyCode, t: Math.round(performance.now()) });
+  });
+  var pad = document.getElementById('pad');
+  pad.addEventListener('click', function (e) {
+    H.clicks++; H.lastClick = { x: e.clientX, y: e.clientY };
+    pad.textContent = 'clicks: ' + H.clicks;
+  });
+  addEventListener('mousemove', function () { H.moves++; });
+  addEventListener('mousedown', function (e) { H.drag = { from: [e.clientX, e.clientY], to: null }; });
+  addEventListener('mouseup', function (e) { if (H.drag) H.drag.to = [e.clientX, e.clientY]; });
+
+  // ---- deliberate failures ----
+  if (q.has('bad')) {
+    console.error('harness-test deliberate console.error');
+    console.warn('harness-test deliberate console.warn');
+    fetch('_harness-test-missing-404.json').then(function (r) { H.badStatus = r.status; });
+  }
+  if (q.has('throw')) {
+    setTimeout(function () { throw new Error('harness-test deliberate uncaught exception'); }, 0);
+  }
+
+  // ---- WebGL2 spinning triangle (no libraries) ----
+  var canvas = document.getElementById('gl');
+  var hud = document.getElementById('hud');
+  var gl = canvas.getContext('webgl2', { antialias: true });
+  H.webgl2 = !!gl;
+  if (!gl) {
+    hud.textContent = 'NO WEBGL2 CONTEXT';
+    console.error('harness-test: could not create a WebGL2 context');
+    window.__ready = true;
+    return;
+  }
+  var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+  H.renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+  H.vendor = dbg ? gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR);
+  H.version = gl.getParameter(gl.VERSION);
+
+  function shader(type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER,
+    '#version 300 es\nin vec2 p; in vec3 c; uniform float a; uniform float aspect; out vec3 v;\n' +
+    'void main(){ float s=sin(a), k=cos(a); vec2 r=vec2(p.x*k-p.y*s, p.x*s+p.y*k); r.x/=aspect; v=c; gl_Position=vec4(r,0.,1.); }'));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER,
+    '#version 300 es\nprecision mediump float; in vec3 v; out vec4 o; void main(){ o=vec4(v,1.); }'));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  var data = new Float32Array([
+     0.0,  0.75, 1.0, 0.25, 0.3,
+    -0.65, -0.4, 0.2, 0.9, 0.4,
+     0.65, -0.4, 0.25, 0.45, 1.0]);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  var lp = gl.getAttribLocation(prog, 'p'), lc = gl.getAttribLocation(prog, 'c');
+  gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 20, 0);
+  gl.enableVertexAttribArray(lc); gl.vertexAttribPointer(lc, 3, gl.FLOAT, false, 20, 8);
+  var ua = gl.getUniformLocation(prog, 'a'), uasp = gl.getUniformLocation(prog, 'aspect');
+
+  var t0 = performance.now(), fpsT = t0, fpsN = 0;
+  function frame(now) {
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0.08, 0.09, 0.12, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(ua, (now - t0) / 1000); gl.uniform1f(uasp, canvas.width / Math.max(1, canvas.height));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    H.frames++; fpsN++;
+    if (now - fpsT >= 500) { H.fps = Math.round(fpsN * 1000 / (now - fpsT)); fpsN = 0; fpsT = now; }
+    hud.textContent = 'harness-test\nrenderer: ' + H.renderer + '\nfps: ' + H.fps + '   frames: ' + H.frames +
+      '\nlast key: ' + (H.lastKey || '(none)') + '\nsize: ' + innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio + 'x';
+    if (!window.__ready && !q.has('slow')) window.__ready = true;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  if (q.has('slow')) setTimeout(function () { window.__ready = true; }, 1500);
+})();
+</script>
+</body>
+</html>

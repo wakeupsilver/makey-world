@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-game · Makey Makey World</title>
+<!--
+  Standalone host for ONE mini-game.  /play/index.html?game=<id>&quest=<questId>&mode=play|remix&level=n
+  Test extras: &speed=4 (fast-forward the game clock), &seed=abc, &muted.
+  Test hooks: window.__ready (true once mounted, or once the error card shows), window.__events (every
+  host event), window.__game (set by the game). Posts {type:'mmw:play', event, …} to window.parent.
+-->
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="./host.css" data-mm-host-css>
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  #game { position: fixed; inset: 0; }
+</style>
+</head>
+<body class="mm mm-night">
+<main id="game" aria-label="Mini-game"></main>
+<script type="module">
+import { mountGame } from './host.js';
+import { loadQuest } from '../shared/quests.js';
+import save from '../shared/save.js';
+
+const params = new URLSearchParams(location.search);
+const gameParam = params.get('game');
+const questId = params.get('quest');
+const mode = params.get('mode') === 'remix' ? 'remix' : 'play';
+const level = Number(params.get('level')) || 1;
+
+window.__events = [];
+window.__ready = false;
+const post = (msg) => { if (window.parent !== window) { try { window.parent.postMessage(msg, location.origin); } catch { /* detached */ } } };
+
+function record(e) {
+  window.__events.push(e);
+  post({ type: 'mmw:play', ...e });
+  // Standalone play still counts: a finished game marks the quest's PLAY beat (only in play mode).
+  if (e.event === 'complete' && questId && mode === 'play' && !e.replay) save.recordPlay(questId, { stars: e.stars, score: e.score });
+}
+
+let quest = null;
+if (questId) {
+  try { quest = await loadQuest(questId); }
+  catch (err) { console.warn('[play] quest not found, playing with defaults:', err.message); }
+}
+const gameId = gameParam || (quest && quest.play && quest.play.game) || '';
+if (quest) document.body.dataset.pathway = quest.pathway;
+document.title = `${(quest && quest.title) || gameId || 'Mini-game'} · Makey Makey World`;
+
+const handle = mountGame(document.getElementById('game'), { gameId, quest, mode, level, onEvent: record });
+await handle.ready;
+window.__host = handle;
+window.__ready = true;
+addEventListener('pagehide', () => handle.destroy());
+</script>
+</body>
+</html>

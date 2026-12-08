@@ -1,0 +1,478 @@
+{
+  "id": "ela-05",
+  "pathway": "ela",
+  "order": 5,
+  "title": "Sound Stage",
+  "tagline": "A radio play has no pictures. Your words have to make them.",
+  "minutes": 60,
+  "standards": [
+    { "code": "W.4.3b", "set": "CCSS-ELA", "role": "primary",
+      "text": "Use dialogue and description to develop experiences and events or show the responses of characters to situations." },
+    { "code": "W.4.3d", "set": "CCSS-ELA", "role": "primary",
+      "text": "Use concrete words and phrases and sensory details to convey experiences and events precisely." },
+    { "code": "RL.4.5", "set": "CCSS-ELA", "role": "primary",
+      "text": "Explain major differences between poems, drama, and prose, and refer to the structural elements of poems (e.g., verse, rhythm, meter) and drama (e.g., casts of characters, settings, descriptions, dialogue, stage directions) when writing or speaking about a text." },
+    { "code": "L.4.2b", "set": "CCSS-ELA", "role": "primary",
+      "text": "Use commas and quotation marks to mark direct speech and quotations from a text." },
+    { "code": "W.3.3b", "set": "CCSS-ELA", "role": "onramp",
+      "text": "Use dialogue and descriptions of actions, thoughts, and feelings to develop experiences and events or show the response of characters to situations." },
+    { "code": "W.5.3b", "set": "CCSS-ELA", "role": "stretch",
+      "text": "Use narrative techniques, such as dialogue, description, and pacing, to develop experiences and events or show the responses of characters to situations." }
+  ],
+  "bigIdea": "A radio play has no pictures, so the words make the pictures. A sound only works when the words set it up: 'the old door creaks open' earns the creak. Dialogue shows what a character feels. Stage directions in parentheses tell you what to do, and you never say them out loud.",
+  "objectives": [
+    "I can tell the parts of a script apart: cast, setting, dialogue and stage directions, and say how a script is different from a story.",
+    "I can choose concrete words that set up a sound so a listener can picture it.",
+    "I can write dialogue that shows a feeling, and turn a script line into a story sentence with quotation marks and a comma."
+  ],
+  "vocabulary": [
+    { "word": "script", "kid": "the written words of a play, with every part labelled" },
+    { "word": "cast", "kid": "the list of characters in a play" },
+    { "word": "dialogue", "kid": "the words the characters say out loud" },
+    { "word": "stage direction", "kid": "words in parentheses that tell an actor what to do, never said out loud" },
+    { "word": "sound effect", "kid": "a sound that helps the listener picture what is happening" },
+    { "word": "sensory detail", "kid": "a word that lets you see, hear, feel, smell or taste it" }
+  ],
+  "misconception": "Everything in a script is read out loud, stage directions too. A sound effect can go anywhere, and 'it was loud' sets up a sound as well as 'thunder cracked over the water'. Also: quotation marks go around the whole sentence, 'said Wren' included. (Really: directions are done, not said; a sound needs concrete words that make its picture; the quotation marks hold only the spoken words, with a comma before the closing mark.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "7 alligator clips",
+      "a sheet of aluminum foil about the size of a sheet of paper (the thunder sheet)",
+      "1 small plastic cup with a little water, and a strip of foil",
+      "1 lump of play dough and 1 damp sponge",
+      "a thick, soft pencil (4B to 6B) and a card",
+      "1 metal spoon",
+      "a foil bracelet (or foil to make one)",
+      "the script sheet 'The Storm Inside' and a pencil"
+    ],
+    "prep": "Print one script sheet per child. Put a towel under every water cup and keep the cups on the far side of the table from the computer. Dampen the sponges so they are wet but do not drip. Offer gluten-free dough or modelling clay where needed.",
+    "noKit": "Use the keyboard: Space is THUNDER, up is SPLASH, down is SQUELCH, left is FOOTSTEPS, right is CREAK, click is CLANG. On the laptop keyboard D is the next line, A is the line before, S chooses and W reads the line aloud. Make the real sounds with your hands and the materials as you press."
+  },
+  "crew": { "builder": "plays the sound board", "player": "reads the parts out loud", "recorder": "runs the prompter with A, S and D and writes your scene" },
+  "scene": {
+    "where": "The little theater, Story Harbor",
+    "minutes": 4,
+    "summary": "Every Friday the little theater does a radio play for the whole harbor. Tonight there are scripts but no sound: the sound box went dark with the lights. Quill explains that a radio play has no pictures, so the words make them, and that a sound only works when the words set it up. Then the thunder sheet booms all by itself.",
+    "lines": [
+      { "who": "quill", "mood": "excited", "text": "This is the little theater. Every Friday it does a radio play for the whole harbor." },
+      { "who": "quill", "mood": "worried", "text": "Tonight we have the scripts. But no sound. The sound box went dark with the lights." },
+      { "who": "quill", "mood": "explaining", "text": "A radio play has no pictures. Listeners close their eyes. Our words make the pictures." },
+      { "who": "quill", "mood": "thinking", "text": "Sounds help. A creak, a splash, a clang. But a sound needs words to set it up." },
+      { "who": "you", "mood": "action", "text": "(You knock on the old wooden door. It groans. Far out on the water, thunder rumbles.)" },
+      { "who": "quill", "mood": "puzzled", "text": "Without words, a creak is just a noise. A door? A boat? A cat on a step?" },
+      { "who": "quill", "mood": "gentle", "text": "One more rule. Words in parentheses tell you what to do. You never say them on air." },
+      { "who": "static", "mood": "crackle", "text": "Kssh... KRAKOOM!" },
+      { "who": "quill", "mood": "surprised", "text": "Was that the thunder sheet? That was the best thunder I've ever heard." },
+      { "who": "quill", "mood": "amused", "when": "otherReelStarted", "text": "It makes noise in the other districts too? Here, it might get a part." },
+      { "who": "quill", "mood": "brave", "text": "Let's build a sound board from real things. Six sounds. Each one has to be earned." }
+    ]
+  },
+  "build": {
+    "title": "Foley Board",
+    "minutes": 18,
+    "what": "Six real sound-makers on six keys: a foil thunder sheet, a cup of water with a foil strip, a lump of play dough, a thick pencil zigzag, a damp sponge and a metal spoon. You wear a foil bracelet on EARTH, so touching any one plays its sound in the game.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "you", "note": "Wear a foil bracelet clipped to EARTH. One hand is free to touch the sounds." },
+      "connections": [
+        { "key": "space", "to": "the foil thunder sheet (THUNDER)", "thing": "foil" },
+        { "key": "up", "to": "the foil strip in the water cup (SPLASH)", "thing": "water" },
+        { "key": "left", "to": "the play dough (FOOTSTEPS)", "thing": "dough" },
+        { "key": "down", "to": "the damp sponge (SQUELCH)", "thing": "sponge" },
+        { "key": "right", "to": "the pencil zigzag (CREAK)", "thing": "graphite" },
+        { "key": "click", "to": "the metal spoon (CLANG)", "thing": "metal" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Make a foil bracelet. Clip it to EARTH. Foil touches skin.", "tip": "EARTH first. Now every sound can be tested right away.", "art": "earth", "earth": true },
+      { "text": "Tape a big foil sheet to the table edge. Clip SPACE to it. Touch it.", "tip": "This is your thunder sheet. Shake it for real thunder.", "art": "foil", "wires": ["space"], "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Pour a little water in a cup. Tape a foil strip inside it.", "tip": "The strip runs over the rim. The cup stays far from the computer.", "art": "foley" },
+      { "text": "Clip UP to the strip, above the water. Dip one finger in.", "tip": "Dry clip, wet finger. A towel goes under the cup.", "art": "foley", "wires": ["up"], "check": { "keys": ["up"], "expect": "lit" } },
+      { "text": "Clip LEFT to the dough and DOWN to the damp sponge. Touch each.", "tip": "Damp, not dripping. Squeeze the sponge over the sink first.", "art": "board", "wires": ["left", "down"], "check": { "keys": ["left", "down"], "expect": "lit" } },
+      { "text": "Draw a thick pencil zigzag. Clip RIGHT to it. Clip CLICK to a spoon.", "tip": "Press hard and go over the zigzag five times.", "art": "foley", "wires": ["right", "click"], "check": { "keys": ["right", "click"], "expect": "lit" } },
+      { "text": "Read: 'The old door creaks open.' Predict which sound fits. Then touch it.", "tip": "Which words made the picture? Point to them.", "art": "predict" }
+    ],
+    "test": { "keys": ["space", "up", "left", "down", "right", "click"], "say": "Touch the thunder sheet, the water, the dough, the sponge, the zigzag and the spoon. Six keys light, one at a time. Let go: all dark." },
+    "pitStop": "Six sounds work? Say a line that would earn the SPLASH. Which words make the picture? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "The water cup does nothing", "try": "Is the foil strip in the water? Is your finger in the water too? Is your bracelet on skin?" },
+      { "if": "The zigzag does nothing", "try": "Make it darker and thicker. Touch the line itself, near the clip at first." },
+      { "if": "The sponge stays lit", "try": "It is too wet and touching something else. Squeeze it out and move it to its own spot." },
+      { "if": "Two sounds play together", "try": "Two things are touching, or a wet spot joins them. Dry the table and spread them out." },
+      { "if": "A clip keeps popping off", "try": "Fold a thick foil tab for it to bite. Tape the wire down a hand-width away." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Water stays in its cup, on a towel, far from the computer. Wipe up drips right away.",
+      "Play dough is for touching, not eating.",
+      "Foil edges can be sharp. Fold them under."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "sound-stage",
+    "minutes": 18,
+    "pitch": "Put on the radio play in the little theater. A sound only plays if the words set it up, and nobody says a stage direction on air.",
+    "mechanic": "The script scrolls on a big prompter: cast list, setting line, dialogue in speech bubbles, stage directions in parentheses. The RECORDER runs the prompter's reading light with D (next line) and A (line before); the PLAYER reads the parts out loud; the BUILDER plays the six real sounds. In the dark seats sits an audience of harbor folk with their eyes closed, and every sound puts a picture in the thought bubbles over their heads. When the words on the lit line set a sound up, the sound plays big and every listener sees the same picture: the creaking door, the foot in the bucket. When nothing in the words set it up, the pictures go silly. Between performances there are quick cards: say it or do it, which words earn the sound, which line shows a feeling, where the quotation marks go. Last, you build your own scene for the gap at the end of the script and perform it.",
+    "controls": {
+      "space": "THUNDER (the foil sheet)",
+      "up": "SPLASH (the water cup)",
+      "down": "SQUELCH (the damp sponge)",
+      "left": "FOOTSTEPS (the play dough)",
+      "right": "CREAK (the pencil zigzag)",
+      "click": "CLANG (the spoon)",
+      "d": "prompter: next line (also: next choice)",
+      "a": "prompter: line before (also: last choice)",
+      "s": "choose",
+      "w": "hear the lit line read aloud"
+    },
+    "levels": [
+      { "name": "Sound check", "goal": "Play with the six sounds. Then play the one each line sets up, or none.",
+        "content": { "cues": 4, "idea": "Words first, then the sound." } },
+      { "name": "Say it or do it?", "goal": "Sort the parts of a script. Directions are done, never said.",
+        "content": { "twist": "Static reads a stage direction out loud on air" } },
+      { "name": "Earn the sound", "goal": "Pick the words that make a picture. Then play the sound they earn.",
+        "content": { "idea": "Concrete words beat 'something happened'." } },
+      { "name": "Show it", "goal": "Pick dialogue that shows a feeling. Then turn script lines into story sentences.",
+        "content": { "twist": "a script line becomes a story line with quotation marks" } },
+      { "name": "On air", "goal": "Perform 'The Storm Inside' for the harbor. Earn every sound.",
+        "content": { "script": "the-storm-inside", "cues": 7, "twist": "Static's crackle joins the last thunder" } },
+      { "name": "Your scene", "goal": "Build the missing scene, one line of each kind. Then perform it.",
+        "content": { "slots": 4, "banks": "radioScene" } }
+    ],
+    "showed": "The words make the picture. The sound only works when they set it up.",
+    "starWords": ["the show went on air", "6 sounds earned first", "your scene earned its sound"],
+    "win": "Perform the whole script and your own scene. Stars are for sounds played on lines that earned them, on the first press, and for a scene whose words set up its sound, never for speed.",
+    "feedback": "An unearned sound is funny, not a fail. Clang the spoon on the creaking-door line and every listener pictures the door as a giant gong. Thunder on a quiet line and one listener opens an umbrella indoors. Splash before Quill steps in the bucket and the bucket looks around, puzzled: not yet! When Static reads a stage direction out loud, the audience hears 'open parenthesis, whispering' and giggles. Then Quill points back into the words: 'Open circuit! Which words in this line make a picture of that sound?' The line stays lit so you can read it again.",
+    "config": {
+      "seed": 505,
+      "theater": "The little theater on Story Harbor: a tiny stage with a red curtain, one old microphone on a stand, a thunder sheet hanging at the back, and three rows of harbor folk in the dark with their eyes closed.",
+      "pads": [
+        { "key": "space", "id": "thunder", "label": "THUNDER", "real": "the foil thunder sheet", "picture": "a storm cloud cracking over the harbor" },
+        { "key": "up", "id": "splash", "label": "SPLASH", "real": "a finger in the water cup", "picture": "a foot plunging into a bucket" },
+        { "key": "down", "id": "squelch", "label": "SQUELCH", "real": "the damp sponge", "picture": "a soggy shoe" },
+        { "key": "left", "id": "footsteps", "label": "FOOTSTEPS", "real": "the play dough", "picture": "small feet crossing wooden boards" },
+        { "key": "right", "id": "creak", "label": "CREAK", "real": "the pencil zigzag", "picture": "an old door swinging open" },
+        { "key": "click", "id": "clang", "label": "CLANG", "real": "the spoon", "picture": "a lantern banging on an iron rail" }
+      ],
+      "prompter": { "next": "d", "back": "a", "choose": "s", "hear": "w", "note": "The laptop keyboard's own keys. The RECORDER sits at the laptop as the stage manager." },
+      "earnWindow": "A sound is earned while its set-up line is lit, or the line right after it.",
+      "scripts": {
+        "the-storm-inside": {
+          "title": "The Storm Inside",
+          "cast": ["ANNOUNCER", "QUILL, a radio host", "KEEPER WREN, the lighthouse keeper", "STATIC, who only crackles"],
+          "setting": "The little theater on Story Harbor. Ten o'clock at night. The power is out, and rain drips through the roof.",
+          "lines": [
+            { "who": "ANNOUNCER", "say": "Story Harbor, ten o'clock. Outside the little theater, thunder rumbles over the water.", "sets": "thunder", "setup": "thunder rumbles over the water" },
+            { "who": "QUILL", "dir": "holding up a flashlight", "say": "Keeper Wren? Are you in here?" },
+            { "who": "ANNOUNCER", "say": "The old front door creaks open, slowly.", "sets": "creak", "setup": "door creaks open" },
+            { "who": "WREN", "say": "Right here, dear. Mind the step. Oh! I just knocked my lantern against the iron railing.", "sets": "clang", "setup": "knocked my lantern against the iron railing" },
+            { "who": "QUILL", "dir": "whispering", "say": "Why are we whispering?" },
+            { "who": "WREN", "say": "Because something is walking across the stage. Listen. Footsteps. Small ones.", "sets": "footsteps", "setup": "Footsteps. Small ones." },
+            { "who": "QUILL", "dir": "swinging the flashlight around", "say": "I don't see anybody." },
+            { "who": "WREN", "say": "Careful! The roof leaks. There's a bucket of rainwater right by your feet.", "tooEarly": "splash" },
+            { "who": "ANNOUNCER", "say": "Too late. Quill's foot goes straight into the bucket.", "sets": "splash", "setup": "foot goes straight into the bucket" },
+            { "who": "QUILL", "say": "Oh no. My shoe is soaked. Now every step goes squish.", "sets": "squelch", "setup": "every step goes squish" },
+            { "who": "WREN", "dir": "laughing", "say": "You sound like a happy frog." },
+            { "who": "QUILL", "dir": "folding both arms", "say": "I am not a frog. I am a radio host, and I have a show to save." },
+            { "who": "QUILL", "say": "We came for the thunder sheet. The show needs a storm, and the real storm is outside." },
+            { "who": "WREN", "say": "It hangs at the back. A big sheet of metal. Give it a shake and it booms." },
+            { "who": "ANNOUNCER", "say": "Quill reaches for it. But before Quill can touch it, the sheet shakes all by itself.", "sets": "thunder", "setup": "the sheet shakes all by itself", "static": true },
+            { "who": "QUILL", "dir": "stepping back", "say": "Who did that?" },
+            { "who": "STATIC", "say": "Kssh!" },
+            { "who": "WREN", "dir": "softly", "say": "Well, look at that. Our thunder has fur." },
+            { "gap": true, "say": "Your scene goes here." }
+          ],
+          "prose": "At ten o'clock, thunder rumbled over Story Harbor. Quill pushed open the old front door of the little theater, and it creaked. \"Keeper Wren?\" Quill called, holding up a flashlight. \"Are you in here?\" \"Right here, dear,\" said Wren. \"Mind the step.\""
+        }
+      },
+      "model": {
+        "pictures": "Every listener has a thought bubble. An earned sound puts the same clear picture in every bubble. An unearned sound puts a different, silly picture in each one: nobody agrees what they heard.",
+        "parts": "On the prompter, each part has its own shape: the cast list is a row of name tags, the setting line sits on a signboard, dialogue sits in speech bubbles after a name, and stage directions sit in parentheses in small italic type. From level 3 on, the shapes fade and only the words and the parentheses are left, like a real script.",
+        "likeNotLike": "Like a real radio play: a cast, a setting, dialogue, directions and sound effects made by hand. Not like a real one: real sound crews can play any sound any time. Here a sound waits for its words, so you can see that words make pictures."
+      },
+      "stars": { "one": "the show went on air", "two": "6 or more of the 7 sounds earned on the first press", "three": "you also built a scene whose words earn its sound" },
+      "levels": [
+        {
+          "id": 1, "name": "Sound check", "newIdea": "A sound needs words that set it up, so read the line first.",
+          "items": [
+            { "type": "toy", "seconds": 15, "scored": false,
+              "prompt": "Six real sounds! Touch any one. Watch the listeners' pictures.", "after": "Every sound makes a picture. But which picture? The words decide." },
+            { "type": "cue", "guided": true, "scored": false,
+              "line": "The old front door creaks open, slowly.", "answer": "creak",
+              "prompt": "Read it out loud. Then play the sound the words set up.",
+              "after": "'Door creaks open' set it up. Every listener sees the same door." },
+            { "type": "cue", "scored": true,
+              "line": "Wren knocked her lantern against the iron railing.", "answer": "clang",
+              "after": "A lantern hitting iron: CLANG. The words made the picture first." },
+            { "type": "cue", "scored": true,
+              "line": "Far out over the water, thunder rolled.", "answer": "thunder",
+              "after": "'Thunder rolled' earned the thunder sheet." },
+            { "type": "quiet", "scored": true,
+              "line": "Quill sat very still and listened.",
+              "ask": "Which sound do these words set up?",
+              "choices": ["THUNDER", "FOOTSTEPS", "No sound. Nothing is set up."], "answer": 2,
+              "after": "Nothing made a sound in those words. Silence is earned too." }
+          ]
+        },
+        {
+          "id": 2, "name": "Say it or do it?", "newIdea": "Dialogue is said and directions are done. The cast and setting tell who and where.",
+          "items": [
+            { "type": "part", "scored": true, "line": "(holding up a flashlight)",
+              "ask": "What do you do with this part?",
+              "choices": ["SAY IT out loud", "DO IT, don't say it", "It tells WHO and WHERE"], "answer": 1,
+              "after": "Parentheses mean a direction. The actor does it and says nothing." },
+            { "type": "part", "scored": true, "line": "QUILL: Keeper Wren? Are you in here?",
+              "ask": "What do you do with this part?",
+              "choices": ["SAY IT out loud", "DO IT, don't say it", "It tells WHO and WHERE"], "answer": 0,
+              "after": "A name, then words: that's dialogue. Quill's reader says it." },
+            { "type": "part", "scored": true, "line": "SETTING: The little theater. Ten o'clock at night.",
+              "ask": "What do you do with this part?",
+              "choices": ["SAY IT as Quill", "DO IT, don't say it", "It tells WHO and WHERE"], "answer": 2,
+              "after": "The setting tells where and when. The announcer can read it." },
+            { "type": "oops", "scored": true, "twist": "staticReads",
+              "story": "On air, Static reads Quill's line: 'Open parenthesis, whispering, close parenthesis. Why are we whispering?'",
+              "ask": "What went wrong?",
+              "choices": ["Static whispered too quietly", "Static read a stage direction out loud", "Static skipped a line"], "answer": 1,
+              "after": "'Whispering' is a direction. Static should whisper, not say the word." },
+            { "type": "compare", "scored": true,
+              "ask": "What does only the script have?",
+              "choices": ["Quotation marks", "Paragraphs", "A cast list and stage directions"], "answer": 2,
+              "after": "Scripts have a cast list and directions. Stories use quotation marks." }
+          ]
+        },
+        {
+          "id": 3, "name": "Earn the sound", "newIdea": "Concrete words make a picture. 'Something happened' makes no picture at all.",
+          "items": [
+            { "type": "earn", "scored": true, "sound": "splash",
+              "ask": "Which line earns the SPLASH?",
+              "choices": ["Something happened.", "Quill's foot plunged into the bucket.", "It was not good."], "answer": 1,
+              "after": "'Foot plunged into the bucket.' Now play it." },
+            { "type": "earn", "scored": true, "sound": "footsteps",
+              "ask": "Which line earns the FOOTSTEPS?",
+              "choices": ["Small feet pattered across the wooden stage.", "Someone was there.", "It was a little scary."], "answer": 0,
+              "after": "'Small feet pattered.' You can hear them before the sound plays." },
+            { "type": "fix", "scored": true, "sound": "creak",
+              "line": "The stairs ___ under Wren's boots.",
+              "ask": "Which word earns the CREAK?",
+              "choices": ["were there", "existed", "creaked"], "answer": 2,
+              "after": "'The stairs creaked under Wren's boots.' One exact word does the work." },
+            { "type": "fix", "scored": true, "sound": "squelch",
+              "line": "Quill's wet sock ___ inside the shoe.",
+              "ask": "Which word earns the SQUELCH?",
+              "choices": ["squished", "was", "stayed"], "answer": 0,
+              "after": "'Squished' is a sound word and a picture word." }
+          ]
+        },
+        {
+          "id": 4, "name": "Show it", "newIdea": "Words and actions can show a feeling. In a story, quotation marks hold only spoken words.",
+          "items": [
+            { "type": "show", "scored": true,
+              "ask": "Which line SHOWS that Quill is scared?",
+              "choices": ["QUILL: I am scared.", "QUILL: (backing into the wall) W-w-who's there?", "QUILL: Hello."], "answer": 1,
+              "after": "'I am scared' tells. Backing up and a shaky voice show it." },
+            { "type": "show", "scored": true,
+              "ask": "Which line SHOWS that Wren is brave?",
+              "choices": ["WREN: (marching to the back) Come out, whoever you are. I have a lantern.", "WREN: I am brave.", "WREN: Okay."], "answer": 0,
+              "after": "Marching toward the noise shows brave. No need to say it." },
+            { "type": "marks", "scored": true, "line": "QUILL: Who did that?",
+              "ask": "Turn the script line into a story sentence.",
+              "choices": ["Who did that? \"asked Quill.\"", "\"Who did that\" asked Quill?", "\"Who did that?\" asked Quill."], "answer": 2,
+              "after": "The marks hold only Quill's words. The question mark stays inside." },
+            { "type": "marks", "scored": true, "line": "WREN: (laughing) You sound like a happy frog.",
+              "ask": "Turn the script line into a story sentence.",
+              "choices": ["Wren laughed, \"You sound like a happy frog.\"", "Wren laughed \"You sound like a happy frog.\"", "Wren laughed, You sound like \"a happy frog.\""], "answer": 0,
+              "after": "A comma, then the spoken words in marks. 'Laughing' became 'Wren laughed'." }
+          ]
+        },
+        {
+          "id": 5, "name": "On air", "newIdea": "A performance: read your parts, do the directions, earn every sound.",
+          "items": [
+            { "type": "perform", "scored": true, "script": "the-storm-inside", "cues": 7, "finale": false,
+              "story": "The harbor is listening. Run the prompter, read the parts, play each sound when its words come.",
+              "partner": { "ask": "Did anyone say a stage direction out loud?", "choices": ["No, we did them", "Yes, once or twice"], "answer": 0, "observe": true },
+              "after": "On air! And the best thunder in the harbor had fur." }
+          ]
+        },
+        {
+          "id": 6, "name": "Your scene", "newIdea": "Your scene needs a setting, a feeling, a sound set-up and a direction.",
+          "items": [
+            { "type": "compose", "scored": true, "slot": "setting",
+              "ask": "Pick the line that tells WHERE and WHEN.",
+              "choices": ["SETTING: The back of the stage, one minute later.", "WREN: Hello?", "(tiptoeing)"], "answer": 0 },
+            { "type": "compose", "scored": true, "slot": "feeling",
+              "ask": "Pick the line that SHOWS a feeling.",
+              "choices": ["QUILL: It is a stage.", "QUILL: (voice shaking) Is it... a ghost?", "SETTING: The stage."], "answer": 1 },
+            { "type": "compose", "scored": true, "slot": "sound", "sound": "clang",
+              "ask": "Pick the line that SETS UP a sound.",
+              "choices": ["It was nice.", "Something was there.", "ANNOUNCER: Static bumps a tin bucket. It clangs like a bell."], "answer": 2 },
+            { "type": "compose", "scored": true, "slot": "direction",
+              "ask": "Pick the line an actor DOES, not says.",
+              "choices": ["(Wren holds out her hand to Static)", "WREN: Hand.", "SETTING: Hands."], "answer": 0 },
+            { "type": "perform", "scored": true, "script": "yours", "cues": 1, "finale": true,
+              "story": "Perform your scene. Earn its sound.",
+              "after": "Your scene is on air. Quill keeps it for the big show." }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "earned": "Earned! '{setup}' made the picture.",
+        "unearned": "Open circuit! Which words here make a picture of that sound?",
+        "tooEarly": "Not yet! Nobody has stepped in it yet. Keep reading.",
+        "missed": "That line set up a sound. What would you hear?",
+        "quietRight": "Silence, earned. Nothing in those words made a sound.",
+        "partRight": "Yes! {part}.",
+        "partWrong": "Look at the shape: a name and colon? Parentheses? A setting sign?",
+        "earnWrong": "True, but can you hear it? Pick words that make a picture.",
+        "showWrong": "That one names the feeling. Which line shows it by actions?",
+        "marksWrong": "Only the words really spoken go inside the marks.",
+        "composeWrong": "That line is a different kind. This slot needs {slot}.",
+        "staticThunder": "KRAKOOM! Static's crackle joined the thunder sheet. Best thunder in the harbor.",
+        "predictRight": "You predicted it. What made you think so?",
+        "predictSurprise": "A surprise! Read the line once more."
+      },
+      "hints": {
+        "cue": [
+          "(Static points at the lit line and cups a paw to its ear.)",
+          "Read the line again. What would you hear if you were there?",
+          "'The kettle whistled.' You'd hear a whistle. Words first, then sound.",
+          "Static covers three sounds that don't fit. You choose from three."
+        ],
+        "part": [
+          "(Static draws a circle around the parentheses.)",
+          "Is there a name and a colon? Parentheses? A setting sign?",
+          "Watch: 'MOM: (yawning) Bedtime.' Mom yawns and says only 'Bedtime.'",
+          "Static crosses out one choice. You choose from two."
+        ],
+        "earn": [
+          "(Static closes its eyes and listens.)",
+          "Close your eyes. Which line makes a picture you can hear?",
+          "'It was loud' or 'The bell clanged'? Only one makes a picture.",
+          "Static crosses out the vaguest line. You choose."
+        ],
+        "show": [
+          "(Static backs into a wall, shaking.)",
+          "Which line says the feeling? Which one shows it with an action?",
+          "Watch: 'I'm happy' tells. 'She spun around and laughed' shows.",
+          "Static crosses out the line that just names the feeling. You choose."
+        ],
+        "marks": [
+          "(Static hugs the words Quill really says.)",
+          "Which words did the character say out loud? Only those go inside.",
+          "Watch: \"Pass the salt,\" said Dad. The marks hug 'Pass the salt.'",
+          "Static crosses out one choice. You choose from two."
+        ],
+        "compose": [
+          "(Static points at the empty slot's label.)",
+          "What kind of line does this slot need?",
+          "Watch: a setting says where and when. A direction sits in parentheses.",
+          "Static crosses out a line of the wrong kind. You choose."
+        ]
+      },
+      "remix": {
+        "mode": "scene-writer",
+        "ask": "Write a 6 to 10 line scene with two sound set-ups. Perform it for a partner whose eyes are closed.",
+        "rule": "Your partner says what each sound made them picture. If it matches your words, the sound is earned.",
+        "saveKey": "radioScene",
+        "maxSaved": 3,
+        "banks": "Saved for your radio show."
+      },
+      "noKitNote": "With no kit the keys do the same jobs. Quill asks the BUILDER to make each real sound by hand as the key is pressed: shake the foil, dip a finger, squish the sponge.",
+      "captions": {
+        "thunder": "KRAKOOM: thunder rolls",
+        "splash": "sploosh: a splash",
+        "squelch": "squelch: a soggy step",
+        "footsteps": "pat, pat, pat: small footsteps",
+        "creak": "creeeak: an old door",
+        "clang": "CLANG: metal on iron",
+        "giggle": "the audience giggles",
+        "umbrella": "fwump: an umbrella opens",
+        "applause": "the harbor claps",
+        "next": "tk: the prompter rolls",
+        "static": "kssh: a crackle"
+      },
+      "done": "The curtain falls, and Static gets a name tag: THUNDER."
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Write a 6 line scene with two sound set-ups. Perform it while a partner listens with eyes closed.",
+      "Turn two lines of your scene into story sentences with quotation marks and a comma.",
+      "Add a seventh sound to your board from something new. Write a line that earns it."
+    ],
+    "inGame": "Scene writer: perform your own scene on the empty prompter. A partner names each picture."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "How did your words earn a sound in the radio play?",
+      "model": "I wrote 'the old door creaked open,' so the listener pictured the door before the creak.",
+      "frames": ["The words ___ set up the sound of ___ because...", "A stage direction is not said out loud because...", "A script is different from a story because...", "My character showed a feeling when..."]
+    },
+    "exitTicket": [
+      { "q": "In a radio play, which part should NOT be read out loud?",
+        "choices": ["QUILL: Keeper Wren? Are you in here?", "(holding up a flashlight)", "WREN: Right here, dear.", "ANNOUNCER: The old door creaks open."], "answer": 1, "show": "script",
+        "why": "Words in parentheses are a stage direction. The actor does it and says nothing. Dialogue after a name is said out loud.",
+        "nudge": "Look for parentheses. Are those words said, or done?",
+        "reveals": ["thinking a character's question is a direction", "correct", "thinking short lines are not said out loud", "thinking the announcer's lines are only for reading silently"] },
+      { "q": "Which line best sets up a SPLASH for a listener?",
+        "choices": ["Something happened near the bucket.", "It was a very wet night.", "Quill's foot plunged into the bucket of rainwater.", "Quill felt bad about it."], "answer": 2,
+        "why": "'Foot plunged into the bucket of rainwater' makes a picture you can hear. The other lines are true, but they make no clear picture.",
+        "nudge": "Close your eyes. Which line can you hear?",
+        "reveals": ["choosing a line with a place but no action to hear", "choosing a line about weather instead of a splash", "correct", "choosing a feeling instead of a sound"] },
+      { "q": "Which sentence is punctuated correctly?",
+        "choices": ["\"Mind the step,\" said Wren.", "\"Mind the step\" said Wren.", "Mind the step, \"said Wren.\"", "\"Mind the step, said Wren.\""], "answer": 0, "show": "script:story",
+        "why": "Only the spoken words go inside the quotation marks, and a comma comes before the closing mark: \"Mind the step,\" said Wren.",
+        "nudge": "Which words did Wren really say?",
+        "reveals": ["correct", "leaving out the comma before the closing mark", "putting the marks around 'said Wren' instead of the spoken words", "putting 'said Wren' inside the marks too"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build a six-sound foley board from real materials (foil sheet, water cup, dough, sponge, pencil zigzag, spoon) and use it to perform an original radio play, 'The Storm Inside'. The studio rule teaches the writing: a sound plays only when the words on the lit line set it up, so concrete, sensory words become the price of a sound (W.4.3d). Short cards sort the parts of a script (cast, setting, dialogue, stage directions) and compare the script with the same scene as prose (RL.4.5); pick dialogue and action that show a feeling (W.4.3b); and turn script lines into story sentences with quotation marks and a comma (L.4.2b). Last, crews assemble and perform a four-line scene for the gap at the end of the script, which is saved for the radio show in quest 10.",
+    "prep": "10 minutes. Per crew: foil sheet, cup with a little water and a towel, foil strip, play dough (or clay), a damp sponge, a 4B to 6B pencil and card, a metal spoon, 7 clips, a foil bracelet, one script sheet per child. Cups go on the far side of the table from the computer.",
+    "launch": "Ask the class to close their eyes. Tap a desk twice, then say 'The old door creaked open' and tap again. Ask: 'Which tap made a picture? Why?' Do not settle it; play the scene.",
+    "facilitation": [
+      "Before each sound, ask the PLAYER: which words in this line set it up? Point to them.",
+      "When a sound comes out silly, ask: what picture did the listeners get? What words would fix it?",
+      "On 'Say it or do it?', ask: what shape tells you? A name and a colon, parentheses, a setting sign.",
+      "Ask: what does the script have that the story doesn't? What does the story use instead of parentheses?",
+      "During the performance, the RECORDER runs the prompter; ask the crew to read each part twice in rehearsal before going on air.",
+      "When building the scene, ask: does your sound line make a picture someone could hear with eyes closed?"
+    ],
+    "lookFors": [
+      "Students do stage directions without saying them and can explain why.",
+      "Students name cast, setting, dialogue and stage directions, and one way a script differs from prose.",
+      "Students choose and write concrete sound and sense words ('plunged', 'pattered', 'creaked') over vague ones.",
+      "Students write dialogue that shows a feeling through what a character says or does.",
+      "Students punctuate a story sentence with quotation marks around only the spoken words and a comma before the closing mark."
+    ],
+    "differentiation": {
+      "support": "Keep the shape coding on (pause menu) so dialogue, directions and setting look different. Use three sounds only (thunder, creak, splash) and the first half of the script. Sentence frames for the scene (grade 3 band: W.3.3b, L.3.2c).",
+      "stretch": "Write a scene where the pace speeds up toward a sound: short lines, then the sound (toward W.5.3b). Then rewrite the whole first page as prose and compare the two.",
+      "el": "Picture cards for the six sounds and the parts of a script, each with its shape. Frames: 'The words ___ make a picture of ___.' '(___) means the actor ___.' Read parts in pairs first; the announcer part can be shared."
+    },
+    "roles": "BUILDER (plays the sound board), PLAYER (reads the parts out loud); a third child is the RECORDER (runs the prompter with A, S and D, and writes your scene). Swap BUILDER and PLAYER at the pit stop and again every level; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER. In a crew of two, the PLAYER also runs the prompter.",
+    "assessment": "The exit ticket checks stage directions versus dialogue (item 1, RL.4.5), concrete words that set up a sound (item 2, W.4.3d) and quotation marks and a comma in direct speech (item 3, L.4.2b). 'reveals' names the idea behind each wrong choice. The written scene from REMIX, with two sound set-ups and two lines rewritten as prose, is the main evidence for W.4.3b and W.4.3d; the performance is evidence for RL.4.5.",
+    "rubric": [
+      "1 Reads every part aloud, directions included; plays sounds anywhere; writes 'something happened'.",
+      "2 Tells dialogue from directions, but sound set-ups are vague or quotation marks hug the whole sentence.",
+      "3 Performs without saying directions, writes a scene whose words earn two sounds, shows a feeling in dialogue, and punctuates speech correctly.",
+      "4 Also explains how a script differs from prose and uses pacing or several sensory details to build toward a sound."
+    ],
+    "extensions": [
+      "Record the class radio play with the Audio Sampler and play it for another class with their eyes closed.",
+      "Read a published play for children and list its cast, setting and three stage directions.",
+      "Turn a page of a favorite chapter book into a short radio script with two sound cues."
+    ],
+    "sources": [
+      { "title": "ELA research: quest 5, Sound Stage; foley board for narrative (3.4 #1); reader's-theater radio play (3.3 #4); dialogue punctuation press (3.5 #4)", "url": "docs/research/04-standards-ela.md" },
+      { "title": "Build patterns: water cup with a foil strip over the rim; foil bracelet; graphite line as a key", "url": "docs/research/02-instructables.md" },
+      { "title": "Official safety wording ('like 3 AA batteries'); Audio Sampler as a foley backup", "url": "docs/research/01-makeymakey-official.md" }
+    ]
+  },
+  "reward": { "keycap": "♫", "name": "The Foley Cap", "line": "Quill: 'No pictures, and everybody saw it. That's what words can do.'" }
+}

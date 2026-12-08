@@ -1,0 +1,152 @@
+{
+  "id": "start-02",
+  "pathway": "start",
+  "order": 2,
+  "title": "Hold EARTH",
+  "tagline": "One wire is not enough. Be the part that brings the loop home.",
+  "minutes": 15,
+  "standards": [
+    { "code": "4-PS3-2", "set": "NGSS", "role": "primary",
+      "text": "Make observations to provide evidence that energy can be transferred from place to place by sound, light, heat, and electric currents." },
+    { "code": "SEP-2", "set": "NGSS-SEP", "role": "practice", "text": "Developing and Using Models." }
+  ],
+  "bigIdea": "Electric current only moves in a loop: out, and all the way back. EARTH is where the loop comes home.",
+  "objectives": [
+    "I can clip onto EARTH and hold the metal part.",
+    "I can predict if a hook-up is a loop or has a gap."
+  ],
+  "vocabulary": [
+    { "word": "loop", "kid": "a path that goes out and comes all the way back" },
+    { "word": "gap", "kid": "a break in the loop" },
+    { "word": "alligator clip", "kid": "a wire with jaws on both ends" },
+    { "word": "EARTH", "kid": "the bar where the loop comes home. Not the dirt outside." }
+  ],
+  "misconception": "One wire to the thing is enough. EARTH means the ground outside.",
+  "materials": {
+    "perGroup": ["1 Makey Makey + USB cable", "2 alligator clips", "1 metal spoon"],
+    "prep": "Have damp paper towels ready for dry hands.",
+    "noKit": "Use the Space bar. Memo acts out each hook-up on the counter and you predict."
+  },
+  "crew": { "builder": "clips the wires", "player": "holds EARTH and rings the bell", "recorder": "says the prediction aloud" },
+  "scene": {
+    "where": "The order window, The Lot",
+    "minutes": 2,
+    "summary": "Memo's service bell will not ring for one wire. Current needs a loop. EARTH is where the loop comes home, and you are the missing part.",
+    "lines": [
+      { "who": "memo", "mood": "happy", "text": "Lights! Now I need my bell. Touch it for me?" },
+      { "who": "you", "mood": "action", "text": "(You touch the bell. Nothing.)" },
+      { "who": "memo", "mood": "curious", "text": "Nothing? Good. Now we get to find out why." },
+      { "who": "memo", "mood": "explaining", "text": "Electric current only moves in a loop. Out, and all the way back." },
+      { "who": "memo", "mood": "warm", "text": "You found it. That bar is EARTH. It's where the loop comes home." },
+      { "who": "memo", "mood": "explaining", "text": "It does not mean the dirt outside. It's just the name of the bar." },
+      { "who": "memo", "mood": "explaining", "text": "Clip on. Pinch the shiny metal part. Now you are part of the loop." },
+      { "who": "memo", "mood": "delighted", "when": "afterFirstDing", "text": "¡Órale! The board noticed the loop. It told the truck. The truck rang the bell." },
+      { "who": "memo", "mood": "sly", "when": "afterFirstDing", "text": "Without you, the loop has a gap. Remember that. It matters later." }
+    ]
+  },
+  "build": {
+    "title": "Clip On",
+    "minutes": 5,
+    "what": "One clip on EARTH for you to hold. One clip from SPACE to a spoon, your bell.",
+    "wiring": {
+      "earth": { "to": "you", "note": "Clip one end to the EARTH bar. Pinch the metal jaws of the other end." },
+      "connections": [
+        { "key": "space", "to": "a metal spoon (your bell)", "thing": "spoon" }
+      ]
+    },
+    "steps": [
+      { "text": "Squeeze a clip open. Bite it onto the EARTH bar. Any hole works.", "tip": "Clips have strong jaws. Pinch the plastic to open them." },
+      { "text": "Clip a second wire from SPACE to the spoon. The spoon is your bell." },
+      { "text": "Predict: touch the spoon with one hand only. Will SPACE light up? Then try it.", "check": { "keys": ["space"], "expect": "dark" } },
+      { "text": "Pinch the metal end of the EARTH clip. Touch the spoon with your other hand.", "tip": "Plastic says no. Metal says yes.", "earth": true, "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Trace the loop with a finger. Say it: board, wire, spoon, me, wire, EARTH." }
+    ],
+    "test": { "keys": ["space"], "say": "Hold EARTH and touch the spoon. Does SPACE light? Let go of EARTH. Does it stop?" },
+    "pitStop": "Can everyone in your crew ring the bell? Then the BUILDER and the PLAYER switch jobs.",
+    "troubleshoot": [
+      { "if": "Holding the clip, still nothing", "try": "Are your fingers on the plastic sleeve? Pinch the shiny metal." },
+      { "if": "It rings without EARTH", "try": "Sneaky! What else are you touching? A metal laptop can be a second path." },
+      { "if": "It worked, then stopped", "try": "Trace the wire. Where does the loop open?" },
+      { "if": "It works only sometimes", "try": "Dry fingers are shy. Try a damp paper towel." }
+    ],
+    "safety": ["Clips pinch. Open them wide before you put them on skin or foil.", "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket."]
+  },
+  "play": {
+    "where": "world",
+    "game": "truck-earth",
+    "minutes": 5,
+    "pitch": "Predict: loop or gap? Then ring Memo's bell by being part of the loop.",
+    "mechanic": "A loop diagram glows on the counter: board, wire, bell, a person, EARTH. For each hook-up the student first predicts loop or gap, then tries it for real. When the loop is whole, every dot moves at once, the board tells the truck, and the truck's hammer rings the bell. With a gap, no dot moves anywhere and the gap is outlined.",
+    "controls": { "left": "I predict: gap", "right": "I predict: loop", "space": "your real key: the bell" },
+    "levels": [
+      { "name": "One wire", "goal": "Predict, then touch the bell with one hand. Nothing happens, and that is the point.", "content": { "hookups": ["oneHand"] } },
+      { "name": "Hold EARTH", "goal": "Hold EARTH and ring the bell three times. Hold each ring for one second.", "content": { "dings": 3, "holdMs": 1000 } },
+      { "name": "Three hook-ups", "goal": "Predict, then test: the plastic sleeve, two people apart, two people linked by a spoon.", "content": { "hookups": ["plasticSleeve", "twoApart", "twoLinked"] } }
+    ],
+    "win": "Three dings with EARTH held, and three hook-ups predicted and tested.",
+    "feedback": "The loop drawing on the counter shows the hook-up you are trying. A gap is drawn as a dotted break, in the place where it really is: at your empty hand, at the plastic sleeve, or in the air between two people.",
+    "config": {
+      "object": "service bell",
+      "camera": "frame the bell and the loop diagram on the counter",
+      "predictKeys": { "gap": "left", "loop": "right" },
+      "testWindowMs": 8000,
+      "hookups": {
+        "oneHand": { "show": "one hand on the bell, nothing on EARTH", "expect": "gap", "gapAt": "your empty hand", "say": "Touch the bell with one hand. No EARTH." },
+        "plasticSleeve": { "show": "holding the plastic sleeve of the EARTH clip", "expect": "gap", "gapAt": "the plastic sleeve", "say": "Hold the PLASTIC part of the EARTH clip. Touch the bell." },
+        "twoApart": { "show": "one person on EARTH, another on the bell, not touching", "expect": "gap", "gapAt": "the air between you", "say": "You hold EARTH. A friend touches the bell. Do not touch each other." },
+        "twoLinked": { "show": "two people holding one spoon", "expect": "loop", "say": "Same again, but both of you hold one spoon. Or high five." }
+      },
+      "resultRule": "A key press inside the test window means 'it rang'. No press means 'it did not ring'. If the result is not the expected one, do not correct the student: show the line for 'sneaky' or 'notYet'.",
+      "feedbackLines": {
+        "gap": "Nothing rang. The loop has a gap at {gapAt}.",
+        "loop": "It rang! Every dot moved at once.",
+        "sneaky": "It rang? Sneaky! There must be a second path. What else are you touching?",
+        "notYet": "No ring yet. Check the L.O.O.P.: light on, on EARTH, object, pointed at the game.",
+        "surprise": "A surprise is the best part. What happened instead?"
+      },
+      "noKit": "Memo acts out each hook-up. After the prediction, the scene plays the expected result.",
+      "hints": ["(Static points at the EARTH bar.)", "A loop goes out and comes all the way back. Follow it with your finger.", "Watch Memo: one hand on EARTH, one on the bell.", "Static holds the bell end. You hold EARTH. Then you try both."],
+      "captions": { "ding": "DING: the truck rings the bell", "nothing": "silence: nothing moves" },
+      "done": "The bell rings. Memo slides you a paper boat of chips."
+    }
+  },
+  "remix": {
+    "minutes": 2,
+    "prompts": ["How many friends can be in your loop and still ring the bell? Predict, then test. A spoon is fine.", "Swap the spoon for something else. Is it still a bell?"],
+    "inGame": "Free ring: ring the bell in your own rhythm. The truck's bulbs blink along with every ring."
+  },
+  "reflect": {
+    "minutes": 1,
+    "journal": { "prompt": "Why did nothing happen with one hand?", "model": "With one hand, the loop had a gap, so the bell stayed quiet.", "frames": ["With one hand, the loop...", "When I held EARTH..."] },
+    "exitTicket": [
+      { "q": "What is EARTH on a Makey Makey?", "choices": ["The bar where the loop comes home", "The dirt outside", "The off switch", "The power button"], "answer": 0, "why": "EARTH is just the name of the bar. The loop has to come back to it." },
+      { "q": "You hold the plastic part of the clip. Nothing works. Why?", "choices": ["Plastic is not a bridge. Pinch the metal.", "The board is broken.", "You need more clips.", "The computer is asleep."], "answer": 0, "why": "The loop needs a path through you. Plastic makes a gap." },
+      { "q": "A loop has one gap. What moves?", "choices": ["Nothing, anywhere", "Current up to the gap", "Half of the current", "Current after the gap"], "answer": 0, "why": "A gap anywhere stops the whole loop. Out and all the way back, or not at all." }
+    ]
+  },
+  "teacher": {
+    "overview": "EARTH gets a lesson of its own because 'nobody is on EARTH' is the most common reason a Makey Makey build fails in class. Students predict, observe and explain three hook-ups and learn to trace a loop through their own body.",
+    "prep": "5 minutes. Two clips and a spoon per crew. Agree on one clip color for EARTH for the whole course.",
+    "launch": "Clip one wire to SPACE and hold it up. 'One wire. Will it work? Show me with your thumbs.' Do not say who is right.",
+    "facilitation": [
+      "Ask for the prediction first, every time. 'Loop or gap? Why?'",
+      "Ask: trace it with your finger. Where does the path stop?",
+      "If it rings without EARTH, celebrate the mystery: 'There must be a second path. Where?'"
+    ],
+    "lookFors": ["Students pinch metal, not plastic.", "Students say 'gap' and point to where it is.", "Students trace the loop back to the board."],
+    "differentiation": {
+      "support": "Wrap a foil bracelet around the wrist and clip EARTH to it, so holding is not needed.",
+      "stretch": "Draw the loop for two people and a spoon. Label every part.",
+      "el": "Two picture cards: LOOP (a closed ring) and GAP (a ring with a break). Students hold up a card to predict."
+    },
+    "roles": "BUILDER (clips the wires), PLAYER (holds EARTH and rings the bell); a third child is the RECORDER (says the prediction aloud). Swap BUILDER and PLAYER at the pit stop, and again after each hook-up; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "Listen to the reasons given for predictions. The exit ticket checks EARTH, the plastic sleeve and the 'gap anywhere' idea.",
+    "rubric": ["1 Needs help to hold EARTH.", "2 Holds EARTH but calls it 'the ground'.", "3 Predicts loop or gap and traces the path.", "4 Explains a surprising result with a hidden second path."],
+    "extensions": ["Make a class poster: the L.O.O.P. check. Light on? On EARTH? Object conductive? Pointed at the game?"],
+    "sources": [
+      { "title": "Misconceptions C1, C7, C8; fact sheet 2.2 item 9 and the hidden-path wrinkle", "url": "docs/research/05-standards-science.md" },
+      { "title": "Troubleshooting rows 2, 3, 10 and the L.O.O.P. check", "url": "docs/research/06-ecosystem-and-pedagogy.md" }
+    ]
+  },
+  "reward": { "keycap": "EARTH", "name": "The Home Bar", "line": "Memo: 'Out, and all the way back. That's a loop.'" }
+}

@@ -1,0 +1,482 @@
+{
+  "id": "sci-07",
+  "pathway": "sci",
+  "order": 7,
+  "title": "Secret Signals",
+  "tagline": "One key. On and off. Can you send a word across the yard?",
+  "minutes": 60,
+  "standards": [
+    { "code": "4-PS4-3", "set": "NGSS", "role": "primary",
+      "text": "Generate and compare multiple solutions that use patterns to transfer information." },
+    { "code": "3-5-ETS1-2", "set": "NGSS", "role": "primary",
+      "text": "Generate and compare multiple possible solutions to a problem based on how well each is likely to meet the criteria and constraints of the problem." },
+    { "code": "4-LS1-2", "set": "NGSS", "role": "stretch",
+      "text": "Use a model to describe that animals receive different types of information through their senses, process the information in their brain, and respond to the information in different ways." },
+    { "code": "SEP-6", "set": "NGSS-SEP", "role": "practice", "text": "Constructing Explanations and Designing Solutions." },
+    { "code": "CCC-1", "set": "NGSS-CCC", "role": "practice", "text": "Patterns." }
+  ],
+  "bigIdea": "The message does not travel. A pattern does. A key can only be on or off, but ons and offs spread out over time can stand for letters, as long as the sender and the receiver share the same chart. There is more than one code that works, and the best one depends on the job: how fast it has to be, how sure, and how easy to learn.",
+  "objectives": [
+    "I can send and read a word with a pattern of on and off, using a code chart.",
+    "I can explain that a pattern travels, not the word, and that both ends need the same chart.",
+    "I can compare three codes against the rules for a job and choose one, with a reason from my data."
+  ],
+  "vocabulary": [
+    { "word": "signal", "kid": "something you can see or hear, like a blink or a beep, that carries a message" },
+    { "word": "pattern", "kid": "an order that you can spot and copy, like short, short, long" },
+    { "word": "code", "kid": "a set of patterns that stand for letters; it carries a message, it does not have to hide it" },
+    { "word": "chart", "kid": "the list that tells which pattern stands for which letter" },
+    { "word": "criteria", "kid": "what a good answer must do, like 'the word must arrive correct'" },
+    { "word": "constraint", "kid": "a limit you must stay inside, like 'only one lamp'" }
+  ],
+  "misconception": "The message itself travels down the wire or across the air, as letters. A code is a secret, made to hide things. A more complicated code is a better code. The computer knows what word I meant. (Really: only a pattern of on and off travels, and the word is built again at the far end; a code is for carrying, and it only works when both ends share one chart; the plainest code is often the best fit for the job; and one key can say only on or off, so everything else is pattern over time.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "6 alligator clips",
+      "1 wooden spring clothespin (or 1 index card to fold into a key)",
+      "aluminum foil, tape and a marker",
+      "1 piece of cardboard about the size of your hand (the key's base)",
+      "1 piece of thin cardboard about the size of a postcard (the receiver card)",
+      "1 file folder (the wall)",
+      "the code card and the signal log sheet, and a pencil"
+    ],
+    "prep": "Bench-test one key first (10 min): wrap a strip of foil around each handle end of a wooden clothespin and squeeze. The two foils must touch when the handles are squeezed and part when you let go. If your clothespins do not close far enough, fold the foil thicker, or make the card key instead: a folded index card with foil inside each half and a spacer so it springs open. Print one code card and one signal log per crew. Tape the wires to the table so nobody pulls the board off it.",
+    "noKit": "Use the keyboard: Space is the KEY, the left arrow is 0, the right arrow is 1 and a mouse click is OK. Tap short and hold long on the Space bar, and let the sender hide the keyboard behind the folder."
+  },
+  "crew": { "builder": "is the SENDER: squeezes the key in short and long marks", "player": "is the RECEIVER: reads the lamps and picks letters with 0, 1 and OK", "recorder": "holds the code card, calls out each pattern and fills in the signal log" },
+  "scene": {
+    "where": "The tower top, Spark Works",
+    "minutes": 4,
+    "summary": "From the top of the Weather Tower, Ohm can see a lamp on every station in Spark Works. Far off, Ms. Watt's lamp at the Power Station blinks: three times, a rest, four times. Ohm wonders how a word can cross the whole yard, and Static jumps up with a butterfly net to catch it. The net stays empty. Nothing crossed but light, on and off, in a pattern; with the same chart at both ends, the pattern becomes HI. And Static, Ohm notices, always crackles the same way: short, short, long.",
+    "lines": [
+      { "who": "ohm", "mood": "polite", "text": "The top of the Weather Tower. From here I can see every lamp in Spark Works." },
+      { "who": "you", "mood": "action", "text": "(Far off, the Power Station lamp blinks. Three times. A rest. Four times.)" },
+      { "who": "ohm", "mood": "curious", "text": "That is Ms. Watt. She is not waving. She is saying something." },
+      { "who": "ohm", "mood": "wondering", "text": "But how does a word cross the whole yard? Does she throw it?" },
+      { "who": "you", "mood": "action", "text": "(Static jumps up with a butterfly net to catch the word. The net is empty.)" },
+      { "who": "ohm", "mood": "amused", "text": "Nothing crossed but light. On, off. On, off. A pattern." },
+      { "who": "ohm", "mood": "explaining", "text": "Ms. Watt has a chart. I have the same chart. Three blinks is H. Four is I." },
+      { "who": "ohm", "mood": "pleased", "text": "H, I. She said hi. The word stayed home. Only the pattern came over." },
+      { "who": "static", "mood": "crackle", "text": "Kssh. Kssh. Ksssssh." },
+      { "who": "ohm", "mood": "thinking", "text": "Short, short, long. It crackles that way every time. I will write that down." },
+      { "who": "ohm", "mood": "curious", "when": "otherReelStarted", "text": "Does it crackle in patterns in the other districts too? I must ask." },
+      { "who": "ohm", "mood": "worried", "text": "Now I must answer her. But there is more than one way to blink a word." },
+      { "who": "ohm", "mood": "calm", "text": "We will build a key, try three codes, and see which one fits the job." }
+    ]
+  },
+  "build": {
+    "title": "Telegraph Key",
+    "minutes": 18,
+    "what": "A telegraph key made from a clothespin. Foil is wrapped around both handle ends, so the two foils touch when you squeeze and part when you let go. EARTH is clipped to one foil and SPACE to the other: the key closes the loop by itself, and the tower's lamp is on for as long as you hold. Beside the screen sits a receiver card with a foil EARTH strip and three foil pads: 0 (LEFT), 1 (RIGHT) and OK (CLICK). A folder stands ready to be a wall, so the sender can hide.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "the key and the receiver card", "note": "Two clips share EARTH. One bites a foil tab on the clothespin key, so the key closes the loop by itself. One bites the foil strip on the receiver card: rest your thumb on the strip when you touch 0, 1 or OK." },
+      "connections": [
+        { "key": "space", "to": "the other foil tab on the key", "thing": "foil" },
+        { "key": "left", "to": "the 0 pad", "thing": "foil" },
+        { "key": "right", "to": "the 1 pad", "thing": "foil" },
+        { "key": "click", "to": "the OK pad", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Wrap foil around each handle end of the clothespin. Leave a tab on each.", "tip": "Squeeze the handles: foil meets foil. Let go: they part.", "art": "foil" },
+      { "text": "Clip EARTH to one foil tab.", "tip": "Nobody holds EARTH. The key closes the loop by itself.", "art": "foil", "earth": true },
+      { "text": "Clip SPACE to the other tab. Squeeze the handles together.", "tip": "Squeeze: lit. Let go: dark. You made a telegraph key.", "tipWhen": "ok", "art": "board", "wires": ["space"], "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Tape a foil strip and three foil pads on a card: 0, 1, OK.", "tip": "The strip is EARTH. Leave a gap around every pad.", "art": "pads" },
+      { "text": "Clip LEFT to 0, RIGHT to 1, CLICK to OK and EARTH to the strip.", "tip": "Touch each pad: thumb on the strip, one finger on the pad.", "art": "board", "wires": ["left", "right", "click"], "check": { "keys": ["left", "right", "click"], "expect": "lit" } },
+      { "text": "Pinch the key onto its cardboard base. Stand the folder beside the screen.", "tip": "Tape the wires down. Later the SENDER hides behind the folder.", "art": "foil" },
+      { "text": "Predict: squeeze short, then long. Can your crew tell which is which?", "tip": "Try it with the screen covered. What did they use to tell?", "art": "predict" }
+    ],
+    "test": { "keys": ["space", "left", "right", "click"], "say": "Squeeze the key. Then touch 0, 1 and OK. Four keys light, one at a time. Let go: all dark." },
+    "pitStop": "Key and pads work? Squeeze short, short, long with the screen covered. Could your crew tell which was which? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "The key does nothing", "try": "Do the two foils touch when you squeeze? Fold the foil thicker. Is each clip biting a foil tab?" },
+      { "if": "The key stays on", "try": "The foils touch all the time. Peel one back a little, or keep the two clips from touching each other." },
+      { "if": "A pad does nothing", "try": "Is your thumb on the EARTH strip? Is the clip biting foil, not card?" },
+      { "if": "The lamp flickers when nobody squeezes", "try": "A bare clip is touching foil or another clip. Move the wires apart and tape them down." },
+      { "if": "Every squeeze comes out long", "try": "Let go sooner. A short is a quick pinch. Watch the bar: stop before the line." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Clothespins and alligator clips pinch. Squeeze the handles, and keep fingers out of the jaws.",
+      "Tape the wires to the table so nobody trips on them or pulls the board down.",
+      "The lamps on the screen blink slowly. If blinking lights bother you, tell your teacher: the game can show marks on a tape with no blinking.",
+      "Foil edges can be sharp. Fold them under."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "tower-relay",
+    "minutes": 18,
+    "pitch": "Be the tower. Read the lamps that blink across Spark Works, answer in code with your own key, and choose the code that fits the job.",
+    "mechanic": "You are at the top of the Weather Tower, looking out over Spark Works. Three stations have signal lamps: the Power Station, the Greenhouse and the Workshop. Your tower has a lamp too, and your key is its switch: the lamp is on for exactly as long as you squeeze. Under the lamps runs a paper tape that draws every on and off as it happens, so a pattern you saw for one second stays where you can read it. When a station blinks, the RECEIVER reads the pattern, finds it on the code chart with the 0 and 1 pads, and locks the letter with OK. When it is your turn to answer, the RECORDER calls out the pattern from the code card and the SENDER squeezes it on the key. The far station reads back what arrived. You learn three codes. In the count code, a letter is a number of taps. In the short-long code, which is Morse code, a letter is a mix of short and long marks. In the two-key code, a letter is three taps on the 0 and 1 pads. Then you send the same word all three ways, time them, and choose a code for Ms. Watt's rules. Last, fog rolls in and eats a flash, and you find out what sending a word twice is good for.",
+    "controls": {
+      "space": "KEY: squeeze to light the tower lamp; a short or a long squeeze is one mark (on a card: choose)",
+      "left": "0 pad: tap a 0 in the two-key code (on the chart or a card: last choice)",
+      "right": "1 pad: tap a 1 in the two-key code (on the chart or a card: next choice)",
+      "click": "OK: lock a letter or a choice (while sending: wipe the letter you are on)"
+    },
+    "levels": [
+      { "name": "On and off", "goal": "Play with your key. Read Ms. Watt's blinks with the count code, and answer her.",
+        "content": { "code": "count", "words": ["HI"], "twist": "Static tries to catch the word in a net" } },
+      { "name": "Short and long", "goal": "Two kinds of mark make Morse code. Read the Greenhouse, then answer in shorts and longs.",
+        "content": { "code": "shortLong", "words": ["HOT", "ON IT"], "twist": "Static swaps a chart" } },
+      { "name": "Two keys", "goal": "The Workshop has two lamps: one for 0, one for 1. Three taps make a letter.",
+        "content": { "code": "twoKey", "words": ["TEN", "HOT"], "idea": "The same word, a new pattern." } },
+      { "name": "Which code?", "goal": "Send one word three ways. Count marks, time them, and check them against Ms. Watt's rules.",
+        "content": { "bench": "folder wall and signal log", "words": ["TEN", "AHA"], "idea": "No code is best for every job." } },
+      { "name": "Fog", "goal": "Fog eats a flash, and HEAT arrives as SEAT. Find a plan that catches the mistake.",
+        "content": { "code": "shortLong", "twist": "a mistake that looks like a real word" } },
+      { "name": "Tower relay", "goal": "Ms. Watt's word must reach two stations that cannot see her. Pass it on, in each station's own code.",
+        "content": { "finale": true, "word": "ON", "spicy": "a picture sent as rows of 1s and 0s" } }
+    ],
+    "showed": "A pattern travels, not the word. Both ends share one chart.",
+    "starWords": ["the relay is complete", "8 messages first try", "both big ideas, no hints"],
+    "win": "Pass Ms. Watt's word on to the Greenhouse and the Workshop, each in its own code, and choose one code for all of Spark Works. Stars are for messages that arrive right the first time and for the two big-idea cards answered without a hint, never for speed: the timer in level 4 times the codes, not you.",
+    "feedback": "A miss is funny, not a fail. Pick the wrong letter and the station's flap sign spells out what you read, question mark and all, and a pigeon on the sign tilts its head. Send a word that arrives wrong and the far station reads it back on its sign, and Static decides to help: it stuffs the real word in an envelope, runs across the yard to deliver it by paw, and the wind blows the envelope straight back onto its face. Then Ohm shows the model: your tape and the true tape are laid one above the other, mark for mark, and the first mark that differs blinks. Ohm asks it as a question: 'Open circuit! Look at the third mark. Short, or long?' The tape rolls back so you can send again.",
+    "config": {
+      "seed": 707,
+      "yard": "Spark Works seen from the top of the Weather Tower: the tower's white rail and its own signal lamp in front, and across the green circuit lawn three toy stations, each with a lamp on a pole and a flap sign: the Power Station far left, the Greenhouse in the middle, the Workshop on the right with two lamps. A big round water tank stands between the Power Station and the other two. A paper tape runs along the bottom of the view. Ohm stands at the rail with a notebook.",
+      "pads": {
+        "key": "space", "zero": "left", "one": "right", "ok": "click",
+        "note": "The key is the only input that is held, and only how long it is held matters, never how fast the crew is. The pads are first-press only. Space also chooses on a card, so a crew with no OK pad can still play."
+      },
+      "chart": {
+        "say": "The Spark Works station chart: eight letters, three codes. The same chart hangs in every station and is printed on the code card.",
+        "letters": [
+          { "letter": "A", "count": 1, "shortLong": ".-", "twoKey": "000" },
+          { "letter": "E", "count": 2, "shortLong": ".", "twoKey": "001" },
+          { "letter": "H", "count": 3, "shortLong": "....", "twoKey": "010" },
+          { "letter": "I", "count": 4, "shortLong": "..", "twoKey": "011" },
+          { "letter": "N", "count": 5, "shortLong": "-.", "twoKey": "100" },
+          { "letter": "O", "count": 6, "shortLong": "---", "twoKey": "101" },
+          { "letter": "S", "count": 7, "shortLong": "...", "twoKey": "110" },
+          { "letter": "T", "count": 8, "shortLong": "-", "twoKey": "111" }
+        ]
+      },
+      "codes": {
+        "count": { "label": "COUNT CODE", "keys": 1, "say": "Tap the letter's number on the chart. A is 1 tap. T is 8 taps. Rest between letters.", "station": "power" },
+        "shortLong": { "label": "SHORT-LONG CODE", "keys": 1, "say": "Each letter is a mix of short and long marks. This is Morse code. Rest between letters.", "station": "greenhouse" },
+        "twoKey": { "label": "TWO-KEY CODE", "keys": 2, "say": "Each letter is three taps. The 0 pad is a 0. The 1 pad is a 1. No waiting needed.", "station": "workshop" }
+      },
+      "stations": {
+        "power": { "label": "POWER STATION", "who": "Ms. Watt", "lamps": 1, "sees": ["tower"] },
+        "greenhouse": { "label": "GREENHOUSE", "lamps": 1, "sees": ["tower", "workshop"] },
+        "workshop": { "label": "WORKSHOP", "lamps": 2, "sees": ["tower", "greenhouse"] },
+        "tower": { "label": "WEATHER TOWER", "who": "you", "lamps": 1, "sees": ["power", "greenhouse", "workshop"] }
+      },
+      "timing": {
+        "longAt": 0.6,
+        "letterRest": 1.5,
+        "bounce": 0.06,
+        "flash": { "short": 0.35, "long": 1.05, "gap": 0.45, "letterGap": 1.6 },
+        "slower": 1.7,
+        "rule": "A squeeze shorter than longAt seconds is a short mark; that long or longer is a long mark. A bar beside the tower lamp fills while the key is down and has a line at the long point, so nobody has to count. A rest of letterRest seconds ends a letter, and a second bar shows the rest filling. Nothing ever times out: a crew can stop in the middle of a word for as long as it likes before the next mark. A let-go shorter than bounce seconds is ignored, so a wobbly squeeze is still one mark. Station lamps blink no faster than about one flash a second. With 'Slower' on, every time is multiplied by slower. None of these numbers is shown to a child.",
+        "noTiming": "Easier controls: the 0 pad sends a short mark, the 1 pad sends a long mark and OK ends the letter. Nothing is held."
+      },
+      "model": {
+        "lamp": "Every lamp is a round toy bulb on a pole. On is bright banana yellow with a soft ring. Off is gray. Your tower's lamp is on for exactly as long as the key is down.",
+        "tape": "A paper tape runs under the lamps and draws what each lamp does: a short bar for a short mark, a long bar for a long mark, an empty space for a rest. For the Workshop's two lamps the tape has two rows, 0 on the bottom and 1 on top. A finished letter gets a box around it.",
+        "chart": "The chart is a row of eight letter tiles, each with its pattern drawn under it in the code of the moment. A reading light moves along the tiles.",
+        "sign": "Each station has a flap sign that shows the letters it has read so far. A pattern that is not on the chart shows as a question mark.",
+        "likeNotLike": "Like real signals: a telegraph, a lighthouse and the wires inside a computer all carry patterns of on and off, and both ends must agree what the patterns mean. Not like them: real senders go much faster, and real codes cover every letter, not just eight."
+      },
+      "sound": {
+        "tones": { "tower": "la", "power": "do", "greenhouse": "mi", "workshop0": "sol", "workshop1": "do-high" },
+        "note": "Each lamp has its own soft beep, which sounds for exactly as long as the lamp is on, so every pattern can be heard as well as seen. The tape is the silent twin: the game works with the sound off."
+      },
+      "stars": { "one": "the relay is complete", "two": "8 or more of the 10 messages arrived right on the first try", "three": "you also got both big-idea cards right with no hint: a pattern travels, and both ends share one chart" },
+      "levels": [
+        {
+          "id": 1, "name": "On and off", "newIdea": "A key can only be on or off. A count of ons can stand for a letter.",
+          "items": [
+            { "type": "toy", "seconds": 15, "scored": false,
+              "prompt": "A telegraph key! Squeeze it. Let go. Then tap the pads.", "after": "The tower lamp stays on as long as you hold, and the tape draws every on and off." },
+            { "type": "read", "scored": true, "from": "power", "code": "count", "word": "HI",
+              "story": "Ms. Watt's lamp at the Power Station is blinking.",
+              "prompt": "Count the blinks. Then find that number on the chart.",
+              "after": "3 blinks: H. 4 blinks: I. Ms. Watt says HI." },
+            { "type": "idea", "scored": true, "starThree": "pattern", "twist": "staticNet",
+              "story": "Static swings a butterfly net to catch the word as it flies by. The net is empty.",
+              "ask": "What really crossed the yard from the Power Station to the tower?",
+              "choices": ["The letters H and I", "Light, on and off, in a pattern", "Ms. Watt's voice"], "answer": 1,
+              "after": "Only light crossed over. The word was built again at this end, with the chart." },
+            { "type": "send", "scored": true, "to": "power", "code": "count", "word": "HI",
+              "story": "Answer her.",
+              "prompt": "3 taps for H. Rest. 4 taps for I.",
+              "after": "The Power Station read HI. Seven taps carried a word." }
+          ]
+        },
+        {
+          "id": 2, "name": "Short and long", "newIdea": "With two kinds of mark, short and long, a letter can be just a few marks. That is Morse code.",
+          "items": [
+            { "type": "marks", "guided": true, "scored": false, "want": ["short", "long", "short", "long"],
+              "prompt": "Squeeze short. Now squeeze long: hold until the bar passes the line.",
+              "after": "Two kinds of mark. People have sent words this way for more than 150 years." },
+            { "type": "read", "scored": true, "from": "greenhouse", "code": "shortLong", "word": "HOT",
+              "story": "The Greenhouse lamp blinks short and long.",
+              "after": "Four shorts: H. Three longs: O. One long: T. The Greenhouse is too HOT." },
+            { "type": "send", "scored": true, "to": "greenhouse", "code": "shortLong", "word": "ONIT", "show": "ON IT",
+              "story": "Tell the Greenhouse that help is coming: ON IT.",
+              "after": "ON IT. Eight marks carried two words across the yard." },
+            { "type": "idea", "scored": true, "starThree": "chart", "twist": "staticChart",
+              "story": "Static swaps the Greenhouse's chart for a mixed-up one. Your ON IT arrives there as nonsense.",
+              "ask": "Every flash arrived just as you sent it. Why did the words come out mixed up?",
+              "choices": ["The light got tired on the way.", "ON IT is too short to send.", "The two ends were not using the same chart."], "answer": 2,
+              "after": "A code is not for hiding. It is for carrying. It works only when both ends share one chart." }
+          ]
+        },
+        {
+          "id": 3, "name": "Two keys", "newIdea": "The same word can ride on a different pattern. With two keys, a letter is three taps and no waiting.",
+          "items": [
+            { "type": "read", "scored": true, "from": "workshop", "code": "twoKey", "word": "TEN",
+              "story": "The Workshop has two lamps: the left one is 0, the right one is 1. Three flashes make a letter.",
+              "after": "1 1 1: T. 0 0 1: E. 1 0 0: N. TEN lamps are out at the Workshop." },
+            { "type": "send", "scored": true, "to": "workshop", "code": "twoKey", "word": "HOT",
+              "story": "Pass the Greenhouse's news on to the Workshop, in the Workshop's code.",
+              "prompt": "Tap the 0 and 1 pads. Three taps make a letter.",
+              "after": "HOT again. The same word, a new pattern. The word never moved. Only patterns did." },
+            { "type": "card", "scored": true,
+              "ask": "Think about one key by itself. At any moment, how many different things can it say?",
+              "choices": ["Any letter of the alphabet", "Two: on or off", "Three: short, long or medium"], "answer": 1,
+              "after": "Down or up. On or off. Everything else is how the ons and offs are spread out over time." },
+            { "type": "card", "scored": true, "extra": true,
+              "ask": "In the two-key code each tap is a 0 or a 1. How many different letters can 3 taps make?",
+              "choices": ["6", "3", "8"], "answer": 2,
+              "after": "2 × 2 × 2 = 8. That is why the chart has eight letters. A fourth tap would make 16." }
+          ]
+        },
+        {
+          "id": 4, "name": "Which code?", "newIdea": "More than one code works. To choose, test each one against the rules for the job.",
+          "items": [
+            { "type": "compare", "scored": true, "word": "TEN", "marks": { "count": 15, "shortLong": 4, "twoKey": 9 },
+              "story": "The tape shows TEN in all three codes.",
+              "ask": "Count the marks. Which code sends TEN with the fewest?",
+              "choices": ["Count code", "Short-long code", "Two-key code"], "answer": 1,
+              "after": "Short-long sends TEN in 4 marks. E and T are used a lot, so Morse code gives them the shortest patterns." },
+            { "type": "compare", "scored": true, "word": "AHA", "marks": { "count": 5, "shortLong": 8, "twoKey": 9 },
+              "ask": "Now the word is AHA. Which code sends it with the fewest marks?",
+              "choices": ["Count code", "Short-long code", "Two-key code"], "answer": 0,
+              "after": "For AHA the plain count code wins, with 5 marks. No code is best for every word." },
+            { "type": "card", "scored": true,
+              "story": "Ms. Watt's first rule: every station gets ONE lamp and ONE key.",
+              "ask": "Which code breaks that rule?",
+              "choices": ["Two-key code", "Count code", "Short-long code"], "answer": 0,
+              "after": "Two keys need two lamps and two wires. A limit like that is called a constraint." },
+            { "type": "trial", "scored": false, "observe": true, "word": "TEN", "codes": ["count", "shortLong", "twoKey"], "wall": true,
+              "prompt": "For a fair test, the SENDER hides behind the folder and sends TEN in each code.",
+              "ask": "Ms. Watt wants a code that arrives correct, is quick to send and is easy to learn. Which code does your crew pick?",
+              "choices": ["Count code", "Short-long code", "Two-key code"],
+              "after": "Write your pick and your reason in the signal log. Your data backs it up." }
+          ]
+        },
+        {
+          "id": 5, "name": "Fog", "newIdea": "A lost flash can turn one letter into another. Sending twice lets the receiver catch it.",
+          "items": [
+            { "type": "noisy", "scored": true, "from": "greenhouse", "code": "shortLong", "word": "HEAT", "arrives": "SEAT", "lost": { "letter": 0, "mark": 3 },
+              "story": "Fog rolls across the yard. The Greenhouse sends one word twice. Read the first letter of each copy.",
+              "ask": "One copy says SEAT. The other says HEAT. What should the tower do?",
+              "choices": ["Pick the word it likes best", "Ask the Greenhouse to send it again", "Stop listening"], "answer": 1,
+              "after": "The third copy says HEAT. The fog ate one short flash, and H turned into S." },
+            { "type": "card", "scored": true,
+              "ask": "Fog may eat one flash of any word. Which plan helps the tower catch a mistake?",
+              "choices": ["Blink faster, to get it over with", "Send every word twice and see if the two match", "Make the code more complicated"], "answer": 1,
+              "after": "Two copies that match can be trusted. The cost: every word takes twice as long. That is a trade." },
+            { "type": "card", "scored": true, "extra": true,
+              "story": "Ms. Watt tries a check: after each word, blink how many letters it had. HEAT, then 4 blinks.",
+              "ask": "Which mistake would that catch?",
+              "choices": ["A letter that went missing", "A letter that turned into another letter", "Every mistake there is"], "answer": 0,
+              "after": "A count catches a missing letter. It cannot catch H turning into S. Every check has a limit." }
+          ]
+        },
+        {
+          "id": 6, "name": "Tower relay", "newIdea": "One word can be passed on in three patterns. Then choose the code that fits the rules.",
+          "items": [
+            { "type": "relay", "scored": true, "finale": true, "word": "ON",
+              "story": "Ms. Watt blinks from the Power Station. The big tank hides her lamp from the other stations. Only the tower can see everyone.",
+              "legs": [
+                { "do": "read", "from": "power", "code": "count", "say": "Read Ms. Watt's word." },
+                { "do": "send", "to": "greenhouse", "code": "shortLong", "say": "Pass it on to the Greenhouse in short-long code." },
+                { "do": "send", "to": "workshop", "code": "twoKey", "say": "Pass it on to the Workshop in two-key code." }
+              ],
+              "pick": {
+                "story": "Ms. Watt wants ONE code for all of Spark Works. Her rules: one lamp and one key at each station. A word must arrive correct, even in fog. A new helper must learn it fast.",
+                "ask": "Which code do you pick?",
+                "choices": ["Count code", "Short-long code", "Two-key code"],
+                "accept": [0, 1],
+                "rejectSay": "Two keys need two lamps. That breaks rule one. Pick again.",
+                "after": "Tell your crew why. Then write your pick and your reason in the signal log."
+              },
+              "after": "ON. One word, three patterns. Three station lamps answer the tower, one after another. Spark Works can talk again." },
+            { "type": "picture", "scored": false, "spicy": true, "rows": ["00100", "00100", "11111", "00100", "00100"],
+              "story": "Ms. Watt sends five rows of 1s and 0s to a wall of 25 lamps. A 1 means on.",
+              "ask": "What picture will light up?",
+              "choices": ["A plus sign", "A square", "The letter L"], "answer": 0,
+              "after": "1s and 0s can carry a picture as well as a word. Row by row, a pattern becomes a plus sign." }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "on": "Lamp on.",
+        "short": "Short.",
+        "long": "Long.",
+        "rest": "Rest. That letter is done.",
+        "letter": "{pattern}: that is {letter}.",
+        "noLetter": "That pattern is not on the chart. Send that letter again.",
+        "wiped": "Wiped. Send that letter again.",
+        "readRight": "{letter}. It is on the sign.",
+        "readOff": "Open circuit! Count the marks in the box again.",
+        "arrived": "{station} read {word}. It arrived.",
+        "arrivedOff": "Open circuit! {station} read {got}. Find the first mark that differs.",
+        "shortForLong": "Open circuit! That mark should be long. Hold past the line.",
+        "longForShort": "Open circuit! That mark was meant to be short. A quick pinch.",
+        "restMissed": "Open circuit! Two letters ran together. Wait for the rest bar.",
+        "compareOff": "Open circuit! Count the bars. Which tape has the fewest?",
+        "fogged": "The fog ate a flash.",
+        "trialRow": "{code}: {seconds} seconds, {right} of {n} letters right.",
+        "predictRight": "You predicted it. What made you think so?",
+        "predictSurprise": "A surprise! That is the good part. Look at the tapes once more.",
+        "observed": "Thank you. That goes in the signal log."
+      },
+      "hints": {
+        "read": [
+          "(Static taps the box on the tape, then runs a paw along the chart.)",
+          "How many marks are in the box? Short or long?",
+          "One knock means 'come in'. Two knocks mean 'wait'. We know the rule.",
+          "I covered half the chart. Choose from four letters!"
+        ],
+        "send": [
+          "(Static points at the letter on the code card, then at the key.)",
+          "Say the pattern out loud first. Where does the rest go?",
+          "Clap a name: two quick claps, one slow. Then breathe.",
+          "See the gray pattern on the tape? Squeeze along with it!"
+        ],
+        "idea": [
+          "(Static looks into its empty butterfly net. Then at the lamp. Then at the chart.)",
+          "What left the Power Station? What turned it into a word?",
+          "A nod across a noisy room: no word crossed, but you understood.",
+          "I crossed out one answer. You choose!"
+        ],
+        "compare": [
+          "(Static hops along each tape, one hop for each bar.)",
+          "How many marks on each tape? Which rule are you checking?",
+          "A cup is easy, a bucket is quick. It depends on the job.",
+          "I counted one tape for you. You count the other two!"
+        ],
+        "noise": [
+          "(Static holds the two tapes up, one over the other, and squints.)",
+          "Where do the copies differ? Can one copy tell you which is right?",
+          "Say a phone number twice. If they do not match, ask again.",
+          "I lit the mark the fog ate. You choose what to do!"
+        ]
+      },
+      "remix": {
+        "mode": "code-lab",
+        "ask": "Invent your own code for the eight letters. Send three words with it. Is it better than the tower's codes at anything?",
+        "rule": "The crew fills in a blank chart: for each letter, squeeze a pattern of up to four marks on the key, or tap up to four 0s and 1s. The game refuses a pattern that another letter already has, because a receiver could not tell them apart. Then the SENDER goes behind the folder and sends three words. The game reads them with the crew's own chart, times each one and counts the letters that arrived right, and sets the results in a table beside the three tower codes. The game compares codes, never people.",
+        "saveKey": "myCodes",
+        "maxSaved": 5
+      },
+      "noKitNote": "With no kit the Space bar is the key. Ohm asks the SENDER to hide the keyboard behind the folder, so the receiver still reads the lamp and not the hand.",
+      "captions": {
+        "on": "beeep: the tower lamp is on",
+        "short": "bip: a short mark",
+        "long": "beeep: a long mark",
+        "rest": "tick: the tape rolls on",
+        "box": "tok: a letter is boxed",
+        "zero": "tup: a 0",
+        "one": "tip: a 1",
+        "flap": "flap-flap: the sign shows a letter",
+        "arrived": "ding-ding: the word arrived",
+        "pigeon": "coo: a pigeon tilts its head",
+        "envelope": "fwap: the envelope blows back",
+        "fog": "fwoosh: fog rolls in",
+        "wipe": "swish: a letter is wiped",
+        "relay": "three lamps answer, one after another",
+        "static": "kssh, kssh, ksssssh: Static crackles"
+      },
+      "done": "Three station lamps answer the tower, one after another, and Ms. Watt's lamp blinks one long, slow flash that is not on any chart. Ohm thinks it might be a thank you. Then Ohm opens the notebook and writes: short, short, long. That one is not on the chart either. Not yet. Static crackles it again, and waits."
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Invent your own code for the eight letters. Send a word with it. Count the letters that arrive right.",
+      "Put the sender behind the folder wall. Send a word the receiver has not seen. Read the lamp only.",
+      "Make your code better at one thing: faster, fewer mistakes, or easier to learn. Test it again."
+    ],
+    "inGame": "Code lab: make your own chart, send three words with it, and compare it with the tower's codes."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "What travels when you send a word in code?",
+      "model": "A pattern of on and off travels. The word is built again at the other end with the chart.",
+      "frames": ["When I squeezed the key, what crossed over was...", "Both ends need the same chart because...", "For Ms. Watt's rules, our crew picked the ___ code because...", "Our data showed that the ___ code was... but it was not..."]
+    },
+    "exitTicket": [
+      { "q": "A friend far away taps a key. A lamp near you blinks, and you read the word SUN. What traveled from your friend to you?",
+        "choices": ["The letters S, U and N", "A pattern of on and off", "Your friend's voice", "Nothing at all"], "answer": 1,
+        "why": "Only a pattern of on and off crossed over. You turned the pattern back into letters at your end, with the chart.",
+        "nudge": "Think of Static's empty net. What did you see?",
+        "reveals": ["thinking the letters themselves slide down the wire", "correct", "mixing up a blinking lamp with a telephone", "thinking that because no thing moved, nothing was sent"] },
+      { "q": "The rule: the word must arrive correct. Count code: 20 seconds, 5 of 5 letters right. Short-long code: 9 seconds, 3 of 5 letters right. Which code fits the rule better?",
+        "choices": ["Count code: every letter arrived right", "Short-long code: it was faster", "Short-long code: it is harder, so it is better", "It does not matter"], "answer": 0,
+        "why": "The rule is about arriving correct, and only the count code got all 5 letters right. Faster is nice, but it was not the rule.",
+        "nudge": "Read the rule again. What must the code do?",
+        "reveals": ["correct", "choosing by speed when the rule was about being correct", "thinking a harder code must be a better code", "skipping the step of checking each code against the rule"] },
+      { "q": "You send short, long. Your chart says that is A. Your friend is using a different chart. What will your friend read?",
+        "choices": ["A, always", "Nothing: codes are secret", "Maybe a different letter. Both ends need the same chart.", "The whole word at once"], "answer": 2,
+        "why": "The pattern arrives the same, but its meaning comes from the chart. With a different chart, short, long can stand for a different letter.",
+        "nudge": "Where does the meaning of a pattern come from?",
+        "reveals": ["thinking the meaning rides inside the pattern itself", "thinking a code is for hiding and not for carrying", "correct", "thinking one pattern can carry a whole word"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build a telegraph key from a clothespin (the key closes the EARTH to SPACE loop by itself) and a three-pad receiver card, and use them to send and read words with three different codes over eight letters: a count code (a letter is a number of taps), a short-long code (real Morse code) and a two-key code (three taps of 0 and 1). In the game the crew is the Weather Tower: station lamps blink, a paper tape draws every on and off, the RECEIVER decodes with a chart, and the SENDER answers on the real key. The same word is sent three ways, which is the standard's 'generate and compare multiple solutions that use patterns to transfer information' (4-PS4-3). In level 4 the crew runs a fair test, timing each code and counting the letters that arrive right, and judges the codes against stated criteria and one constraint, one lamp per station (3-5-ETS1-2). Level 5 adds noise: a lost flash turns HEAT into SEAT, and crews weigh sending twice against its cost in time. Two cards carry the big ideas: only a pattern crosses the yard, and a code works only when both ends share a chart. A Makey Makey input is exactly one on-or-off at a time, which is why this lesson fits the board so well. The spicy card sends a picture as rows of 1s and 0s, the second example in the standard's clarification.",
+    "prep": "10 minutes to bench-test one clothespin key, and 5 minutes to print the code card and signal log (one of each per crew). Per crew: 1 wooden spring clothespin, foil, tape, a hand-sized piece of cardboard, a postcard-sized piece of thin cardboard, 6 clips, a file folder. Whether the foil-wrapped handle ends of your clothespins meet when squeezed has not been bench-tested for this lesson [UNVERIFIED]: test one, and fall back on the folded-card key if they do not. The point where a squeeze counts as long (0.6 seconds) and the length of a rest (1.5 seconds) are first guesses that have not been tried with children [UNVERIFIED]; 'Slower' in the pause menu stretches both, and 'Easier controls' removes holding altogether. The Morse patterns for A, E, H, I, N, O, S and T on the code card are the real International Morse patterns. The count code and the two-key code were made up for this lesson. The well-known story that Morse's partner Alfred Vail chose the shortest patterns by counting the letters in a printer's type cases was not checked against a source [UNVERIFIED]; the game says only that E and T are used a lot and have the shortest patterns. The code card and signal log are not in the print pack yet: until they are, copy the chart from this quest's game settings.",
+    "launch": "Blink the classroom lights, or tap a pencil: three taps, a pause, four taps. Say: 'I just said a word. Could you read it?' Take guesses. Ask: 'What would you need to know to read it?' Do not settle it, and play the scene.",
+    "facilitation": [
+      "After the first word arrives, ask: what moved from the Power Station to the tower? Did the letters move?",
+      "Before a send, ask the RECORDER to say the pattern out loud: 'short, long, rest'.",
+      "When a word arrives wrong, ask: where is the first mark that differs? Was it a short, a long or a rest?",
+      "In level 4, ask: which rule are you checking this code against? What does your data say?",
+      "When a child says the hardest code is the best, ask: best at what? Which rule does it meet better?",
+      "In the fog level, ask: could the tower tell which copy was wrong from one copy alone?"
+    ],
+    "lookFors": [
+      "Students say that a pattern (light, on and off) crossed the yard, and not the letters or a voice.",
+      "Students say a code only works when the sender and the receiver use the same chart.",
+      "Students send and read the same word in more than one code and can say what changed and what stayed the same.",
+      "Students compare the codes against named criteria and the one-lamp constraint, and use their own times and error counts as reasons.",
+      "Students explain what sending twice is good for and what it costs."
+    ],
+    "differentiation": {
+      "support": "Stay with the count code for sending, and read the other two codes without sending them. Turn on 'Easier controls' so the 0 pad is a short mark and the 1 pad is a long mark, with no holding. Use only four letters: A, E, I and T.",
+      "stretch": "Play the spicy picture card, then send your own 5 by 5 picture row by row with the two pads. Then design a check that would catch H turning into S, and say what it costs. In the code lab, try to beat Morse on the word SEE.",
+      "el": "The code card is mostly pictures and marks; add the words short, long, rest, on and off with a hand sign for each. Frames: 'The pattern for ___ is ___.' 'We picked the ___ code because ___.' Let crews choose a word from the eight letters in any language: ES, NO, SI, TE, ANA."
+    },
+    "roles": "BUILDER (the SENDER: squeezes the key in short and long marks), PLAYER (the RECEIVER: reads the lamps and picks letters with 0, 1 and OK); a third child is the RECORDER (holds the code card, calls out each pattern and fills in the signal log). Swap BUILDER and PLAYER at the pit stop and again every level, so every child both sends and receives; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER. In a crew of two, the PLAYER also calls out the patterns.",
+    "assessment": "The exit ticket checks that information is transferred as a pattern (item 1, 4-PS4-3), comparing two solutions against a stated criterion with data (item 2, 3-5-ETS1-2) and that a code depends on a shared chart (item 3, 4-PS4-3). 'reveals' names the idea behind each wrong choice: the message itself travels, faster or harder means better, and a code is for hiding. The signal log is the main evidence: a table with one row for each of the three codes (seconds to send TEN, letters right out of 3), the three rules ticked or crossed for each code, and one sentence that names the crew's pick and gives a reason from the table.",
+    "rubric": [
+      "1 Says the letters or the word travel; picks a code because it is the coolest or the hardest.",
+      "2 Sends and reads words with a chart, and says a pattern travels, but compares the codes on one thing only, or without using the data.",
+      "3 Explains that a pattern is transferred and rebuilt with a shared chart, sends one word in more than one code, and chooses a code against the criteria and the constraint with a reason from the data.",
+      "4 Also explains how a lost flash can change a letter, weighs sending twice against its cost, and improves a code of their own for one criterion."
+    ],
+    "extensions": [
+      "Class relay: pass one word around the room, crew to crew, each using a different code. Did it arrive? Where did it change?",
+      "Send a 5 by 5 picture to a partner as five rows of 1s and 0s, read aloud. The partner colors the squares. What picture arrived?",
+      "Find three patterns that carry information around school: the bell, a crossing light, a referee's whistle. Who knows the 'chart' for each?"
+    ],
+    "sources": [
+      { "title": "Science research: quest 7, Secret Signals; misconceptions I1 to I4 (information); methods M12 (telegraph across the room) and M13 (pixel pictures)", "url": "docs/research/05-standards-science.md" },
+      { "title": "NGSS 4-PS4-3 and its clarification statement (drums, a grid of 1s and 0s for a picture, Morse code for text), as listed in the science research, section 1.2", "url": "docs/research/05-standards-science.md" },
+      { "title": "Build patterns: clothespin and folded-card switches; foil tabs for clips; a foil EARTH strip", "url": "docs/research/02-instructables.md" }
+    ]
+  },
+  "reward": { "keycap": "·–", "name": "The Signal Cap", "line": "Ohm: 'The word stayed home. The pattern crossed the yard. One chart at both ends. Tested twice.'" }
+}

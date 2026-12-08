@@ -1,0 +1,410 @@
+{
+  "id": "sci-02",
+  "pathway": "sci",
+  "order": 2,
+  "title": "Will It Conduct?",
+  "tagline": "Some things conduct a lot, some a little, some hardly at all. Test them.",
+  "minutes": 60,
+  "standards": [
+    { "code": "5-PS1-3", "set": "NGSS", "role": "primary",
+      "text": "Make observations and measurements to identify materials based on their properties." },
+    { "code": "3-5-ETS1-3", "set": "NGSS", "role": "primary",
+      "text": "Plan and carry out fair tests in which variables are controlled and failure points are considered to identify aspects of a model or prototype that can be improved." },
+    { "code": "4-PS3-2", "set": "NGSS", "role": "onramp",
+      "text": "Make observations to provide evidence that energy can be transferred from place to place by sound, light, heat, and electric currents." },
+    { "code": "SEP-3", "set": "NGSS-SEP", "role": "practice", "text": "Planning and Carrying Out Investigations." },
+    { "code": "CCC-1", "set": "NGSS-CCC", "role": "practice", "text": "Patterns." }
+  ],
+  "bigIdea": "Some things conduct a lot, some a little, some hardly at all. The Makey Makey is a very good listener, so even a little counts.",
+  "objectives": [
+    "I can predict, then test, if a thing can be a bridge in the loop.",
+    "I can run a fair test: change one thing and keep my hands out of the loop.",
+    "I can sort things into a lot, a little and hardly at all, and name a pattern."
+  ],
+  "vocabulary": [
+    { "word": "conduct", "kid": "let electric current move through" },
+    { "word": "bridge", "kid": "a thing that closes a gap in the loop" },
+    { "word": "material", "kid": "what a thing is made of" },
+    { "word": "predict", "kid": "say what you think will happen, before you test" },
+    { "word": "fair test", "kid": "change one thing and keep the rest the same" },
+    { "word": "pattern", "kid": "something that keeps showing up in your results" }
+  ],
+  "misconception": "There are two boxes, conductors and insulators, and only metal conducts. (Also: a fair test means everyone gets a turn.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "2 alligator clips",
+      "cardboard about 15 x 20 cm",
+      "aluminum foil and tape",
+      "1 dry plastic ruler",
+      "test tray: a foil scrap, a coin, a metal paper clip, a pencil sharpened at both ends",
+      "test tray: a fresh leaf or an apple slice, a lump of play dough, a damp sponge piece, a dry sponge piece",
+      "test tray: a plastic spoon, a craft stick, a piece of paper, a rubber band",
+      "paper and pencil for the T-chart"
+    ],
+    "prep": "Fill one test tray per crew with the twelve things (15 min). Wring the damp sponge out well. Check food and plant allergies first; a fresh leaf can always stand in for the apple slice. Test all twelve things once yourself on a real board before class.",
+    "noKit": "The Space bar is your tester. Do the twelve tests on the game's bench. Still predict first, and write each result on a T-chart."
+  },
+  "crew": { "builder": "lays each thing on the bench and presses with the ruler", "player": "predicts out loud, then watches the screen", "recorder": "writes each result on the T-chart" },
+  "scene": {
+    "where": "The Test Lab, Spark Works",
+    "minutes": 4,
+    "summary": "The storm tipped over every bin in Ohm's Test Lab. The big loop has gaps, and each gap needs a bridge, so Ohm must know which things can be one. Ohm had two bins, CONDUCTS and DOES NOT, with metal in one and the rest in the other. Your apple slice does not fit either bin. Static's dry fluff gets tested too.",
+    "lines": [
+      { "who": "ohm", "mood": "polite", "text": "Welcome to the Test Lab. Please mind the mess." },
+      { "who": "ohm", "mood": "worried", "text": "When the lights popped, every bin tipped over. Bridges and not-bridges, all mixed." },
+      { "who": "ohm", "mood": "explaining", "text": "The big loop has gaps. Each gap needs a bridge. I must know which things can be one." },
+      { "who": "ohm", "mood": "thinking", "text": "I had two bins. CONDUCTS. DOES NOT. Metal in one. The rest in the other." },
+      { "who": "you", "mood": "action", "text": "(You hold up an apple slice and your Makey Makey.)" },
+      { "who": "ohm", "mood": "surprised", "text": "An apple is not metal. Yet you say it can be a key. Hm." },
+      { "who": "ohm", "mood": "wondering", "text": "Then two bins may be too few. I wonder how many bins the truth needs." },
+      { "who": "static", "mood": "crackle", "text": "Zzt?" },
+      { "who": "ohm", "mood": "curious", "text": "Ah. You wish to be tested too. Hold still, small one. This cannot hurt." },
+      { "who": "you", "mood": "action", "text": "(Static shakes. One bit of dry fluff lands across a gap. Nothing lights.)" },
+      { "who": "ohm", "mood": "kind", "text": "Dry fluff: hardly a bridge at all. That is not bad. It is only data." },
+      { "who": "ohm", "mood": "curious", "when": "otherReelStarted", "text": "It carries clips in other districts too? Perhaps it is hunting for a bridge of its own." },
+      { "who": "ohm", "mood": "calm", "text": "We predict first. Then we test. Twice. Hands off the test spot. Come." }
+    ]
+  },
+  "build": {
+    "title": "Bridge Bench",
+    "minutes": 18,
+    "what": "A test bench: two foil strips on cardboard, one on EARTH and one on SPACE, with a gap between. You lay each thing across the gap, press it with a plastic ruler, and write the result on a T-chart.",
+    "wiring": {
+      "earth": { "to": "the EARTH strip", "note": "A foil strip on the bench. Nobody holds EARTH today. The thing you test is the only bridge." },
+      "connections": [
+        { "key": "space", "to": "the KEY strip", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights. Your tester is awake.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Tape two foil strips on the cardboard. Leave a finger-wide gap between them.", "tip": "The strips must never touch. The gap is the test spot." },
+      { "text": "Label one strip EARTH. Clip it to the EARTH bar. Label the other KEY.", "earth": true },
+      { "text": "Clip the KEY strip to SPACE. Lay foil across both strips. Did SPACE light?", "tip": "Take the foil off. The light should go out.", "art": "ruler", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Draw a T-chart. Write CLOSED THE LOOP on the left, DID NOT on the right." },
+      { "text": "Pick one thing. Predict first: will it close the loop? Say why.", "tip": "A surprise is good. Surprises are where the science is." },
+      { "text": "Lay it across both strips. Press it down with the plastic ruler. Watch.", "tip": "Hands off the thing! If your finger presses it, you might be the bridge.", "art": "ruler" },
+      { "text": "Write it on the T-chart. Test all twelve. Test every surprise twice.", "tip": "Same spot, same press, new thing. Change one thing at a time." }
+    ],
+    "test": { "keys": ["space"], "say": "Lay foil across both strips. SPACE lights. Take it off. SPACE goes dark. Press with the ruler only." },
+    "pitStop": "All twelve on the T-chart? Circle your surprises. What do the things that closed the loop have in common? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "SPACE is lit before I put anything on", "try": "The two strips are touching, or the bench is damp. Pull them apart. Dry the gap." },
+      { "if": "Nothing lights, even with foil across", "try": "Is the EARTH strip clipped to the EARTH bar? Are the clips biting foil, not tape?" },
+      { "if": "The plastic spoon closed the loop", "try": "Sneaky! Was a finger on it? Was it wet? Dry it. Press with the ruler. Test again." },
+      { "if": "One thing says yes, then no", "try": "Press in the same spot each time. Does it touch both strips? Write down both results." },
+      { "if": "The board hears it, but the game does not", "try": "Click once on the game to wake it up." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Water stays on the tray, away from the computer. Wring the sponge out first.",
+      "Things you test are for testing, not for eating.",
+      "Foil edges can be sharp. Fold them under."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "bridge-the-gap",
+    "minutes": 18,
+    "pitch": "Things ride past on the Test Lab belt. Drop the right one across each gap to wake a Listener or a Picky Lamp.",
+    "showed": "Some things carry a lot, some a little, some none.",
+    "starWords": ["opened all three gates", "8 gates first drop", "tested surprises twice"],
+    "mechanic": "Every puzzle is a loop with a gap that looks just like your bench: two foil strips. A belt carries things past. You choose one, drop it across the gap, and a plastic ruler presses it down. The loop's dots show the result the way they did in Close the Loop: with a great bridge every dot moves fast, with a so-so bridge every dot moves slowly, with a not-bridge no dot moves at all. Two detectors read the loop. The Listener, like a Makey Makey, notices even slow dots. The Picky Lamp only lights for fast ones. With two detectors, two bins are not enough: the things sort themselves into a lot, a little and hardly at all. Later a water dropper changes a sponge or a leaf, and the answer changes with it.",
+    "controls": {
+      "left": "belt back one thing (also: last choice)",
+      "right": "belt on one thing (also: next choice)",
+      "up": "go to the gap above",
+      "down": "go to the gap below",
+      "space": "drop it and press with the ruler (also: yes)",
+      "click": "water dropper: wet this thing"
+    },
+    "levels": [
+      { "name": "Wake the Listener", "goal": "Play with the belt. Then drop foil across the gap. You cannot miss.",
+        "content": { "detector": "listener", "idea": "A bridge closes the gap." } },
+      { "name": "Yes or no?", "goal": "Choose the thing that will wake the Listener. Static rides the belt too.",
+        "content": { "puzzles": 4, "idea": "Not only metal can be a bridge." } },
+      { "name": "The Picky Lamp", "goal": "A new detector. It only lights for a lot. What wakes the Listener but not the lamp?",
+        "content": { "puzzles": 3, "idea": "A so-so bridge moves every dot, slowly." } },
+      { "name": "Three bins", "goal": "Predict the bin for eight things. Then test each one with both detectors.",
+        "content": { "things": 8, "idea": "A lot, a little, hardly at all." } },
+      { "name": "Wet and dry", "goal": "Use the water dropper. Which things change bins when they are wet?",
+        "content": { "puzzles": 4, "idea": "Water with stuff dissolved in it conducts a little." } },
+      { "name": "Fix the Test Lab", "goal": "Spot the unfair test. Then bridge three gaps for three detectors.",
+        "content": { "puzzles": 2, "idea": "Keep your hands out of the loop. Change one thing." } }
+    ],
+    "win": "Open all three gates in level 6. Stars are for testing surprises twice, never for speed.",
+    "feedback": "A wrong thing is funny, not a fail. Drop a rubber band across the gap and the spark critters crowd up to the edge, peer over, one pokes it with a toe, and they all shrug; the Listener starts to snore. Drop an apple slice for the Picky Lamp and every critter shuffles along slowly; the lamp sniffs, 'Too faint.' Then Ohm says what the model showed, 'Every dot moved, but slowly. A little bridge,' and the thing hops back on the belt. You choose again.",
+    "config": {
+      "seed": 513,
+      "model": {
+        "dots": "Dots sit all along the loop from the start, dim and still. Great bridge: every dot moves at once, fast. So-so bridge: every dot moves at once, slowly. Not-bridge: no dot moves anywhere. Dots are never used up and never start at one end.",
+        "ruler": "A plastic ruler arm always presses the thing down. A hand never touches a thing on the gap, except in the unfair-test puzzle.",
+        "likeNotLike": "Like the real bench, things let current through or not, but the real one never shows fast or slow."
+      },
+      "detectors": {
+        "listener": { "label": "LISTENER", "needs": "little", "like": "a Makey Makey", "says": "I hear even a whisper." },
+        "picky": { "label": "PICKY LAMP", "needs": "lot", "like": "a small lamp on batteries", "says": "A lot, or nothing." }
+      },
+      "groups": {
+        "lot": { "label": "A LOT", "dots": "fast", "wakes": ["listener", "picky"] },
+        "little": { "label": "A LITTLE", "dots": "slow", "wakes": ["listener"] },
+        "hardly": { "label": "HARDLY AT ALL", "dots": "still", "wakes": [] }
+      },
+      "things": {
+        "foil": { "label": "foil", "group": "lot", "icon": "foil" },
+        "coin": { "label": "coin", "group": "lot", "icon": "coin" },
+        "paperClip": { "label": "metal paper clip", "group": "lot", "icon": "clip" },
+        "metalSpoon": { "label": "metal spoon", "group": "lot", "icon": "spoon" },
+        "pencil": { "label": "pencil, sharp at both ends", "group": "lot", "icon": "pencil", "bench": true,
+          "note": "The dark middle is graphite. A thick stick of it is a good bridge. A thin drawn line is another story (next quest)." },
+        "apple": { "label": "apple slice", "group": "little", "icon": "fruit" },
+        "freshLeaf": { "label": "fresh leaf", "group": "little", "icon": "leaf" },
+        "dough": { "label": "play dough", "group": "little", "icon": "dough", "bench": true },
+        "wetSponge": { "label": "damp sponge", "group": "little", "icon": "sponge-wet" },
+        "finger": { "label": "a finger", "group": "little", "icon": "you" },
+        "drySponge": { "label": "dry sponge", "group": "hardly", "icon": "sponge", "wet": "wetSponge" },
+        "paper": { "label": "dry paper", "group": "hardly", "icon": "paper", "wet": "wetPaper" },
+        "wetPaper": { "label": "wet paper", "group": "little", "icon": "paper-wet" },
+        "craftStick": { "label": "dry craft stick", "group": "hardly", "icon": "stick" },
+        "dryLeaf": { "label": "dry leaf", "group": "hardly", "icon": "leaf-dry" },
+        "plasticSpoon": { "label": "plastic spoon", "group": "hardly", "icon": "fork",
+          "noWet": "Water only sits ON plastic. It soaks INTO a sponge." },
+        "rubberBand": { "label": "rubber band", "group": "hardly", "icon": "band" },
+        "staticFluff": { "label": "Static's dry fluff", "group": "hardly", "icon": "static" }
+      },
+      "thingsNote": "Groups are what we expect from the research (05 fact F13). 'bench: true' marks things to check on a real board before class. A painted paper clip or a waxy apple skin can surprise you.",
+      "levels": [
+        {
+          "id": 1, "name": "Wake the Listener", "newIdea": "A bridge closes the gap, and the ruler presses.",
+          "puzzles": [
+            { "type": "toy", "seconds": 15, "detector": "listener", "belt": ["foil", "plasticSpoon", "apple"],
+              "say": "A toy bench! Put anything on the gap. Watch the Listener." },
+            { "type": "open", "guided": true, "detector": "listener", "belt": ["foil"], "answer": ["foil"],
+              "script": [
+                { "say": "The gap is open. No dot moves. The Listener is asleep.", "wait": "next" },
+                { "say": "Slap the PRESS pad. The ruler pushes the foil down.", "wait": "dropped" }
+              ],
+              "after": "Foil closed the gap. Every dot moved at once." }
+          ]
+        },
+        {
+          "id": 2, "name": "Yes or no?", "newIdea": "Not only metal can be a bridge.",
+          "puzzles": [
+            { "type": "open", "detector": "listener", "belt": ["plasticSpoon", "coin", "rubberBand"], "answer": ["coin"],
+              "after": "The coin is metal. Metal conducts a lot." },
+            { "type": "open", "detector": "listener", "belt": ["paper", "craftStick", "apple"], "answer": ["apple"],
+              "after": "No metal here at all. The apple slice still closed the loop." },
+            { "type": "open", "detector": "listener", "belt": ["drySponge", "rubberBand", "dough"], "answer": ["dough"],
+              "after": "Play dough is a little wet inside. It is a bridge too." },
+            { "type": "open", "detector": "listener", "belt": ["staticFluff", "paperClip", "plasticSpoon"], "answer": ["paperClip"], "twist": "Static rides the belt as one of the things.",
+              "after": "Static's fluff: hardly at all. The paper clip did it!" }
+          ]
+        },
+        {
+          "id": 3, "name": "The Picky Lamp", "newIdea": "A so-so bridge moves every dot, just slowly, and the Picky Lamp needs fast dots.",
+          "puzzles": [
+            { "type": "open", "detector": "picky", "belt": ["apple", "foil", "paper"], "answer": ["foil"],
+              "after": "The apple moved the dots slowly. Foil moved them fast." },
+            { "type": "open", "detector": "picky", "belt": ["dough", "metalSpoon", "craftStick"], "answer": ["metalSpoon"],
+              "after": "Only a great bridge lights the Picky Lamp." },
+            { "type": "predict", "detectors": ["listener", "picky"], "fixed": "apple",
+              "ask": "An apple slice in the gap. Who will notice?",
+              "choices": ["Only the Listener", "Both of them", "Only the Picky Lamp", "Neither one"], "answer": 0,
+              "after": "Only the Listener noticed the slow dots. A little is not nothing." }
+          ]
+        },
+        {
+          "id": 4, "name": "Three bins", "newIdea": "Two detectors make three groups: a lot, a little, hardly at all.",
+          "puzzles": [
+            { "type": "sort", "detectors": ["listener", "picky"],
+              "belt": ["coin", "wetSponge", "plasticSpoon", "pencil", "apple", "paper", "paperClip", "dough"],
+              "bins": ["lot", "little", "hardly"],
+              "say": "Guess a bin for each thing. Then test it. The test decides!",
+              "after": "Three bins. Ohm's two old bins were one bin short." },
+            { "type": "pattern",
+              "ask": "What do the things in A LITTLE have in common?",
+              "choices": ["They are all soft colors", "They all have water in them", "They are all heavy", "They are all metal"], "answer": 1,
+              "after": "Apple, dough, damp sponge: all a little wet inside. Water with stuff dissolved in it conducts a little." }
+          ]
+        },
+        {
+          "id": 5, "name": "Wet and dry", "newIdea": "The same thing can change bins when it is wet.",
+          "puzzles": [
+            { "type": "open", "detector": "listener", "belt": ["drySponge"], "dropper": true, "answer": ["wetSponge"],
+              "say": "Only a dry sponge on the belt. Give it a drop of water!",
+              "after": "Dry sponge: hardly at all. Damp sponge: a little. One change!" },
+            { "type": "open", "detector": "listener", "belt": ["paper", "plasticSpoon"], "dropper": true, "answer": ["wetPaper"],
+              "after": "Water soaked into the paper. On plastic, it only sits on top." },
+            { "type": "predict", "detectors": ["picky"], "fixed": "wetSponge",
+              "ask": "A damp sponge in the gap. Will the Picky Lamp light?",
+              "choices": ["Yes", "No"], "answer": 1,
+              "after": "Water made a little bridge, not a lot. The lamp stays dark." },
+            { "type": "open", "detector": "listener", "belt": ["dryLeaf", "freshLeaf", "rubberBand"], "answer": ["freshLeaf"],
+              "after": "A fresh leaf is full of water. A dry leaf lost it." }
+          ]
+        },
+        {
+          "id": 6, "name": "Fix the Test Lab", "newIdea": "A fair test changes one thing and keeps hands out of the loop.",
+          "puzzles": [
+            { "type": "fair",
+              "tests": [
+                { "id": "A", "thing": "plasticSpoon", "press": "ruler", "result": "dark" },
+                { "id": "B", "thing": "plasticSpoon", "press": "finger", "result": "listener" }
+              ],
+              "ask": "One spoon, two tests. Which test can we trust?",
+              "choices": ["Test A: the ruler pressed", "Test B: a finger pressed"], "answer": 0,
+              "after": "In test B, the finger was the bridge, not the spoon. The ruler keeps hands out of the loop." },
+            { "type": "fix", "loops": [
+                { "detector": "listener", "gate": "greenhouse" },
+                { "detector": "picky", "gate": "tower" },
+                { "detector": "listener", "gate": "station" }
+              ],
+              "belt": ["apple", "foil", "drySponge", "plasticSpoon", "rubberBand"], "dropper": true,
+              "solution": "foil on the Picky Lamp's gap; apple and the wetted sponge on the two Listener gaps",
+              "after": "Three gaps, three bridges: a lot, a little, and a little that needed water." }
+          ]
+        }
+      ],
+      "stars": { "one": "all three gates are open", "two": "8 or more gates opened on the first drop", "three": "you also tested every surprise a second time, like Ohm" },
+      "bench": [
+        { "thing": "foil scrap", "expect": "yes" }, { "thing": "coin", "expect": "yes" }, { "thing": "metal paper clip", "expect": "yes" },
+        { "thing": "pencil, sharp at both ends", "expect": "yes" }, { "thing": "fresh leaf or apple slice", "expect": "yes" }, { "thing": "play dough", "expect": "yes" },
+        { "thing": "damp sponge", "expect": "yes" }, { "thing": "dry sponge", "expect": "no" }, { "thing": "plastic spoon", "expect": "no" },
+        { "thing": "craft stick", "expect": "no" }, { "thing": "paper", "expect": "no" }, { "thing": "rubber band", "expect": "no" }
+      ],
+      "feedbackLines": {
+        "hardly": "Not one dot moved. Hardly a bridge at all.",
+        "tooFaint": "Every dot moved, but slowly. Too faint for the Picky Lamp.",
+        "woke": "{thing} closed the gap. {detector} noticed.",
+        "predictRight": "You predicted it. What made you think so?",
+        "predictSurprise": "A surprise! Test it once more to be sure.",
+        "secondTest": "Same result twice. Now we can trust it.",
+        "noWet": "Water only sits on top. Try something that soaks it up.",
+        "unfair": "A hand was in the loop. That test is not fair."
+      },
+      "hints": {
+        "open": [
+          "(Static scurries along the belt and sits beside one thing.)",
+          "Which detector is this? Does it need a lot, or a little?",
+          "Watch Ohm try a different gap: rubber band, nothing. Coin, fast dots.",
+          "I roll the belt to the right thing. You press it down."
+        ],
+        "sort": [
+          "(Static points at the two detectors, one after the other.)",
+          "Two questions: will the Listener hear it? Will the lamp light?",
+          "Watch: Ohm tests a metal spoon. Both wake up. That is the A LOT bin.",
+          "I pick the bin for this one. You test it."
+        ],
+        "wet": [
+          "(Static points at the dropper.)",
+          "What could you change about this thing? Change only one thing.",
+          "Watch: a dry paper towel, nothing. One drop of water, slow dots.",
+          "I add the drop of water. You press it down."
+        ],
+        "fair": [
+          "(Static points at the hand in test B.)",
+          "What is different between the two tests?",
+          "Watch the path in test B: strip, spoon... finger. Where does the finger lead?",
+          "Follow test B: strip, spoon, finger. You decide which to trust."
+        ]
+      },
+      "remix": {
+        "mode": "mystery-belt",
+        "ask": "Make a belt for a friend. Pick three things and one detector. Exactly one thing must open the gate.",
+        "rule": "The game checks that exactly one thing on your belt wakes your detector (the dropper counts if you turn it on).",
+        "thingsAllowed": ["foil", "coin", "paperClip", "metalSpoon", "pencil", "apple", "freshLeaf", "dough", "wetSponge", "drySponge", "paper", "craftStick", "dryLeaf", "plasticSpoon", "rubberBand"],
+        "saveKey": "myBelts",
+        "maxSaved": 5
+      },
+      "captions": {
+        "belt": "clack, the belt rolls",
+        "press": "thunk, the ruler presses down",
+        "fast": "bright hum: fast dots",
+        "slow": "soft hum: slow dots",
+        "nothing": "silence: nothing moves",
+        "snore": "zzz, the Listener snores",
+        "drop": "plip, one drop of water",
+        "gate": "clunk, the gate opens"
+      }
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Bring one mystery thing from your desk. Predict. Test it twice. Add it to the class chart.",
+      "Pick a thing that did NOT close the loop. Change one thing about it. Test again. What happened?",
+      "Run an unfair test on purpose. Can another crew spot what is unfair?"
+    ],
+    "inGame": "Mystery belt: pick three things and a detector so exactly one thing opens the gate. A friend predicts, then tests."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "How many bins do we really need, and what did you see?",
+      "model": "We need three bins, because the apple lit the lamp only a little.",
+      "frames": ["I predicted... but then...", "The things that conduct a little all...", "Two bins are not enough because...", "We pressed with a ruler because..."]
+    },
+    "exitTicket": [
+      { "q": "An apple slice closes the loop on a Makey Makey. Which sentence is true?",
+        "choices": ["An apple has metal inside.", "The apple conducts a little, and the board is a very good listener.", "The apple makes its own electricity.", "Anything at all will close the loop."], "answer": 1,
+        "why": "The apple is a little wet inside, so it conducts a little. The Makey Makey notices even a little.",
+        "nudge": "The board is a very good listener. Even a little counts.", "show": "bridge",
+        "reveals": ["thinking only metal can conduct", "correct", "thinking the apple is a battery, when it is only a bridge", "thinking the board says yes to everything"] },
+      { "q": "Why do you press each thing down with a plastic ruler, not your finger?",
+        "choices": ["So you do not get a shock.", "Because plastic makes the test stronger.", "So everyone gets a turn with the ruler.", "Your finger could be the bridge. Then you test yourself, not the thing."], "answer": 3,
+        "why": "You conduct a little too. A finger on the thing can close the loop by itself. The plastic ruler keeps you out.",
+        "nudge": "What else could close the loop besides the thing?", "show": "ruler",
+        "reveals": ["thinking this tiny loop could hurt, when it is like 3 AA batteries", "thinking the ruler helps the current along", "thinking 'fair' means taking turns", "correct"] },
+      { "q": "A dry sponge does not close the loop. A damp sponge does. What changed?",
+        "choices": ["Water with stuff dissolved in it made a path through the sponge.", "The sponge turned into a metal.", "The water gave the board more power.", "Nothing changed. The first test was just wrong."], "answer": 0,
+        "why": "The water soaked in and made a path. Water with stuff dissolved in it conducts a little.",
+        "nudge": "What did the water add to the sponge?", "show": "bridge:wet",
+        "reveals": ["correct", "thinking only metal can conduct", "thinking the thing powers the board, when the computer does", "thinking a new result must be a mistake, when one thing really changed"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build the classic Makey Makey conductivity bench: two foil strips, one on EARTH and one on SPACE. They predict, then test twelve classroom things by laying each across the gap and pressing with a plastic ruler, so no hand is in the loop, and record results on a T-chart. The game then adds a second, less sensitive detector, and the 'two boxes' idea breaks: things sort into a lot, a little and hardly at all, and wetting a thing can move it from one group to another.",
+    "prep": "15 minutes before class. One tray per crew: board, cable, 2 clips, cardboard, foil, tape, plastic ruler, the twelve things, paper. Check food and plant allergies; a fresh leaf can replace the apple slice. Trays sit on the far side of the board from the computer, and the damp sponge is wrung out. Run all twelve things across one bench yourself first: a painted paper clip, a waxy apple skin or a humid day can change a result. That is worth knowing before a crew finds it.",
+    "launch": "Hold up a metal spoon and a plastic spoon. 'Thumbs up if it will close the loop.' Then hold up an apple slice or a leaf. Do not confirm anything. Ask: 'How could we find out without guessing?' Play the scene.",
+    "facilitation": [
+      "Before every test ask: what do you predict, and why? Say it before the ruler comes down.",
+      "Ask: where are your hands? Could anything besides this thing be closing the loop?",
+      "When a result surprises a crew, ask: what will you do to be sure? (Test it again, the same way.)",
+      "Ask: look at your CLOSED THE LOOP side. What do those things have in common? Are they all metal?",
+      "Keep it honest: the board says yes or no. It does not measure. Ask: so how did the game get three bins?",
+      "If a crew wets something, ask: how many things did you change? How do you know which one mattered?"
+    ],
+    "lookFors": [
+      "Students say a prediction and a reason before each test.",
+      "Students press with the ruler and keep fingers off the thing and the strips.",
+      "Students repeat a surprising test the same way before writing it down.",
+      "Students say 'conducts a little' for the apple, dough and damp sponge, not 'it's metal' or 'it has electricity'.",
+      "Students name a pattern from the T-chart in a full sentence."
+    ],
+    "differentiation": {
+      "support": "Test six things: foil, coin, plastic spoon, paper, apple slice or leaf, damp sponge. Use a picture T-chart with a check and a cross. Play levels 1 to 4.",
+      "stretch": "Fold the foil scrap smaller and smaller: does size matter for a great bridge? Then design a fair test for 'does a longer strip of damp paper towel still work?' (toward The Long Pencil Line).",
+      "el": "Picture cards for conduct, bridge, gap, predict. Sentence frames: 'I predict __ will / will not close the loop because __.' 'The things that closed the loop all __.' Sorting real things onto the T-chart counts as recording."
+    },
+    "roles": "BUILDER (lays each thing on the bench and presses with the ruler), PLAYER (predicts out loud, then watches the screen); a third child is the RECORDER (writes each result on the T-chart). Swap BUILDER and PLAYER at the pit stop, and again after every four things; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket asks for reasons, not results: why a non-metal can be a bridge (item 1), why the ruler makes the test fair (item 2), and what changed when the sponge got wet (item 3). 'reveals' names the idea behind each wrong choice. The T-chart and the pattern sentence are the investigation record for 5-PS1-3.",
+    "rubric": [
+      "1 Tests things without predicting; sorts by 'metal' and 'not metal'; touches the thing while testing.",
+      "2 Predicts and tests each thing, but explains results with two boxes only.",
+      "3 Runs fair tests with the ruler, repeats surprises, and describes three groups with a pattern ('the so-so ones are all a little wet').",
+      "4 Also explains that the group a thing lands in depends on how sensitive the detector is, and plans a one-change test of their own."
+    ],
+    "extensions": [
+      "Class chart: one sticky note per mystery thing, placed on a line from 'conducts a lot' to 'hardly at all'.",
+      "Teacher demo of a real 'picky' tester: two AA cells in a closed holder and one LED, built and held by an adult. Never coin cells. Which bench things light it?",
+      "Why are alligator clips covered in plastic? Draw the clip and label the bridge and the not-bridge."
+    ],
+    "sources": [
+      { "title": "Science research: quest 2, Will It Conduct?; method M2 and M3; misconceptions C5 and D1; facts F2, F4, F13; safety section 7", "url": "docs/research/05-standards-science.md" },
+      { "title": "Official 'Is it conductive?' station: two strips, ruler press, T-chart (finding 6, pattern 3.2); FAQ safety wording 5.3", "url": "docs/research/01-makeymakey-official.md" },
+      { "title": "Build pattern: two-strip test bench", "url": "docs/research/02-instructables.md" }
+    ]
+  },
+  "reward": { "keycap": "=", "name": "The Bench Cap", "line": "Ohm: 'A lot. A little. Hardly at all. Three bins, tested twice.'" }
+}

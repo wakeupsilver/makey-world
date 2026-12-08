@@ -1,0 +1,93 @@
+/* Makey Makey World — printable classroom sheets (US Letter). Brand: docs/design/07-LOOK-AND-FEEL-V3-BRAND.md.
+   Black-and-white first: ink outlines carry the layout; pathway color is only a light accent (tints print as pale grey). */
+@import url(../shared/brand.css);
+
+@page { size: letter; margin: 0; }
+
+:root { --acc: var(--mm-red); --acc-tint: var(--path-start-tint); --acc-deep: var(--path-start-deep); --line: #6b6b76; }
+body.p-math { --acc: var(--path-math); --acc-tint: var(--path-math-tint); --acc-deep: var(--path-math-deep); }
+body.p-ela  { --acc: var(--path-ela);  --acc-tint: var(--path-ela-tint);  --acc-deep: var(--path-ela-deep); }
+body.p-sci  { --acc: var(--path-sci);  --acc-tint: var(--path-sci-tint);  --acc-deep: var(--path-sci-deep); }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #d9d6dd; color: var(--mm-ink); font-family: var(--font-read); font-weight: 500; font-size: 13pt; line-height: 1.3; }
+
+/* ── on-screen toolbar (never printed) ── */
+.toolbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap;
+  padding: 12px 16px; background: var(--mm-red); color: #fff; font-family: var(--font-read); font-size: 16px; }
+.toolbar a { color: #fff; font-weight: 700; }
+.toolbar .tip { opacity: .95; }
+.btn-print { font-family: var(--font-shout); font-size: 20px; color: var(--mm-lime-ink); background: var(--mm-lime); border: 3px solid var(--mm-ink);
+  border-radius: 14px; padding: 6px 20px; box-shadow: 4px 4px 0 var(--mm-ink); cursor: pointer; }
+.btn-print:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--mm-ink); }
+.btn-print:focus-visible { outline: var(--focus-outline); outline-offset: var(--focus-offset); }
+
+/* ── the page ── */
+.page { width: 8.5in; height: 11in; margin: 24px auto; padding: .4in .5in .32in; background: #fff; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: .11in; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+.page::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: .14in; background: var(--acc); border-bottom: 1.5px solid var(--mm-ink); }
+.page > * { flex-shrink: 0; }
+.page-foot { margin-top: auto; display: flex; justify-content: space-between; font-family: var(--font-label); font-size: 9pt; letter-spacing: .04em; color: var(--mm-grey); }
+
+@media print {
+  body { background: #fff; }
+  .toolbar { display: none !important; }
+  .page { margin: 0; box-shadow: none; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+}
+
+/* ── header ── */
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: .2in; border-bottom: 3px solid var(--mm-ink); padding-bottom: .07in; }
+.head .kicker { display: inline-block; font-family: var(--font-label); font-size: 10.5pt; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--acc-tint); border: 1.5px solid var(--mm-ink); border-radius: 99px; padding: 1px 10px; }
+.head h1 { font-family: var(--font-shout); font-weight: 400; font-size: 30pt; line-height: 1; margin: .06in 0 0; letter-spacing: .01em; }
+.head .sub { font-size: 12pt; font-weight: 600; margin: .04in 0 0; }
+.head .brand { text-align: right; font-family: var(--font-shout); font-size: 11pt; line-height: 1.05; color: var(--mm-red-dark); }
+.head .brand small { display: block; font-family: var(--font-label); font-size: 9pt; letter-spacing: .05em; color: var(--mm-grey); margin-top: 3px; }
+.head.slim h1 { font-size: 22pt; }
+
+/* ── crew / date / role boxes ── */
+.crew { display: grid; grid-template-columns: 1fr 2in; gap: .12in; }
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .12in; }
+.box { border: 2px solid var(--mm-ink); border-radius: 10px; padding: .05in .1in .06in; min-height: .55in; position: relative; }
+.box .lbl { font-family: var(--font-label); font-size: 10pt; letter-spacing: .06em; text-transform: uppercase; }
+.box .job { display: block; font-size: 8.5pt; line-height: 1.2; color: var(--mm-grey); margin-top: .26in; }
+.box.me { background: var(--acc-tint); border-width: 3px; }
+.box.me .star { position: absolute; right: .08in; top: .04in; font-family: var(--font-label); font-size: 8.5pt; letter-spacing: .04em;
+  background: #fff; border: 1.5px solid var(--mm-ink); border-radius: 99px; padding: 0 7px; }
+
+/* ── sections ── */
+.sec { border: 2px solid var(--mm-ink); border-radius: 12px; padding: .08in .14in .12in; }
+.sec h2 { display: flex; align-items: center; gap: .1in; margin: 0 0 .05in; font-family: var(--font-shout); font-weight: 400; font-size: 14pt; line-height: 1.1; }
+.sec h2 .tag { font-family: var(--font-label); font-size: 9.5pt; letter-spacing: .05em; background: var(--acc-tint); border: 1.5px solid var(--mm-ink);
+  border-radius: 6px; padding: 0 7px; font-weight: 400; }
+.sec .idea { margin: 0 0 .06in; font-size: 10.5pt; color: var(--mm-grey); }
+.how { display: flex; gap: .16in; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: 11.5pt; font-weight: 600; }
+.how li::before { content: attr(data-n); display: inline-grid; place-items: center; width: .24in; height: .24in; margin-right: 5px; border-radius: 50%;
+  background: var(--mm-ink); color: #fff; font-family: var(--font-shout); font-size: 9pt; vertical-align: 1px; }
+
+/* writing line: a sentence frame with room to write */
+.wl { display: flex; align-items: flex-end; gap: 0; min-height: .44in; font-size: 12.5pt; font-weight: 600; }
+.wl .fill { flex: 1; border-bottom: 1.6px solid var(--line); min-width: .6in; height: .3in; margin: 0 .07in; }
+.wl .fill:last-child { margin-right: 0; }
+.wl .fill.s { flex: 0 0 1.5in; }
+.wl + .wl { margin-top: .02in; }
+.blank { display: block; border-bottom: 1.6px solid var(--line); height: .44in; }
+
+/* bubbles to circle */
+.pick { display: flex; flex-wrap: wrap; gap: .08in .12in; align-items: center; font-size: 11.5pt; font-weight: 600; }
+.pick span { border: 1.6px solid var(--mm-ink); border-radius: 99px; padding: 1px 11px; background: #fff; }
+.pick .q { border: 0; padding: 0; font-weight: 700; background: none; }
+
+/* stacked fraction */
+.fr { display: inline-flex; flex-direction: column; align-items: center; font-family: var(--font-read); font-weight: 800; font-size: 19pt; line-height: 1; vertical-align: middle; }
+.fr i { font-style: normal; }
+.fr i:first-child { border-bottom: 2.5px solid var(--mm-ink); padding: 0 3px 2px; }
+.fr i:last-child { padding-top: 2px; }
+.fr.sm { font-size: 13pt; }
+.fr.sm i:first-child { border-bottom-width: 1.8px; }
+
+.drawbox { border: 1.6px dashed var(--line); border-radius: 8px; position: relative; }
+.rest { position: absolute; left: .1in; right: .1in; top: 50%; border-top: 1.6px dashed var(--line); }
+.rest::after { content: "rest line"; position: absolute; right: 0; top: 1px; font-family: var(--font-label); font-size: 7.5pt; letter-spacing: .05em; color: var(--mm-grey); }

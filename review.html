@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makey Makey World — a playriculum · Review Hub</title>
+<link rel="stylesheet" href="shared/brand.css">
+<style>
+  body { margin: 0; background: var(--mm-paper); color: var(--mm-ink); font-family: var(--font-read); }
+  header { background: var(--mm-red); color: #fff; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  header h1 { font-family: var(--font-shout); font-weight: 400; margin: 0; font-size: 30px; }
+  header p { margin: 0; font-size: 16px; opacity: .95; }
+  header .play-sub { font-family: var(--font-read); font-style: italic; font-weight: 600; font-size: 20px; margin-left: 6px; white-space: nowrap; }
+  header .hub-tag { font-family: var(--font-label); font-size: 15px; letter-spacing: .08em; background: #fff; color: var(--mm-red-dark); border-radius: 99px; padding: 2px 12px; }
+  main { max-width: 1240px; margin: 0 auto; padding: 20px 16px 60px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; background: #fff; border: 4px solid var(--mm-ink);
+          border-radius: 18px; box-shadow: 6px 6px 0 var(--mm-ink); padding: 12px 16px; margin-bottom: 22px; font-size: 16px; }
+  .opts label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .opts b { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .03em; font-weight: 400; }
+  h2 { font-family: var(--font-shout); font-weight: 400; font-size: 24px; margin: 28px 0 10px; color: var(--mm-red-dark); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .card { background: #fff; border: 4px solid var(--mm-ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--mm-ink); padding: 12px 14px; }
+  .card h3 { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  .card .sub { font-size: 13px; color: var(--mm-grey); margin-bottom: 8px; }
+  .tag { display: inline-block; font-family: var(--font-label); font-size: 13px; padding: 1px 8px; border-radius: 99px; color: #fff; margin-right: 6px; vertical-align: 2px; }
+  .start { background: var(--path-start); color: var(--path-start-ink); } .math { background: var(--path-math); color: var(--path-math-ink); }
+  .ela { background: var(--path-ela); color: var(--path-ela-ink); } .sci { background: var(--path-sci); color: var(--path-sci-ink); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .links a { font-family: var(--font-label); font-size: 15px; text-decoration: none; color: var(--mm-lime-ink); background: var(--mm-lime);
+             border: 2px solid var(--mm-ink); border-radius: 10px; padding: 3px 9px; }
+  .links a.alt { background: #fff; color: var(--mm-ink); }
+  .links a:hover, .links a:focus-visible { transform: translateY(-1px); box-shadow: 2px 2px 0 var(--mm-ink); outline: none; }
+  .none { font-size: 13px; color: var(--mm-grey); }
+  .note { font-size: 14px; color: var(--mm-grey); margin: 4px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MAKEY MAKEY WORLD <span class="play-sub">a playriculum</span></h1>
+  <span class="hub-tag">REVIEW HUB</span>
+  <a class="hub-tag" href="print/" target="_blank" rel="noopener" style="text-decoration:none">PRINTABLE SHEETS</a>
+  <p>Jump straight into any part. Links open in a new tab. Keys: arrows, Space, Click · F hint · G menu.</p>
+</header>
+<main>
+  <div class="opts" role="group" aria-label="Link options">
+    <label><input type="checkbox" id="o-test" checked> <b>Test save</b> (nothing saved, all unlocked)</label>
+    <label><input type="checkbox" id="o-low"> <b>Low quality</b> (Chromebook)</label>
+    <label><input type="checkbox" id="o-latch"> <b>Tap to latch</b></label>
+    <label><input type="checkbox" id="o-slower"> <b>Slower</b></label>
+    <label><input type="checkbox" id="o-one"> <b>One switch</b> (games)</label>
+  </div>
+
+  <h2>THE 3D WORLD</h2>
+  <div class="grid" id="world"></div>
+
+  <h2>LESSONS: JUMP TO ANY BEAT</h2>
+  <p class="note">SCENE · BUILD · PLAY · REMIX · REFLECT. "Build step" opens BUILD at that card. World lessons play in 3D — use their "In the world" link.</p>
+  <div class="grid" id="lessons"></div>
+
+  <h2>GAMES: JUMP TO ANY LEVEL</h2>
+  <div class="grid" id="games"></div>
+</main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const opt = () => ({ test: $('o-test').checked, low: $('o-low').checked, latch: $('o-latch').checked, slower: $('o-slower').checked, one: $('o-one').checked });
+function q(base, extra = {}, kind = 'page') {
+  const o = opt(), p = new URLSearchParams(extra);
+  if (o.test) { p.set('profile', 'test'); if (kind === 'world') p.set('unlock', 'all'); }
+  if (o.low) p.set('quality', 'low');
+  if (o.latch) p.set('latch', '1');
+  if (o.slower) p.set('slower', '1');
+  if (o.one && kind !== 'world') p.set('oneSwitch', 'medium');
+  const s = p.toString();
+  return base + (s ? '?' + s : '');
+}
+const a = (href, text, alt) => `<a href="${href}" target="_blank" rel="noopener"${alt ? ' class="alt"' : ''}>${text}</a>`;
+const PATH = { start: ['start', 'TRAINING'], math: ['math', 'MATH'], ela: ['ela', 'ELA'], sci: ['sci', 'SCIENCE'] };
+const DISTRICT = { math: 'anglepark', ela: 'storyharbor', sci: 'sparkworks' };
+const WORLDS = [
+  ['lot', 'The Lot', [['', 'Arrive'], ['truck', "Memo's truck"], ['washer', 'Laundromat washer'], ['dryers', 'Dryers']]],
+  ['junction', 'The Junction', [['', 'Arrive'], ['center', 'Center'], ['clubhouse', 'Clubhouse']]],
+  ['anglepark', 'Angle Park (math)', [['gate', 'Gate'], ['bowl', 'Bowl'], ['scoreboard', 'Scoreboard'], ['s1', 'Lesson 1'], ['s2', 'Lesson 2'], ['s3', 'Lesson 3'], ['s4', 'Lesson 4'], ['s5', 'Lesson 5'], ['s6', 'Lesson 6']]],
+  ['storyharbor', 'Story Harbor (ELA)', [['gate', 'Gate'], ['lighthouse', 'Lighthouse'], ['boat', 'Radio boat'], ['s1', 'Lesson 1'], ['s2', 'Lesson 2'], ['s3', 'Lesson 3'], ['s4', 'Lesson 4'], ['s5', 'Lesson 5'], ['s6', 'Lesson 6']]],
+  ['sparkworks', 'Spark Works (science)', [['gate', 'Gate'], ['power', 'Power station'], ['greenhouse', 'Greenhouse'], ['s1', 'Lesson 1'], ['s2', 'Lesson 2'], ['s3', 'Lesson 3'], ['s4', 'Lesson 4'], ['s5', 'Lesson 5'], ['s6', 'Lesson 6']]],
+];
+const LEVELS = 6;
+let IDX = null;
+
+function render() {
+  $('world').innerHTML = `<div class="card"><h3>Title screen</h3><div class="sub">Crew picker, save codes</div><div class="links">${a(q('index.html', {}, 'world'), 'Open the title')}</div></div>` +
+    WORLDS.map(([id, name, spots]) => `<div class="card"><h3>${name}</h3><div class="links">${spots.map(([s, t]) =>
+      a(q('index.html', {}, 'world') + `#warp=${id}${s ? ',' + s : ''}`, t, !!s)).join('')}</div></div>`).join('');
+  if (!IDX) return;
+  const quests = Object.entries(IDX.quests).sort((x, y) => (x[1].pathway + String(x[1].order).padStart(2, '0')).localeCompare(y[1].pathway + String(y[1].order).padStart(2, '0')));
+  $('lessons').innerHTML = quests.map(([id, m]) => {
+    const [cls, label] = PATH[m.pathway] || ['start', m.pathway];
+    const base = 'quest/index.html';
+    const beats = ['scene', 'build', 'play', 'remix', 'reflect'].map((b) => a(q(base, { id, beat: b }), b.toUpperCase(), b !== 'play'));
+    const steps = [1, 3, 5, 7].map((n) => a(q(base, { id, beat: 'build', card: n }), 'Build step ' + n, true));
+    const world = m.where === 'world'
+      ? a(q('index.html', {}, 'world') + `#warp=${m.pathway === 'start' ? 'lot,truck' : DISTRICT[m.pathway] + ',s' + m.order}`, 'In the world')
+      : (DISTRICT[m.pathway] ? a(q('index.html', {}, 'world') + `#warp=${DISTRICT[m.pathway]},s${m.order}`, 'Its portal', true) : '');
+    return `<div class="card"><h3><span class="tag ${cls}">${label} ${m.order}</span>${m.title}</h3>
+      <div class="sub">${m.tagline || ''}${m.game ? ' · game: ' + m.game : ''}${m.where === 'world' ? ' · plays in 3D' : ''}</div>
+      <div class="links">${a(q(base, { id }), 'Whole lesson')}${world}${beats.join('')}${steps.join('')}</div></div>`;
+  }).join('');
+  const games = quests.filter(([, m]) => m.game && m.where !== 'world');
+  $('games').innerHTML = games.map(([id, m]) => {
+    const [cls, label] = PATH[m.pathway] || ['start', ''];
+    const lv = Array.from({ length: LEVELS }, (_, i) => a(q('play/index.html', { game: m.game, quest: id, level: i + 1 }), 'Level ' + (i + 1), true));
+    return `<div class="card"><h3><span class="tag ${cls}">${label} ${m.order}</span>${m.game}</h3><div class="sub">${m.title}</div>
+      <div class="links">${a(q('play/index.html', { game: m.game, quest: id }), 'Play from the start')}${a(q('play/index.html', { game: m.game, quest: id, mode: 'remix' }), 'Remix', true)}${lv.join('')}</div></div>`;
+  }).join('') + `<p class="note">All ${games.length} mini-games through lesson 6 are built. Lessons that play in the 3D world (the TRAINING truck, ELA 2 and 4, MATH 5 Rail Hop) have no card here: open them from the lesson list.</p>`;
+}
+document.querySelectorAll('.opts input').forEach((i) => i.addEventListener('change', render));
+render();
+fetch('data/index.json').then((r) => r.json()).then((j) => { IDX = j; render(); })
+  .catch(() => { $('lessons').innerHTML = '<p class="none">Could not load data/index.json.</p>'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+{
+  "id": "sci-01",
+  "pathway": "sci",
+  "order": 1,
+  "title": "Close the Loop",
+  "tagline": "One wire is not enough. Find the path that comes all the way back.",
+  "minutes": 60,
+  "standards": [
+    { "code": "4-PS3-2", "set": "NGSS", "role": "primary",
+      "text": "Make observations to provide evidence that energy can be transferred from place to place by sound, light, heat, and electric currents." },
+    { "code": "3-PS2-3", "set": "NGSS", "role": "onramp",
+      "text": "Ask questions to determine cause and effect relationships of electric or magnetic interactions between two objects not in contact with each other." },
+    { "code": "4-PS3-4", "set": "NGSS", "role": "stretch",
+      "text": "Apply scientific ideas to design, test, and refine a device that converts energy from one form to another." },
+    { "code": "SEP-2", "set": "NGSS-SEP", "role": "practice", "text": "Developing and Using Models." },
+    { "code": "CCC-4", "set": "NGSS-CCC", "role": "practice", "text": "Systems and System Models." }
+  ],
+  "bigIdea": "Electric current only moves when it has a loop: out, and all the way back. You can be part of that loop.",
+  "objectives": [
+    "I can build a complete loop and trace it with my finger.",
+    "I can predict if a hook-up will work, and say where the gap is.",
+    "I can explain why one wire is not enough."
+  ],
+  "vocabulary": [
+    { "word": "loop", "kid": "a path that goes out and comes all the way back" },
+    { "word": "gap", "kid": "a break in the loop. With a gap, nothing moves anywhere." },
+    { "word": "current", "kid": "tiny charged bits moving around a loop" },
+    { "word": "EARTH", "kid": "the bar on the board where the loop comes home" },
+    { "word": "complete circuit", "kid": "a loop with no gaps" },
+    { "word": "model", "kid": "a picture or game that works like the real thing in some ways" }
+  ],
+  "misconception": "Electricity leaves the board, goes down one wire to the thing, and is used up there. A second wire is not needed.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "2 alligator clips",
+      "1 index card or cardboard about 10 x 15 cm",
+      "aluminum foil",
+      "tape",
+      "1 metal spoon",
+      "pencil and the six hook-ups table (print or copy)"
+    ],
+    "prep": "Copy the six hook-ups table or draw it on the board: Hook-up, I predict, What happened. Have damp paper towels ready.",
+    "noKit": "The Space bar is your key. Do the six hook-ups in the on-screen yard. Trace each loop on the screen with your finger."
+  },
+  "crew": { "builder": "hands on the card", "player": "the person in the loop", "recorder": "writes each prediction and result" },
+  "scene": {
+    "where": "The Power Station gate, Spark Works",
+    "minutes": 4,
+    "summary": "The Power Station gate will not open in the dark, so nobody can get in to fix the dark. Ohm, a gardener robot, has one wire from the box to the gate lamp and wonders if one wire is enough. Static's zap makes the lamp blink once: a zap is not a loop.",
+    "lines": [
+      { "who": "ohm", "mood": "polite", "text": "Hello, lamp. Here is a wire. Please light." },
+      { "who": "ohm", "mood": "thinking", "text": "Hm. Two tests. Zero light. Interesting." },
+      { "who": "ohm", "mood": "surprised", "text": "Oh. A visitor. I am Ohm. I grow things, and I test things." },
+      { "who": "ohm", "mood": "puzzled", "text": "The gate will not open in the dark. So nobody can get in to fix the dark." },
+      { "who": "ohm", "mood": "wondering", "text": "I have one wire, from the box to the lamp. One wire feels like enough. Is it?" },
+      { "who": "you", "mood": "action", "text": "(You hold up your Makey Makey.)" },
+      { "who": "ohm", "mood": "pleased", "text": "You carry a loop finder. Good. Then we do not have to guess." },
+      { "who": "ohm", "mood": "wondering", "text": "Does the current go out and stop there? Or must it come all the way back?" },
+      { "who": "static", "mood": "crackle", "text": "Zzt!" },
+      { "who": "ohm", "mood": "curious", "text": "A zap. It jumped, and then it was gone. A zap is not a loop. Small fuzzy one, may I study you?" },
+      { "who": "static", "mood": "startled", "text": "Eep!" },
+      { "who": "ohm", "mood": "curious", "when": "otherReelStarted", "text": "It visits the other districts too? Then it is looking for something. I wonder what." },
+      { "who": "ohm", "mood": "calm", "text": "Do not tell me yet. First we predict. Then we test. Then we explain. Come." }
+    ]
+  },
+  "build": {
+    "title": "Loop Finder",
+    "minutes": 18,
+    "what": "A card with a foil KEY square and a foil EARTH strip. You test six hook-ups: predict first, then test, then trace the loop with a finger.",
+    "wiring": {
+      "earth": { "to": "the EARTH strip", "note": "A foil strip on the card. Hold it or touch it to be on EARTH." },
+      "connections": [
+        { "key": "space", "to": "the KEY square", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. Your tester works.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Tape a foil square on one end. Label it KEY. Clip it to SPACE." },
+      { "text": "Tape a foil strip on the other end. Label it EARTH. Clip it to EARTH.", "tip": "Leave a big gap between KEY and EARTH.", "earth": true },
+      { "text": "Hook-up 1: predict, then touch only KEY with one hand. Will SPACE light?", "tip": "Write your prediction first. A surprise is good.", "check": { "keys": ["space"], "expect": "dark" } },
+      { "text": "Hook-up 2: predict, then touch only EARTH. Will SPACE light?", "check": { "keys": ["space"], "expect": "dark" } },
+      { "text": "Hook-up 3: hold EARTH with one hand. Touch KEY with the other.", "tip": "Predict first. Then test.", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Trace the loop with a finger: board, wire, KEY, me, EARTH, wire, board.", "tip": "Your finger should end where it began." },
+      { "text": "Hook-up 4: you hold EARTH. A partner touches KEY. Do not touch each other.", "check": { "keys": ["space"], "expect": "dark" } },
+      { "text": "Hook-up 5: you and your partner both hold one spoon. Test again.", "tip": "A high five works too. Nobody has to touch hands.", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Hook-up 6: lay the spoon across KEY and EARTH. No person at all.", "tip": "Predict first. What closed the loop?", "check": { "keys": ["space"], "expect": "lit" } }
+    ],
+    "test": { "keys": ["space"], "say": "Hold EARTH and touch KEY. Does SPACE light up on the screen board? Let go. Does it go dark?" },
+    "pitStop": "Six hook-ups tested and written down? Circle the ones that surprised you. Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "Nothing lights, even holding EARTH", "try": "Pinch the shiny metal or the foil, not the plastic. Plastic says no. Metal says yes." },
+      { "if": "It lights when I touch only KEY", "try": "Sneaky! There is a second path. What else are you touching? A metal laptop? A damp table?" },
+      { "if": "It works for my partner but not me", "try": "Dry fingers are shy. Touch a damp paper towel and try again." },
+      { "if": "SPACE stays lit all the time", "try": "KEY and EARTH are touching, or the clips are. Pull them apart." },
+      { "if": "The board hears it, but the game does not", "try": "Click once on the game to wake it up." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Keep water and damp towels away from the computer.",
+      "Foil edges can be sharp. Fold them under."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "switchyard",
+    "minutes": 18,
+    "pitch": "Fill the gaps in the dark yard so the loop comes home. Then hold your real key to keep the lamps lit.",
+    "showed": "A gap anywhere stops it everywhere.",
+    "starWords": ["opened the gate", "traced before testing", "found a third break"],
+    "mechanic": "Every puzzle is a loop that leaves the yard's source box at its KEY pad and must come back to its EARTH pad. The player fills gaps with parts (wire, foil, fruit, a person) and then holds the real key. If the loop is complete, every dot in the loop moves at the same moment and the lamps glow for as long as the key is held. If there is a gap anywhere, not one dot moves anywhere. So the player is doing the standard's own work: making a model of a circuit, predicting from it, and testing the prediction. The puzzles are built on the ideas children really hold: one wire to the lamp, a break that should only matter 'downstream', and current that should get used up.",
+    "controls": {
+      "left": "go to the gap before",
+      "right": "go to the next gap",
+      "up": "next part for this gap",
+      "down": "last part for this gap",
+      "space": "hold to close the loop and test (also: yes)",
+      "click": "ask Ohm to trace the path"
+    },
+    "levels": [
+      { "name": "One wire", "goal": "Try one wire to the lamp. Then add the way home. You cannot miss.",
+        "content": { "puzzles": 1, "idea": "A loop goes out and comes all the way back." } },
+      { "name": "Find the gap", "goal": "Predict: loop or gap? Then fix a yard with two gaps and a dead end.",
+        "content": { "puzzles": 3, "idea": "A dead end is not a loop." } },
+      { "name": "What can be a bridge?", "goal": "Choose parts that can carry the loop across each gap.",
+        "content": { "puzzles": 3, "idea": "The box is a very good listener. A so-so bridge is enough." } },
+      { "name": "You are the bridge", "goal": "Put people in the loop. Two people must be linked.",
+        "content": { "puzzles": 3, "idea": "A person can be part of a loop." } },
+      { "name": "Two lamps, one loop", "goal": "Count the dots. Break the loop in two different places. Swap the wires.",
+        "content": { "puzzles": 3, "idea": "The same current goes all the way round. A gap anywhere stops it everywhere." } },
+      { "name": "Open the gate", "goal": "Static tangled the big loop. Find three bugs and light the gate lamp.",
+        "content": { "puzzles": 1, "idea": "Trace it and change one thing. Then test again." } }
+    ],
+    "win": "Light the gate lamp in level 6 and hold it while Ohm counts to three.",
+    "feedback": "When you hold the key on a loop with a gap, nothing moves anywhere. Then Ohm's finger walks the path from the KEY pad, names each part, and stops at the gap: 'Key. Wire. Lamp. Gap here.' The gap gets a dotted outline. You change one thing and test again.",
+    "config": {
+      "seed": 22,
+      "model": {
+        "dots": "Dots sit all along every wire from the start, dim and still. When the loop is complete and the key is held, every dot moves at the same instant, the same way round, at the same speed. When there is a gap, no dot moves anywhere. Dots never start at the box and travel outward.",
+        "lamps": "A lamp glows only while dots are moving. Lamps in one loop all come on together and go off together.",
+        "holdMs": 2000,
+        "likeNotLike": "Like a real circuit: it needs a complete loop, and a gap anywhere stops it everywhere. Not like a real circuit: real current is far too small to see, and there are no little dots."
+      },
+      "parts": {
+        "empty": { "label": "nothing", "bridge": "no", "icon": "gap" },
+        "wire": { "label": "wire", "bridge": "great", "icon": "wire" },
+        "foil": { "label": "foil", "bridge": "great", "icon": "foil" },
+        "spoon": { "label": "metal spoon", "bridge": "great", "icon": "spoon" },
+        "apple": { "label": "apple slice", "bridge": "so-so", "icon": "fruit" },
+        "dough": { "label": "play dough", "bridge": "so-so", "icon": "dough" },
+        "person": { "label": "a person", "bridge": "so-so", "icon": "you" },
+        "hands": { "label": "holding hands", "bridge": "so-so", "icon": "hands" },
+        "sharedSpoon": { "label": "both hold one spoon", "bridge": "great", "icon": "spoon" },
+        "plasticFork": { "label": "plastic fork", "bridge": "no", "icon": "fork" },
+        "rubberBand": { "label": "rubber band", "bridge": "no", "icon": "band" },
+        "craftStick": { "label": "dry craft stick", "bridge": "no", "icon": "stick" },
+        "air": { "label": "not touching", "bridge": "no", "icon": "gap" }
+      },
+      "bridgeRule": "The loop is complete when every slot on the main path holds a part whose bridge is 'great' or 'so-so'. The yard's box is a very good listener, like a Makey Makey, so so-so bridges count.",
+      "pathNote": "Each puzzle lists the main loop in order, from the box's KEY pad round to its EARTH pad. 'wire' is fixed wire. 'lamp:X' is a lamp. 'counter:N' is a dot counter. 'slot:x' is a gap the player can fill. 'fixed:part' is a part the player cannot change. 'branches' are dead ends that leave the loop after the element at index 'at' and never return.",
+      "levels": [
+        {
+          "id": 1, "name": "One wire", "newIdea": "A loop goes out and comes all the way back.",
+          "puzzles": [
+            { "type": "fix", "guided": true, "shape": "ring-small", "holdMs": 1000,
+              "path": ["wire", "lamp:A", "slot:a"],
+              "slots": { "a": { "start": "empty", "tray": ["wire"] } },
+              "script": [
+                { "say": "One wire goes from the box to the lamp. What happens?", "wait": "space-held" },
+                { "say": "Nothing moved. Not one spark. One wire is not a loop.", "wait": "next" },
+                { "say": "Add a wire from the lamp back to EARTH.", "wait": "slot-filled" },
+                { "say": "Now light the lamp!", "wait": "lit" }
+              ],
+              "after": "Out and all the way back. Every spark moved at once." }
+          ]
+        },
+        {
+          "id": 2, "name": "Find the gap", "newIdea": "A dead end is not a loop.",
+          "puzzles": [
+            { "type": "predict", "shape": "ring", "path": ["wire", "wire", "lamp:A", "wire", "wire"], "branches": [],
+              "ask": "Will the lamp light?", "answer": "loop", "after": "A closed loop! Trace it with your finger: out and back." },
+            { "type": "predict", "shape": "ring", "path": ["wire", "lamp:A", "wire", "fixed:empty", "wire"], "branches": [],
+              "ask": "Will the lamp light?", "answer": "gap", "after": "A gap anywhere stops it all, even before the lamp." },
+            { "type": "fix", "shape": "bean", "path": ["wire", "slot:a", "lamp:A", "wire", "slot:b", "wire"],
+              "branches": [ { "at": 3, "path": ["wire", "slot:x", "lamp:decoy"] } ],
+              "slots": { "a": { "start": "empty" }, "b": { "start": "empty" }, "x": { "start": "empty" } },
+              "tray": ["wire", "wire"],
+              "after": "The side path was a dead end, so its lamp stayed dark." }
+          ]
+        },
+        {
+          "id": 3, "name": "What can be a bridge?", "newIdea": "Some things are great bridges, some are so-so, some are not bridges. So-so is enough here.",
+          "puzzles": [
+            { "type": "fix", "shape": "ring", "path": ["wire", "lamp:A", "slot:a", "wire"],
+              "slots": { "a": { "start": "empty" } }, "tray": ["plasticFork", "foil"],
+              "after": "Foil is a great bridge. Plastic is not a bridge." },
+            { "type": "fix", "shape": "bean", "path": ["wire", "slot:a", "lamp:A", "wire", "slot:b", "wire"],
+              "slots": { "a": { "start": "empty" }, "b": { "start": "empty" } }, "tray": ["rubberBand", "apple", "craftStick", "spoon"],
+              "after": "An apple slice is a so-so bridge. So-so is enough here!" },
+            { "type": "predict", "shape": "ring", "path": ["wire", "fixed:dough", "lamp:A", "wire", "fixed:apple", "wire"],
+              "ask": "Dough and an apple slice are in this loop. Will the lamp light?", "answer": "loop",
+              "after": "Dough and apple close the loop too. Not only metal works!" }
+          ]
+        },
+        {
+          "id": 4, "name": "You are the bridge", "newIdea": "A person can be part of a loop. Two people must be linked.",
+          "puzzles": [
+            { "type": "fix", "shape": "ring", "path": ["wire", "lamp:A", "wire", "slot:a", "wire"],
+              "slots": { "a": { "start": "empty" } }, "tray": ["craftStick", "person"],
+              "after": "Hand on the wire, hand on EARTH: the person closes the loop." },
+            { "type": "predict", "shape": "ring", "path": ["wire", "lamp:A", "fixed:person", "fixed:air", "fixed:person", "wire"],
+              "ask": "Two people. They are not touching. Will the lamp light?", "answer": "gap",
+              "after": "The air between them is a gap." },
+            { "type": "fix", "shape": "bean", "path": ["wire", "lamp:A", "fixed:person", "slot:a", "fixed:person", "wire"],
+              "slots": { "a": { "start": "air" } }, "tray": ["hands", "sharedSpoon", "rubberBand"],
+              "after": "Linked people make one long bridge. Hands or a shared spoon work." }
+          ]
+        },
+        {
+          "id": 5, "name": "Two lamps, one loop", "newIdea": "The same current goes all the way round. A gap anywhere stops it everywhere.",
+          "puzzles": [
+            { "type": "count", "shape": "long-u", "holdMs": 4000,
+              "path": ["wire", "counter:1", "lamp:A", "counter:2", "wire", "lamp:B", "counter:3", "wire"],
+              "ask": "Each counter counts the sparks that pass. Which one counts the most?",
+              "choices": ["The first one", "The middle one", "The last one", "All the same"], "answer": 3,
+              "after": "All the same! The lamps did not use up any sparks." },
+            { "type": "break", "shape": "long-u",
+              "path": ["wire", "slot:a", "lamp:A", "slot:b", "lamp:B", "slot:c", "wire"],
+              "slots": { "a": { "start": "wire" }, "b": { "start": "wire" }, "c": { "start": "wire" } }, "tray": [],
+              "ask": "Take out one wire. Then put it back and try another.",
+              "need": 2, "bonus": 3,
+              "after": "Any gap made both lamps go dark. A loop has no end." },
+            { "type": "predict", "shape": "long-u", "swapLeads": true,
+              "path": ["wire", "lamp:A", "wire", "lamp:B", "wire"],
+              "ask": "I swapped the two wires at the box. Will the lamps still light?", "answer": "loop",
+              "after": "Still a loop: the lamps lit. It all goes one way round." }
+          ]
+        },
+        {
+          "id": 6, "name": "Open the gate", "newIdea": "Trace it and change one thing. Then test again.",
+          "puzzles": [
+            { "type": "fix", "shape": "yard-big", "holdMs": 3000,
+              "path": ["wire", "slot:a", "lamp:A", "wire", "fixed:person", "slot:b", "fixed:person", "lamp:B", "slot:c", "wire", "lamp:GATE", "wire"],
+              "branches": [ { "at": 3, "path": ["wire", "slot:x", "lamp:decoy"] } ],
+              "slots": { "a": { "start": "plasticFork" }, "b": { "start": "air" }, "c": { "start": "empty" }, "x": { "start": "wire" } },
+              "tray": ["foil", "hands"],
+              "bugs": ["a plastic fork where a bridge should be", "two people who are not linked", "a wire left in a dead end while the real path has a gap"],
+              "after": "Three bugs found! The gate lamp lit up. The loop came home." }
+          ]
+        }
+      ],
+      "trayNote": "A puzzle's tray is the set of spare parts. UP and DOWN cycle the chosen slot through 'nothing' and the parts still in the tray. A part that sits in one slot is not in the tray until it is taken out. In level 6 the wire in dead-end slot x must be moved to slot c.",
+      "stars": { "one": "the gate lamp is lit", "two": "Ohm traced the path (Click) before the first test in 4 or more puzzles", "three": "the loop in level 5 was also broken in a third place" },
+      "hookups": [
+        { "n": 1, "do": "Touch only KEY, with one hand.", "expect": "no", "why": "No path back to EARTH." },
+        { "n": 2, "do": "Touch only EARTH.", "expect": "no", "why": "No path to the key." },
+        { "n": 3, "do": "Hold EARTH with one hand. Touch KEY with the other.", "expect": "yes", "why": "Board, wire, KEY, you, EARTH, wire, board." },
+        { "n": 4, "do": "You hold EARTH. A partner touches KEY. Do not touch each other.", "expect": "no", "why": "The air between you is a gap." },
+        { "n": 5, "do": "Same, but both hold one spoon (or high five).", "expect": "yes", "why": "Two people and a spoon make one long bridge." },
+        { "n": 6, "do": "Lay the spoon across KEY and EARTH. No person.", "expect": "yes", "why": "The spoon closed the loop. The board cannot tell a spoon from a person." }
+      ],
+      "feedbackLines": {
+        "gap": "Open circuit! Nothing moved. Let's trace it.",
+        "notBridge": "The {part} is not a bridge. Try another part.",
+        "deadEnd": "That path never comes home. Find the way back to EARTH.",
+        "lit": "The loop is closed! Every spark moves at once.",
+        "letGo": "You let go, so the loop opened. You were part of it!",
+        "predictRight": "You guessed it! What made you think so?",
+        "predictSurprise": "A surprise! That is the fun part. What happened instead?"
+      },
+      "hints": {
+        "fix": [
+          "(Static scurries to the slot to look at.)",
+          "Put a finger on KEY. Follow the path. Where must you stop?",
+          "Watch Ohm fix a different yard: trace, find the gap, add a part, test.",
+          "I filled one gap for you. You do the next one!"
+        ],
+        "predict": [
+          "(Static runs once around the path and stops where it cannot go on.)",
+          "Does the path come all the way back to EARTH?",
+          "Watch: a loop with a rubber band in it. Ohm traces. 'Gap here.'",
+          "Ohm will trace this one. You decide: loop or gap?"
+        ],
+        "break": [
+          "(Static points at a wire between the two lamps.)",
+          "Any gap stops the loop. Try a wire you think won't matter.",
+          "Watch: Ohm takes out the last wire. Both lamps go dark.",
+          "I pulled one wire. Put it back, then pick another!"
+        ]
+      },
+      "remix": {
+        "mode": "yard-maker",
+        "shapes": ["ring", "bean", "long-u"],
+        "ask": "Make a yard for a friend. Hide ONE gap. A plastic fork is sneaky!",
+        "rule": "The game checks that exactly one slot on the main path is not a bridge, and that the tray holds a part that fixes it.",
+        "partsAllowed": ["wire", "foil", "spoon", "apple", "dough", "person", "plasticFork", "rubberBand", "craftStick", "empty"],
+        "saveKey": "myYards",
+        "maxSaved": 5
+      },
+      "captions": {
+        "hold": "hum: the loop is closed",
+        "nothing": "silence: nothing moves",
+        "trace": "tap, tap, tap: Ohm traces the path",
+        "place": "click: a part drops in",
+        "gate": "clunk: the gate lamp comes on"
+      }
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Make a yard with exactly one gap for a friend to find.",
+      "Find a new bridge in the room for your Loop Finder. Predict first. Then test it.",
+      "How many people can be in your loop and still press the key? Predict, then test."
+    ],
+    "inGame": "Yard maker: build a yard with exactly one open circuit. A friend plays it and finds the gap."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "Does the current stop at the key, or come all the way back?",
+      "model": "It comes back, because SPACE lit only when I held EARTH too.",
+      "frames": ["At first I predicted...", "Then I saw...", "One wire is not enough because...", "The loop went from... to... and back to..."]
+    },
+    "exitTicket": [
+      { "q": "A clip goes from SPACE to a foil square. You touch the foil with one hand. Your other hand is in your pocket. What happens?",
+        "choices": ["Nothing. There is no path back to EARTH.", "The key is pressed. One wire is enough.", "The key is pressed, but only a little.", "The foil uses up the electricity."], "answer": 0,
+        "why": "The loop has a gap. Current only moves when the path comes all the way back to EARTH.",
+        "nudge": "Trace it. Does the path come back to EARTH?", "show": "gap",
+        "reveals": ["correct", "thinking one wire to the key is enough", "thinking a loop with a gap still works a little", "thinking the foil uses up the electricity"] },
+      { "q": "Two lamps are in one loop. You take out a wire AFTER the second lamp. What happens?",
+        "choices": ["Both lamps go dark.", "Only the second lamp goes dark.", "Both lamps stay lit.", "The first lamp gets brighter."], "answer": 0,
+        "why": "A gap anywhere stops the current everywhere. A loop has no first and last.",
+        "nudge": "Picture the loop. Where can the current still go?", "show": "gap",
+        "reveals": ["correct", "thinking a gap only matters for the lamp after it", "thinking the current already got past the lamps", "thinking current piles up and makes a lamp brighter"] },
+      { "q": "You touch a banana key and the computer plays a drum sound. Where does the energy for the SOUND come from?",
+        "choices": ["The computer's own battery or plug", "The banana", "Your finger", "The alligator clip"], "answer": 0,
+        "why": "The banana is a bridge. The board tells the computer, 'key down.' The computer makes the sound with its own energy.",
+        "nudge": "The banana is a bridge. What has a plug or battery?", "show": "energy",
+        "reveals": ["correct", "thinking the banana makes the power", "thinking your touch powers the sound", "thinking the wire is where the power comes from"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Students meet the most important idea in the science pathway: electric current needs a complete loop. They test six hook-ups with a one-key Loop Finder, predicting before each test, then play a puzzle game in which they complete loops, find gaps, put people in the circuit, and discover that a gap anywhere stops the current everywhere. The lesson targets the single-wire idea directly and plants two more: nothing is used up on the way round, and the object is a bridge, not a source.",
+    "prep": "5 minutes on the day. One tray per crew: board, cable, 2 clips, card, foil, tape, spoon, the hook-ups table. Metal laptop cases and damp tables can make hook-up 1 fire by a hidden path; that is a good mystery, not a failure (see troubleshooting). Before the day: copy the hook-ups table.",
+    "launch": "Hold up one clip lead. Ask: 'If I clip one end to the board and touch the other end, will the computer notice? Thumbs up, down, or sideways.' Do not confirm. Play the scene.",
+    "facilitation": [
+      "Before every test ask: what do you predict, and why? Write it first.",
+      "Ask: put your finger on the board and trace the path. Where does your finger end up?",
+      "When hook-up 6 works with no person, ask: what closed the loop? Can the board tell a spoon from you?",
+      "In level 5 ask: the lamps came before the gap. Why did they go dark too?",
+      "If a child says the electricity ran out or got used up, ask: what did the three counters show?",
+      "Language: say 'complete loop' and 'gap' first. Add 'closed circuit' with a drawbridge picture: bridge closed, cars cross."
+    ],
+    "lookFors": [
+      "Students write a prediction before testing and keep it, even when it turns out different.",
+      "Students trace the whole loop aloud, ending back at the board.",
+      "Students name the gap ('the air between us') rather than saying 'it's broken'.",
+      "Students say the object is a path or a bridge, not that it 'has electricity'.",
+      "Students change one thing, then test again."
+    ],
+    "differentiation": {
+      "support": "Do hook-ups 1 to 3 only, then levels 1 to 3. Give a printed loop picture to trace with a finger or a crayon after each test.",
+      "stretch": "Ask for a labeled drawing that shows the loop for hook-up 5 with two people. Unplug the USB cable and repeat hook-up 3: what is the only place the energy can come from?",
+      "el": "Picture cards for loop, gap, wire, EARTH. Sentence frames: 'I predict __ because __.' 'The gap is between __ and __.' Students may explain a trace by pointing and naming parts."
+    },
+    "roles": "BUILDER (hands on the card), PLAYER (the person in the loop); a third child is the RECORDER (writes each prediction and result). Swap BUILDER and PLAYER at the pit stop, and again after every two hook-ups; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "Fourth graders can make a circuit work long before they hold the loop model, so the exit ticket asks about paths and reasons, not outcomes: the single-wire case (item 1), a break after the device (item 2) and where the energy for the sound comes from (item 3). 'reveals' names the idea behind each wrong choice.",
+    "rubric": [
+      "1 Makes the key work by trial and error; explains with one wire or 'it just works'.",
+      "2 Says two connections are needed but cannot yet trace the whole path.",
+      "3 Traces a complete loop through the person and back to EARTH, and predicts correctly that a gap anywhere stops it.",
+      "4 Also explains that nothing is used up on the way round and that the computer, not the object, supplies the energy for the sound."
+    ],
+    "extensions": [
+      "Rope loop: the class stands in a circle and passes one rope loop through loose hands. One child (the source) pulls it round. One grips lightly (the lamp) and feels warmth. The rope moves everywhere at once.",
+      "Draw the loop for a banana piano with one banana and one player.",
+      "Mystery: find a hidden second path that makes hook-up 1 work on your desk."
+    ],
+    "sources": [
+      { "title": "Science research: quest 1, Close the Loop; fact sheet 2.2 to 2.4; misconceptions C1 to C4, C6 to C8", "url": "docs/research/05-standards-science.md" },
+      { "title": "L.O.O.P. check and troubleshooting rows 2, 3, 5, 9, 10", "url": "docs/research/06-ecosystem-and-pedagogy.md" },
+      { "title": "Design requirements DR-01, DR-07, DR-08, DR-11", "url": "docs/research/07-learning-game-design.md" }
+    ]
+  },
+  "reward": { "keycap": "O", "name": "The Loop Cap", "line": "Ohm: 'Out, and all the way back. Tested twice.'" }
+}

@@ -1,0 +1,407 @@
+{
+  "id": "sci-03",
+  "pathway": "sci",
+  "order": 3,
+  "title": "The Long Pencil Line",
+  "tagline": "How long can a pencil road be? Change one thing at a time and find out.",
+  "minutes": 60,
+  "standards": [
+    { "code": "3-5-ETS1-3", "set": "NGSS", "role": "primary",
+      "text": "Plan and carry out fair tests in which variables are controlled and failure points are considered to identify aspects of a model or prototype that can be improved." },
+    { "code": "5-PS1-3", "set": "NGSS", "role": "onramp",
+      "text": "Make observations and measurements to identify materials based on their properties." },
+    { "code": "4-PS3-2", "set": "NGSS", "role": "stretch",
+      "text": "Make observations to provide evidence that energy can be transferred from place to place by sound, light, heat, and electric currents." },
+    { "code": "SEP-4", "set": "NGSS-SEP", "role": "practice", "text": "Analyzing and Interpreting Data." },
+    { "code": "CCC-2", "set": "NGSS-CCC", "role": "practice", "text": "Cause and Effect." }
+  ],
+  "bigIdea": "A fat, dark pencil line is a better bridge than a thin, light one. A longer line is a harder path for the whole loop. Nothing runs out. To find out what matters, change one thing at a time.",
+  "objectives": [
+    "I can find the failure point of a pencil road and measure it in centimeters.",
+    "I can run a fair test: change only the width and keep everything else the same.",
+    "I can use my data to say what makes a pencil line a better bridge."
+  ],
+  "vocabulary": [
+    { "word": "graphite", "kid": "the dark stuff inside a pencil; it conducts a little" },
+    { "word": "failure point", "kid": "the spot where something stops working" },
+    { "word": "variable", "kid": "one thing in a test that you could change" },
+    { "word": "trial", "kid": "one try of a test" },
+    { "word": "data", "kid": "what you measure and write down" },
+    { "word": "fair test", "kid": "change one thing and keep the rest the same" }
+  ],
+  "misconception": "The electricity gets used up along a long line, so the far end gets less. (Really, a long, thin line makes the whole loop a harder path, everywhere at once.) Also: to make it better, change lots of things at once.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "2 alligator clips",
+      "1 very soft, dark pencil (6B or softer), sharpened",
+      "1 smooth white card about 25 x 10 cm, on a hard table",
+      "a ruler with centimeters",
+      "1 craft stick and a small piece of foil (the probe)",
+      "a foil scrap for the START pad",
+      "paper and pencil for the data table and bar graph",
+      "a spare card"
+    ],
+    "prep": "Bench-test first (10 min): draw one fat road with your class pencil and find how far it works. A soft pencil on smooth card can work for all 20 cm; if yours does, make the roads 30 cm or make the thin road thinner. Ordinary HB pencils often barely work at all. Have a sharpener and spare cards ready.",
+    "noKit": "The game has a test card: the arrows move the probe. Still predict first, and fill in the data table and the bar graph from the game's trials."
+  },
+  "crew": { "builder": "draws the roads and holds the probe by the wood", "player": "predicts out loud, then steps the probe along the road", "recorder": "writes each failure point in the data table" },
+  "scene": {
+    "where": "The Test Lab floor, Spark Works",
+    "minutes": 4,
+    "summary": "When the lights popped, the copper strips peeled off the Test Lab floor, and the doors need a loop to open. Ohm has no wire left, only pencils. A short, dark line works. So how long can a pencil road be? Static draws a very long, very thin line to the door and waits. And waits. It changed two things at once, so nobody can tell which one mattered.",
+    "lines": [
+      { "who": "ohm", "mood": "polite", "text": "Good evening. Please step around the pencil shavings." },
+      { "who": "ohm", "mood": "worried", "text": "When the lights popped, the copper strips peeled off this floor. The lab doors need a loop to open." },
+      { "who": "ohm", "mood": "thinking", "text": "I have no wire left. I have pencils. Many, many pencils." },
+      { "who": "ohm", "mood": "explaining", "text": "The dark middle of a pencil is graphite. Graphite conducts a little. Like you. Like an apple." },
+      { "who": "you", "mood": "action", "text": "(You draw a short, dark line between two foil posts. The first door clicks open.)" },
+      { "who": "ohm", "mood": "pleased", "text": "A drawn line can be a bridge! Then my question is: how long can a pencil road be?" },
+      { "who": "static", "mood": "crackle", "text": "Kssh!" },
+      { "who": "you", "mood": "action", "text": "(Static scribbles a very long, very thin line all the way to the far door. Then it waits.)" },
+      { "who": "ohm", "mood": "curious", "text": "It is waiting for the door. Still waiting. Hm. Interesting." },
+      { "who": "ohm", "mood": "wondering", "text": "Was it the length? Was it the thinness? It changed two things at once. We cannot tell." },
+      { "who": "ohm", "mood": "curious", "when": "otherReelStarted", "text": "It draws in other districts too? It seems to want to be part of something." },
+      { "who": "ohm", "mood": "calm", "text": "We will change one thing at a time. Same pencil. Same card. Only the width. Come." }
+    ]
+  },
+  "build": {
+    "title": "Pencil Road Test Card",
+    "minutes": 18,
+    "what": "A smooth card with two graphite roads 20 cm long, one thin and one fat, drawn with the same pencil. Both start at a dark START pad clipped to EARTH. A foil-tipped probe on SPACE steps along each road to find its failure point.",
+    "wiring": {
+      "earth": { "to": "the START pad", "note": "A foil scrap folded over the graphite START pad, clipped to EARTH. Nobody holds EARTH. The road is the only bridge." },
+      "connections": [
+        { "key": "space", "to": "the probe", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. Your tester is awake.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Shade a dark square at the left end of the card. Press hard.", "tip": "This is the START pad. Both roads leave from here." },
+      { "text": "Rule two roads, 20 cm long, from the START pad. One thin, one fat.", "tip": "Same pencil. Go over each road 5 times. Only the width changes." },
+      { "text": "Mark every centimeter along both roads: 1, 2, 3, up to 20.", "tip": "These ticks are your measuring tape." },
+      { "text": "Fold foil over the START pad's edge. Clip EARTH to the foil.", "tip": "The foil must touch the dark graphite, not bare card.", "earth": true },
+      { "text": "Wrap foil around the tip of a craft stick. This is the probe.", "tip": "Hold the wood, never the foil. Keep your hand out of the loop." },
+      { "text": "Clip the probe to SPACE. Touch it to the START pad.", "tip": "Lit? The loop is board, probe, pad, foil, EARTH, board.", "tipWhen": "ok", "art": "board", "wires": ["space"], "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Predict, then step the probe along the thin road. Where does SPACE stop?", "tip": "That spot is the failure point. Write it down. Then test the fat road." }
+    ],
+    "test": { "keys": ["space"], "say": "Probe on the START pad: SPACE lights. Lift it: dark. Probe at 2 cm on the fat road: still lit." },
+    "pitStop": "A failure point for each road? Which road went farther, and what one thing was different? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "SPACE never lights, even on the START pad", "try": "Shade the pad darker. Is the foil pressed onto graphite? Is the EARTH clip biting the foil?" },
+      { "if": "SPACE lights all the way to 20 cm", "try": "A great pencil! Write that down. Then draw a longer road, or a thinner one." },
+      { "if": "It worked, then it stopped working", "try": "Graphite rubs off. Go over the road again, the same number of times." },
+      { "if": "SPACE lights when the probe is in the air", "try": "Is a finger touching the foil? Hold only the wood." },
+      { "if": "The fat road failed sooner than the thin one", "try": "A surprise! Same pencil? Same passes? Test it again the same way." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Pencils point down on the table. Sharpen with a sharpener, never a blade.",
+      "Graphite smudges. Wash your hands after.",
+      "Foil edges can be sharp. Fold them under."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "graphite-bridge",
+    "minutes": 18,
+    "pitch": "Draw graphite roads across the Test Lab floor to open its doors. Fat lines cost more graphite. Long lines make a harder path.",
+    "mechanic": "Each puzzle is a loop with a gap in the Test Lab floor between two foil posts. You draw a road across it with a pencil that holds two nibs, THIN and FAT, and an eraser; the graphite tank is small, and fat squares cost three times as much. A path meter beside the Listener stacks up how hard the whole loop is: every thin square adds a block, every fat square a third of one. Press TEST: all the spark critters move together, fast on an easy path, slowly on a hard one, and the Listener (like your Makey Makey) only hears the loop if the stack is under its line. So the puzzles are trade-offs: short and thin, or long and fat? Later a weak road sits on the EARTH side of the loop and the result is the same, because a loop has no first and last.",
+    "controls": {
+      "up": "move the pencil up one square",
+      "down": "move the pencil down one square",
+      "left": "move the pencil left (also: last choice)",
+      "right": "move the pencil right (also: next choice)",
+      "space": "switch tools: THIN, FAT, ERASER (also: yes)",
+      "click": "TEST the loop (also: mark the failure point; next)"
+    },
+    "levels": [
+      { "name": "Draw a road", "goal": "Scribble on the toy floor. Then draw one fat road across a short gap.",
+        "content": { "gap": 3, "idea": "A drawn line can close a loop." } },
+      { "name": "The test card", "goal": "The game's twin of your card. Step the probe along each road, three trials each.",
+        "content": { "roads": ["thin", "fat"], "trials": 3, "idea": "The middle of three trials." } },
+      { "name": "Long or fat?", "goal": "Spend your graphite well. Make the weak part short.",
+        "content": { "puzzles": 3, "idea": "Longer and thinner make a harder path." } },
+      { "name": "Where is the weak part?", "goal": "Two gaps, one loop. Does it matter which side the weak road is on?",
+        "content": { "puzzles": 3, "idea": "A loop has no first and last." } },
+      { "name": "Fair test", "goal": "Spot the fair test. Then read the data and choose the claim it supports.",
+        "content": { "puzzles": 3, "idea": "Change one thing. Test surprises twice." } },
+      { "name": "Static's long, thin line", "goal": "Static's line will not open the far door. Fix it with the graphite you have.",
+        "content": { "finale": true, "spicy": "a light H pencil" } }
+    ],
+    "showed": "Longer and thinner is a harder path. Nothing runs out.",
+    "starWords": ["opened the far door", "8 loops heard first test", "tested surprises twice"],
+    "win": "Open the far door in level 6. Stars are for loops the Listener heard on the first TEST and for testing surprises twice, never for speed.",
+    "feedback": "A loop the Listener cannot hear is funny, not a fail. Press TEST and every critter shuffles so slowly that one yawns, one pulls out a tiny pillow, and the Listener cups an ear: 'Hm? Did somebody say something?' Then it snores. Static, still waiting at the far door, checks a tiny watch. Then Ohm says what the model shows: 'Every critter moved, all together, but very slowly. The whole loop is too hard a path. Nothing ran out.' The road stays on the floor so you can fix it.",
+    "config": {
+      "seed": 320,
+      "floor": { "cols": 16, "rows": 9, "squareCm": 1 },
+      "mapKey": { ".": "bare floor", "K": "KEY post (foil)", "k": "the other post of a KEY-side gap", "E": "EARTH post (foil)", "e": "the other post of an EARTH-side gap", "#": "plastic tile: graphite will not stick", "t": "a thin road already drawn", "T": "a fat road already drawn", "s": "Static's thin road" },
+      "tools": {
+        "thin": { "label": "THIN", "cost": 1, "hard": 1 },
+        "fat": { "label": "FAT", "cost": 3, "hard": 0.334 },
+        "light": { "label": "LIGHT (H pencil)", "cost": 1, "hard": 2, "spicyOnly": true },
+        "eraser": { "label": "ERASER", "refund": true }
+      },
+      "toolNote": "Moving with THIN or FAT inks each square you enter. FAT over a thin square upgrades it (costs 2 more). THIN over a fat square changes nothing. The ERASER clears squares and puts their graphite back in the tank. Posts and plastic take no graphite.",
+      "detector": { "id": "listener", "label": "LISTENER", "like": "a Makey Makey", "hears": 6, "says": "I hear a lot. Not everything." },
+      "meter": {
+        "label": "PATH METER",
+        "rule": "Add up every road square in the loop: thin = 1 block, fat = 1/3 of a block, light = 2 blocks. Wire and foil add nothing. The Listener hears the loop when the stack is at or under its line (6).",
+        "shape": "A stack of blocks next to a dashed line with the Listener's ear on it. Under the line: a lime check pill. Over: a 'too hard' pill. Never color alone."
+      },
+      "critters": { "fast": "stack 2 or less", "slow": "more than 2, up to 6", "crawl": "more than 6: still all moving together, too slowly to hear" },
+      "model": {
+        "dots": "Critters sit all along the loop and all move at once, at one speed everywhere. They never start at one end, never bunch up before a road, and never get used up.",
+        "likeNotLike": "Like your test card, a long, thin road is harder, but a real Makey Makey has no path meter."
+      },
+      "levels": [
+        {
+          "id": 1, "name": "Draw a road", "newIdea": "A drawn graphite line can close a loop.",
+          "puzzles": [
+            { "type": "toy", "seconds": 15, "budget": 99, "scored": false,
+              "map": ["................", "................", "................", "................", "..K..........E..", "................", "................", "................", "................"],
+              "say": "A toy floor! Draw anywhere. Switch nibs. Then test it." },
+            { "type": "draw", "guided": true, "scored": false, "budget": 12, "tool": "fat",
+              "map": ["................", "................", "................", "................", "....K...E.......", "................", "................", "................", "................"],
+              "script": [
+                { "say": "The gap is three squares wide. The FAT nib is on.", "wait": "next" },
+                { "say": "Draw three squares to the right, across the gap.", "wait": "connected" },
+                { "say": "Now test the loop!", "wait": "test" }
+              ],
+              "after": "Every critter moved at once. A pencil road is a bridge." }
+          ]
+        },
+        {
+          "id": 2, "name": "The test card", "newIdea": "Find the failure point with three trials, and trust the middle one.",
+          "puzzles": [
+            { "type": "predict", "scored": false,
+              "ask": "Same pencil, same card. Which road will work farther?",
+              "choices": ["The thin road", "The fat road", "Both the same"], "answer": 1 },
+            { "type": "probe", "scored": true,
+              "roads": [
+                { "id": "thin", "tool": "thin", "cm": 20, "trials": [6, 5, 7] },
+                { "id": "fat", "tool": "fat", "cm": 20, "trials": [17, 18, 16] }
+              ],
+              "say": "Step the probe along the road. Mark where SPACE goes dark.",
+              "middle": { "thin": 6, "fat": 17 },
+              "after": "Thin: 6 cm. Fat: 17 cm. One change, a big difference. Your card's numbers may differ. The pattern is what counts." }
+          ]
+        },
+        {
+          "id": 3, "name": "Long or fat?", "newIdea": "Longer and thinner make a harder path, so spend graphite where it helps most.",
+          "puzzles": [
+            { "type": "draw", "scored": true, "budget": 12,
+              "map": ["................", "................", "................", "................", "...K....E.......", "................", "................", "................", "................"],
+              "solution": "4 thin squares straight across (stack 4, cost 4)",
+              "after": "Short and thin works fine. You saved graphite." },
+            { "type": "draw", "scored": true, "budget": 24,
+              "map": ["................", "................", "................", "................", ".K..........E...", "................", "................", "................", "................"],
+              "solution": "at least 6 of the 10 squares fat (6 fat + 4 thin: stack 6, cost 22)",
+              "after": "All thin was too hard. All fat cost too much. Fat on most of it did the trick." },
+            { "type": "draw", "scored": true, "budget": 24,
+              "map": ["................", "................", "................", "................", "......##........", "......##........", "...K..##..E.....", "......##........", "................"],
+              "routes": { "under": 10, "over": 12 },
+              "solution": "the 10-square route under the plastic, with at least 6 squares fat (cost 22 to 24)",
+              "after": "The shorter way round needed less graphite. Length matters." }
+          ]
+        },
+        {
+          "id": 4, "name": "Where is the weak part?", "newIdea": "A weak road makes the whole loop harder, wherever it sits.",
+          "puzzles": [
+            { "type": "predict", "scored": false,
+              "map": ["................", "................", "................", "................", "..Ettttttttte...", "................", "................", "................", "................"],
+              "ask": "A long, thin road sits on the EARTH side. Which critters will slow down?",
+              "choices": ["Only the ones near the road", "Only the ones after the road", "All of them, together"], "answer": 2,
+              "after": "Every critter, everywhere, at one slow speed. A loop is one path." },
+            { "type": "swap", "scored": true, "budget": 12,
+              "map": ["................", "................", "................", "................", "..Ettttttttte...", "................", "................", "................", "................"],
+              "predict": { "ask": "Ohm will move this road to the KEY side. Will the Listener hear it there?", "choices": ["Yes", "No"], "answer": 1 },
+              "solution": "after the swap, make at least 5 of the 9 squares fat (cost 10)",
+              "after": "Same road, other side, same result. Then you fixed the weak part. Side does not matter." },
+            { "type": "draw", "scored": true, "budget": 24,
+              "map": ["................", "................", "..Ktttk.........", "................", "................", "................", "..E........e....", "................", "................"],
+              "solution": "make the 8-square EARTH-side road all fat (stack 3 + 2.7), or fatten the KEY road and make 5 of the 8 fat",
+              "after": "Two roads in one loop add up. The Listener hears the total." }
+          ]
+        },
+        {
+          "id": 5, "name": "Fair test", "newIdea": "A fair test changes one thing. A surprise gets tested again.",
+          "puzzles": [
+            { "type": "fair", "scored": true,
+              "ask": "Does a fatter line work farther? Which pair of test cards is fair?",
+              "pairs": [
+                { "id": "A", "left": "thin, 6B pencil", "right": "fat, HB pencil" },
+                { "id": "B", "left": "thin, 6B pencil, 5 passes", "right": "fat, 6B pencil, 5 passes" },
+                { "id": "C", "left": "thin, on paper", "right": "fat, on card" }
+              ],
+              "choices": ["Pair A", "Pair B", "Pair C"], "answer": 1,
+              "after": "Only pair B changes just the width. In A and C two things change, so we could not tell which one mattered." },
+            { "type": "claim", "scored": true,
+              "chart": { "thin": 6, "fat": 17, "unit": "cm" },
+              "ask": "Which claim does this data support?",
+              "choices": ["A fat line is an easier path, so it works farther.", "The thin line used up its electricity.", "Fat lines have more electricity inside them."], "answer": 0,
+              "after": "The data shows the fat road worked farther. Nothing in it says anything ran out." },
+            { "type": "surprise", "scored": true,
+              "ask": "One crew's fat road failed at 3 cm. Others passed 15. What should they do first?",
+              "choices": ["Throw the result away", "Test it again the same way", "Change the pencil and the card"], "answer": 1,
+              "after": "Test it again. If it fails again, look for the cause: a smudge, a crack, a gap in the road." }
+          ]
+        },
+        {
+          "id": 6, "name": "Static's long, thin line", "newIdea": "Fix the weak part. Sometimes the best fix is a shorter road.",
+          "puzzles": [
+            { "type": "draw", "scored": true, "finale": true, "budget": 24,
+              "map": ["................", "................", "...Ks...........", "....s...........", "....s...........", "....s.....E.....", "....s.....s.....", "....s.....s.....", "....sssssss....."],
+              "staticRoad": 15,
+              "solution": "erase Static's 15-square road (graphite back in the tank) and draw a 9-square road with at least 5 fat squares; fattening Static's whole road would cost 28",
+              "after": "Long and thin was the trouble, not the far end. The whole road was too hard." },
+            { "type": "draw", "scored": false, "spicy": true, "budget": 12, "tools": ["light", "fat", "eraser"],
+              "map": ["................", "................", "................", "................", "...K....E.......", "................", "................", "................", "................"],
+              "say": "Spicy! I found an H pencil. It draws light lines.",
+              "solution": "4 light squares make a stack of 8 (too hard); 4 fat squares make 1.3",
+              "after": "Light lines are harder paths. Use a soft, dark 6B pencil." }
+          ]
+        }
+      ],
+      "stars": { "one": "the far door is open", "two": "8 or more loops heard on the first TEST", "three": "you also tested every surprise a second time, like Ohm" },
+      "feedbackLines": {
+        "tooHard": "Every critter moved, just too slowly. The whole loop is too hard a path. Nothing ran out.",
+        "heard": "The Listener heard it! The path is easy enough.",
+        "open": "Open circuit! The road does not reach the other post.",
+        "dry": "Out of graphite! Erase a little, or use the THIN nib.",
+        "plastic": "Graphite will not stick to plastic. Go around it.",
+        "sameSide": "Same road, other side, same result. A loop has no first and last.",
+        "failurePoint": "Failure point marked: {cm} cm.",
+        "middle": "Three trials: {a}, {b}, {c}. The middle one is {m}.",
+        "predictRight": "You called it! What made you think so?",
+        "predictSurprise": "A surprise! That is the good part. Now we know more.",
+        "secondTest": "Same result twice. Now we can trust it.",
+        "unfair": "Two things changed in that pair. We could not tell which one mattered."
+      },
+      "hints": {
+        "draw": [
+          "(Static sits on the square that adds the most to the stack.)",
+          "Too long, too thin, or both? Which one can you change?",
+          "Ten thin squares: too hard. Make six of them fat: heard!",
+          "I made one square fat for you. You do the rest!"
+        ],
+        "probe": [
+          "(Static hops along the road one centimeter at a time.)",
+          "Is SPACE still lit here? Step once more and look again.",
+          "Lit, lit, lit, dark. Mark the last spot that was lit.",
+          "I moved the probe almost there. You find the spot!"
+        ],
+        "weak": [
+          "(Static runs all the way round the loop and back again.)",
+          "Does a loop have a start and an end?",
+          "The same thin road on the KEY side or the EARTH side: same stack.",
+          "I am pointing at the weakest road. You fix it!"
+        ],
+        "fair": [
+          "(Static points at one card in each pair.)",
+          "Count the things that are different in each pair. How many?",
+          "Testing shoes for speed? Same runner, same track. Only the shoes change.",
+          "I crossed out one unfair pair. Pick from the last two!"
+        ]
+      },
+      "remix": {
+        "mode": "line-lab",
+        "ask": "Build a Test Lab floor for a friend: place two posts and some plastic tiles, and set the graphite tank. Your friend draws the road.",
+        "rule": "The game checks that some road can be heard with the tank you set (shortest route, fat where needed). If none can, it says how much more graphite is needed.",
+        "saveKey": "myFloors",
+        "maxSaved": 5
+      },
+      "captions": {
+        "draw": "scritch, graphite on the floor",
+        "fat": "scrrrtch, a fat line",
+        "erase": "rub-rub, the eraser",
+        "test": "click, testing the loop",
+        "fast": "bright hum: fast critters",
+        "slow": "soft hum: slow critters",
+        "crawl": "tiny hum, and a snore",
+        "door": "clunk, a door opens",
+        "dry": "squeak, the pencil is dry"
+      }
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Swap the clips: EARTH on the probe, SPACE on the START pad. Is the failure point the same?",
+      "Try a different pencil on a new card. Change only the pencil. Which goes farther?",
+      "How many people can be one wire? Predict, then test. Pass a spoon if you'd rather not hold hands."
+    ],
+    "inGame": "Line lab: build a floor with posts, plastic and a graphite tank. A friend draws the road."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "Why did the fat road work farther than the thin road?",
+      "model": "The fat road worked to 17 cm because a fat line is an easier path for the loop.",
+      "frames": ["The fat road worked to ___ cm and the thin road to ___ cm.", "The one thing we changed was...", "A long, thin line is a harder path because...", "Nothing ran out. Instead..."]
+    },
+    "exitTicket": [
+      { "q": "A thin pencil line works at 4 cm but not at 12 cm. Why?",
+        "choices": ["The electricity gets used up on the way to 12 cm.", "The line stops being graphite after 4 cm.", "The board is broken past 4 cm.", "A longer thin line is a harder path, so the whole loop is too hard for the board to hear."], "answer": 3, "show": "road:8,18",
+        "why": "A longer line is a harder path. The whole loop slows down, everywhere at once. Nothing is used up. Past the failure point, the board just cannot hear it.",
+        "nudge": "Did anything run out? Or did the whole path get harder?",
+        "reveals": ["thinking the current runs out along the way, when the whole loop just gets harder", "thinking the line changes, when it is the same graphite all along", "blaming the board, when a fat line on the same board works farther", "correct"] },
+      { "q": "Mia wants to know if a fat line works farther than a thin one. Which test is fair?",
+        "choices": ["Thin line with a soft pencil, fat line with a hard pencil.", "Both lines with the same pencil and the same passes. Only the width changes.", "Thin line on paper, fat line on cardboard.", "Draw both lines, then let everyone take a turn testing."], "answer": 1, "show": "road:8,18",
+        "why": "A fair test changes one thing. Here only the width changes. The pencil, the passes and the card stay the same.",
+        "nudge": "Count the things that are different in each test.",
+        "reveals": ["changing the pencil too, so you cannot tell which change mattered", "correct", "changing the paper too, so you cannot tell which change mattered", "thinking 'fair' means taking turns, not changing one thing"] },
+      { "q": "Ohm moves a long, thin road from the KEY side of the loop to the EARTH side. What happens?",
+        "choices": ["It works better on the EARTH side.", "It works worse on the EARTH side.", "The same thing happens. A loop has no first and last.", "It stops working, because EARTH is the end."], "answer": 2, "show": "loop-side",
+        "why": "The current goes all the way round. A weak road makes the whole loop harder, wherever it sits.",
+        "nudge": "Trace the loop with your finger. Where does it start?",
+        "reveals": ["thinking the current starts at KEY and gets weaker by the end", "thinking the current is mostly used up by the time it gets home", "correct", "thinking EARTH is where the loop stops, not where it comes home"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews draw two graphite roads 20 cm long with the same soft pencil, one thin and one fat, and use a foil-tipped probe to find each road's failure point: the farthest centimeter where the Makey Makey still says yes. It is a fair test with one variable (width), three trials and a failure point, recorded in a data table and a bar graph. In the game they spend a limited graphite budget on long or fat roads, see that a weak road slows the whole loop wherever it sits, and choose the claim the data supports.",
+    "prep": "10 minutes before class to bench-test your pencil and card (results depend heavily on both); 5 minutes on the day. One tray per crew: board, cable, 2 clips, a 6B pencil, a smooth card, a ruler, a craft stick, foil scraps, paper. Cards sit on a hard, dry table. Have spare cards: graphite rubs off and a fold can crack a road.",
+    "launch": "Draw a short, dark pencil line on a card and close a loop with it at the front: SPACE lights. Ask: 'How long could this line be and still work? What could we change to make it go farther?' List ideas; do not test yet. Play the scene.",
+    "facilitation": [
+      "Before each road, ask: what do you predict, and why? Write it before the probe moves.",
+      "Ask: what is the one thing that is different between your two roads? What is the same?",
+      "When a crew says 'it ran out', ask: run out of what? Try the swap: put SPACE on the START pad and EARTH on the probe. Same spot?",
+      "Ask: why three trials? Which number would you report, and why the middle one?",
+      "Ask: where are your hands? Could a finger be part of the loop?",
+      "Keep it honest: the board only says yes or no. Ask: so how did we compare the roads? (By where yes stopped.)"
+    ],
+    "lookFors": [
+      "Students predict before each road and give a reason.",
+      "Students keep the pencil, passes and card the same and change only the width.",
+      "Students hold the probe by the wood and repeat a surprising result.",
+      "The data table has three trials per road and a middle value; the bar graph has labels and units.",
+      "Students explain the result as 'a harder path for the whole loop', not 'the electricity ran out'."
+    ],
+    "differentiation": {
+      "support": "Test the fat road and the thin road once each, then do trials 2 and 3 with the class together. Use a picture data table with a centimeter strip to color. Play levels 1 to 3.",
+      "stretch": "Design a second fair test: pencil softness (HB vs 6B) or number of passes. Predict, test three trials, graph. Then explain the swap result with the whole-loop idea (toward 4-PS3-2).",
+      "el": "Picture cards for road, thin, fat, probe, failure point. Sentence frames: 'I predict the __ road will go farther because __.' 'We changed only the __.' 'The middle of our three trials was __ cm.'"
+    },
+    "roles": "BUILDER (draws the roads and holds the probe by the wood), PLAYER (predicts out loud, then steps the probe along the road); a third child is the RECORDER (writes each failure point in the data table). Swap BUILDER and PLAYER at the pit stop so each runs trials; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket asks for explanations, not results: why a long thin line fails (item 1, the 'used up' idea), which test is fair (item 2) and whether the weak part's place matters (item 3, sequence reasoning). 'reveals' names the idea behind each wrong choice. The data table, the middle values and the bar graph are the investigation record for 3-5-ETS1-3.",
+    "rubric": [
+      "1 Tests the roads without predicting; changes several things at once; explains failure as electricity running out.",
+      "2 Runs one trial per road and compares them, but changes more than the width or does not repeat a surprise.",
+      "3 Runs a fair test with three trials, reports the middle value, graphs it, and says a fat line is an easier path.",
+      "4 Also explains with the whole-loop idea why the swap test gives the same failure point, and plans a new one-change test."
+    ],
+    "extensions": [
+      "Class bar graph: every crew adds its middle values for thin and fat. Why are crews' numbers different but the pattern the same?",
+      "Draw a graphite piano with a 6B pencil: four separate shapes, each with a tab at the paper edge for a clip (official lesson 'Draw a Playable Instrument').",
+      "The human chain: predict how many classmates can be one wire. Passing a spoon or a foil strip counts. Opting out is always fine."
+    ],
+    "sources": [
+      { "title": "Science research: quest 3, The Long Pencil Line; method M4; misconceptions C3, C4, C10 and D1; facts F2, F13; safety section 7", "url": "docs/research/05-standards-science.md" },
+      { "title": "Official lesson B4 'Draw a Playable Instrument' (6B pencil, dark thick lines, H vs B); FAQ safety wording 5.3", "url": "docs/research/01-makeymakey-official.md" },
+      { "title": "Build pattern: graphite drawing (6B, dark, thick, retrace; tab at the edge for a clip)", "url": "docs/research/02-instructables.md" }
+    ]
+  },
+  "reward": { "keycap": "✎", "name": "The Graphite Cap", "line": "Ohm: 'Fat and dark goes far. Long and thin is a hard road. Nothing ran out.'" }
+}

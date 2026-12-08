@@ -1,0 +1,59 @@
+/* Makey Makey World — v3 brand tokens + fonts (docs/design/07-LOOK-AND-FEEL-V3-BRAND.md). Import first. */
+@font-face { font-family: 'Bungee'; font-weight: 400; font-style: normal; font-display: swap; src: url(../fonts/Bungee-400.woff2) format('woff2'); }
+@font-face { font-family: 'Bungee Shade'; font-weight: 400; font-style: normal; font-display: swap; src: url(../fonts/BungeeShade-400.woff2) format('woff2'); }
+@font-face { font-family: 'Fjalla One'; font-weight: 400; font-style: normal; font-display: swap; src: url(../fonts/FjallaOne-400.woff2) format('woff2'); }
+@font-face { font-family: 'Lexend'; font-weight: 100 900; font-style: normal; font-display: swap; src: url(../fonts/Lexend-var.woff2) format('woff2'); }
+@font-face { font-family: 'Silkscreen'; font-weight: 400; font-style: normal; font-display: swap; src: url(../fonts/Silkscreen-400.woff2) format('woff2'); }
+@font-face { font-family: 'Silkscreen'; font-weight: 700; font-style: normal; font-display: swap; src: url(../fonts/Silkscreen-700.woff2) format('woff2'); }
+
+:root {
+  --mm-red: #e8112d; --mm-red-dark: #c40e26; --mm-white: #ffffff; --mm-paper: #fff8f6; --mm-trace: #f9c9c9;
+  --mm-ink: #1f1a2e; --mm-grey: #5f5f6b; --mm-lime: #8ec640; --mm-lime-ink: #173300; --mm-night: #14121c;
+  --mm-cyan: #2ee6e6; --mm-aqua: #0080a9; --mm-purple: #9a47ff; --mm-purple-deep: #5b0ecc;
+  --mm-orange: #ff8a1e; --mm-orange-deep: #bf590e; --mm-yellow: #ffcf33; --mm-pink: #ff5fa2;
+  /* Pathway colors = the Makey Makey clip palette of the 3D world (docs/design/08-OVERWORLD-RESTYLE.md §5-6):
+     math = orange (Angle Park), ELA = banana (Story Harbor), science = green (Spark Works), start = red (The Lot).
+     base = fills · -pop = hi step · -shade = pressed / drop edge · -deep = colored text on white or tint ·
+     -ink = text ON the base fill (dark ink on orange/banana/green, white only on red) · -tint = pale panel ground.
+     Contrast (WCAG): ink on orange 5.9, banana 11.6, green 6.4; white on red 4.6; deep on white 8.2 / 6.9 / 9.0. */
+  --path-start: #e8112d; --path-start-pop: #ff5068; --path-start-shade: #b80c22; --path-start-deep: #7d0718;
+  --path-start-ink: #ffffff; --path-start-tint: #ffe4e4;
+  --path-math: #ff6a13; --path-math-pop: #ff9450; --path-math-shade: #d94a00; --path-math-deep: #8f2f00;
+  --path-math-ink: #1f1a2e; --path-math-tint: #ffe3c2;
+  --path-ela: #ffd21a; --path-ela-pop: #ffe566; --path-ela-shade: #e0a400; --path-ela-deep: #7a5200;
+  --path-ela-ink: #1f1a2e; --path-ela-tint: #fff3b8;
+  --path-sci: #00b85c; --path-sci-pop: #35dc8a; --path-sci-shade: #00873f; --path-sci-deep: #00552a;
+  --path-sci-ink: #1f1a2e; --path-sci-tint: #cdf5dc;
+  /* TYPE: the one source of truth (docs/design/12-TYPE-AND-CLARITY.md). Three faces, six sizes, nothing else.
+     shout = Bungee: names and the ONE main button (always UPPERCASE, never a sentence)
+     label = Fjalla One: short labels, verbs, quiet buttons, kickers (always UPPERCASE, tracked --track-label)
+     read  = Lexend: every sentence a child reads (sentence case, weight 500-700, tracking 0) */
+  --font-shout: 'Bungee', 'Arial Black', sans-serif;
+  --font-read: 'Lexend', 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-label: 'Fjalla One', 'Arial Narrow', sans-serif;
+  --font-key: var(--font-shout);                        /* the word or glyph inside a keycap */
+  --font-logo: 'Bungee Shade', 'Bungee', 'Arial Black', sans-serif;   /* the MAKEY MAKEY wordmark on the title, nowhere else */
+  /* old names, kept as aliases so no page falls back to system-ui or a fourth face by accident */
+  --font-display: var(--font-shout); --font-head: var(--font-label); --font-body: var(--font-read);
+  --font-hud: var(--font-label); --font-shade: var(--font-logo);
+  /* the size scale: every piece of chrome text is one of these */
+  --type-xs: 16px;    /* kickers, name tags, the word in a keycap */
+  --type-s: 20px;     /* labels, verbs, quiet buttons, captions, help lines */
+  --type-m: 24px;     /* sentences; bar titles; the main button */
+  --type-l: 28px;     /* the instruction line; the title screen's main button */
+  --type-xl: 34px;    /* card and menu titles */
+  --type-hero: 56px;  /* shouts in the scene, zone banners */
+  --track-label: .04em;
+  --radius-card: 24px; --outline: 6px; --shadow-toy: 8px 8px 0 var(--mm-ink);
+  /* The clip palette by name (docs/design/08 §5), for pages that are not a pathway (cards, chips, confetti). */
+  --clip-lime: #8be12a; --clip-lime-hi: #b6f25c; --clip-green: #00b85c; --clip-banana: #ffd21a; --clip-banana-hi: #ffe566;
+  --clip-orange: #ff6a13; --clip-red: #e8112d; --clip-red-shade: #b80c22; --clip-gray: #9ea3a8; --clip-gray-shade: #6f757c; --clip-white-shade: #e3e6ec;
+  --sky-top: #39c8ff; --sky-mid: #9be7ff; --sky-low: #ffe3f1;
+  /* Focus / "selected" ring = ink + lime (was purple): an ink outline (16:1 on white/paper, 6–12:1 on every clip
+     color) with a lime band in the gap between it and the thing. Use: outline: var(--focus-outline);
+     outline-offset: var(--focus-offset); box-shadow: var(--focus-band), <the element's own shadow>. */
+  --focus-ink: #1f1a2e; --focus-lime: #8be12a;
+  --focus-outline: 5px solid var(--focus-ink); --focus-offset: 4px; --focus-band: 0 0 0 4px var(--focus-lime);
+  /* A dim behind a card is light, never black: white 60% (the world stays visible, the card reads on top). */
+  --dim: rgba(255, 255, 255, .6);
+}

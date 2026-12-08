@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overworld character lab — throwaway (docs/design/10-OVERWORLD-CHARACTER.md)</title>
+<link rel="stylesheet" href="../shared/brand.css">
+<style>
+  /* THROWAWAY CHARACTER LAB. Not linked from the game.
+     ?design=a|b|c|now   ?anim=idle|walk|press|pop|cable   ?face=🌮   ?color=red|orange|banana|green|white|gray   ?cable=<clip>
+     ?view=hero|game|mid|behind|lineup|sheet   ?quality=low   ?t=<freeze: seconds, or ms for press/pop/cable>   ?yaw=<deg>   ?chrome=0 */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #39c8ff; font-family: var(--font-read); color: var(--mm-ink); }
+  * { box-sizing: border-box; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #pins { position: fixed; inset: 0; pointer-events: none; }
+  .pin { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; }
+  .digit { font: 400 21px/1 var(--font-shout); color: #173300; text-shadow: 0 1px 0 #b6f25c; }
+  .tag { font: 400 17px/1 var(--font-shout); background: #fff; color: var(--mm-ink); border: 3px solid var(--mm-ink); border-radius: 999px; padding: 7px 14px 5px; box-shadow: 3px 3px 0 var(--mm-ink); }
+  .tag.now { background: #e3e6ec; }
+  .tag small { font: 700 13px/1 var(--font-read); margin-left: 6px; }
+  #cap { position: fixed; left: 16px; top: 14px; display: flex; gap: 10px; align-items: center; }
+  #cap b { font: 400 22px/1 var(--font-shout); color: #fff; background: var(--mm-red); border: 4px solid var(--mm-ink); border-radius: 12px; padding: 9px 14px 6px; box-shadow: 4px 4px 0 var(--mm-ink); transform: rotate(-2deg); }
+  #cap span { font: 700 15px/1.2 var(--font-read); background: #fff; border: 3px solid var(--mm-ink); border-radius: 10px; padding: 6px 10px; }
+  #help { position: fixed; right: 16px; bottom: 14px; font: 700 13px/1.3 var(--font-hud); background: var(--mm-ink); color: #fff; border-radius: 10px; padding: 7px 12px; }
+  #help b { color: #ffd21a; }
+  body.nochrome #cap, body.nochrome #help { display: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../vendor/three/three.module.js", "three/addons/": "../vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="pins"></div>
+<div id="cap"><b id="capName"></b><span id="capInfo"></span></div>
+<div id="help">Arrows / WASD walk · <b>SPACE</b> lesson pop · <b>P</b> pad press · <b>C</b> cable wiggle · <b>1 2 3</b> design · <b>F</b> next face · <b>K</b> next color</div>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

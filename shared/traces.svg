@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+<!-- MAKEY MAKEY WORLD — the circuit-trace paper pattern (docs/design/07 "Page"). Our own drawing:
+     traces with 45° bends, solder pads, stars / hearts / lightning in circles, a d-pad and a button cluster.
+     Tiles seamlessly (every trace that leaves an edge re-enters on the opposite edge). Pale pink on transparent,
+     so it sits on white or paper. Use: background: url(../shared/traces.svg) 0 0 / 360px 360px, var(--mm-paper); -->
+<g fill="none" stroke="#f9c9c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- traces -->
+  <path d="M0 40h70l20 20h60"/>
+    <path d="M360 40h-40l-40-40"/>
+  <path d="M280 360v-28l-16-16h-30"/>
+  <path d="M0 150h40l24 24v70l-20 20H0"/>
+  <path d="M360 150h-30l-18 18v40"/>
+  <path d="M360 264h-60l-20-20v-40"/>
+  <path d="M120 0v20l18 18"/>
+  <path d="M120 360v-40l20-20h56"/>
+  <path d="M196 300l22-22v-36"/>
+  <path d="M220 100h44l16 16v26"/>
+  <path d="M98 230h52l14-14"/>
+  <path d="M30 300v60"/>
+  <path d="M30 0v14"/>
+  <path d="M248 182h32"/>
+  <!-- pads at trace ends -->
+  <circle cx="156" cy="60" r="7"/><circle cx="144" cy="44" r="6"/><circle cx="312" cy="214" r="7"/>
+  <circle cx="226" cy="316" r="7"/><circle cx="280" cy="198" r="7"/><circle cx="218" cy="234" r="7"/>
+  <circle cx="214" cy="100" r="7"/><circle cx="280" cy="148" r="7"/><circle cx="92" cy="230" r="7"/>
+  <circle cx="170" cy="210" r="7"/><circle cx="30" cy="294" r="7"/><circle cx="30" cy="20" r="6"/>
+  <circle cx="242" cy="182" r="6"/><circle cx="286" cy="182" r="6"/>
+  <!-- star in a circle -->
+  <circle cx="320" cy="96" r="22"/>
+  <path d="M320 82l4 9 10 1-7.5 6.5 2.5 10-9-5.5-9 5.5 2.5-10-7.5-6.5 10-1z" stroke-width="2.6"/>
+  <!-- heart in a circle -->
+  <circle cx="84" cy="104" r="22"/>
+  <path d="M84 116c-12-8-15-14-13-19 2-5 9-6 13 0 4-6 11-5 13 0 2 5-1 11-13 19z" stroke-width="2.6"/>
+  <!-- lightning in a circle -->
+  <circle cx="180" cy="160" r="22"/>
+  <path d="M184 144l-12 18h9l-5 14 13-19h-9z" stroke-width="2.6"/>
+  <!-- d-pad outline -->
+  <path d="M120 262h18v-18h18v18h18v18h-18v18h-18v-18h-18z" transform="translate(-48 34)"/>
+  <!-- button cluster -->
+  <circle cx="330" cy="312" r="8"/><circle cx="313" cy="329" r="8"/><circle cx="347" cy="329" r="8"/><circle cx="330" cy="346" r="8"/>
+  <!-- tiny sparkles -->
+  <path d="M250 50v12M244 56h12"/><path d="M40 210v10M35 215h10"/><path d="M160 336v10M155 341h10"/>
+</g>
+</svg>

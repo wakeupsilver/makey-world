@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Code Card · Science 7</title>
+<link rel="stylesheet" href="print.css">
+<style>
+  table.chart { width: 100%; border-collapse: separate; border-spacing: 0; border: 2.5px solid var(--mm-ink); border-radius: 12px; overflow: hidden; }
+  .chart th { font-family: var(--font-label); font-weight: 400; font-size: 11pt; letter-spacing: .05em; text-align: left; padding: .04in .1in; background: var(--acc-tint); border-bottom: 2.5px solid var(--mm-ink); line-height: 1.15; vertical-align: bottom; }
+  .chart th small { display: block; font-family: var(--font-read); font-size: 8.5pt; letter-spacing: 0; color: var(--mm-grey); font-weight: 600; }
+  .chart td { border-top: 1.5px solid #b9b9c2; padding: 0 .1in; height: .52in; vertical-align: middle; }
+  .chart tr:nth-child(2) td { border-top: 0; }
+  .chart th + th, .chart td + td { border-left: 1.5px solid #b9b9c2; }
+  .chart td.L { width: .8in; text-align: center; font-family: var(--font-shout); font-size: 26pt; line-height: 1; background: #fafafa; }
+  .pat { display: flex; align-items: center; gap: .06in; }
+  .pat i { display: block; flex: none; }
+  .pat i.s { width: .15in; height: .15in; border-radius: 3px; background: var(--mm-ink); }
+  .pat i.l { width: .5in; height: .15in; border-radius: 3px; background: #ffe566; border: 2.5px solid var(--mm-ink); }
+  .pat i.b0, .pat i.b1 { width: .3in; height: .3in; border-radius: 6px; border: 2px solid var(--mm-ink); font-style: normal; font-family: var(--font-shout); font-size: 12pt; display: grid; place-items: center; line-height: 1; }
+  .pat i.b0 { background: #fff; transform: translateY(.05in); }
+  .pat i.b1 { background: var(--mm-ink); color: #fff; transform: translateY(-.05in); }
+  .pat .say { margin-left: .08in; font-size: 10pt; font-weight: 600; color: var(--mm-grey); }
+  .cnt { font-family: var(--font-shout); font-size: 15pt; width: .42in; text-align: right; margin-right: .06in; }
+  .codes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .1in; }
+  .code { border: 2px solid var(--mm-ink); border-radius: 10px; padding: .05in .1in .07in; font-size: 10pt; line-height: 1.25; }
+  .code b { display: block; font-family: var(--font-label); font-weight: 400; font-size: 11pt; letter-spacing: .05em; }
+  .code .st { display: block; font-family: var(--font-label); font-size: 9pt; letter-spacing: .05em; color: var(--mm-grey); margin-bottom: .02in; }
+  .marks { display: grid; grid-template-columns: repeat(4, 1fr); gap: .1in; }
+  .marks div { border: 1.6px solid var(--mm-ink); border-radius: 8px; padding: .04in .08in .05in; font-size: 9.5pt; line-height: 1.2; }
+  .marks div b { display: flex; align-items: center; gap: .07in; font-family: var(--font-label); font-weight: 400; font-size: 10.5pt; letter-spacing: .05em; margin-bottom: .02in; }
+  .mine { display: grid; grid-template-columns: repeat(8, 1fr); gap: .06in; }
+  .mine div { border: 2px solid var(--mm-ink); border-radius: 8px; height: .7in; display: flex; flex-direction: column; align-items: center; padding-top: .02in; }
+  .mine div span { font-family: var(--font-shout); font-size: 15pt; line-height: 1; }
+  .mine div i { margin-top: auto; margin-bottom: .1in; width: 80%; border-bottom: 1.6px solid var(--line); }
+</style>
+</head>
+<body class="p-sci">
+<div class="toolbar"><button class="btn-print" type="button" onclick="window.print()">PRINT</button>
+  <span class="tip">1 page · US Letter · one per crew · prints fine in black and white</span> <a href="./">All sheets</a></div>
+
+<section class="page">
+  <header class="head">
+    <div>
+      <span class="kicker">Spark Works · Science · Quest 7</span>
+      <h1>THE CODE CARD</h1>
+      <p class="sub">Secret Signals: the station chart. Eight letters, three codes.</p>
+    </div>
+    <div class="brand">MAKEY MAKEY<br>WORLD<small>RECORDER HOLDS THIS</small></div>
+  </header>
+
+  <div class="marks">
+    <div><b>SHORT <span class="pat"><i class="s"></i></span></b>A quick pinch of the key.</div>
+    <div><b>LONG <span class="pat"><i class="l"></i></span></b>Hold until the bar passes the line.</div>
+    <div><b>REST</b>Let go until the rest bar fills. That ends the letter.</div>
+    <div><b>0 · 1</b>Tap the 0 pad or the 1 pad. No holding, no waiting.</div>
+  </div>
+
+  <table class="chart" aria-label="The station chart">
+    <tr><th style="width:.8in">LETTER</th><th style="width:2.55in">COUNT CODE<small>Power Station · one key</small></th><th style="width:2.05in">SHORT-LONG CODE<small>Greenhouse · one key · Morse</small></th><th>TWO-KEY CODE<small>Workshop · 0 pad and 1 pad</small></th></tr>
+  </table>
+
+  <div class="codes">
+    <div class="code"><span class="st">POWER STATION · MS. WATT</span><b>COUNT CODE</b><span class="c-count"></span></div>
+    <div class="code"><span class="st">GREENHOUSE</span><b>SHORT-LONG CODE</b><span class="c-shortLong"></span></div>
+    <div class="code"><span class="st">WORKSHOP · TWO LAMPS</span><b>TWO-KEY CODE</b><span class="c-twoKey"></span> The left lamp is 0, the right lamp is 1.</div>
+  </div>
+
+  <div class="sec">
+    <h2>MY CODE <span class="tag">CODE LAB · REMIX</span></h2>
+    <p class="idea">Draw a pattern for each letter: up to four short and long marks, or up to four 0s and 1s. No two letters may share a pattern.</p>
+    <div class="mine"></div>
+  </div>
+
+  <div class="page-foot"><span>MAKEY MAKEY WORLD · SCIENCE 7 · THE CODE CARD</span><span>1 PAGE</span></div>
+</section>
+
+<script type="module">
+  // The chart and the code rules come straight from the Tower Relay game's settings (web/data/quests/sci-07.json →
+  // play.config.chart and play.config.codes), drawn the way the game draws them: a short mark is a small solid square,
+  // a long mark is a wide outlined bar, a 1 is a raised dark box and a 0 is a low white box.
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pat = (s, code) => `<span class="pat" aria-label="${esc(s)}">${String(s).split('').map((c) =>
+    code === 'twoKey' ? `<i class="b${c}">${c}</i>` : `<i class="${c === '-' ? 'l' : 's'}"></i>`).join('')}</span>`;
+  try {
+    const q = await (await fetch('../data/quests/sci-07.json')).json();
+    const { chart, codes } = q.play.config;
+    document.querySelector('.chart').insertAdjacentHTML('beforeend', chart.letters.map((r) => `
+      <tr><td class="L">${esc(r.letter)}</td>
+        <td><span class="pat"><span class="cnt">${r.count}</span>${'<i class="s"></i>'.repeat(r.count)}<span class="say">${r.count === 1 ? 'tap' : 'taps'}</span></span></td>
+        <td>${pat(r.shortLong, 'shortLong')}</td>
+        <td>${pat(r.twoKey, 'twoKey')}</td></tr>`).join(''));
+    for (const k of ['count', 'shortLong', 'twoKey']) document.querySelector('.c-' + k).textContent = codes[k].say;
+    document.querySelector('.mine').innerHTML = chart.letters.map((r) => `<div><span>${esc(r.letter)}</span><i></i></div>`).join('');
+  } catch (e) {
+    document.querySelector('.chart').insertAdjacentHTML('afterend', '<p>Could not load the chart. Open this page from the Makey Makey World server.</p>');
+    console.error(e);
+  }
+  window.__ready = true;
+</script>
+</body>
+</html>

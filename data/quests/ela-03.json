@@ -1,0 +1,499 @@
+{
+  "id": "ela-03",
+  "pathway": "ela",
+  "order": 3,
+  "title": "The Word Works",
+  "tagline": "The type drawers spilled. Build words from parts, then name your invention.",
+  "minutes": 60,
+  "standards": [
+    { "code": "L.4.4b", "set": "CCSS-ELA", "role": "primary",
+      "text": "Use common, grade-appropriate Greek and Latin affixes and roots as clues to the meaning of a word (e.g., telegraph, photograph, autograph)." },
+    { "code": "L.4.4a", "set": "CCSS-ELA", "role": "primary",
+      "text": "Use context (e.g., definitions, examples, or restatements in text) as a clue to the meaning of a word or phrase." },
+    { "code": "RF.4.3a", "set": "CCSS-ELA", "role": "primary",
+      "text": "Use combined knowledge of all letter-sound correspondences, syllabication patterns, and morphology (e.g., roots and affixes) to read accurately unfamiliar multisyllabic words in context and out of context." },
+    { "code": "L.3.4b", "set": "CCSS-ELA", "role": "onramp",
+      "text": "Determine the meaning of the new word formed when a known affix is added to a known word (e.g., agreeable/disagreeable, comfortable/uncomfortable, care/careless, heat/preheat)." },
+    { "code": "L.5.4b", "set": "CCSS-ELA", "role": "stretch",
+      "text": "Use common, grade-appropriate Greek and Latin affixes and roots as clues to the meaning of a word (e.g., photograph, photosynthesis)." },
+    { "code": "L.4.6", "set": "CCSS-ELA", "role": "practice",
+      "text": "Acquire and use accurately grade-appropriate general academic and domain-specific words and phrases, including those that signal precise actions, emotions, or states of being and that are basic to a particular topic." }
+  ],
+  "bigIdea": "Long words are built from small parts that carry meaning. Know the parts, read the sentence around the word, and you can figure out words you have never seen.",
+  "objectives": [
+    "I can build a word from a prefix, a root and a suffix that match a meaning.",
+    "I can break a long word into its parts, read it, and say what it means.",
+    "I can use a clue in the sentence to figure out a word with no parts I know."
+  ],
+  "vocabulary": [
+    { "word": "prefix", "kid": "a part at the start of a word that changes its meaning" },
+    { "word": "root", "kid": "the main part of a word, where the big meaning lives" },
+    { "word": "suffix", "kid": "a part at the end of a word that changes it a little" },
+    { "word": "context clue", "kid": "words nearby that help you figure out a word" },
+    { "word": "definition", "kid": "words that tell exactly what something means" },
+    { "word": "invention", "kid": "a new thing that nobody has made before" }
+  ],
+  "misconception": "A long word you have never seen is impossible to read, so skip it or guess from the first letter. (Also: any parts stuck together make a real word.)",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "7 alligator clips",
+      "a shoebox lid or cardboard about 30 x 20 cm (the type tray)",
+      "a cardboard strip about 20 x 4 cm (the PRINT lever)",
+      "aluminum foil and tape",
+      "a marker",
+      "three Word Birth Certificate sheets per student, and a pencil"
+    ],
+    "prep": "Cut the cardboard ahead (5 min). Print three Word Birth Certificates per student and, if you like, the passage 'How a Voice Travels' (it is also in the game). Optional for the launch: a toy rubber-stamp set.",
+    "noKit": "Use the keyboard: left and up = the two PREFIX pads, down and right = the two ROOT pads, Space = SUFFIX, click or tap = PRINT. Clap the word parts and fill in the certificates the same way."
+  },
+  "crew": {
+    "builder": "the Typesetter: keeps the tray working and reads each order card aloud",
+    "player": "the Printer: touches the type, pulls PRINT, and reads the printed sentence aloud",
+    "recorder": "the Proofreader: fills in a Word Birth Certificate for each new word"
+  },
+  "scene": {
+    "where": "The print shop, Story Harbor",
+    "minutes": 4,
+    "summary": "When the lights popped, the print shop's type drawers spilled. The type did not break into letters; it broke into chunks that carry meaning: tele, scope, micro, phone. Put the chunks back together and the words come back with their meanings. Static has been tapping everyone's name tags, and it does not have one.",
+    "lines": [
+      { "who": "quill", "mood": "whisper", "text": "Careful. Don't step on the type." },
+      { "who": "quill", "mood": "worried", "text": "When the lights popped, every drawer in the print shop spilled. The radio show needs new words, and I can't print one." },
+      { "who": "quill", "mood": "puzzled", "text": "Look. The type didn't break into letters. It broke into chunks. Tele. Scope. Micro. Phone." },
+      { "who": "quill", "mood": "explaining", "text": "Each chunk means something. Tele means far. Scope means look." },
+      { "who": "you", "mood": "action", "text": "(You pick up TELE and SCOPE and set them side by side.)" },
+      { "who": "quill", "mood": "excited", "text": "Telescope! A tool for looking far. You read it from its parts!" },
+      { "who": "quill", "mood": "hopeful", "text": "Big words are small parts holding hands. Know the parts, and you can read words you've never seen." },
+      { "who": "static", "mood": "crackle", "text": "Kssh. Kssh-kssh." },
+      { "who": "quill", "mood": "gentle", "text": "It's tapping the name tags. Everyone in the shop has one. Except it." },
+      { "who": "quill", "mood": "amused", "when": "otherReelStarted", "text": "You've seen it in other districts? I bet nobody there made it a name tag either." },
+      { "who": "quill", "mood": "thinking", "text": "No words for a name. Maybe the press can help with that, later." },
+      { "who": "quill", "mood": "brave", "text": "First we build a type tray. Prefix, root, suffix. Then we print." }
+    ]
+  },
+  "build": {
+    "title": "Type Tray",
+    "minutes": 18,
+    "what": "A cardboard type tray with three zones in reading order: two PREFIX pads, two ROOT pads and one SUFFIX pad, plus a foil PRINT lever. The screen puts a piece of type above each pad.",
+    "wiring": {
+      "earth": { "to": "you", "note": "A foil bracelet clipped to EARTH. One hand touches the type, the other pulls PRINT." },
+      "connections": [
+        { "key": "left", "to": "PREFIX pad 1", "thing": "foil" },
+        { "key": "up", "to": "PREFIX pad 2", "thing": "foil" },
+        { "key": "down", "to": "ROOT pad 1", "thing": "foil" },
+        { "key": "right", "to": "ROOT pad 2", "thing": "foil" },
+        { "key": "space", "to": "the SUFFIX pad", "thing": "foil" },
+        { "key": "click", "to": "the PRINT lever", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Draw two lines across the tray. Label the zones PREFIX, ROOT, SUFFIX.", "tip": "Same order as a word: start, middle, end.", "art": "label" },
+      { "text": "Tape two foil squares in PREFIX, two in ROOT, one in SUFFIX.", "tip": "Each square is an island. Leave a finger-wide gap.", "art": "pads" },
+      { "text": "Make a foil bracelet. Clip it to EARTH. Foil touches skin.", "tip": "EARTH first. Now every pad can be tested right away.", "art": "earth", "earth": true },
+      { "text": "Clip LEFT and UP to the two PREFIX pads. Touch each one.", "tip": "LEFT goes to the first pad, UP to the second.", "art": "board", "wires": ["left", "up"], "check": { "keys": ["left", "up"], "expect": "lit" } },
+      { "text": "Clip DOWN and RIGHT to the ROOT pads. Clip SPACE to SUFFIX.", "tip": "Touch each one. One key at a time.", "art": "board", "wires": ["down", "right", "space"], "check": { "keys": ["down", "right", "space"], "expect": "lit" } },
+      { "text": "Fold the cardboard strip into a lever. Wrap it in foil. Clip it to CLICK.", "tip": "Label it PRINT. Pull it like a real press.", "art": "fold", "wires": ["click"], "check": { "keys": ["click"], "expect": "lit" } },
+      { "text": "Clap the parts of 'unbreakable': un, break, able. Now clap 'telephone'.", "tip": "Predict: what does each part you clapped mean?" }
+    ],
+    "test": { "keys": ["left", "up", "down", "right", "space", "click"], "say": "Touch each pad from left to right, then pull PRINT. Six keys light, one at a time. Let go: all dark." },
+    "pitStop": "Six keys work? Say 'telescope' in two parts. What does each part mean? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "Nothing lights", "try": "Is your bracelet touching skin? Is the EARTH clip biting foil, not tape?" },
+      { "if": "Two pads light together", "try": "Two foil squares are touching. Each one needs its own island." },
+      { "if": "PRINT lights by itself", "try": "The lever's foil is resting on a pad. Lift it, or tape it a little higher." },
+      { "if": "The wrong piece of type drops in", "try": "Good bug! Trace each wire from its key to its pad." },
+      { "if": "A clip keeps popping off", "try": "Fold a thick foil tab. Tape the wire down a hand-width away." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Foil edges can be sharp. Fold them under.",
+      "Pull the lever gently. It is cardboard."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "word-press",
+    "minutes": 18,
+    "pitch": "Orders come in for words. Touch the type in reading order, pull the press, and read your word aloud.",
+    "mechanic": "Above each pad on the tray sits a drawer with one piece of type: prefixes on the left, roots in the middle, a suffix on the right. An order card asks for a meaning ('a tool for seeing far away'). You touch the parts in reading order; each one clacks into the composing stick. Pull PRINT: the right word prints into a sentence that you read aloud. A real word with the wrong meaning prints too, with a funny picture of what it really means. Parts that do not make a word print a blank sheet stamped 'NOT A WORD YET'. Later, words come from a passage: you chop them into parts and choose the meaning that fits the sentence, then hunt for context clues when a word has no parts you know. Last, you build a brand-new word to name your own invention.",
+    "controls": {
+      "left": "PREFIX pad 1: drop its type in (also: choose the card above it)",
+      "up": "PREFIX pad 2: drop its type in",
+      "down": "ROOT pad 1: drop its type in (also: choose the card above it)",
+      "right": "ROOT pad 2: drop its type in",
+      "space": "SUFFIX pad: drop its type in (also: choose the card above it)",
+      "click": "PRINT: pull the press (also: next)"
+    },
+    "levels": [
+      { "name": "Pull the press", "goal": "Play with the type. Then print the word for 'a tool for seeing far away'.",
+        "content": { "words": ["telescope"], "idea": "parts in reading order" } },
+      { "name": "Far, small, light, self", "goal": "Five orders. Each meaning needs two Greek parts.",
+        "content": { "words": ["telephone", "microscope", "photograph", "autograph", "microphone"] } },
+      { "name": "Add a part", "goal": "Add un-, re-, mis- or -er to words you know. Some orders need three pieces.",
+        "content": { "words": ["reprint", "printer", "misprint", "unplug", "photographer", "reporter"] } },
+      { "name": "Inside the passage", "goal": "Read 'How a Voice Travels'. Chop each lit word into parts, then choose what it means here.",
+        "content": { "words": ["telegraph", "microphone", "portable", "reporter"] } },
+      { "name": "Clue hunt", "goal": "These words have no parts to help. Find the clue in the sentence instead.",
+        "content": { "words": ["vibration", "faint", "devices", "murky"], "clues": ["definition", "restatement", "example"] } },
+      { "name": "Name your invention", "goal": "Print Static a name tag. Then build a brand-new word for your own invention.",
+        "content": { "banks": "your invention's name" } }
+    ],
+    "showed": "Small parts carry big meanings. Clues hide in the sentence.",
+    "starWords": ["named your invention", "10 orders first pull", "found every clue alone"],
+    "win": "Finish all six levels and print your invention's name. Stars are for words printed on the first pull and clues found without a hint, never for speed.",
+    "feedback": "A wrong word is funny, not a fail. Print 'microscope' for 'seeing far away' and the press prints a picture of Quill squinting at a flea through it: 'MICROSCOPE: a tool for seeing tiny things. A real word! Not this order.' Print 'telemicro' and out comes a blank sheet stamped NOT A WORD YET; Static wears it like a cape. Then each part in the stick shows its meaning, Quill says one clue ('Far, then look. Which pieces say that?'), and the type hops back to its drawers.",
+    "config": {
+      "seed": 303,
+      "pads": [
+        { "key": "left", "zone": "prefix", "slot": 1 },
+        { "key": "up", "zone": "prefix", "slot": 2 },
+        { "key": "down", "zone": "root", "slot": 1 },
+        { "key": "right", "zone": "root", "slot": 2 },
+        { "key": "space", "zone": "suffix", "slot": 1 }
+      ],
+      "printKey": "click",
+      "cardPads": ["left", "down", "space"],
+      "cardNote": "When the game asks a choice (a meaning, a clue), up to three cards appear in the drawers above LEFT, DOWN and SPACE. Touch the pad under your card.",
+      "parts": {
+        "tele": { "zone": "prefix", "means": "far", "from": "Greek" },
+        "micro": { "zone": "prefix", "means": "small", "from": "Greek" },
+        "photo": { "zone": "prefix", "means": "light", "from": "Greek" },
+        "auto": { "zone": "prefix", "means": "self", "from": "Greek" },
+        "un": { "zone": "prefix", "means": "not, or undo" },
+        "re": { "zone": "prefix", "means": "again, or back" },
+        "mis": { "zone": "prefix", "means": "wrong" },
+        "sub": { "zone": "prefix", "means": "under", "from": "Latin" },
+        "graph": { "zone": "root", "means": "write or draw", "from": "Greek" },
+        "phone": { "zone": "root", "means": "sound", "from": "Greek" },
+        "scope": { "zone": "root", "means": "look", "from": "Greek" },
+        "meter": { "zone": "root", "means": "measure", "from": "Greek" },
+        "port": { "zone": "root", "means": "carry", "from": "Latin" },
+        "marine": { "zone": "root", "means": "sea", "from": "Latin" },
+        "print": { "zone": "root", "means": "press words onto paper", "base": true },
+        "plug": { "zone": "root", "means": "a plug, or to plug in", "base": true },
+        "lock": { "zone": "root", "means": "a lock, or to lock", "base": true },
+        "play": { "zone": "root", "means": "play", "base": true },
+        "er": { "zone": "suffix", "means": "a person or thing that does it" },
+        "able": { "zone": "suffix", "means": "can be done" },
+        "ment": { "zone": "suffix", "means": "the act of, or the result" },
+        "ion": { "zone": "suffix", "means": "the act of, or the thing" }
+      },
+      "dictionary": {
+        "telescope": { "parts": ["tele", "scope"], "means": "a tool for seeing far away", "sentence": "Keeper Wren watches the boats through her telescope." },
+        "telephone": { "parts": ["tele", "phone"], "means": "a machine that carries your voice far away", "sentence": "Tally's telephone rang in the middle of her best trick." },
+        "telegraph": { "parts": ["tele", "graph"], "means": "a machine that writes far away with clicks", "sentence": "The telegraph clicked a message across the whole country." },
+        "telegrapher": { "parts": ["tele", "graph", "er"], "means": "a person who sends telegraph messages", "sentence": "The telegrapher tapped out the news one click at a time." },
+        "teleport": { "parts": ["tele", "port"], "means": "to carry something far away in a blink (in stories)", "sentence": "In the comic, the robot could teleport across the city." },
+        "microphone": { "parts": ["micro", "phone"], "means": "a part that catches small sounds", "sentence": "Quill leaned in close to the microphone and said good night." },
+        "microscope": { "parts": ["micro", "scope"], "means": "a tool for seeing tiny things", "sentence": "Under the microscope, one grain of sand looked like a boulder." },
+        "micrometer": { "parts": ["micro", "meter"], "means": "a tool for measuring tiny lengths", "sentence": "The mechanic checked the thin wire with a micrometer." },
+        "photograph": { "parts": ["photo", "graph"], "means": "a picture made with light", "sentence": "Ohm keeps a photograph of the first sprout in Spark Works." },
+        "photographer": { "parts": ["photo", "graph", "er"], "means": "a person who takes photographs", "sentence": "The photographer asked the whole crew to say 'cheese'." },
+        "autograph": { "parts": ["auto", "graph"], "means": "your own name, written by you", "sentence": "Pip signed an autograph on Tally's helmet." },
+        "submarine": { "parts": ["sub", "marine"], "means": "a ship that goes under the sea", "sentence": "The submarine slid under the harbor without a sound." },
+        "report": { "parts": ["re", "port"], "means": "news you carry back to tell others", "sentence": "Quill read the weather report on the radio." },
+        "reporter": { "parts": ["re", "port", "er"], "means": "a person who carries news back to us", "sentence": "The reporter told the whole harbor about the storm." },
+        "porter": { "parts": ["port", "er"], "means": "a person who carries bags", "sentence": "The porter carried four suitcases up the ramp." },
+        "portable": { "parts": ["port", "able"], "means": "easy to carry", "sentence": "Quill's portable radio fits in one hand." },
+        "reprint": { "parts": ["re", "print"], "means": "to print again", "sentence": "The ink smeared, so Quill had to reprint the poster." },
+        "misprint": { "parts": ["mis", "print"], "means": "a word printed the wrong way", "sentence": "The sign said 'TACCOS'. What a misprint!" },
+        "printer": { "parts": ["print", "er"], "means": "a machine or person that prints", "sentence": "The printer hummed and pushed out a warm page." },
+        "printable": { "parts": ["print", "able"], "means": "able to be printed", "sentence": "Is this drawing printable, or is it too dark?" },
+        "unplug": { "parts": ["un", "plug"], "means": "to pull the plug out", "sentence": "Always unplug the cable before you wipe a spill." },
+        "unlock": { "parts": ["un", "lock"], "means": "to open a lock", "sentence": "Keeper Wren used a brass key to unlock the lighthouse." },
+        "relock": { "parts": ["re", "lock"], "means": "to lock again", "sentence": "Remember to relock the door when you leave." },
+        "locker": { "parts": ["lock", "er"], "means": "a small cupboard that locks", "sentence": "Pip keeps a spare wheel in a locker at the park." },
+        "replay": { "parts": ["re", "play"], "means": "to play again", "sentence": "Can we replay that trick in slow motion?" },
+        "player": { "parts": ["play", "er"], "means": "a person who plays", "sentence": "Every player gets a turn on the big ramp." },
+        "playable": { "parts": ["play", "able"], "means": "able to be played", "sentence": "The new level is finally playable." },
+        "unplayable": { "parts": ["un", "play", "able"], "means": "not able to be played", "sentence": "A missing wire made the game unplayable." },
+        "unlockable": { "parts": ["un", "lock", "able"], "means": "able to be unlocked", "sentence": "The secret door is unlockable with the right knock." }
+      },
+      "notYetNote": "Any stick that is not in the dictionary prints a blank sheet. The sheet shows what its parts say ('far + small'), never a made-up definition.",
+      "passage": {
+        "title": "How a Voice Travels",
+        "paragraphs": [
+          "When you talk, you shake the air. A sound is a tiny shake that moves through the air, called a vibration. Your voice can only shake the air close to you. Call across a big field, and your friend may hear only a faint sound, so quiet that it is almost gone.",
+          "Long ago, people wanted to send messages far away. The telegraph was one answer. Tele means far, and graph means write. A telegraph could write far away by sending short and long clicks down a wire.",
+          "Next came the telephone. It carried real voices, not clicks. Inside every telephone is a microphone. A microphone is a part that catches the small shakes of your voice and turns them into a signal. The signal travels down a wire. At the other end, a speaker turns the signal back into sound.",
+          "Today, many devices carry voices, for example phones, radios and walkie-talkies. A portable radio is one you can carry in your hand. A radio needs no wire at all; its signal travels through the air. A radio reporter can bring the news to a whole city at once. On a murky night, when fog makes the harbor dark and hard to see through, a ship can still hear the harbor radio.",
+          "The voice itself never travels far. A pattern does. At the end of the trip, a machine turns the pattern back into a voice."
+        ],
+        "words": 236,
+        "clueTypes": { "vibration": "definition", "faint": "restatement", "microphone": "definition", "devices": "example", "portable": "definition", "murky": "restatement" }
+      },
+      "levels": [
+        {
+          "id": 1, "name": "Pull the press", "newIdea": "Tap the parts in order, then pull PRINT.",
+          "items": [
+            { "type": "toy", "seconds": 15, "scored": false,
+              "drawers": { "prefix": ["tele", "micro"], "root": ["scope", "phone"], "suffix": "er" },
+              "say": "A toy press! Touch any type. Pull the lever. See what comes out." },
+            { "type": "order", "guided": true, "scored": false,
+              "order": "a tool for seeing far away",
+              "drawers": { "prefix": ["tele", "micro"], "root": ["scope", "phone"], "suffix": "er" },
+              "answer": ["tele", "scope"], "word": "telescope",
+              "script": [
+                { "say": "Far comes first. Touch TELE.", "wait": "tele" },
+                { "say": "Scope means look. Touch SCOPE.", "wait": "scope" },
+                { "say": "Now pull the PRINT lever!", "wait": "print" }
+              ],
+              "after": "Tele, scope. Far, look. You built it in reading order." }
+          ]
+        },
+        {
+          "id": 2, "name": "Far, small, light, self", "newIdea": "Greek parts: each one carries a piece of the meaning.",
+          "items": [
+            { "type": "order", "scored": true, "order": "a machine that carries your voice far away",
+              "drawers": { "prefix": ["micro", "tele"], "root": ["phone", "graph"], "suffix": "er" },
+              "answer": ["tele", "phone"], "word": "telephone", "after": "Tele, phone. Far, sound." },
+            { "type": "order", "scored": true, "order": "a tool for seeing tiny things up close",
+              "drawers": { "prefix": ["photo", "micro"], "root": ["meter", "scope"], "suffix": "er" },
+              "answer": ["micro", "scope"], "word": "microscope", "after": "Micro, scope. Small, look." },
+            { "type": "order", "scored": true, "order": "a picture made with light",
+              "drawers": { "prefix": ["photo", "auto"], "root": ["scope", "graph"], "suffix": "er" },
+              "answer": ["photo", "graph"], "word": "photograph", "after": "Photo, graph. Light, draw. A picture drawn by light." },
+            { "type": "order", "scored": true, "order": "your own name, written by you",
+              "drawers": { "prefix": ["tele", "auto"], "root": ["graph", "phone"], "suffix": "er" },
+              "answer": ["auto", "graph"], "word": "autograph", "after": "Auto, graph. Self, write." },
+            { "type": "order", "scored": true, "order": "a part that catches small sounds",
+              "drawers": { "prefix": ["micro", "photo"], "root": ["scope", "phone"], "suffix": "er" },
+              "answer": ["micro", "phone"], "word": "microphone", "twist": "quillTestsMic",
+              "after": "Micro, phone. Small, sound. Quill taps the printed mic. It works!" }
+          ]
+        },
+        {
+          "id": 3, "name": "Add a part", "newIdea": "Add a prefix or a suffix to a word you know, and the meaning changes.",
+          "items": [
+            { "type": "order", "scored": true, "order": "to print it again",
+              "drawers": { "prefix": ["un", "re"], "root": ["print", "play"], "suffix": "er" },
+              "answer": ["re", "print"], "word": "reprint", "after": "Re means again. Reprint: print again." },
+            { "type": "order", "scored": true, "order": "a machine that prints",
+              "drawers": { "prefix": ["mis", "re"], "root": ["lock", "print"], "suffix": "er" },
+              "answer": ["print", "er"], "word": "printer", "after": "No prefix this time. Print, er: a thing that prints." },
+            { "type": "order", "scored": true, "order": "a word printed the wrong way",
+              "drawers": { "prefix": ["mis", "un"], "root": ["print", "plug"], "suffix": "er" },
+              "answer": ["mis", "print"], "word": "misprint", "after": "Mis means wrong. A misprint: printed wrong." },
+            { "type": "order", "scored": true, "order": "to pull the plug out",
+              "drawers": { "prefix": ["re", "un"], "root": ["plug", "lock"], "suffix": "able" },
+              "answer": ["un", "plug"], "word": "unplug", "after": "Un can mean undo. Unplug: undo the plug." },
+            { "type": "order", "scored": true, "order": "a person who takes photographs",
+              "drawers": { "prefix": ["photo", "tele"], "root": ["graph", "scope"], "suffix": "er" },
+              "answer": ["photo", "graph", "er"], "word": "photographer", "twist": "threePieces",
+              "after": "Three pieces! Light, draw, a person who does it." },
+            { "type": "order", "scored": true, "order": "a person who carries news back to us",
+              "drawers": { "prefix": ["re", "mis"], "root": ["phone", "port"], "suffix": "er" },
+              "answer": ["re", "port", "er"], "word": "reporter",
+              "after": "Back, carry, a person. A reporter carries news back." }
+          ]
+        },
+        {
+          "id": 4, "name": "Inside the passage", "newIdea": "Chop a long word into parts and read each one. Then check the meaning in the sentence.",
+          "note": "The passage scrolls; one word glows. Touch its parts in reading order and pull PRINT to chop it (each chunk is read aloud as it lands). Then three meaning cards appear over LEFT, DOWN and SPACE.",
+          "items": [
+            { "type": "chop", "scored": true, "word": "telegraph", "sentence": "The telegraph was one answer.",
+              "drawers": { "prefix": ["tele", "auto"], "root": ["scope", "graph"], "suffix": "er" },
+              "answer": ["tele", "graph"],
+              "meanings": ["a machine that writes far away", "a tool for seeing far", "a picture made with light"], "meaning": 0,
+              "after": "Far, write. The passage even tells you so." },
+            { "type": "chop", "scored": true, "word": "microphone", "sentence": "Inside every telephone is a microphone.",
+              "drawers": { "prefix": ["photo", "micro"], "root": ["phone", "meter"], "suffix": "er" },
+              "answer": ["micro", "phone"],
+              "meanings": ["a tiny telephone", "a part that catches small sounds", "a small picture"], "meaning": 1,
+              "after": "Small, sound. The next sentence says so too!" },
+            { "type": "chop", "scored": true, "word": "portable", "sentence": "A portable radio is one you can carry in your hand.",
+              "drawers": { "prefix": ["tele", "re"], "root": ["port", "phone"], "suffix": "able" },
+              "answer": ["port", "able"],
+              "meanings": ["a radio that stays in one place", "a radio kept at a ship's port", "a radio you can carry"], "meaning": 2,
+              "twist": "twoMeanings",
+              "after": "Port can mean a harbor too. Here it means carry." },
+            { "type": "chop", "scored": true, "word": "reporter", "sentence": "A radio reporter can bring the news to a whole city at once.",
+              "drawers": { "prefix": ["re", "mis"], "root": ["port", "print"], "suffix": "er" },
+              "answer": ["re", "port", "er"],
+              "meanings": ["a person who carries news back to us", "a port you visit again", "a machine that prints news"], "meaning": 0,
+              "after": "Three parts, three syllables, one meaning that fits." }
+          ]
+        },
+        {
+          "id": 5, "name": "Clue hunt", "newIdea": "No parts you know? The sentence may define the word, give an example, or say it again.",
+          "note": "The sentence is cut into three chunks, shown in the drawers over LEFT, DOWN and SPACE. Touch the chunk that is the clue. The clue type stamps on it. Then choose the meaning.",
+          "items": [
+            { "type": "clue", "scored": true, "word": "vibration",
+              "chunks": ["A sound is", "a tiny shake that moves through the air,", "called a vibration."], "clue": 1, "clueType": "definition",
+              "meanings": ["a tiny shake", "a loud shout", "a kind of air"], "meaning": 0,
+              "after": "'Called' gave it away: the sentence defines the word right there." },
+            { "type": "clue", "scored": true, "word": "faint",
+              "chunks": ["Your friend may hear", "only a faint sound,", "so quiet that it is almost gone."], "clue": 2, "clueType": "restatement",
+              "meanings": ["very loud", "very quiet", "very fast"], "meaning": 1,
+              "after": "The words after the comma say it again in easier words." },
+            { "type": "clue", "scored": true, "word": "devices", "twist": "staticCovers",
+              "chunks": ["Today, many devices", "carry voices,", "for example phones, radios and walkie-talkies."], "clue": 2, "clueType": "example",
+              "meanings": ["machines and tools", "people who talk", "kinds of weather"], "meaning": 0,
+              "after": "'For example' shows you some devices. They are all machines." },
+            { "type": "clue", "scored": true, "word": "murky",
+              "chunks": ["On a murky night,", "when fog makes the harbor dark and hard to see through,", "a ship can still hear the harbor radio."], "clue": 1, "clueType": "restatement",
+              "meanings": ["bright and clear", "dark and foggy", "loud and windy"], "meaning": 1,
+              "after": "Murky: dark and hard to see through. The fog told you." }
+          ]
+        },
+        {
+          "id": 6, "name": "Name your invention", "newIdea": "Real parts can build a brand-new word. Its parts tell what it means.",
+          "items": [
+            { "type": "nameTag", "scored": false, "word": "STATIC",
+              "say": "One more order: a name tag for Static. Pull the PRINT lever!",
+              "after": "Static means standing still. But you never stand still!" },
+            { "type": "invent", "scored": false, "cycle": true,
+              "drawers": { "prefix": ["tele", "micro", "photo", "auto", "sub"], "prefix2": ["un", "re", "mis"], "root": ["graph", "phone", "scope"], "root2": ["meter", "port", "marine", "print"], "suffix": ["er", "able", "ment", "ion", ""] },
+              "say": "Each pad flips its drawer. Use two or three pieces.",
+              "rule": "At least two pieces from at least two zones. A word already in the dictionary prints 'That one exists! Invent a new one.'",
+              "certificate": ["word", "parts and what each part means", "what your invention does, in your own words", "a sentence that uses it"],
+              "saveKey": "inventionName",
+              "after": "Not a word yet... until now! It goes in your radio show." }
+          ]
+        }
+      ],
+      "stars": { "one": "all six levels finished and your invention named", "two": "10 or more orders printed on the first pull", "three": "you also found all four clues with no hint" },
+      "feedbackLines": {
+        "printed": "Printed! {word}: {meanings}. Read it out loud.",
+        "realWrong": "{word} is a real word! It means {means}. Not this order, though.",
+        "notYet": "{word}? Not a word yet. Its parts say: {meanings}.",
+        "outOfOrder": "Right parts! Read them left to right. Which comes first?",
+        "empty": "Nothing to print yet. Touch some type first.",
+        "stickFull": "The press holds three pieces. Touch one to take it out.",
+        "readIt": "Read the sentence out loud. Then pull the lever again.",
+        "chopped": "{chunks}. You read it in parts.",
+        "meaningFits": "That meaning fits the sentence.",
+        "meaningOff": "Try that meaning in the sentence. Does it make sense there?",
+        "clueFound": "That is the clue. It is {clueType}.",
+        "notClue": "That does not explain the word. Which words tell its meaning?",
+        "newWord": "A NEW WORD! Nobody has printed it before.",
+        "exists": "{word} already exists! Invent a brand-new one.",
+        "predictRight": "You figured it out from the parts. How did you know?",
+        "predictSurprise": "A surprise! Read the parts once more."
+      },
+      "hints": {
+        "order": [
+          "(Static sits on the most important word on the order card.)",
+          "Which piece of type means each idea in the order?",
+          "Watch Quill do another: 'a tool for measuring heat' is thermo, then meter.",
+          "I'll light two pieces. One is right. You choose!"
+        ],
+        "chop": [
+          "(Static taps the glowing word once for each part.)",
+          "Do you see a part you know at the start? At the end?",
+          "Watch: 'telescope' is tele, then scope. Far, then look.",
+          "I'll touch the first part. You do the rest!"
+        ],
+        "clue": [
+          "(Static points at the commas in the sentence.)",
+          "Look for 'called', 'for example', or words that say it again.",
+          "Watch: 'The pup was ravenous, so hungry it ate the bowl.' The clue says it again.",
+          "I'll cover a chunk that is not the clue. Pick from two!"
+        ],
+        "invent": [
+          "(Static spins the drawers one by one.)",
+          "What will your machine do? Find a part for each idea.",
+          "Watch Quill invent one: 'photoporter', a thing that carries light.",
+          "I'll pick a root. You add a prefix or a suffix!"
+        ]
+      },
+      "remix": {
+        "mode": "word-birth",
+        "ask": "Invent a word for a friend. Pick the parts and print it. Your friend reads it and guesses what it means from the parts.",
+        "rule": "Two or three pieces from at least two zones, not already in the dictionary. The friend's guess is checked against the parts' meanings, not one right answer.",
+        "saveKey": "myWords",
+        "maxSaved": 5
+      },
+      "captions": {
+        "type": "clack: type drops into the stick",
+        "takeBack": "tick: type hops out",
+        "print": "ka-CHUNK: the press prints",
+        "notYet": "fwip: a blank sheet",
+        "realWrong": "ding-ding: a real word, a different one",
+        "stamp": "thump: a stamp",
+        "drawers": "rattle: the drawers refill",
+        "newWord": "ta-da: a brand-new word"
+      }
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Invent a word for a machine nobody has built. Fill in its Word Birth Certificate.",
+      "Read the first lines of 'Jabberwocky'. What might 'slithy' mean? Use its parts and the sentence.",
+      "Hunt the classroom for a long word. Chop it into parts. Teach it to another crew."
+    ],
+    "inGame": "Word birth: build a new word and print it. A friend guesses its meaning from the parts."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "How do word parts help you read a word you've never seen?",
+      "model": "I saw tele at the start and graph at the end, so telegraph means far writing.",
+      "frames": ["I can break a long word into...", "The part ___ means..., so the word means...", "When I don't know any parts, I look for...", "My invention's name is ___ because..."]
+    },
+    "exitTicket": [
+      { "q": "Auto means self. Graph means write. What is an autograph?",
+        "choices": ["a car that can write", "a picture of a car", "your name, written by you", "a machine that writes far away"], "answer": 2, "show": "wordparts:auto+graph",
+        "why": "Auto means self and graph means write. An autograph is your own name, written by yourself.",
+        "nudge": "Put the two meanings together: self, then write.",
+        "reveals": ["guessing from 'auto' as in car, not 'self'", "guessing from one part and skipping the other one", "correct", "mixing up auto with tele, which means far"] },
+      { "q": "Which word means 'a person who carries news back to us'?",
+        "choices": ["reporter", "portable", "report", "teleport"], "answer": 0, "show": "wordparts:re+port+er",
+        "why": "Re means back, port means carry, and er means a person who does it. A reporter carries the news back to us.",
+        "nudge": "Which word ends with a part that means 'a person'?",
+        "reveals": ["correct", "choosing a word with port in it, but not the other parts", "forgetting the part that means 'a person who'", "choosing tele, which means far, when the meaning says back"] },
+      { "q": "Read: 'We were drenched, so wet that our socks squished.' What does drenched mean?",
+        "choices": ["very cold", "very wet", "very tired", "very happy"], "answer": 1, "show": "clue:drenched|so wet",
+        "why": "The words after the comma say it again in easier words: so wet that our socks squished. That is a restatement clue.",
+        "nudge": "Read the words after the comma. They say it again.",
+        "reveals": ["guessing from a picture in your head, not the words after the comma", "correct", "guessing a feeling the sentence never gives", "choosing a feeling that fits a trip, not the clue"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build a three-zone type tray (two prefix pads, two root pads, a suffix pad and a PRINT lever). In the game they touch word parts in reading order to build the word a meaning asks for (telescope, autograph, reporter), then chop long words from an original informational passage, 'How a Voice Travels', and choose the meaning that fits the sentence. A clue hunt teaches the three context-clue types named in L.4.4a, and the last level banks a brand-new word that names each student's future invention.",
+    "prep": "5 minutes before class to cut cardboard; 5 minutes on the day. One tray per crew: board, cable, 7 clips, a shoebox lid or cardboard, a cardboard strip, foil, tape, marker, three Word Birth Certificates per student. Optional: print the passage for a first read with the class.",
+    "launch": "Write 'unbreakable' on the board. Ask: 'Who has never read this word before? Can you read it anyway? How?' Clap it into parts together, and play the scene.",
+    "facilitation": [
+      "Ask the Printer to say each part's meaning out loud before pulling PRINT.",
+      "When a real-but-wrong word prints, ask: what does this word mean? Which part was the wrong one?",
+      "When 'NOT A WORD YET' prints, ask: could it be a word someday? What would it mean?",
+      "In the passage, ask: do the parts and the sentence agree? Which one helped you more?",
+      "In the clue hunt, ask: what kind of clue is it? A definition, an example, or the same idea said again?",
+      "For the invention name, ask: what will your machine do? Which parts say that?"
+    ],
+    "lookFors": [
+      "Students touch parts in reading order and say each part's meaning.",
+      "The Printer reads every printed sentence aloud, smoothly, including the long word.",
+      "Students explain a word by its parts ('re means back, port means carry').",
+      "Students point to the clue words in a sentence and name the clue type.",
+      "Each Word Birth Certificate has the word, its parts, a meaning and a sentence."
+    ],
+    "differentiation": {
+      "support": "Start with level 3 (un-, re-, mis-, -er on known words: the grade 3 on-ramp), then level 1 and 2 with part meanings always shown. Hear every sentence with Quill before reading it. Two certificates instead of three.",
+      "stretch": "Find the Latin root port in five more words (transport, export, import, passport, support) and write what each means. Add photosynthesis: photo + synthesis (putting together). (L.5.4b.)",
+      "el": "Use cognates: teléfono, micrófono, telescopio, fotografía, autógrafo. Picture cards for each part (an eye for scope, an ear for phone, a sun for photo). Students may say the meaning in a home language first, then in English."
+    },
+    "roles": "BUILDER (the Typesetter: keeps the tray working and reads each order card aloud), PLAYER (the Printer: touches the type, pulls PRINT and reads the printed sentence aloud); a third child is the RECORDER (the Proofreader: fills in a Word Birth Certificate for each new word). Swap BUILDER and PLAYER at the pit stop, and again at every level so everyone reads aloud; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket checks a Greek-root word from its parts (item 1, the CCSS example 'autograph'), building a three-part word from a meaning (item 2) and a restatement context clue on a new word (item 3). 'reveals' names the idea behind each wrong choice. Listen to the Printer read the passage words aloud for RF.4.3a; the three Word Birth Certificates and the invention name are the writing sample.",
+    "rubric": [
+      "1 Skips or guesses long words from the first letter; builds words without regard to meaning.",
+      "2 Builds words from parts when the meanings are shown, but cannot chop a new word or use context.",
+      "3 Builds and chops words by their parts, explains the meaning from the parts, and finds a definition, example or restatement clue.",
+      "4 Also checks a part's meaning against the sentence (port as carry, not harbor) and invents a word whose parts truly say what it does."
+    ],
+    "extensions": [
+      "Word wall of roots: one card per root (graph, phone, scope, port, meter) with every word the class finds all week.",
+      "Read 'Jabberwocky' (Lewis Carroll, 1871, public domain) aloud. Students draw a 'slithy tove' from the word's sound, shape and sentence.",
+      "Make a glossary for the radio show: each student's invention word, in alphabetical order, with its parts."
+    ],
+    "sources": [
+      { "title": "ELA research: quest 3, The Word Works; 2.2 vocabulary and morphology; 3.6 morphology machine; 4.5 grade-band dials", "url": "docs/research/04-standards-ela.md" },
+      { "title": "Build patterns: foil pads on islands; folded cardboard lever; foil bracelet", "url": "docs/research/02-instructables.md" },
+      { "title": "Game spec: word-press", "url": "docs/curriculum/games/word-press.md" }
+    ]
+  },
+  "reward": { "keycap": "Aa", "name": "The Type Cap", "line": "Quill: 'Small parts, holding hands. Now the long words can't scare you.'" }
+}

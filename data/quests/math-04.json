@@ -1,0 +1,464 @@
+{
+  "id": "math-04",
+  "pathway": "math",
+  "order": 4,
+  "title": "Taco Trays",
+  "tagline": "Same tacos, different questions. What do the leftovers mean?",
+  "minutes": 60,
+  "standards": [
+    { "code": "4.NBT.B.6", "set": "CCSS-M", "role": "primary",
+      "text": "Find whole-number quotients and remainders with up to four-digit dividends and one-digit divisors, using strategies based on place value, the properties of operations, and/or the relationship between multiplication and division. Illustrate and explain the calculation by using equations, rectangular arrays, and/or area models." },
+    { "code": "4.OA.A.3", "set": "CCSS-M", "role": "primary",
+      "text": "Solve multistep word problems posed with whole numbers and having whole-number answers using the four operations, including problems in which remainders must be interpreted. Represent these problems using equations with a letter standing for the unknown quantity. Assess the reasonableness of answers using mental computation and estimation strategies including rounding." },
+    { "code": "3.OA.A.2", "set": "CCSS-M", "role": "onramp",
+      "text": "Interpret whole-number quotients of whole numbers, e.g., interpret 56 ÷ 8 as the number of objects in each share when 56 objects are partitioned equally into 8 shares, or as a number of shares when 56 objects are partitioned into equal shares of 8 objects each." },
+    { "code": "5.NF.B.3", "set": "CCSS-M", "role": "stretch",
+      "text": "Interpret a fraction as division of the numerator by the denominator (a/b = a ÷ b). Solve word problems involving division of whole numbers leading to answers in the form of fractions or mixed numbers, e.g., by using visual fraction models or equations to represent the problem." },
+    { "code": "MP.1", "set": "CCSS-MP", "role": "practice", "text": "Make sense of problems and persevere in solving them." }
+  ],
+  "bigIdea": "Dividing is packing equal trays. Pack big first: a hundred trays, ten trays, then one. When tacos are left over, the question decides what they mean: one more tray, leave them, count them, or split them.",
+  "objectives": [
+    "I can divide by packing big groups first: hundreds of trays, then tens, then ones.",
+    "I can decide what the leftovers mean for the question: one more tray, leave them, count them or split them.",
+    "I can write an equation with a letter and check my answer against an estimate."
+  ],
+  "vocabulary": [
+    { "word": "divide", "kid": "split a number into equal groups" },
+    { "word": "quotient", "kid": "how many equal groups (trays) you made" },
+    { "word": "remainder", "kid": "what is left when there are not enough for one more group" },
+    { "word": "estimate", "kid": "a close guess you can check your answer with" },
+    { "word": "unknown", "kid": "the number you are looking for; a letter can stand for it" }
+  ],
+  "misconception": "A division with leftovers always ends in 'R something'. (Really, the question decides: one more tray, leave them, count them, or share them.) Also: 312 ÷ 3 is 14, because the empty tens seat gets skipped.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "7 alligator clips",
+      "the Pocket Scoreboard and foil bracelet from Light Up the Scoreboard",
+      "1 paper strip about as long as the scoreboard's four place pads",
+      "scissors, a marker, a sticky note and tape",
+      "26 counters: dry beans, cubes or paper tacos",
+      "7 small paper cups (the trays)"
+    ],
+    "prep": "Find each crew's Pocket Scoreboard from math-01, or rebuild one (10 min). Bag 26 counters per crew. Use cubes or paper tacos if any child should not handle dry beans.",
+    "noKit": "Use the keyboard: left arrow packs 100 trays, up packs 10, right packs 1, down takes one back, click serves. For the signs: Space = SPLIT THEM, left = ONE MORE TRAY, up = LEAVE THEM, right = COUNT THEM. Pack the beans into cups the same way."
+  },
+  "crew": { "builder": "reads each order aloud and keeps the beans and cups", "player": "packs trays and picks the leftover sign", "recorder": "writes each equation with a letter, then the answer" },
+  "scene": {
+    "where": "The midway taco stand, Angle Park",
+    "minutes": 4,
+    "summary": "Tally is running the midway taco stand tonight, and the line goes around the block. Every taco rides in a tray of 6. Fifty tacos make 8 full trays and 2 left over, and then three customers ask three different questions about the same 50 tacos. Is the answer 8? 9? 2? Meanwhile someone fuzzy keeps snacking on the leftovers.",
+    "lines": [
+      { "who": "tally", "mood": "counting", "text": "Forty-eight, forty-nine, fifty. Fifty tacos! Oh, hi. Please don't touch the tacos." },
+      { "who": "tally", "mood": "worried", "text": "I'm running the midway taco stand tonight. The line goes all the way around the block." },
+      { "who": "tally", "mood": "explaining", "text": "Every taco rides in a tray. A tray holds 6. So I pack 6, and 6, and 6..." },
+      { "who": "tally", "mood": "puzzled", "text": "Eight full trays. And two tacos left over. What do I do with two tacos?" },
+      { "who": "you", "mood": "action", "text": "(Three customers step up. Each one asks about the same 50 tacos.)" },
+      { "who": "tally", "mood": "surprised", "text": "Pip wants every taco carried to the skate party. Memo only sells full trays." },
+      { "who": "tally", "mood": "thinking", "text": "And somebody wants to know how many are left over. Same tacos. Three questions." },
+      { "who": "tally", "mood": "wondering", "text": "Is the answer 8? 9? 2? Maybe... it depends on the question?" },
+      { "who": "static", "mood": "crackle", "text": "Kssh! Nom." },
+      { "who": "tally", "mood": "sly", "text": "Two tacos gone, and clip number eight. You're snacking on my leftovers, fuzzball." },
+      { "who": "tally", "mood": "amused", "when": "otherReelStarted", "text": "Snacking in the other districts too? I'm writing that down." },
+      { "who": "tally", "mood": "daring", "text": "Your scoreboard can pack trays by the hundred, ten or one. Let's give it leftover signs." }
+    ]
+  },
+  "build": {
+    "title": "Taco Tray Scoreboard",
+    "minutes": 18,
+    "what": "Your Pocket Scoreboard, re-clipped, with a paper overlay. The place pads still pack trays (HUNDREDS packs 100, TENS packs 10, ONES packs 1). Windows in the overlay give the four place pads a second job: four leftover signs. Plus beans packed into real cups.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "you", "note": "Wear the foil bracelet from the Pocket Scoreboard, clipped to EARTH. Both hands stay free." },
+      "connections": [
+        { "key": "space", "to": "the THOUSANDS pad (sign: SPLIT THEM)", "thing": "foil" },
+        { "key": "left", "to": "the HUNDREDS pad (sign: ONE MORE TRAY)", "thing": "foil" },
+        { "key": "up", "to": "the TENS pad (sign: LEAVE THEM)", "thing": "foil" },
+        { "key": "right", "to": "the ONES pad (sign: COUNT THEM)", "thing": "foil" },
+        { "key": "down", "to": "the TAKE BACK pad", "thing": "foil" },
+        { "key": "click", "to": "the x10 handle (today: SERVE)", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Put on your foil bracelet. Clip it to EARTH. Foil touches skin.", "tip": "EARTH first. Now every pad can be tested right away.", "art": "earth", "earth": true },
+      { "text": "Clip all six scoreboard wires again. Touch each pad.", "tip": "Same order as before. Fold a foil tab if a clip slips.", "art": "board", "wires": ["space", "left", "up", "right", "down", "click"], "check": { "keys": ["space", "left", "up", "right", "down", "click"], "expect": "lit" } },
+      { "text": "Lay a paper strip over the four place pads. Snip a window over each.", "tip": "Foil must show through every window. Fingers touch foil, not paper.", "art": "overlay" },
+      { "text": "Write the signs left to right: SPLIT THEM, ONE MORE TRAY, LEAVE THEM, COUNT THEM.", "tip": "Write each sign under its window.", "art": "label" },
+      { "text": "Tape the strip down. Touch each sign through its window.", "tip": "If a sign stays dark, snip its window a little wider.", "check": { "keys": ["space", "left", "up", "right"], "expect": "lit" }, "art": "overlay" },
+      { "text": "Write SERVE on a sticky note. Stick it on the x10 handle.", "tip": "Today the handle sends each order out." },
+      { "text": "Pack 26 beans into cups of 4. How many beans are left over?", "tip": "Predict first. Then ask: would a 7th cup ever make sense?", "art": "cups" }
+    ],
+    "test": { "keys": ["space", "left", "up", "right", "down", "click"], "say": "Touch each sign through its window, then TAKE BACK and SERVE. Six keys light, one at a time. Let go: all dark." },
+    "pitStop": "Six keys work? Look at your cups. When would 26 beans need a 7th cup? When would it not? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "A sign does nothing", "try": "Is foil showing through the window? Snip it wider. Is your bracelet on skin?" },
+      { "if": "Two signs light together", "try": "Two pads are touching under the paper. Each one needs its own island." },
+      { "if": "The wrong sign lights", "try": "Good bug! SPLIT THEM sits on THOUSANDS, at the left end. Trace each wire." },
+      { "if": "A clip keeps popping off", "try": "Fold a thick foil tab for it to bite. Tape the wire down a hand-width away." },
+      { "if": "It worked last time, now it doesn't", "try": "Old tape lifts. Press each foil flat and tape its tab again." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Beans are for counting, not for eating. Keep them out of noses and ears.",
+      "Foil edges can be sharp. Fold them under.",
+      "Scissors cut paper only."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "taco-trays",
+    "minutes": 18,
+    "pitch": "Pack the midway's taco orders into trays, big packs first. Then read the customer's question and choose what the leftovers mean.",
+    "mechanic": "A mountain of toy tacos sits on the counter with a TACOS LEFT counter. Each order says how many tacos ride in one tray. HUNDREDS packs 100 trays at once, TENS packs 10, ONES packs 1, and each pack takes its tacos off the pile; a pack that is too big jams with a grrrk and nothing is lost. The trays stack on the cart and the scoreboard seats count them, so 104 trays reads 1, 0, 4 with a zero holding the tens seat. When the pile is smaller than one tray you press SERVE, the leftovers drop onto a little plate, and the customer asks a question. Then you pick a leftover sign: ONE MORE TRAY, LEAVE THEM, COUNT THEM or SPLIT THEM. The same 50 tacos come back with four customers and four right answers, later orders run into the hundreds and thousands, and some orders take two steps and an estimate first.",
+    "controls": {
+      "left": "pack 100 trays (sign: ONE MORE TRAY; also: last choice)",
+      "up": "pack 10 trays (sign: LEAVE THEM)",
+      "right": "pack 1 tray (sign: COUNT THEM; also: next choice)",
+      "down": "TAKE BACK the last pack",
+      "space": "sign: SPLIT THEM (also: yes)",
+      "click": "SERVE: done packing (also: next)"
+    },
+    "levels": [
+      { "name": "Pack a tray", "goal": "Play with the taco mountain. Then pack small orders and meet your first leftovers.",
+        "content": { "orders": [[12, 3], [14, 4], [23, 5]], "idea": "Pack until the pile is too small for a tray." } },
+      { "name": "Big packs", "goal": "TENS packs 10 trays at once. Pack big first, then small.",
+        "content": { "orders": [[96, 4], [75, 5], [87, 6], [65, 4]], "twist": "ten single trays snap into one ten" } },
+      { "name": "One pile, four customers", "goal": "Same tacos, same trays. Read each question. Pick the sign it needs.",
+        "content": { "piles": [[50, 6], [26, 4]], "twist": "four right answers for one division" } },
+      { "name": "Hundreds of tacos", "goal": "HUNDREDS packs 100 trays. Watch for an empty seat.",
+        "content": { "orders": [[312, 3], [416, 4], [158, 4], [629, 5]], "twist": "Static's fast way stops at 14 trays" } },
+      { "name": "Read the order", "goal": "Estimate first. Some orders take two steps. Write the equation with a letter.",
+        "content": { "orders": [[92, 5], [38, 5], [75, 8], [60, 7]], "idea": "Does the answer make sense next to the estimate?" } },
+      { "name": "The big order", "goal": "The whole midway orders at once. Pack it, then answer two questions.",
+        "content": { "finale": [1250, 8], "spicy": [2019, 4] } }
+    ],
+    "showed": "Pack big first. The question decides what the leftovers mean.",
+    "starWords": ["the big order rolled", "10 signs right first", "big order in 12"],
+    "win": "Finish all six levels and the big order rolls out to the party. Stars are for leftover signs chosen right the first time and for packing the big order in 12 packs, never for speed.",
+    "feedback": "A wrong sign is funny, not a fail. Leave tacos behind when the customer wanted all of them and Static zooms in and gobbles them with a happy crackle. Count them when the customer asked for trays and a tiny cart with only 2 trays wobbles away while 48 tacos stay on the counter. Split them when nobody asked to share and the tacos get chopped into confetti while the customer stares. Then the model: the full trays light one at a time, the leftovers glow on their plate, the question's key word is underlined, and Tally says what this customer needs. The signs reset so you can choose again.",
+    "config": {
+      "seed": 404,
+      "pads": {
+        "pack": { "left": 100, "up": 10, "right": 1 },
+        "takeBack": "down",
+        "serve": "click",
+        "signs": [
+          { "key": "space", "id": "split", "sign": "SPLIT THEM", "pad": "THOUSANDS", "means": "Share the leftovers in equal parts, so everyone gets a piece." },
+          { "key": "left", "id": "more", "sign": "ONE MORE TRAY", "pad": "HUNDREDS", "means": "The last few still need a ride. Add one more tray." },
+          { "key": "up", "id": "leave", "sign": "LEAVE THEM", "pad": "TENS", "means": "Only full trays count. The leftovers stay behind." },
+          { "key": "right", "id": "count", "sign": "COUNT THEM", "pad": "ONES", "means": "The leftovers are the answer." }
+        ],
+        "remixSigns": { "w": "more", "a": "leave", "s": "count", "d": "split" },
+        "note": "During packing the place pads pack trays; once SERVE is pressed and the question shows, the same four pads are the four signs (the rail relabels). Signs ignore presses for the first 1.5 s after a question appears, so the question gets read."
+      },
+      "model": {
+        "pile": "A mountain of chunky toy tacos on the counter, with a TACOS LEFT counter on a pill. Each pack lifts tray x trays tacos off the pile and drops them into trays.",
+        "trays": "Packed trays stack on the tray cart in rows of ten, a hundred-pack as a whole pallet. The scoreboard seats (HUNDREDS, TENS, ONES) count the trays. Ten single trays snap into one ten, like the Pocket Scoreboard.",
+        "leftovers": "When the pile is smaller than one tray, SERVE drops the leftovers onto a small plate. They never vanish: the plate, the trays and the pile always add up to the order.",
+        "likeNotLike": "Like division: tacos ÷ tray size = trays, with some left over. Like partial quotients: 100 trays, then 10s, then 1s. Not like a real taco stand: nobody packs 100 trays in one go."
+      },
+      "stars": { "one": "the big order rolled out", "two": "10 or more leftover signs right the first time", "three": "you also packed the 1,250 tacos in 12 packs or fewer" },
+      "levels": [
+        {
+          "id": 1, "name": "Pack a tray", "newIdea": "Pack trays until the pile is too small. What is left is the leftover.",
+          "items": [
+            { "type": "toy", "tacos": 30, "tray": 3, "seconds": 15, "scored": false,
+              "prompt": "A taco mountain! Try every pad and watch what happens.", "after": "Every pack takes 3 tacos off the pile." },
+            { "type": "pack", "tacos": 12, "tray": 3, "guided": true, "scored": false,
+              "story": "Pip wants 12 tacos in trays of 3.", "prompt": "Tap the ONES pad until the pile is gone. Then SERVE.",
+              "quotient": 4, "remainder": 0, "equation": "12 ÷ 3 = 4", "after": "4 trays. No leftovers this time." },
+            { "type": "pack", "tacos": 14, "tray": 4, "guided": true, "scored": false,
+              "story": "Pip has 14 tacos. Trays hold 4.", "prompt": "Pack until a tray won't fill. Serve, then tap COUNT THEM.",
+              "quotient": 3, "remainder": 2,
+              "ask": [{ "q": "How many tacos are left over for Static?", "means": "count", "answer": 2 }],
+              "equation": "14 ÷ 4 = 3 R 2", "after": "3 full trays and 2 left over. Pip asked for the leftovers." },
+            { "type": "pack", "tacos": 23, "tray": 5, "scored": true,
+              "story": "Tambor is carrying all 23 tacos to his stage. Trays hold 5.",
+              "quotient": 4, "remainder": 3,
+              "ask": [{ "q": "How many trays does Tambor need to carry every taco?", "means": "more", "answer": 5 }],
+              "equation": "23 ÷ 5 = 4 R 3", "after": "4 full trays leave 3 behind. They need a ride: 5 trays." }
+          ]
+        },
+        {
+          "id": 2, "name": "Big packs", "newIdea": "TENS packs 10 trays at once. Pack big first, then finish with ones.",
+          "items": [
+            { "type": "pack", "tacos": 96, "tray": 4, "guided": true, "scored": false,
+              "story": "The skate team ordered 96 tacos. Trays hold 4.", "prompt": "Tap the TENS pad to pack 10 trays at once. Finish with ONES.",
+              "quotient": 24, "remainder": 0, "bestPacks": 6,
+              "equation": "96 ÷ 4 = 24", "after": "Two packs of 10 and 4 more trays: 24 trays." },
+            { "type": "pack", "tacos": 75, "tray": 5, "scored": true, "twist": "snap",
+              "story": "The bleachers want 75 tacos, 5 to a tray.",
+              "quotient": 15, "remainder": 0, "bestPacks": 6,
+              "equation": "75 ÷ 5 = 15", "after": "One big pack and five small ones: 15 trays." },
+            { "type": "pack", "tacos": 87, "tray": 6, "scored": true,
+              "story": "The snack cart has 87 tacos. Trays hold 6.",
+              "quotient": 14, "remainder": 3,
+              "ask": [{ "q": "The cart only sells full trays. How many trays can it sell?", "means": "leave", "answer": 14 }],
+              "equation": "87 ÷ 6 = 14 R 3", "after": "14 full trays. The 3 extra tacos stay behind." },
+            { "type": "pack", "tacos": 65, "tray": 4, "scored": true,
+              "story": "65 tacos must all ride to the skate party. Trays hold 4.",
+              "quotient": 16, "remainder": 1,
+              "ask": [{ "q": "How many trays carry every taco?", "means": "more", "answer": 17 }],
+              "equation": "65 ÷ 4 = 16 R 1", "after": "16 full trays, and 1 lonely taco needs a tray too: 17." }
+          ]
+        },
+        {
+          "id": 3, "name": "One pile, four customers", "newIdea": "Same tacos, same trays. The question decides what the leftovers mean.",
+          "items": [
+            { "type": "customers", "tacos": 50, "tray": 6, "scored": true,
+              "story": "Tonight's pile: 50 tacos, 6 to a tray. Four customers are waiting.",
+              "quotient": 8, "remainder": 2, "equation": "50 ÷ 6 = 8 R 2",
+              "ask": [
+                { "who": "Pip", "q": "I'm carrying all 50 tacos to the skate party. How many trays?", "means": "more", "answer": 9,
+                  "after": "9 trays. The last one holds only 2, but every taco rides." },
+                { "who": "Memo", "q": "I only sell full trays. How many trays can I sell?", "means": "leave", "answer": 8,
+                  "after": "8 full trays to sell. The 2 extra don't fill a tray." },
+                { "who": "Tally", "q": "How many tacos are left over after the full trays?", "means": "count", "answer": 2,
+                  "after": "2 left over. This time the leftovers ARE the answer." },
+                { "who": "Six friends", "q": "We six share all 50 tacos. How much does each get?", "means": "split", "answer": "8 2/6", "spicy": true, "scored": false,
+                  "after": "Each friend gets 8 tacos and 2 sixths of a taco." }
+              ],
+              "after": "Four right answers: 9, 8, 2 and 8 2/6. The question decides." },
+            { "type": "customers", "tacos": 26, "tray": 4, "scored": true,
+              "story": "New pile: 26 tacos, 4 to a tray. Three customers this time.",
+              "quotient": 6, "remainder": 2, "equation": "26 ÷ 4 = 6 R 2",
+              "ask": [
+                { "who": "Tally", "q": "How many tacos are left for Static's snack?", "means": "count", "answer": 2,
+                  "after": "2 tacos. Static is already licking its lips." },
+                { "who": "Dot", "q": "All 26 tacos go to the night crew. How many trays?", "means": "more", "answer": 7,
+                  "after": "6 full trays and one more for the last 2. 7 trays." },
+                { "who": "Pip", "q": "I only take full trays. How many can I take?", "means": "leave", "answer": 6,
+                  "after": "6 full trays. The 2 extra stay on the counter." }
+              ],
+              "after": "26 ÷ 4 gave 2, then 7, then 6. The question decides." }
+          ]
+        },
+        {
+          "id": 4, "name": "Hundreds of tacos", "newIdea": "HUNDREDS packs 100 trays. If a pack doesn't fit, skip it: that seat holds a 0.",
+          "items": [
+            { "type": "pack", "tacos": 312, "tray": 3, "guided": true, "scored": false, "twist": "zeroSeat",
+              "story": "The ferry crew ordered 312 tacos. Trays hold 3.", "prompt": "Tap HUNDREDS for 100 trays. Then try TENS, then ONES.",
+              "quotient": 104, "remainder": 0, "bestPacks": 5,
+              "equation": "312 ÷ 3 = 104", "after": "104 trays: 1 hundred, 0 tens, 4 ones. Don't skip the 0!" },
+            { "type": "pack", "tacos": 416, "tray": 4, "scored": true, "twist": "staticFastWay",
+              "story": "The marching band ordered 416 tacos. Static says it packed them!",
+              "staticPacks": 14,
+              "predict": { "ask": "Static packed 14 trays of 4 and says it's done. Is it?", "choices": ["Yes, 14 trays is it", "No, the pile is still huge"], "answer": 1 },
+              "quotient": 104, "remainder": 0, "bestPacks": 5,
+              "equation": "416 ÷ 4 = 104", "after": "Static's 14 trays held only 56 tacos. 104 trays hold them all." },
+            { "type": "pack", "tacos": 158, "tray": 4, "scored": true,
+              "story": "The food truck parade has 158 tacos. Trays hold 4.",
+              "quotient": 39, "remainder": 2,
+              "ask": [{ "q": "Only full trays ride in the parade. How many trays?", "means": "leave", "answer": 39 }],
+              "equation": "158 ÷ 4 = 39 R 2", "after": "39 full trays. 2 tacos stay home." },
+            { "type": "pack", "tacos": 629, "tray": 5, "scored": true,
+              "story": "629 tacos for the night market. Every taco must go.",
+              "quotient": 125, "remainder": 4,
+              "ask": [{ "q": "How many trays carry them all?", "means": "more", "answer": 126 }],
+              "equation": "629 ÷ 5 = 125 R 4", "after": "125 full trays and 4 tacos more. One more tray: 126." }
+          ]
+        },
+        {
+          "id": 5, "name": "Read the order", "newIdea": "Some orders take two steps. Estimate first, so you can tell if your answer makes sense.",
+          "items": [
+            { "type": "multistep", "scored": true,
+              "story": "Memo cooked 4 batches of 23 tacos. Trays hold 5.",
+              "estimate": { "ask": "About how many trays will this take?", "choices": ["About 2", "About 20", "About 200"], "answer": 1 },
+              "step1": { "ask": "First: how many tacos in all?", "choices": ["27", "92", "82"], "answer": 1, "equation": "4 x 23 = 92" },
+              "tacos": 92, "tray": 5, "letter": "92 ÷ 5 = t",
+              "quotient": 18, "remainder": 2,
+              "ask": [{ "q": "How many trays carry every taco?", "means": "more", "answer": 19 }],
+              "equation": "92 ÷ 5 = 18 R 2", "after": "18 R 2, so 19 trays. Close to our guess of 20!" },
+            { "type": "pack", "unit": "tickets", "group": "ride", "tacos": 38, "tray": 5, "scored": true,
+              "story": "Pip has 38 ride tickets. Each ride costs 5 tickets.", "letter": "38 ÷ 5 = r",
+              "quotient": 7, "remainder": 3,
+              "ask": [{ "q": "Pip rides as many times as possible. How many tickets are left?", "means": "count", "answer": 3 }],
+              "equation": "38 ÷ 5 = 7 R 3", "after": "7 rides use 35 tickets. 3 tickets are left." },
+            { "type": "multistep", "unit": "stickers", "group": "drum", "scored": true,
+              "story": "Tambor has 3 rolls of 25 stickers. Each drum gets 8 stickers.",
+              "step1": { "ask": "First: how many stickers in all?", "choices": ["28", "75", "35"], "answer": 1, "equation": "3 x 25 = 75" },
+              "tacos": 75, "tray": 8, "letter": "75 ÷ 8 = d",
+              "quotient": 9, "remainder": 3,
+              "ask": [{ "q": "How many drums get all 8 stickers?", "means": "leave", "answer": 9 }],
+              "equation": "75 ÷ 8 = 9 R 3", "after": "9 drums are covered. 3 stickers can't cover another one." },
+            { "type": "equation", "unit": "cups", "group": "table", "scored": true,
+              "story": "Dot has 60 cups. Each table gets 7. How many tables?",
+              "choices": ["60 x 7 = t", "60 ÷ 7 = t", "60 - 7 = t"], "answer": 1, "then": "pack",
+              "tacos": 60, "tray": 7, "quotient": 8, "remainder": 4,
+              "ask": [{ "q": "How many tables get a full set of 7?", "means": "leave", "answer": 8 }],
+              "equation": "60 ÷ 7 = 8 R 4", "after": "8 full tables. 4 cups wait for the next one." }
+          ]
+        },
+        {
+          "id": 6, "name": "The big order", "newIdea": "Big packs make a big order quick. Then the question decides.",
+          "items": [
+            { "type": "pack", "tacos": 1250, "tray": 8, "scored": true, "finale": true,
+              "story": "The whole midway ordered 1,250 tacos, all for the big party.", "letter": "1,250 ÷ 8 = t",
+              "quotient": 156, "remainder": 2, "bestPacks": 12,
+              "ask": [
+                { "q": "How many trays carry every taco to the party?", "means": "more", "answer": 157 },
+                { "q": "How many tacos ride in that very last tray?", "means": "count", "answer": 2 }
+              ],
+              "equation": "1,250 ÷ 8 = 156 R 2",
+              "after": "157 trays roll out. The last one has 2 tacos, for Static!" },
+            { "type": "pack", "tacos": 2019, "tray": 4, "scored": false, "spicy": true,
+              "story": "The whole city wants 2,019 tacos, in trays of 4.",
+              "quotient": 504, "remainder": 3,
+              "ask": [{ "q": "Only full trays go out. How many?", "means": "leave", "answer": 504 }],
+              "equation": "2,019 ÷ 4 = 504 R 3", "after": "504. A 0 in the tens seat again. You didn't skip it." }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "packed": "{n} trays packed. {left} tacos left on the pile.",
+        "notEnough": "Grrrk! Not enough tacos for {n} trays. Only {left} on the pile.",
+        "snap": "Ten trays snap into one ten!",
+        "canPackMore": "There are still {left} tacos. That's enough for another tray.",
+        "pileDone": "The pile is smaller than one tray. Those {left} are the leftovers.",
+        "noLeft": "No leftovers! {tacos} ÷ {tray} = {q}.",
+        "signRight": "{sign}! The answer is {answer}.",
+        "wrongMore": "Open circuit! One more tray carries every taco. Did they ask?",
+        "wrongLeave": "Open circuit! {left} tacos got left behind. This customer wanted every one.",
+        "wrongCount": "Open circuit! {left} tacos are left over, but they asked about trays.",
+        "wrongSplit": "Open circuit! Chopped tacos? This customer didn't ask to share.",
+        "zeroSeat": "No 10-tray pack fits. The tens seat gets a 0.",
+        "staticPile": "{left} tacos still on the pile! Static's {n} trays hold just {held}.",
+        "estimateClose": "Your answer is close to your estimate. It makes sense.",
+        "estimateFar": "Hmm. That's far from your estimate. Check it again.",
+        "fewPacks": "Packed in {n} packs. Big packs first!",
+        "predictRight": "You predicted it. What made you think so?",
+        "predictSurprise": "A surprise! Look at the pile. Is it really empty?"
+      },
+      "hints": {
+        "pack": [
+          "(Static climbs the taco pile and waves from the top.)",
+          "Can you pack 10 trays at once? How many tacos is that?",
+          "Watch Tally: 48 tacos, trays of 4. TENS once: 40. Then ONES twice. 12 trays.",
+          "Static packs the big packs for you. You pack the last few."
+        ],
+        "leftovers": [
+          "(Static sits next to the leftovers and points at the customer.)",
+          "Read the question again. Is it about trays, or tacos left over?",
+          "Watch: 10 tacos, trays of 4. Carry them all: 3 trays. Full trays: 2. Left over: 2.",
+          "Static takes down one sign that can't be right."
+        ],
+        "multistep": [
+          "(Static stacks all the batches into one pile.)",
+          "What do you need to know first, before you can pack?",
+          "Watch: 2 bags of 15 marbles, 4 to a cup. 2 x 15 = 30. Then 30 ÷ 4.",
+          "Static does the first step. You do the packing."
+        ],
+        "estimate": [
+          "(Static holds up a 10-tray pack and squints at the pile.)",
+          "Round to a friendly number. About how many trays is that?",
+          "Watch: 61 tacos, trays of 3. About 60 ÷ 3, so about 20 trays.",
+          "Static crosses out the guess that is much too big. You choose."
+        ]
+      },
+      "remix": {
+        "mode": "order-writer",
+        "ask": "Write an order for a friend: pick the tacos, the tray size and a customer question. Your friend packs it and picks the sign.",
+        "tacos": { "min": 10, "max": 999 },
+        "tray": { "min": 2, "max": 9 },
+        "rule": "The pile must leave leftovers (not a multiple of the tray). The game shows the four answers that pile can give, so the writer can check the friend's sign.",
+        "saveKey": "myOrders",
+        "maxSaved": 5
+      },
+      "captions": {
+        "pack": "thunk, one tray packed",
+        "bigPack": "ka-thunk! ten trays at once",
+        "hugePack": "KA-THUNK! a hundred trays",
+        "takeBack": "fwip, a pack comes back",
+        "snap": "click-clack! ten trays snap into a ten",
+        "jam": "grrrk, not enough tacos",
+        "serve": "ding! order up",
+        "plate": "plop, the leftovers land",
+        "cart": "rattle, the tray cart rolls",
+        "static": "kssh, nom nom",
+        "confetti": "chop chop, taco confetti"
+      }
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Write three taco stories for 26 ÷ 4: one where the answer is 7, one with 6, one with 2.",
+      "Wire four leftover pads to W, A, S and D on the back. Make them from anything that conducts.",
+      "Make an order with no leftovers at all. What do you notice about the tacos and the tray?"
+    ],
+    "inGame": "Order writer: pick the tacos, the tray and a question. A friend packs it and picks the sign."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "How can the same 50 tacos give three different right answers?",
+      "model": "The question decides: carrying all of them needs 9 trays, selling full trays is 8, and 2 are left.",
+      "frames": ["When the question says 'all', I...", "I left the leftovers out because...", "The leftovers were the answer when...", "My estimate was ___, so my answer makes sense because..."]
+    },
+    "exitTicket": [
+      { "q": "There are 50 tacos. Each tray holds 6. How many trays are needed to carry all the tacos?",
+        "choices": ["8", "2", "9", "82"], "answer": 2,
+        "show": "trays:50/6+",
+        "why": "50 ÷ 6 is 8 full trays with 2 tacos left. Those 2 still need a ride, so it takes one more tray: 9.",
+        "nudge": "Picture the counter. Is any taco left behind?",
+        "reveals": ["leaving the last 2 tacos behind on the counter", "giving the leftover tacos, when the question asked for trays", "correct", "writing 8 R 2 as one number without deciding what the 2 means"] },
+      { "q": "A ride costs 4 tickets. You have 31 tickets. You take as many rides as you can. How many tickets are left?",
+        "choices": ["7", "3", "8", "27"], "answer": 1,
+        "show": "trays:31/4",
+        "why": "7 rides use 28 tickets. 31 - 28 = 3 tickets are left. Here the leftovers are the answer.",
+        "nudge": "Does the question ask for rides, or for tickets?",
+        "reveals": ["giving the number of rides, not the tickets left", "correct", "adding one more ride, like packing one more tray", "taking away only one ride's tickets"] },
+      { "q": "312 tacos are shared equally by 3 trucks. How many tacos does each truck get?",
+        "choices": ["14", "140", "936", "104"], "answer": 3, "show": "seats:104",
+        "why": "Pack 100 for each truck: 300 tacos. 12 are left: not enough for 10 more each, so the tens seat holds 0. Then 4 more each. 104.",
+        "nudge": "Did the tens seat get skipped?",
+        "reveals": ["skipping the zero, so the tens seat disappears", "putting the zero in the ones seat instead of the tens", "multiplying when the trucks share", "correct"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews re-clip their Pocket Scoreboard and lay a paper overlay over it, so the place pads pack trays by the hundred, ten and one (partial quotients) and then become four leftover signs. In the game they pack taco orders into trays, big packs first, and then must make a second, explicit decision about the remainder: round up, drop it, report it or share it. The same division returns with different customers so the question, not the arithmetic, decides the answer; later orders bring a zero in the quotient, two-step problems with a letter for the unknown, and an estimate to check against.",
+    "prep": "5 minutes before class, 5 on the day. One tray per crew: the Pocket Scoreboard and bracelet from math-01 (or parts to rebuild it), 7 clips, a paper strip, scissors, a marker, a sticky note, tape, 26 counters in a bag and 7 small cups. Count the counters ahead so every crew has exactly 26.",
+    "launch": "Hold up 26 counters and 4 cups. Ask: 'Is the answer to 26 ÷ 4 always the same?' Take a few answers, do not settle it, and play the scene.",
+    "facilitation": [
+      "Before a pack, ask: can you pack 10 trays at once here? How do you know?",
+      "When a pack jams, ask: how many tacos would that pack need? How many are on the pile?",
+      "At every leftover sign, ask the PLAYER to read the question aloud and point to the words that decide.",
+      "Ask the RECORDER: what letter stands for the unknown? Read your equation aloud.",
+      "After a two-step order, ask: was your estimate close? Does the answer make sense next to it?",
+      "When Static stops at 14 trays, ask: how could you check that without dividing? (14 x 4 is only 56.)"
+    ],
+    "lookFors": [
+      "Students pack with TENS or HUNDREDS first and name each pack ('ten trays of 4 is 40 tacos').",
+      "Students read the question before choosing a sign and say why: 'every taco has to go, so one more tray'.",
+      "Students write 104, not 14, and explain the zero as an empty tens seat.",
+      "Students write equations with a letter (92 ÷ 5 = t) and compare the answer with an estimate.",
+      "With the beans, students show 26 ÷ 4 as 6 full cups and 2 left, and tell when 7 cups would be right."
+    ],
+    "differentiation": {
+      "support": "Pack every order with beans and cups first, then in the game. Stay in levels 1 to 3 with two-digit orders (grade 3 band: 3.OA.A.2). Use only ONE MORE TRAY, LEAVE THEM and COUNT THEM; cover SPLIT THEM.",
+      "stretch": "Play the SPLIT THEM customers and the spicy 2,019 order. Then write 50 ÷ 6 as a mixed number and explain why each friend gets 8 2/6 (toward 5.NF.B.3).",
+      "el": "Picture cards for the four signs: a tray with a plus, a tray with tacos left outside, a plate with a number, a taco cut in parts. Sentence frames: 'The question asks for __, so I __ the leftovers.' 'I packed __ trays and __ were left.'"
+    },
+    "roles": "BUILDER (reads each order aloud and keeps the beans and cups), PLAYER (packs trays and picks the leftover sign); a third child is the RECORDER (writes each equation with a letter, then the answer). Swap BUILDER and PLAYER at the pit stop, and again every level; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket checks a round-up question (item 1), a remainder-is-the-answer question (item 2) and a zero in the quotient (item 3). 'reveals' names the idea behind each wrong choice: dropping or reporting the remainder without reading the question, 'R' as a number, and the skipped zero. The Recorder's equations and the bean cups are evidence for 4.NBT.B.6 and 4.OA.A.3.",
+    "rubric": [
+      "1 Packs one tray at a time; writes 'R' for every answer whatever the question asks.",
+      "2 Packs with tens and ones, but treats every remainder the same way, or skips a zero in the quotient.",
+      "3 Packs by place value, chooses the right meaning of the remainder for each question, and writes an equation with a letter.",
+      "4 Also writes three stories for one division with three different answers, and checks answers with an estimate."
+    ],
+    "extensions": [
+      "Class party plan: how many tables of 8 for the whole grade? How many chairs at the last table?",
+      "Run the same division through four real situations at school: buses, boxes, teams, shares.",
+      "Write 50 ÷ 6 as a fraction share: 6 friends and 50 tacos. Each friend's share is 8 and 2/6."
+    ],
+    "sources": [
+      { "title": "Math research: quest 4, Taco Trays; hard spot 3.8 (interpreting remainders); Partial-Quotient Scoops", "url": "docs/research/03-standards-math.md" },
+      { "title": "Exit-ticket items 4.1 to 4.3", "url": "docs/research/03-standards-math.md" },
+      { "title": "Build patterns: foil pads on cardboard, each its own island; a paper overlay over pads; foil bracelet", "url": "docs/research/02-instructables.md" }
+    ]
+  },
+  "reward": { "keycap": "÷", "name": "The Leftover Cap", "line": "Tally: 'Nine, eight, two. Same tacos. The question decides. Counted!'" }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>frame</title>
+<!-- Child frame of /_harness-test.html (tools self-test). Has its own key listener; not part of the game. -->
+<style>
+  html, body { margin: 0; height: 100%; font: 13px/1.4 Menlo, monospace; background: #fff7dd; color: #222; }
+  body { padding: 8px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div>child frame</div>
+<div id="out">last key: (none)</div>
+<script>
+  window.__frame = { lastKey: null, keys: [], clicks: 0 };
+  addEventListener('keydown', function (e) {
+    window.__frame.lastKey = e.code;
+    window.__frame.keys.push(e.code);
+    document.title = 'frame:' + e.code;
+    document.getElementById('out').textContent = 'last key: ' + e.code;
+    e.preventDefault();
+  });
+  addEventListener('click', function () { window.__frame.clicks++; });
+</script>
+</body>
+</html>

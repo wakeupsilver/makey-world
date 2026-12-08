@@ -1,0 +1,510 @@
+{
+  "id": "math-08",
+  "pathway": "math",
+  "order": 8,
+  "title": "Blink Timer",
+  "tagline": "The lamp blinks, you slap. Where does 0.38 of a second live on the rail?",
+  "minutes": 60,
+  "standards": [
+    { "code": "4.NF.C.5", "set": "CCSS-M", "role": "primary",
+      "text": "Express a fraction with denominator 10 as an equivalent fraction with denominator 100, and use this technique to add two fractions with respective denominators 10 and 100. For example, express 3/10 as 30/100, and add 3/10 + 4/100 = 34/100." },
+    { "code": "4.NF.C.6", "set": "CCSS-M", "role": "primary",
+      "text": "Use decimal notation for fractions with denominators 10 or 100. For example, rewrite 0.62 as 62/100; describe a length as 0.62 meters; locate 0.62 on a number line diagram." },
+    { "code": "4.NF.C.7", "set": "CCSS-M", "role": "primary",
+      "text": "Compare two decimals to hundredths by reasoning about their size. Recognize that comparisons are valid only when the two decimals refer to the same whole. Record the results of comparisons with the symbols >, =, or <, and justify the conclusions, e.g., by using a visual model." },
+    { "code": "3.NF.A.2", "set": "CCSS-M", "role": "onramp",
+      "text": "Understand a fraction as a number on the number line; represent fractions on a number line diagram." },
+    { "code": "5.NBT.A.3", "set": "CCSS-M", "role": "stretch",
+      "text": "Read, write, and compare decimals to thousandths." },
+    { "code": "MP.6", "set": "CCSS-MP", "role": "practice", "text": "Attend to precision." }
+  ],
+  "bigIdea": "A decimal is a fraction with a ten or a hundred on the bottom. 0.4 is four tenths. 0.38 is thirty-eight hundredths. Cut one second into ten parts and you have tenths. Zoom in and cut one tenth into ten more and you have hundredths. Four tenths is forty hundredths, so 0.4 is more than 0.38, even though 38 looks bigger than 4. To compare two decimals, give them the same size pieces.",
+  "objectives": [
+    "I can find a decimal like 0.38 on a number line: hop the tenths, zoom in, hop the hundredths.",
+    "I can write one number three ways: 0.38, 38/100, and 3/10 + 8/100.",
+    "I can compare two decimals by renaming them as hundredths, and write the answer with >, = or <."
+  ],
+  "vocabulary": [
+    { "word": "decimal", "kid": "a number written with a point, like 0.38, that counts tenths and hundredths" },
+    { "word": "tenth", "kid": "one of 10 equal parts of a whole" },
+    { "word": "hundredth", "kid": "one of 100 equal parts of a whole; ten of them make one tenth" },
+    { "word": "decimal point", "kid": "the dot that sits between the wholes and the parts" },
+    { "word": "rename", "kid": "to give a number another name without moving it, like 4 tenths and 40 hundredths" },
+    { "word": "reaction time", "kid": "how long it takes from the lamp lighting to your hand landing" }
+  ],
+  "misconception": "A decimal with more digits is a bigger number, so 0.38 is more than 0.4, because 38 is more than 4. Or the other way: anything with hundredths in it must be tiny. The digits after the point are their own whole number. 0.6 and 0.60 are different numbers. Really: the first place after the point counts tenths and the second counts hundredths; 0.4 is 40 hundredths and 0.38 is 38 hundredths; and a zero on the end renames a number without moving it.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "6 alligator clips",
+      "your hop pads from The Fraction Rail (a cardboard base, a foil strip and 3 folded foil cards on spacers)",
+      "2 pieces of cardboard about the size of your hand, and aluminum foil (the slap pad)",
+      "4 small spacers: bits of sponge, craft foam or folded card",
+      "1 paper strip 10 cm long, a ruler marked in centimeters and millimeters, tape and a marker",
+      "the blink log sheet and a pencil"
+    ],
+    "prep": "Bench-test one slap pad first: two hand-sized pieces of cardboard, foil on the inside face of each, a small spacer at each corner so the foils do not touch until the top is tapped. One clip joins the bottom foil to the hop pads' EARTH strip and one joins the top foil to SPACE. A flat tap with an open hand should close it every time, and it should spring open again. Cut one 10 cm paper strip per crew, or let crews measure and cut their own. If the quest 5 hop pads were not kept, crews need about 10 extra minutes to rebuild them, or use three flat foil pads and a foil bracelet on EARTH.",
+    "noKit": "Use the keyboard: the left arrow is BACK, the right arrow is HOP, the up arrow is ZOOM and Space is the slap pad. Tap Space with one flat finger. Make the 10 cm strip the same way and find each time on it by hand too."
+  },
+  "crew": { "builder": "keeps the pads working and finds each time on the paper strip with a finger", "player": "taps the slap pad when the lamp lights, then hops the time onto the rail", "recorder": "writes each time three ways in the blink log and reads Tally's questions out loud" },
+  "scene": {
+    "where": "The start gate, Angle Park",
+    "minutes": 4,
+    "summary": "At the start gate of Angle Park a lamp blinks on and two skaters slap their pads. Pip's time is 0.4 seconds and Bo's is 0.38. Tally knows the smaller time wins, sees that 4 is smaller than 38, and gives it to Pip, though everybody saw Bo's hand land first. A time, it turns out, is a spot on a line: cut one second into ten parts, then zoom in and cut one part into ten more. Then a third time pops up on the board, 0.09, with no name next to it.",
+    "lines": [
+      { "who": "tally", "mood": "proud", "text": "The start gate! The lamp blinks on, you slap your pad, and my timer does the rest." },
+      { "who": "you", "mood": "action", "text": "(The lamp blinks. Pip slaps. Bo slaps. Two times pop up: 0.4 and 0.38.)" },
+      { "who": "tally", "mood": "excited", "text": "Pip, 0.4 seconds. Bo, 0.38 seconds. The smaller time wins, so..." },
+      { "who": "tally", "mood": "sly", "text": "4 is smaller than 38. Pip wins! Easy." },
+      { "who": "you", "mood": "action", "text": "(Bo points at the pads. Bo's hand landed first. Everybody saw it.)" },
+      { "who": "tally", "mood": "puzzled", "text": "Hmm. Bo was quicker, but Bo has the bigger number? That can't be right." },
+      { "who": "tally", "mood": "thinking", "text": "Unless a time is a spot on a line. Cut one second into ten equal parts..." },
+      { "who": "tally", "mood": "explaining", "text": "...then zoom in and cut one of those parts into ten more. Tenths, then hundredths." },
+      { "who": "you", "mood": "action", "text": "(A third time pops up on the board: 0.09. There is no name next to it.)" },
+      { "who": "static", "mood": "crackle", "text": "Kssh!" },
+      { "who": "tally", "mood": "amused", "text": "Nobody is that quick, fuzzball. And clip number twelve is gone, I see." },
+      { "who": "tally", "mood": "amused", "when": "otherReelStarted", "text": "Quick in the other districts too? I'm keeping count." },
+      { "who": "tally", "mood": "daring", "text": "One big slap pad, plus the hop pads. Let's find where every time lives." }
+    ]
+  },
+  "build": {
+    "title": "Slap Pad and Zoom Rail",
+    "minutes": 18,
+    "what": "Your three hop pads from The Fraction Rail, with new jobs: BACK (LEFT), ZOOM (UP) and HOP (RIGHT). The middle card used to CUT. Today it zooms: it cuts one tenth into ten hundredths. Beside them sits one big slap pad: two pieces of cardboard with foil on the inside, held apart by spacers. A flat tap closes it and it springs open again. And a paper strip exactly 10 cm long: if the whole strip is 1, each centimeter is one tenth and each millimeter is one hundredth.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "the rail strip and the slap pad", "note": "The long foil strip under the three cards is clipped to EARTH. One more clip joins that strip to the bottom foil of the slap pad. Nobody holds EARTH: each card, and the slap pad, closes the loop by itself when it is pressed." },
+      "connections": [
+        { "key": "left", "to": "the BACK card", "thing": "foil" },
+        { "key": "up", "to": "the ZOOM card", "thing": "foil" },
+        { "key": "right", "to": "the HOP card", "thing": "foil" },
+        { "key": "space", "to": "the top foil of the slap pad", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Get your hop pads from The Fraction Rail. Clip EARTH to the foil rail.", "tip": "No pads? Tape three foil cards on spacers over one foil strip.", "art": "cards-strip", "earth": true },
+      { "text": "Label the three cards BACK, ZOOM and HOP, from left to right.", "tip": "The middle card was CUT. Today it cuts a tenth into ten.", "art": "label" },
+      { "text": "Clip LEFT to BACK, UP to ZOOM and RIGHT to HOP. Press each.", "tip": "One card at a time. Let go: all dark.", "art": "board", "wires": ["left", "up", "right"], "check": { "keys": ["left", "up", "right"], "expect": "lit" } },
+      { "text": "Tape foil on two cardboard pieces. Stack them, foil inside, spacers between.", "tip": "A spacer at each corner. The two foils must not touch yet.", "art": "sandwich" },
+      { "text": "Clip the rail strip to the bottom foil. Clip SPACE to the top. Tap.", "tip": "Tap: lit. Hand up: dark. You made a slap pad.", "tipWhen": "ok", "art": "board", "wires": ["space"], "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Mark every centimeter on your 10 cm paper strip. Count the parts.", "tip": "Ten equal parts: tenths. Ten millimeters in each: hundredths.", "art": "ruler" },
+      { "text": "Predict: the lamp lights and you tap. Will it take a whole second?", "tip": "Say more or less than 1. Then point to your guess on the strip.", "art": "predict" }
+    ],
+    "test": { "keys": ["left", "up", "right", "space"], "say": "Press BACK, ZOOM and HOP. Then tap the slap pad. Four keys light, one at a time. Let go: all dark." },
+    "pitStop": "Four pads work? Find 0.5 on your paper strip with a finger. Now find 0.05. Are they the same spot? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "A card does nothing", "try": "Is its clip biting the foil tab? Is EARTH clipped to the long foil strip?" },
+      { "if": "The slap pad does nothing", "try": "Does foil meet foil when you tap? Is the bottom foil clipped to the rail strip?" },
+      { "if": "The slap pad stays lit", "try": "The foils touch all the time. Add thicker spacers so the top springs back up." },
+      { "if": "The timer says 'too soon'", "try": "Wait for the lamp. A guess before it lights does not count. Nobody loses a turn." },
+      { "if": "You do not want to be timed", "try": "Press ZOOM while the lamp waits. The timer deals you one of Pip's times to place." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Tap the slap pad with a flat, open hand. A tap works as well as a smack, and nobody hits a hand or the table hard.",
+      "One hand at a time over the pad. Keep the pad flat on the table, away from the edge.",
+      "The lamp on the screen lights once for each try and stays on. If sudden lights bother you, tell your teacher: the timer can deal you a time with no lamp.",
+      "Foil edges can be sharp. Fold them under. Alligator clips pinch: clip the foil, not a finger."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "blink-timer",
+    "minutes": 18,
+    "pitch": "Fill the Blink Board. Slap when the lamp lights, hop your own time onto the zoom rail, then settle Tally's duels: the smaller time wins.",
+    "mechanic": "The start gate at Angle Park, seen from the side: a start lamp on a post, and under it a long rail from 0 to 1 second with a post at every tenth. Above the gate hangs the Blink Board. First you make a number of your own: the lamp waits a little while, lights, a spark runs along the rail, and your tap on the slap pad stops it. The spark fizzles, the timer shows your time, like 0.38 seconds, and Tally will not post it until you find its home on the rail. HOP and BACK move a lantern along the rail one tenth at a time, and its flag counts for you in words: 3 tenths. ZOOM cuts the tenth in front of you into ten hundredths, and now each hop is one hundredth: 3 tenths and 8 hundredths. Tap the slap pad to lock it. A right spot lights for good and the timer prints its three names: 38/100, 3/10 + 8/100 and 0.38. Then come Tally's stopwatch dials, which add tenths to hundredths, and the duels: two times, you pick the smaller, and the race runs on the rail. Two bars grow from 0 and are counted in hundredths, so 0.4 becomes 40 hundredths, right next to 38. The game never says a time is good or bad, and it never says whose time it was.",
+    "controls": {
+      "left": "BACK: one step left on the rail: a tenth, or a hundredth when zoomed in (on a card: last choice)",
+      "right": "HOP: one step right on the rail: a tenth, or a hundredth when zoomed in (on a card: next choice)",
+      "up": "ZOOM: cut the tenth in front of you into ten hundredths; press again to zoom back out",
+      "space": "SLAP: tap when the lamp lights; on the rail, lock your spot (also: choose, next)"
+    },
+    "levels": [
+      { "name": "Slap!", "goal": "Play with the rail. Then tap when the lamp lights and find a home for your own time.",
+        "content": { "own": 2, "idea": "Tenths get you close. Hundredths get you there." } },
+      { "name": "Tenths and hundredths", "goal": "Place 0.7. Count its hundredths. Then write your own time as a fraction.",
+        "content": { "own": 1, "places": ["0.7"], "idea": "0.7 is 7 tenths, and 70 hundredths." } },
+      { "name": "Add them up", "goal": "Tally's stopwatch has a tenths dial and a hundredths dial. Add them by hopping.",
+        "content": { "sums": [[3, 8], [6, 4]], "twist": "Tally writes 7 hundredths as 0.7" } },
+      { "name": "Smaller wins", "goal": "Two times. Pick the quicker one. Then write it with a sign.",
+        "content": { "duels": [["0.4", "0.38"], ["0.5", "0.45"]], "twist": "Tally says 4 is less than 38" } },
+      { "name": "Zero and the tie", "goal": "A time with no name, a zero that holds a place, and a duel nobody wins.",
+        "content": { "duels": [["0.09", "0.1"], ["0.6", "0.60"]], "own": 1, "twist": "0.09, with no name next to it" } },
+      { "name": "Blink Board", "goal": "Hang four times on one rail. Read them from least to most. Then one last race.",
+        "content": { "finale": true, "board": "meet", "spicy": "a camera that times to thousandths" } }
+    ],
+    "showed": "0.4 is 40 hundredths. Same size pieces make decimals easy to compare.",
+    "starWords": ["the Blink Board is full", "13 answers first try", "both traps, no hints"],
+    "win": "Hang four times on the Blink Board and settle the last race. Stars are for answers that are right the first time and for dodging Tally's two traps without a hint. No star, sound or word in this game is ever given for a quick slap: your time is a number to place, not a score.",
+    "feedback": "A miss is funny, not a fail. Say 0.4 is the smaller time and the race runs on the rail: two bars grow from 0, Bo's stops at 38 hundredths, and Pip's keeps going, two more tiny steps, while Bo is already eating a taco. Add the tops and call 3/10 + 8/100 eleven hundredths and the lantern lands way back at 0.11. Put 7 hundredths at 0.7, where Tally's own lamp already stands, and the lantern fizzles: open circuit. Every race is the model: the rail zooms in, the tenth breaks into ten hundredths, and both numbers are counted in the same size pieces. The lantern stays where it is so you can try again. A slap before the lamp lights is not a miss at all: Pip falls off the start line, laughs, and the lamp just waits again.",
+    "config": {
+      "seed": 808,
+      "gate": "The start gate at Angle Park, seen from the side: an orange arch on the left with a round start lamp on a post, a long white rail running right from 0 to 1 with a post at every tenth, and the Blink Board, a gray slate, hanging above the rail with the same marks along its bottom edge. Pip and Bo wait by the gate with their boards. Tally stands on the right with a stopwatch on a string.",
+      "pads": {
+        "back": "left", "hop": "right", "zoom": "up", "slap": "space",
+        "note": "Three hop pads and one slap pad. All keys are first-press only; nothing is held. During a choice card, BACK and HOP move the reading light and the slap pad chooses."
+      },
+      "rail": {
+        "unit": "second",
+        "from": 0,
+        "to": 1,
+        "growsTo": 2,
+        "rule": "The rail runs from 0 to 1 and has a post at every tenth. Zoomed out, HOP and BACK move the chalk lamp one tenth. ZOOM opens the tenth to the right of the chalk lamp: that tenth fills the screen, cut into ten hundredths, with a small picture of the whole rail above it and a box around the tenth you are inside. Zoomed in, HOP and BACK move one hundredth. Hop past the end of the tenth and the ten hundredths snap into one tenth and the window slides on to the next. ZOOM again goes back out, and the chalk lamp keeps its place. The chalk lamp cannot leave the rail. If a crew's time is 1 second or more, the view pulls back once and the rail grows to 2.",
+        "flag": {
+          "words": "The flag counts pieces in words, never in decimal digits: '3 tenths' zoomed out, '3 tenths and 8 hundredths' zoomed in.",
+          "decimal": "The flag shows the decimal (0.38). Used when the target is given as a fraction or as two dials.",
+          "off": "No flag until the spot is locked. Used on the spicy card."
+        },
+        "names": "When a spot is locked right, the timer prints its three names: 38/100 · 3/10 + 8/100 · 0.38. A time with no hundredths prints 4/10 · 40/100 · 0.4.",
+        "words": { "tenth": "tenth", "tenths": "tenths", "hundredth": "hundredth", "hundredths": "hundredths" }
+      },
+      "timer": {
+        "waitMin": 1.5,
+        "waitMax": 4.0,
+        "tooSoonUnder": 0.1,
+        "tooLongFrom": 2.0,
+        "shows": "hundredths",
+        "rule": "The lamp waits between waitMin and waitMax seconds, a different wait each time, and then lights and stays lit. The time from the light to the tap is rounded to the nearest hundredth of a second. A tap before the lamp lights, or less than tooSoonUnder seconds after it, is a guess and does not count: the lamp waits again, as many times as it takes. A time of tooLongFrom seconds or more is longer than the rail and does not count either: 'Longer than the rail. Tap again when the lamp lights.' Nothing is lost and nothing is scored in either case. Every time that counts gets the same small fanfare, whatever its size.",
+        "calm": "Press ZOOM while the lamp is waiting and the timer deals a card instead: one of Pip's times from cards, in order. With 'Calm timer' on in the pause menu every own-time item deals a card and no lamp is shown. A dealt time is placed, saved and asked about exactly like a slapped one.",
+        "cards": [42, 36, 51, 47, 33],
+        "honest": "The time includes a small delay from the board, the cable and the screen, the same every try. So a crew can compare its own tries with each other, but should not compare with times from another computer."
+      },
+      "own": {
+        "count": 4,
+        "enough": 3,
+        "rule": "Four of the crew's own times go on the rail as orange lamps, numbered Try 1 to Try 4. The game saves the numbers, never who slapped. A slow crew may stop after 3."
+      },
+      "model": {
+        "rail": "The rail is a number line from 0 to 1. Its ten posts are equal steps of one tenth, and 0 and 1 are written big. The same marks run along the bottom of the Blink Board, so a time on the board hangs straight above its spot.",
+        "zoom": "Zooming never changes where anything is. It is a magnifying glass on one tenth: the small rail above always shows the whole second, with a box around the tenth you are inside.",
+        "hundredths": "Inside a tenth, ten small steps are ten hundredths. At ten small hops they snap together into one tenth.",
+        "rename": "After a duel, both times are counted in hundredths on the same rail: 0.4 lights up as 40 small steps, 0.38 as 38.",
+        "likeNotLike": "Like a real number line: every decimal has exactly one spot, and the spot farther right is the greater number. Not like a real one: a real number line has no end to the zooming. You could cut a hundredth into ten thousandths, and those into ten again."
+      },
+      "boards": {
+        "meet": { "title": "The Blink Board", "list": [ { "who": "Pip", "time": "0.4" }, { "who": "Bo", "time": "0.38" }, { "who": "Tally", "time": "0.5" }, { "who": "(no name)", "time": "0.09" } ], "hundredths": [40, 38, 50, 9] }
+      },
+      "stars": { "one": "the Blink Board is full", "two": "13 or more of the 18 answers right on the first try", "three": "you also dodged both of Tally's traps with no hint: 0.4 against 0.38, and 0.09 against 0.1" },
+      "levels": [
+        {
+          "id": 1, "name": "Slap!", "newIdea": "Tenths get you close. Hundredths get you there.",
+          "items": [
+            { "type": "toy", "seconds": 15, "scored": false,
+              "prompt": "Play with the rail!", "after": "Each HOP is one tenth. ZOOM cuts a tenth into ten." },
+            { "type": "own", "guided": true, "scored": false,
+              "prompt": "Tap when the lamp lights!",
+              "steps": ["Get close to {decimal}. Do not pass it!", "Now cut that tenth into ten.", "Land on {decimal}."],
+              "after": "Your time has a home, and three names." },
+            { "type": "own", "scored": true,
+              "prompt": "A new slapper! Tap when the lamp lights.",
+              "after": "Two lamps on the rail. Nobody else has this rail." }
+          ]
+        },
+        {
+          "id": 2, "name": "Tenths and hundredths", "newIdea": "The first place after the point counts tenths. The second counts hundredths.",
+          "items": [
+            { "type": "place", "scored": true, "target": 70, "show": "0.7", "flag": "words",
+              "story": "My one slow, careful tap took 0.7 seconds.",
+              "ask": "Find a home for 0.7.",
+              "after": "7 tenths. The 7 sits in the tenths place." },
+            { "type": "card", "scored": true,
+              "ask": "0.7 is how many hundredths?",
+              "choices": ["7 hundredths", "70 hundredths", "700 hundredths"], "answer": 1,
+              "after": "Each tenth is 10 hundredths. So 0.7 is 70 hundredths." },
+            { "type": "own", "scored": true,
+              "prompt": "Slapper three! Tap when the lamp lights.",
+              "after": "Three lamps, close together. Hundredths tell them apart." },
+            { "type": "names", "from": "own", "scored": true,
+              "ask": "Which fraction is {decimal}?",
+              "wrongFrom": ["overTen", "digitOverDigit"],
+              "after": "{decimal} is {hundredths} hundredths: {hundredths}/100." }
+          ]
+        },
+        {
+          "id": 3, "name": "Add them up", "newIdea": "To add tenths and hundredths, rename the tenths first. 3/10 is 30/100.",
+          "items": [
+            { "type": "sum", "scored": true, "guided": true, "tenths": 3, "hundredths": 8, "answer": 38, "flag": "decimal",
+              "story": "My old stopwatch has two dials: tenths and hundredths.",
+              "predict": { "ask": "3/10 + 8/100 = ?", "choices": ["11/100", "38/100", "11/110"], "answer": 1 },
+              "prompt": "Check it: find 3 tenths and 8 hundredths.",
+              "equation": "3/10 + 8/100 = 30/100 + 8/100 = 38/100 = 0.38",
+              "after": "3 tenths is 30 hundredths. 8 more makes 38: 0.38." },
+            { "type": "sum", "scored": true, "tenths": 6, "hundredths": 4, "answer": 64, "flag": "decimal",
+              "story": "Bo taps. The dials say 6 tenths and 4 hundredths.",
+              "ask": "Find 6 tenths and 4 hundredths.",
+              "equation": "6/10 + 4/100 = 60/100 + 4/100 = 64/100 = 0.64",
+              "after": "60 hundredths and 4 hundredths: 64/100. That is 0.64." },
+            { "type": "place", "scored": true, "target": 7, "show": "7/100", "flag": "decimal", "twist": "tallySeven",
+              "story": "A toy car hit the pad: 7 hundredths. I wrote 0.7!",
+              "ask": "Is 0.7 right? Find 7 hundredths.",
+              "after": "No tenths at all, so a 0 holds that place: 0.07." },
+            { "type": "sum", "scored": true, "extra": true, "tenths": 2, "hundredths": 15, "answer": 35, "flag": "decimal",
+              "story": "The hundredths dial went round and kept going: 15 hundredths!",
+              "ask": "Find 2 tenths and 15 hundredths.",
+              "equation": "2/10 + 15/100 = 20/100 + 15/100 = 35/100 = 0.35",
+              "after": "Ten hundredths snapped into one more tenth: 0.35." }
+          ]
+        },
+        {
+          "id": 4, "name": "Smaller wins", "newIdea": "Less time means quicker. To compare two decimals, count both in hundredths.",
+          "items": [
+            { "type": "duel", "scored": true, "starThree": true, "twist": "tallyLonger",
+              "a": { "who": "Pip", "show": "0.4", "hundredths": 40 }, "b": { "who": "Bo", "show": "0.38", "hundredths": 38 }, "answer": "b",
+              "story": "4 is less than 38. Pip was quicker!",
+              "ask": "Was Pip quicker? Pick the smaller time.",
+              "rename": "0.4 = 40/100. 0.38 = 38/100.",
+              "after": "40 hundredths is more than 38. Bo was quicker!" },
+            { "type": "sign", "scored": true, "left": "0.4", "right": "0.38",
+              "ask": "Which sign goes in the gap?",
+              "choices": [">", "<", "="], "answer": 0,
+              "after": "0.4 > 0.38. Four tenths is greater than thirty-eight hundredths." },
+            { "type": "duel", "scored": true, "twist": "tallyShort",
+              "a": { "who": "Tally", "show": "0.5", "hundredths": 50 }, "b": { "who": "Pip", "show": "0.45", "hundredths": 45 }, "answer": "b",
+              "story": "Mine is shorter to write. Short number, short time!",
+              "ask": "Is she right? Pick the smaller time.",
+              "rename": "0.5 = 50/100. 0.45 = 45/100.",
+              "after": "50 hundredths is more than 45. A short number can be bigger!" },
+            { "type": "duel", "scored": true,
+              "a": { "who": "Pip", "show": "0.3", "hundredths": 30 }, "b": { "who": "Bo", "show": "0.45", "hundredths": 45 }, "answer": "a",
+              "story": "Pip: 0.3 seconds. Bo: 0.45 seconds. Who was quicker?",
+              "ask": "Pick the smaller time.",
+              "rename": "0.3 = 30/100. 0.45 = 45/100.",
+              "after": "30 hundredths is less than 45. Short wins this time!" },
+            { "type": "duel", "scored": true, "extra": true,
+              "a": { "who": "Bo", "show": "0.27", "hundredths": 27 }, "b": { "who": "Pip", "show": "0.3", "hundredths": 30 }, "answer": "a",
+              "story": "Bo: 0.27 seconds. Pip: 0.3 seconds. Who was quicker?",
+              "ask": "Pick the smaller time.",
+              "rename": "0.27 = 27/100. 0.3 = 30/100.",
+              "after": "27 hundredths is less than 30. The longer number is smaller!" }
+          ]
+        },
+        {
+          "id": 5, "name": "Zero and the tie", "newIdea": "A zero can hold a place. 0.6 and 0.60 sit on the same spot.",
+          "items": [
+            { "type": "duel", "scored": true, "starThree": true, "twist": "staticTime",
+              "a": { "who": "(no name)", "show": "0.09", "hundredths": 9 }, "b": { "who": "PARK RECORD", "show": "0.1", "hundredths": 10 }, "answer": "a",
+              "story": "9 is more than 1. The park record is safe!",
+              "ask": "Is it safe? Pick the smaller time.",
+              "rename": "0.09 = 9/100. 0.1 = 10/100.",
+              "after": "0.1 is 10 hundredths. 0.09 is only 9. A new record!" },
+            { "type": "duel", "scored": true, "tie": true, "twist": "tallySixty",
+              "a": { "who": "Pip, old board", "show": "0.6", "hundredths": 60 }, "b": { "who": "Pip, new timer", "show": "0.60", "hundredths": 60 }, "answer": "tie",
+              "story": "The new timer says 0.60. Sixty! Pip got slower!",
+              "ask": "Pick the smaller time. Or call a tie.",
+              "rename": "0.6 = 6/10 = 60/100. 0.60 = 60/100.",
+              "after": "6 tenths is 60 hundredths. One spot, two names!" },
+            { "type": "own", "scored": true,
+              "prompt": "One more slapper! Tap when the lamp lights.",
+              "after": "Four lamps. Four numbers nobody had measured before." },
+            { "type": "hopTo", "from": "own", "want": "smallest", "scored": true,
+              "ask": "Find your crew's smallest number.",
+              "after": "Farthest left is least. The hundredths wobble: that is real measuring.",
+              "afterAllSame": "Every try landed on one spot! That spot is the smallest." }
+          ]
+        },
+        {
+          "id": 6, "name": "Blink Board", "newIdea": "Put every time on one rail. Then the rail does the comparing.",
+          "items": [
+            { "type": "build", "board": "meet", "scored": true,
+              "story": "Four times are waiting. Each one needs a home.",
+              "prompt": "Give each time a home.",
+              "after": "Four times, four spots. Now you can see them all at once." },
+            { "type": "card", "board": "meet", "scored": true,
+              "ask": "Read the lamps from least to most.",
+              "choices": ["0.4, 0.5, 0.09, 0.38", "0.5, 0.4, 0.38, 0.09", "0.09, 0.38, 0.4, 0.5"], "answer": 2,
+              "after": "Left to right: 9, 38, 40 and 50 hundredths." },
+            { "type": "sum", "scored": true, "finale": true, "tenths": 2, "hundredths": 9, "answer": 29, "flag": "decimal",
+              "story": "Last race! Pip trained all week: 2 tenths and 9 hundredths.",
+              "predict": { "ask": "Is Pip's new time smaller than 0.38?", "choices": ["Yes. 29 hundredths is less than 38.", "No. 2 + 9 is 11, and 11 is more.", "No. Two dials make a longer time."], "answer": 0 },
+              "prompt": "Check it: find 2 tenths and 9 hundredths.",
+              "equation": "2/10 + 9/100 = 20/100 + 9/100 = 29/100 = 0.29",
+              "after": "0.29 < 0.38: less time. The Blink Board is full!" },
+            { "type": "place", "scored": false, "spicy": true, "target": 385, "show": "0.385", "flag": "off", "zooms": 2,
+              "story": "A camera timed Bo at 0.385 seconds: three places!",
+              "ask": "Find 0.385. Cut the rail twice!",
+              "after": "0.385 is halfway between 0.38 and 0.39. Those are thousandths." }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "hopTenth": "{n} tenths.",
+        "hopHundredth": "{t} tenths and {h} hundredths.",
+        "zoomIn": "Zoom! One tenth, cut into ten hundredths.",
+        "zoomOut": "Back out. The whole second.",
+        "snap": "Ten hundredths: that is one more tenth.",
+        "edge": "That is the end of the rail.",
+        "wait": "Wait for the lamp...",
+        "tooSoon": "Too soon! The lamp was not on yet. Wait for it.",
+        "tooLong": "Longer than the rail! Tap when the lamp lights.",
+        "time": "{decimal} seconds. A brand new number! Now find its home.",
+        "dealt": "Pip's time: {decimal} seconds. Find its home.",
+        "grew": "One second or more! The rail grows to 2.",
+        "locked": "{hundredths}/100. {tenths}/10 + {rest}/100. {decimal}.",
+        "placeOff": "Open circuit! That spot is {flag}. Count again.",
+        "placeTenthsOnly": "Open circuit! The tenths are right. ZOOM for the hundredths.",
+        "placeSwapped": "Open circuit! Which digit counts tenths? Which counts hundredths?",
+        "sumTops": "Open circuit! Tenths and hundredths are different sizes. Rename the tenths first.",
+        "sumOff": "Open circuit! HOP the tenths first. Then ZOOM for the hundredths.",
+        "duelLonger": "Open circuit! Count both in hundredths. Which is fewer?",
+        "duelTie": "Open circuit! Count both in hundredths. Is one of them really more?",
+        "signOff": "Open circuit! The open side faces the greater number.",
+        "hopToOff": "Open circuit! Which orange lamp is farthest left?",
+        "buildOff": "Open circuit! Read that time again. Tenths first, then hundredths.",
+        "buildLeft": "{n} times still need a home.",
+        "predictRight": "You predicted it! Now prove it on the rail.",
+        "predictSurprise": "A surprise! Hop it and count the pieces.",
+        "observed": "Thank you. That goes in the blink log."
+      },
+      "hints": {
+        "place": [
+          "(Static rides the chalk lamp along the posts, then points at the ZOOM pad.)",
+          "Read the time out loud. How many tenths? How many hundredths?",
+          "Like 62 cents: six dimes get close, then two pennies.",
+          "Static hops the tenths for you. You finish the hundredths."
+        ],
+        "own": [
+          "(Static slaps a tiny pad, reads its own time, and looks for it on the rail.)",
+          "Which two posts is your time between? Which one comes first?",
+          "Like a ruler: 3 centimeters first, then 8 small marks.",
+          "Static finds your tenth. You zoom in and finish."
+        ],
+        "sum": [
+          "(Static turns the tenths dial, then the hundredths dial, then points at the rail.)",
+          "The two dials count different sizes. Rename the tenths as hundredths.",
+          "Like coins: trade each dime for 10 pennies. Count them all.",
+          "Static hops the tenths. You zoom and hop the hundredths."
+        ],
+        "duel": [
+          "(Static sets both times on the rail and looks from one to the other.)",
+          "Give both numbers the same size pieces. How many hundredths each?",
+          "4 dimes or 38 pennies? Trade the dimes. Which is less?",
+          "Static counts one time in hundredths. You count the other."
+        ],
+        "sign": [
+          "(Static opens its mouth wide toward the number farther right on the rail.)",
+          "Which number is farther right on the rail? That one is greater.",
+          "7 > 5: the open side of the sign faces the 7.",
+          "Static crosses out one sign. You choose from two."
+        ],
+        "build": [
+          "(Static points at the next time on the list, then at a post on the rail.)",
+          "Does this time have hundredths? Do you need to zoom?",
+          "Like a ruler: 0.09 has no whole centimeters. Just 9 small marks.",
+          "Static puts the lamp in the right tenth. You finish."
+        ]
+      },
+      "remix": {
+        "mode": "slap-remix",
+        "ask": "What will you change about your tap?",
+        "rule": "The crew says what they changed (the other hand, an elbow, eyes on the lamp from far away, something else). Three new times are placed as banana-yellow lamps on the same rail as the orange ones. Then Tally asks two questions about both sets: hop to the smallest time in each set, and choose the sign that goes between those two numbers. Then the stretch: add two of your times by hopping one after the other. The game compares sets of numbers, never people, and saves times, never names.",
+        "changes": ["the other hand", "an elbow", "the lamp far away", "something else"],
+        "saveKey": "myTimes",
+        "maxSaved": 5
+      },
+      "noKitNote": "With no kit the keys do the same jobs. Tally asks the BUILDER to find each time on the 10 cm paper strip with a finger, so every decimal is still found by hand.",
+      "captions": {
+        "hop": "tok: one tenth",
+        "hopSmall": "tik: one hundredth",
+        "back": "tok: one step back",
+        "edge": "bump: the end of the rail",
+        "zoomIn": "zwip: the rail zooms in",
+        "zoomOut": "zwoop: the rail zooms out",
+        "snap": "clunk: ten hundredths snap into a tenth",
+        "wait": "tick... tick...: the lamp is waiting",
+        "lamp": "ding: the lamp is on",
+        "slap": "pat: a hand on the pad",
+        "tooSoon": "whoops: Pip falls off the start line",
+        "time": "brrring: the timer shows a time",
+        "lock": "thock: the time has a home",
+        "names": "tap tap tap: three names print",
+        "race": "zzzip: two bars race along the rail",
+        "taco": "crunch: Bo is already eating a taco",
+        "equals": "clink: Tally hangs up her equals sign",
+        "board": "ta-da: the Blink Board is full",
+        "static": "kssh: a time with no name"
+      },
+      "done": "Four times, in order from least to most. The smallest has no name, and something fuzzy waits under the lamp."
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Change one thing about how you tap. Make three new times. Compare the smallest of each set with a sign.",
+      "Find each of your times on your paper strip. Write each one three ways: decimal, hundredths, tenths plus hundredths.",
+      "Write a duel for another crew: two decimals that look tricky. Draw both on a rail to prove who wins."
+    ],
+    "inGame": "Slap remix: change one thing, make three new times, and compare both sets on one rail."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "Why is 0.4 more than 0.38?",
+      "model": "0.4 is 4 tenths, which is 40 hundredths. 40 hundredths is more than 38 hundredths.",
+      "frames": ["0.4 is the same as ___ hundredths because...", "To find my time on the rail, first I... then I...", "A longer decimal is not always bigger. For example...", "0.6 and 0.60 are the same spot because..."]
+    },
+    "exitTicket": [
+      { "q": "Which number is the greatest?",
+        "choices": ["0.45", "0.09", "0.5", "0.39"], "answer": 2,
+        "why": "0.5 is 5 tenths, which is 50 hundredths. The others are 45, 9 and 39 hundredths. 50 hundredths is the most.",
+        "nudge": "Count every number in hundredths.",
+        "reveals": ["reading 45 as more than 5 because it has more digits", "looking at the big 9 and not at the place it sits in", "correct", "thinking more digits and bigger digits make a bigger number"] },
+      { "q": "3/10 + 8/100 = ?",
+        "choices": ["11/100", "38/100", "308/100", "83/100"], "answer": 1,
+        "why": "3 tenths is the same as 30 hundredths. 30 hundredths and 8 hundredths make 38 hundredths. As a decimal, that is 0.38.",
+        "nudge": "How many hundredths are in 3 tenths?",
+        "reveals": ["adding the tops without renaming the tenths as hundredths", "correct", "sticking the two digits together with a zero between them", "renaming the 8 hundredths when it is the 3 tenths that needs a new name"] },
+      { "q": "A rail goes from 0 to 1, with a post at every tenth. You hop 6 tenths, zoom in, and take 2 small steps. Where are you?",
+        "choices": ["0.8", "6.2", "0.602", "0.62"], "answer": 3, "show": "numberline:0-1/10@6",
+        "why": "6 tenths is 0.6. Zoomed in, each small step is one hundredth, so 2 small steps make 0.62: 6 tenths and 2 hundredths.",
+        "nudge": "How big is one small step after you zoom?",
+        "reveals": ["counting the two small steps as two more tenths", "putting the point after the first digit, which makes more than 6 wholes", "adding a zero place that is not there", "correct"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews make their own decimals and then locate, rename and compare them. Each child taps a slap pad when a lamp lights; the computer's clock returns a reaction time in hundredths of a second, such as 0.38. The time is not posted until the crew places it on a zooming number line with the quest 5 hop pads: hop the tenths, press ZOOM to cut one tenth into ten hundredths, hop the hundredths (4.NF.C.6). While they hop, a flag counts in words ('3 tenths and 8 hundredths'), so the child translates between the decimal on the timer and the fraction language on the rail; a right placement prints three names, 38/100, 3/10 + 8/100 and 0.38. Level 3 adds tenths to hundredths by renaming the tenths (4.NF.C.5). Levels 4 and 5 are duels: two times, pick the smaller, then record the comparison with >, = or < (4.NF.C.7). Reaction time is used because less is better, so 'the bigger-looking number wins' fails at once; the pairs are the ones the research names for the two classic errors, longer-is-larger and shorter-is-larger: 0.4 and 0.38, 0.5 and 0.45, 0.09 and 0.1, 0.6 and 0.60 (a tie), plus 0.27 and 0.3 so that no new rule of thumb survives. After every duel both numbers are renamed as hundredths on the same rail. Every scored duel is between park characters. A child's own time is a number to place, never a score: the game gives the same fanfare to every time, labels tries by number and not by name, and awards nothing for speed.",
+    "prep": "10 to 15 minutes. Per crew: the quest 5 hop pads (or materials to rebuild them: a 50 cm cardboard base, a foil strip, 3 index cards, spacers), 6 clips, two hand-sized pieces of cardboard, foil, four small spacers, a 10 cm paper strip, a centimeter ruler, the blink log. Bench-test one slap pad on your own tables: it should close on a flat tap and spring open. The pad design and the spacer height have not been bench-tested for this lesson [UNVERIFIED]. Times shown include a constant delay from the board, USB and the screen (some hundredths of a second), so they are a little long: comparisons on one computer are fair, comparisons between computers are not, and no time should be quoted as a record. The waits before the lamp (1.5 to 4 seconds), the 'too soon' line (0.1 seconds) and the 2 second limit are first guesses that have not been tried with children [UNVERIFIED]. The story times 0.09 and 0.1 are not real human reaction times; they were chosen for the zero in the tenths place. Decide before class how you will speak about speed: the lesson works best when you say out loud that a time is data, that everyone's hundredths wobble, and that the timer can deal a time to anyone who would rather not be timed (ZOOM while the lamp waits, or 'Calm timer' in the pause menu). Never post children's times by name. The blink log is not in the print pack yet: until it is, a sheet with four rows (time, as hundredths, as tenths plus hundredths) and a hand-drawn line from 0 to 1 will do.",
+    "launch": "Hold up a meter stick, or draw a long line from 0 to 1 on the board. Write 0.4 and 0.38 beside it. Ask: 'These are two times in seconds. Which one is the quicker time? Show me with your fingers: left number or right number.' Count the votes, do not settle it, and play the scene.",
+    "facilitation": [
+      "When a time appears, ask the RECORDER to read it in pieces: 'how many tenths? how many hundredths?'",
+      "Before ZOOM, ask: which two posts is your time between?",
+      "After a placement, ask the BUILDER to find the same number on the paper strip: how many centimeters, how many millimeters?",
+      "In a duel, ask: how many hundredths is each one? Do not accept 'it has more digits' or 'it has fewer digits'.",
+      "When a child says 0.38 is bigger because of 38, ask: 38 what? And 4 what?",
+      "If a child compares their time with a friend's, say: times are data here. Whose hundredths wobbled the most from try to try?"
+    ],
+    "lookFors": [
+      "Students read 0.38 as 3 tenths and 8 hundredths, and as 38 hundredths.",
+      "Students locate a decimal by going to the tenth first and then zooming, and can say what one small step is worth.",
+      "Students rename tenths as hundredths before adding: 3/10 + 8/100 = 30/100 + 8/100.",
+      "Students compare by renaming both numbers as hundredths, and record the result with >, = or <.",
+      "Students say that 0.6 and 0.60 are the same number, and that 0.09 has no tenths."
+    ],
+    "differentiation": {
+      "support": "Stay zoomed out: turn on 'tenths only' in the pause menu so every time is rounded to a tenth and the rail has ten posts and no zoom (grade 3 band: 3.NF.A.2, fractions on a number line). Use dimes and pennies beside the rail: a dime for each tenth, a penny for each hundredth. Turn on 'labels on' so every post keeps its name.",
+      "stretch": "Play the spicy card, then ask whether the third digit can be trusted on this timer (toward 5.NBT.A.3). In the slap remix, add two of your own times by hopping one after the other, and write the equation in hundredths. Texas classrooms: adding and subtracting decimals to hundredths is already a grade 4 expectation there.",
+      "el": "Say-it-two-ways card: 0.38 is read 'thirty-eight hundredths', and also 'zero point three eight'. Never 'point thirty-eight'. Practice the th sound at the end of tenths and hundredths, which is hard to hear: ten and tenth are different words. Frames: '___ is ___ tenths and ___ hundredths.' '___ is less than ___ because ___ hundredths is less than ___ hundredths.'"
+    },
+    "roles": "BUILDER (keeps the pads working and finds each time on the paper strip), PLAYER (taps the slap pad, then hops the time onto the rail); a third child is the RECORDER (writes each time three ways in the blink log and reads Tally's questions out loud). The slapper changes with every own-time item, so the four lamps on the rail belong to the crew, not to one child. Swap BUILDER and PLAYER at the pit stop and again every level; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER. A child who would rather not be timed can deal a card on their turn, or be the RECORDER for those items; the game treats a dealt time exactly like a slapped one.",
+    "assessment": "The exit ticket checks comparing decimals to hundredths (item 1, 4.NF.C.7), adding tenths and hundredths by renaming (item 2, 4.NF.C.5) and locating a decimal on a zoomed number line (item 3, 4.NF.C.6). 'reveals' names the idea behind each wrong choice: longer is larger, a big digit in a small place, adding numerators without renaming, pasting digits, and reading hundredth steps as tenths. The blink log, with four times each written as a decimal, as hundredths and as tenths plus hundredths, and one comparison written with a sign, is the main evidence for 4.NF.C.6 and for attending to precision (MP.6).",
+    "rubric": [
+      "1 Reads the digits after the point as a whole number; says 0.38 is more than 0.4; places hundredths as if they were tenths.",
+      "2 Places a decimal on the zoom rail with help and writes it as hundredths, but compares by counting digits, or adds 3/10 + 8/100 as 11 of something.",
+      "3 Locates decimals to hundredths, writes them as fractions with 10 and 100, adds tenths to hundredths by renaming, and compares two decimals with >, = or < by reasoning about hundredths.",
+      "4 Also explains why 0.6 = 0.60 and why 0.09 < 0.1 in their own words, and uses the rail to argue about a decimal with three places."
+    ],
+    "extensions": [
+      "Meter-stick walk: find 0.62 meters on a meter stick. How many centimeters is that? Find three things in the room about that long.",
+      "Dimes and pennies: show 0.38 dollars with the fewest coins. Then show 0.4. Which pile is worth more?",
+      "Class rail: with no names, each crew adds its smallest and greatest time to one long paper rail on the wall. What is the spread of the class's times?"
+    ],
+    "sources": [
+      { "title": "Math research: quest 8, Blink Timer; hard spot 3.7 (decimals and place value); Zoom Rail and Dimes and Pennies sketches; exit-ticket items 8.1 to 8.3", "url": "docs/research/03-standards-math.md" },
+      { "title": "Steinle and Stacey, Teaching and Learning about Decimals (University of Melbourne): longer-is-larger and shorter-is-larger thinking", "url": "https://extranet.education.unimelb.edu.au/SME/TNMY/Decimals/Decimals/tests/miscon.htm" },
+      { "title": "What the board can and cannot time (section 2.6): fair on one computer, a little too long in absolute terms", "url": "docs/research/05-standards-science.md" },
+      { "title": "The hop pads (three folded foil cards over one EARTH strip), from quest 5 (The Fraction Rail)", "url": "web/data/quests/math-05.json" }
+    ]
+  },
+  "reward": { "keycap": "0.1", "name": "The Blink Cap", "line": "Tally: 'Forty hundredths. Thirty-eight hundredths. Same size pieces, then compare. Counted!'" }
+}

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Jump Log · Math 7</title>
+<link rel="stylesheet" href="print.css">
+<style>
+  .steps4 { display: grid !important; grid-template-columns: 1.3fr 1.9fr 1.6fr 1.8fr; gap: .1in; font-size: 10pt !important; line-height: 1.2; }
+  .steps4 li { display: grid; grid-template-columns: .27in 1fr; }
+  .sec .note { margin: .03in 0 .04in; font-size: 9.5pt; color: var(--mm-grey); line-height: 1.25; }
+  .sec .pick { font-size: 10.5pt; }
+  .measure { display: grid; grid-template-columns: 1fr 2.55in; gap: .16in; align-items: start; }
+  .measure .how { display: grid; grid-template-columns: 1fr 1fr; gap: .04in .14in; font-size: 10.5pt; line-height: 1.22; }
+  .measure .how li { display: grid; grid-template-columns: .29in 1fr; }
+  .measure .how li::before { margin: 1px 0 0; }
+  .measure .note { margin: .05in 0 0; font-size: 9.5pt; color: var(--mm-grey); line-height: 1.25; }
+  .predict { border: 1.6px solid var(--mm-ink); border-radius: 10px; padding: .05in .1in .08in; background: var(--acc-tint); }
+  .predict b { display: block; font-family: var(--font-label); font-weight: 400; font-size: 10.5pt; letter-spacing: .05em; }
+  .predict p { margin: .02in 0 .05in; font-size: 10.5pt; font-weight: 600; line-height: 1.25; }
+  .predict .pick { font-size: 10pt; gap: .05in .06in; }
+  .predict .pick span { padding: 0 8px; }
+  table.log { width: 100%; border-collapse: separate; border-spacing: 0; border: 2px solid var(--mm-ink); border-radius: 10px; overflow: hidden; }
+  .log th { font-family: var(--font-label); font-weight: 400; font-size: 10pt; letter-spacing: .05em; text-align: left; padding: .03in .08in; background: var(--acc-tint); border-bottom: 2px solid var(--mm-ink); line-height: 1.15; }
+  .log th small { display: block; font-family: var(--font-read); font-size: 8pt; letter-spacing: 0; color: var(--mm-grey); }
+  .log td { border-top: 1.5px solid #b9b9c2; padding: 0 .08in; height: .4in; vertical-align: middle; font-size: 11pt; font-weight: 600; }
+  .log tr:nth-child(2) td { border-top: 0; }
+  .log th + th, .log td + td { border-left: 1.5px solid #b9b9c2; }
+  .log .n { font-family: var(--font-shout); font-size: 12pt; width: .3in; height: .3in; display: grid; place-items: center; border: 2px solid var(--mm-ink); border-radius: 50%; }
+  .log tr.ex td { background: #f4f4f6; height: .36in; }
+  .log tr.ex .hand { font-family: var(--font-read); font-weight: 700; font-style: italic; }
+  .between { display: flex; align-items: center; gap: .05in; color: var(--mm-grey); font-size: 10pt; }
+  .between i { flex: 1; border-bottom: 1.5px solid var(--line); height: .24in; }
+  .len { display: flex; align-items: center; gap: .06in; }
+  .len .slot { width: .5in; height: .3in; border-bottom: 1.6px solid var(--line); }
+  .len small { font-size: 9pt; color: var(--mm-grey); font-weight: 600; }
+  .ticks { display: flex; gap: .12in; font-size: 10pt; white-space: nowrap; }
+  .ticks span::before { content: ""; display: inline-block; width: .16in; height: .16in; border: 1.8px solid var(--mm-ink); border-radius: 3px; margin-right: 4px; vertical-align: -3px; }
+  .ex .ticks span.on::before { background: var(--mm-ink); }
+  .tape { border: 2px dashed var(--mm-ink); border-radius: 4px; position: relative; }
+  .tape svg { display: block; width: 100%; height: auto; }
+  .cut { display: flex; justify-content: space-between; align-items: baseline; font-size: 9.5pt; color: var(--mm-grey); margin: 0 0 .04in; }
+  .cut b { font-family: var(--font-label); font-weight: 400; font-size: 10.5pt; letter-spacing: .05em; color: var(--mm-ink); }
+  .roles .box .job { margin-top: .2in; }
+  .tapes { display: flex; flex-direction: column; gap: .07in; }
+  .plot svg { display: block; width: 100%; height: auto; }
+  .plot .titlel { display: grid; grid-template-columns: auto 1fr auto; gap: .08in; align-items: end; font-weight: 600; font-size: 11.5pt; margin-bottom: .02in; }
+  .plot .titlel i { border-bottom: 1.6px solid var(--line); height: .28in; }
+  .plot .titlel small { font-family: var(--font-label); font-size: 9.5pt; letter-spacing: .05em; color: var(--mm-grey); }
+  .rule { display: flex; flex-wrap: wrap; gap: .02in .16in; font-size: 9.5pt; font-weight: 600; margin-top: .02in; }
+  .rule span::before { content: "★ "; color: var(--acc-deep); }
+  .judge { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .judge li { display: grid; grid-template-columns: .3in 1fr; gap: .08in; align-items: start; padding: .04in 0 .05in; border-top: 1.5px solid #b9b9c2; }
+  .judge li:first-child { border-top: 0; padding-top: 0; }
+  .judge li.in { align-items: end; }
+  .judge .qn { font-family: var(--font-shout); font-size: 11pt; width: .28in; height: .28in; display: grid; place-items: center; border: 2px solid var(--mm-ink); border-radius: 50%; }
+  .judge .q { font-size: 11.5pt; font-weight: 600; line-height: 1.25; margin: 0; }
+  .judge .q em { font-style: normal; font-weight: 800; }
+  .judge .tip { font-size: 9pt; color: var(--mm-grey); font-weight: 500; }
+  .judge .wl { min-height: .34in; font-size: 11.5pt; }
+  .judge .wl .fill { height: .26in; }
+  .judge .wl .fill.xs { flex: 0 0 .65in; }
+  .eq { display: flex; align-items: flex-end; gap: .08in; font-family: var(--font-read); font-weight: 800; font-size: 14pt; margin-top: .04in; flex-wrap: wrap; }
+  .eq .bx { width: .62in; height: .34in; border: 1.8px solid var(--mm-ink); border-radius: 7px; }
+  .eq small { font-size: 10pt; font-weight: 600; color: var(--mm-grey); align-self: center; }
+  .judge .pick { font-size: 10.5pt; margin-top: .03in; }
+</style>
+</head>
+<body class="p-math">
+<div class="toolbar"><button class="btn-print" type="button" onclick="window.print()">PRINT</button>
+  <span class="tip">2 pages · US Letter · one per crew · prints fine in black and white</span> <a href="./">All sheets</a></div>
+
+<section class="page">
+  <header class="head">
+    <div>
+      <span class="kicker">Angle Park · Math · Quest 7</span>
+      <h1>THE JUMP LOG</h1>
+      <p class="sub">Long Jump Line Plot: measure every jump, chalk one X for each one.</p>
+    </div>
+    <div class="brand">MAKEY MAKEY<br>WORLD<small>LEVELS 1 · 2 · 3 · JUDGE</small></div>
+  </header>
+
+  <div class="crew">
+    <div class="box"><span class="lbl">Crew name</span></div>
+    <div class="box"><span class="lbl">Date</span></div>
+  </div>
+  <div class="roles">
+    <div class="box"><span class="lbl">Builder</span><span class="job">pushes the cap and measures each jump to the nearest eighth</span></div>
+    <div class="box"><span class="lbl">Player</span><span class="job">hops the chalk along the line and drops each X</span></div>
+    <div class="box me"><span class="lbl">Recorder</span><span class="star">★ WRITES THIS LOG</span><span class="job">writes every jump in the jump log and reads the Judge's questions out loud</span></div>
+  </div>
+
+  <div class="sec">
+    <h2>MEASURE EVERY JUMP <span class="tag">BUILDER + RECORDER</span></h2>
+    <ol class="how steps4">
+      <li data-n="1">One gentle push down the kicker.</li>
+      <li data-n="2">Measure from the kicker's foot to the cap's front edge.</li>
+      <li data-n="3">Between which two marks? Closer to which?</li>
+      <li data-n="4">Write the nearest eighth. HOP there. Press X.</li>
+    </ol>
+    <p class="note">Past 2? It does not count: jump again, gentler. A new jumper each time. Short on time? Six jumps is enough.</p>
+    <div class="pick"><span class="q">PREDICT before jump 4. Most will land:</span><span>shorter than 1</span><span>right around 1</span><span>longer than 1</span></div>
+  </div>
+
+  <table class="log" aria-label="Eight jumps">
+    <tr><th style="width:.5in">JUMP</th><th style="width:1.45in">JUMPER</th><th style="width:1.75in">BETWEEN<small>which two marks?</small></th><th>NEAREST EIGHTH<small>like 5/8, 1, or 1 3/8</small></th><th style="width:1.45in">X CHALKED<small>tick both</small></th></tr>
+    <tr class="ex"><td><span class="n">★</span></td><td class="hand">Pip</td><td><span class="between hand" style="color:var(--mm-ink)">4/8 and 5/8</span></td><td><span class="len hand">5/8 <small>(its front edge was closer to 5/8)</small></span></td><td><span class="ticks"><span class="on">screen</span><span class="on">paper</span></span></td></tr>
+  </table>
+
+  <div class="tapes">
+    <div class="cut"><span><b>✂ JUMP TAPE, IF YOU NEED ONE</b> &nbsp;Cut on the dashed lines. Tape end to end. Each strip is one park unit.</span></div>
+    <div class="tape" data-from="0"></div>
+    <div class="tape" data-from="1"></div>
+  </div>
+
+  <div class="page-foot"><span>MAKEY MAKEY WORLD · MATH 7 · THE JUMP LOG</span><span>PAGE 1 OF 2</span></div>
+</section>
+
+<section class="page">
+  <header class="head slim">
+    <div><span class="kicker">Angle Park · Math · Quest 7</span><h1>THE JUMP LOG, PAGE 2</h1></div>
+    <div class="brand">CREW<small>__________________</small></div>
+  </header>
+
+  <div class="sec plot">
+    <h2>OUR LINE PLOT <span class="tag">WHOLE CREW</span></h2>
+    <div class="titlel"><span>Title:</span><i></i><small>LENGTH OF JUMP, IN PARK UNITS</small></div>
+    <div id="plot"></div>
+    <div class="rule"><span>One X for each jump, straight above its mark.</span><span>Same length? The Xs stack.</span><span>Every mark stays, even with no X.</span></div>
+  </div>
+
+  <div class="sec">
+    <h2>THE JUMP JUDGE <span class="tag">RECORDER READS · CREW ANSWERS</span></h2>
+    <ol class="judge">
+      <li class="in"><span class="qn">1</span><div class="wl">How many jumps are on your board? <span class="fill xs"></span> <span class="tip">Count every X, not the stacks.</span></div></li>
+      <li class="in"><span class="qn">2</span><div class="wl">Which length happened most often? <span class="fill xs"></span> It happened <span class="fill xs"></span> times.</div></li>
+      <li><span class="qn">3</span><div><p class="q">Tally points at your tallest stack: <em>“There it is. The longest jump!”</em> Is it?</p>
+        <div class="wl">Our longest jump was <span class="fill xs"></span> Is it on the tallest stack? <span class="pick" style="margin-left:.08in"><span>Yes</span><span>No</span></span></div></div></li>
+      <li class="in"><span class="qn">4</span><div class="wl">How many jumps were 1 unit or longer? <span class="fill xs"></span> <span class="tip">Count the Xs on 1 and to the right of 1.</span></div></li>
+      <li><span class="qn">5</span><div><p class="q">How much farther was the longest jump than the shortest? <span class="tip">Plant the chalk on the shortest. HOP to the longest. Count the hops.</span></p>
+        <div class="eq"><span class="bx"></span> − <span class="bx"></span> = <span class="bx"></span> <small>eighths</small> &nbsp; <small>Say it: “___ eighths minus ___ eighths is ___ eighths.”</small></div></div></li>
+      <li><span class="qn">6</span><div><p class="q">End to end: lay your two longest jumps one after the other. How far do they reach? <span class="tip">Eighths plus eighths are still eighths.</span></p>
+        <div class="eq"><span class="bx"></span> + <span class="bx"></span> = <span class="bx"></span> <small>eighths</small> = <span class="bx" style="width:.9in"></span> <small>as a mixed number</small></div></div></li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="wl">One X on our line plot means <span class="fill"></span></div>
+    <span class="blank" style="height:.36in"></span>
+  </div>
+
+  <div class="page-foot"><span>MAKEY MAKEY WORLD · MATH 7 · THE JUMP LOG</span><span>PAGE 2 OF 2</span></div>
+</section>
+
+<script>
+  // Rows for jumps 1–8 (the Jump Plot game records play.config.jumps.count = 8 jumps on a 0 to 2 line in eighths).
+  const table = document.querySelector('table.log');
+  table.insertAdjacentHTML('beforeend', Array.from({ length: 8 }, (_, i) => `
+    <tr><td><span class="n">${i + 1}</span></td><td></td><td><span class="between"><i></i>and<i></i></span></td>
+      <td><span class="len"><span class="slot"></span></span></td><td><span class="ticks"><span>screen</span><span>paper</span></span></td></tr>`).join(''));
+
+  // A mark's name, the way the game's flag says it: 5/8, 1, 1 3/8.
+  const INK = '#1f1a2e', GREY = '#5f5f6b';
+  function label(x, y, e, big) {
+    const w = Math.floor(e / 8), p = e % 8;
+    if (p === 0) return `<text x="${x}" y="${y + (big ? 17 : 13)}" text-anchor="middle" font-family="Bungee, sans-serif" font-size="${big ? 18 : 14}" fill="${INK}">${w}</text>`;
+    const fx = w ? x + 4 : x;
+    let s = `<text x="${fx}" y="${y + 8.5}" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="700" font-size="10" fill="${INK}">${p}</text>`
+      + `<line x1="${fx - 4.5}" x2="${fx + 4.5}" y1="${y + 11}" y2="${y + 11}" stroke="${INK}" stroke-width="1"/>`
+      + `<text x="${fx}" y="${y + 20.5}" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="700" font-size="10" fill="${INK}">8</text>`;
+    if (w) s += `<text x="${x - 5}" y="${y + 15}" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="800" font-size="11" fill="${INK}">${w}</text>`;
+    return s;
+  }
+
+  // The line plot frame: 0 to 2, a mark at every eighth, faint guides so Xs stack straight up.
+  (function plot() {
+    const W = 700, L = 26, R = 674, top = 4, base = 178, step = (R - L) / 16, rows = 8, rh = (base - top - 4) / rows;
+    let s = '';
+    for (let r = 1; r <= rows; r++) s += `<line x1="${L - 10}" x2="${R + 10}" y1="${base - r * rh}" y2="${base - r * rh}" stroke="#d6d6dc" stroke-width="1"/>`;
+    for (let e = 0; e <= 16; e++) {
+      const x = L + e * step;
+      s += `<line x1="${x}" x2="${x}" y1="${top}" y2="${base}" stroke="#c4c4cc" stroke-width="1" stroke-dasharray="2 3"/>`;
+      s += `<line x1="${x}" x2="${x}" y1="${base - (e % 8 ? 7 : 11)}" y2="${base + (e % 8 ? 7 : 11)}" stroke="${INK}" stroke-width="${e % 8 ? 2 : 3}"/>`;
+      s += label(x, base + 14, e, e % 8 === 0);
+    }
+    s += `<line x1="${L - 14}" x2="${R + 14}" y1="${base}" y2="${base}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+    document.getElementById('plot').innerHTML = `<svg viewBox="0 0 ${W} 212" role="img" aria-label="A line plot frame from 0 to 2 park units, with a mark at every eighth">${s}</svg>`;
+  })();
+
+  // Two cut-out tape strips, one park unit each, folded into eighths.
+  document.querySelectorAll('.tape').forEach((el) => {
+    const from = +el.dataset.from, W = 700, L = 14, R = 686, step = (R - L) / 8;
+    let s = `<line x1="${L}" x2="${R}" y1="4" y2="4" stroke="${INK}" stroke-width="1.5"/>`;
+    for (let k = 0; k <= 8; k++) {
+      const x = L + k * step, e = from * 8 + k;
+      s += `<line x1="${x}" x2="${x}" y1="4" y2="${k % 8 ? 14 : 19}" stroke="${INK}" stroke-width="${k % 8 ? 1.6 : 2.6}"/>`;
+      s += label(x, k % 8 ? 15 : 20, e, true);
+    }
+    el.innerHTML = `<svg viewBox="0 0 ${W} 40" role="img" aria-label="Jump tape from ${from} to ${from + 1} in eighths">${s}</svg>`;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+{
+  "id": "math-02",
+  "pathway": "math",
+  "order": 2,
+  "title": "Times as Many",
+  "tagline": "'4 more' adds a little. '4 times as many' copies the whole thing.",
+  "minutes": 60,
+  "standards": [
+    { "code": "4.OA.A.1", "set": "CCSS-M", "role": "primary",
+      "text": "Interpret a multiplication equation as a comparison, e.g., interpret 35 = 5 x 7 as a statement that 35 is 5 times as many as 7 and 7 times as many as 5. Represent verbal statements of multiplicative comparisons as multiplication equations." },
+    { "code": "4.OA.A.2", "set": "CCSS-M", "role": "primary",
+      "text": "Multiply or divide to solve word problems involving multiplicative comparison, e.g., by using drawings and equations with a symbol for the unknown number to represent the problem, distinguishing multiplicative comparison from additive comparison." },
+    { "code": "3.OA.A.3", "set": "CCSS-M", "role": "onramp",
+      "text": "Use multiplication and division within 100 to solve word problems in situations involving equal groups, arrays, and measurement quantities, e.g., by using drawings and equations with a symbol for the unknown number to represent the problem." },
+    { "code": "5.NF.B.5a", "set": "CCSS-M", "role": "stretch",
+      "text": "Interpret multiplication as scaling (resizing), by comparing the size of a product to the size of one factor on the basis of the size of the other factor, without performing the indicated multiplication." },
+    { "code": "MP.2", "set": "CCSS-MP", "role": "practice", "text": "Reason abstractly and quantitatively." }
+  ],
+  "bigIdea": "'3 more' and '3 times as many' are different. One adds a little on the end. The other makes copies of the whole thing.",
+  "objectives": [
+    "I can build 'times as many' with whole copies and 'more' with single planks.",
+    "I can write an equation that matches a comparing story.",
+    "I can find the smaller amount when a story says 'that is 4 times as many'."
+  ],
+  "vocabulary": [
+    { "word": "times as many", "kid": "that many whole copies of an amount" },
+    { "word": "more than", "kid": "a little extra added on the end" },
+    { "word": "compare", "kid": "look at two amounts side by side" },
+    { "word": "unit", "kid": "the one thing you copy" },
+    { "word": "tape diagram", "kid": "bars in a row that show two amounts" },
+    { "word": "equation", "kid": "a number sentence with an equals sign" }
+  ],
+  "misconception": "'4 times as many' means '4 more'. And the word 'times' always means multiply, even when the story is asking for the smaller amount.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "6 alligator clips",
+      "2 cardboard squares about 12 x 12 cm, and 1 cardboard strip about 30 x 8 cm",
+      "aluminum foil",
+      "tape or a glue stick",
+      "1 kitchen sponge cut into strips (or foam strips)",
+      "12 craft sticks or paper strips (the planks)",
+      "marker"
+    ],
+    "prep": "Cut the cardboard squares and sponge strips ahead (10 min). Crews can reuse the foil bracelet from the Pocket Scoreboard. Have damp paper towels ready for dry fingers.",
+    "noKit": "Use the keyboard: Space = STAMP, right arrow = NUDGE, left arrow = TAKE BACK, click or tap = GO. Build the stick ramps on your desk the same way."
+  },
+  "crew": { "builder": "builds the pads and lays the stick ramps", "player": "stamps and nudges", "recorder": "reads each story aloud and writes its equation" },
+  "scene": {
+    "where": "The beginner ramps, Angle Park",
+    "minutes": 4,
+    "summary": "Tally finds a tiny ramp, six planks long, that nobody will own up to. She wants one four times as long. She adds four planks and rolls off the end almost at once: 'four more' is not 'four times'. Maybe 'times' means whole copies. Static, it turns out, built the tiny ramp.",
+    "lines": [
+      { "who": "tally", "mood": "counting", "text": "One, two, three, four, five, six. Six tiny planks." },
+      { "who": "tally", "mood": "puzzled", "text": "Somebody built a ramp here. A really, really small one." },
+      { "who": "tally", "mood": "excited", "text": "I love it. I want one just like it. But four times as long!" },
+      { "who": "tally", "mood": "explaining", "text": "Easy. Six planks, and four more. That makes ten." },
+      { "who": "you", "mood": "action", "text": "(Tally rolls down her ten-plank ramp. It ends very, very soon.)" },
+      { "who": "tally", "mood": "surprised", "text": "Whoa. That was short. That was not four times anything." },
+      { "who": "tally", "mood": "thinking", "text": "Four more only added a little. I think 'four times' means something bigger." },
+      { "who": "tally", "mood": "wondering", "text": "What if 'times' means copies? One whole ramp. Then another whole ramp..." },
+      { "who": "static", "mood": "crackle", "text": "Kssh!" },
+      { "who": "tally", "mood": "sly", "text": "Is this YOUR ramp, fuzzball? Did you build it with my clips?" },
+      { "who": "static", "mood": "startled", "text": "Eep." },
+      { "who": "tally", "mood": "amused", "when": "otherReelStarted", "text": "Building ramps here, visiting over there. You get around, fuzzball." },
+      { "who": "tally", "mood": "daring", "text": "We need a STAMP for whole copies and a NUDGE for one plank. Let's build." }
+    ]
+  },
+  "build": {
+    "title": "Stamp and Nudge",
+    "minutes": 18,
+    "what": "A big STAMP you press with your fist (a foil switch sandwich) and three small foil dots: TAKE BACK, NUDGE and GO. Plus two stick ramps on your desk: '3 more' and '3 times as many'.",
+    "wiring": {
+      "earth": { "to": "you", "note": "Wear a foil bracelet clipped to EARTH. A second EARTH clip goes to the STAMP's bottom plate." },
+      "connections": [
+        { "key": "space", "to": "the STAMP top plate", "thing": "foil" },
+        { "key": "right", "to": "the NUDGE dot", "thing": "foil" },
+        { "key": "left", "to": "the TAKE BACK dot", "thing": "foil" },
+        { "key": "click", "to": "the GO dot", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Make a foil bracelet. Clip it to EARTH. Foil must touch skin.", "tip": "EARTH first. Now every pad you make can be tested right away.", "earth": true },
+      { "text": "Tape three small foil dots in a row. Label them TAKE BACK, NUDGE, GO.", "tip": "Each dot needs its own island." },
+      { "text": "Clip three wires to the dots. Touch each dot.", "tip": "One fingertip at a time. Does its key light?", "wires": ["left", "right", "click"], "check": { "keys": ["left", "right", "click"], "expect": "lit" } },
+      { "text": "Tape a foil square on each cardboard piece. These are the STAMP's two plates.", "tip": "Leave a foil tab sticking out of each one for a clip." },
+      { "text": "Stack them, foil facing foil. Sponge strips go between so they never touch.", "tip": "The sponge is the gap. Your fist closes it.", "art": "sandwich" },
+      { "text": "Clip each plate: top to SPACE, bottom to EARTH. Press it with your fist.", "tip": "The EARTH bar has room for two clips.", "art": "sandwich", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Lay 3 sticks in a line. Show '3 more'. Then show '3 times as many'.", "tip": "Predict first: which ramp will be longer? Keep both on the desk." }
+    ],
+    "test": { "keys": ["space", "right", "left", "click"], "say": "Press the STAMP. Touch each dot. Four keys light, one at a time. Let go: all dark." },
+    "pitStop": "Four keys work? Look at your stick ramps. Which is longer, '3 more' or '3 times as many'? Tell why. Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "The STAMP stays lit all the time", "try": "The two foils are touching. Add another sponge strip, or move the strips to the edges." },
+      { "if": "The STAMP never lights", "try": "Press in the middle. Is foil facing foil? Is one plate on SPACE and the other on EARTH?" },
+      { "if": "The dots do nothing", "try": "Is your bracelet touching skin? Is its clip on the EARTH bar?" },
+      { "if": "NUDGE and GO light together", "try": "Two dots are touching. Each dot needs its own island." },
+      { "if": "The wrong thing happens in the game", "try": "Good bug! Trace each wire with your finger. Which wire goes where?" }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "Foil edges can be sharp. Fold them under.",
+      "Press the STAMP. Do not punch it."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "ramp-stamp",
+    "minutes": 18,
+    "pitch": "Stamp whole copies or nudge single planks to build the ramp the story asks for. Then send the skater.",
+    "showed": "Times makes copies. More just adds on.",
+    "starWords": ["finished all six levels", "6 ramps landed first ride", "10 ramps landed first ride"],
+    "mechanic": "Two lanes run side by side: the short ramp from the story on top, and your ramp below it. STAMP lays one whole copy of the short ramp end to end on your lane, with a bracket and a count ('2 times'). NUDGE adds one single plank. So the two kinds of comparison are two different moves of the hand, and the screen draws the tape diagram as you build. GO sends the skater down your ramp: the right length lands the trick and the equation writes itself (24 = 4 x 6). The same numbers come back to back both ways ('4 times as long', then '4 planks longer'). Later the unknown moves: you size the hidden short ramp so that four copies fill the long one, or you count how many copies fit.",
+    "controls": {
+      "space": "STAMP: lay one whole copy (also: yes)",
+      "right": "NUDGE: add one plank (also: next choice)",
+      "left": "TAKE BACK your last move (also: last choice)",
+      "click": "GO: send the skater"
+    },
+    "levels": [
+      { "name": "Stamp and nudge", "goal": "Play with the toy ramp. Then build one ramp with stamps and one with nudges. You cannot miss.",
+        "content": { "unit": 2, "ideas": ["STAMP copies the whole ramp", "NUDGE adds one plank"] } },
+      { "name": "Times or more?", "goal": "Same numbers, two stories. Build '4 times as long'. Then build '4 planks longer'.",
+        "content": { "pairs": [[3, 4], [5, 2]], "sceneRamp": [6, 4] } },
+      { "name": "Read the story", "goal": "Each story says 'times as many', 'twice' or 'more'. Build it and watch the equation write itself.",
+        "content": { "stories": 5, "idea": "12 = 3 x 4 and 12 = 7 + 5 are different stories" } },
+      { "name": "Whose is the tiny one?", "goal": "The long ramp is 24. That is 4 times as long as the hidden one. Build the hidden ramp.",
+        "content": { "totals": [24, 15, 28, 18], "idea": "the unknown can be the smaller amount" } },
+      { "name": "How many times?", "goal": "Stamp copies until they fill the long ramp. How many times as long is it?",
+        "content": { "pairs": [[6, 24], [4, 20], [7, 21], [8, 12]], "idea": "not every pair is a 'times' pair" } },
+      { "name": "Open the big ramp", "goal": "Static shuffled the story cards. Build all five ramps and open the park's big one.",
+        "content": { "mixed": 5, "idea": "35 is 5 times as many as 7, and 7 times as many as 5" } }
+    ],
+    "win": "Finish all six levels. Stars are for ramps that land on the first ride, never for speed.",
+    "feedback": "A ramp that is the wrong length is funny, not a fail: too short, and the skater runs out of ramp, hangs in the air for a beat and drops into the foam pit; too long, and the skater rolls on and on and dozes off. Then the two ramps line up as a tape diagram and Tally reads it: 'You built 6 and 4 more. The story says 4 TIMES: 4 whole copies of 6.' Ghost outlines show where the copies go. You fix it and ride again.",
+    "config": {
+      "seed": 624,
+      "maxPlanks": 40,
+      "stampKey": "space",
+      "nudgeKey": "right",
+      "undoKey": "left",
+      "goKey": "click",
+      "model": {
+        "lanes": "Top lane: the ramp from the story (the unit), with its plank count on a pill. Bottom lane: your ramp. The two lanes start at the same line so lengths can be compared by eye.",
+        "stamp": "One STAMP lays one whole copy of the unit on your lane. Copies are the unit's color, joined by a bracket with a count: '1 time', '2 times', '3 times'.",
+        "nudge": "One NUDGE adds one cream plank with a '+1' pill. Nudged planks are never the unit's color.",
+        "likeNotLike": "Like a tape diagram: one bar copied again and again. Not like a real ramp: real ramps are not built from whole copies."
+      },
+      "stars": { "three": "10 or more scored ramps landed on the first ride", "two": "6 or more scored ramps landed on the first ride", "one": "all six levels finished" },
+      "levels": [
+        {
+          "id": 1, "name": "Stamp and nudge", "newIdea": "STAMP copies the whole ramp. NUDGE adds one plank.",
+          "items": [
+            { "type": "toy", "unit": 2, "seconds": 15, "scored": false,
+              "prompt": "A toy ramp! Stamp it. Nudge it. See what happens.", "after": "A big move adds a whole copy, and a small move adds one plank." },
+            { "type": "product", "unit": 2, "relation": "times", "n": 3, "target": 6, "par": 3, "guided": true, "scored": false,
+              "story": "Static's ramp is 2 planks. Make yours 3 times as long.",
+              "prompt": "Stamp three whole copies. Then send me down!", "equation": "6 = 3 x 2", "after": "Three whole copies of 2. Six planks." },
+            { "type": "product", "unit": 2, "relation": "more", "n": 3, "target": 5, "par": 4, "guided": true, "scored": false,
+              "story": "Static's ramp is 2 planks. Make yours 3 planks longer.",
+              "prompt": "Stamp one copy. Then nudge on three single planks.", "equation": "5 = 2 + 3", "after": "One copy and 3 more make 5. Not 3 times!" }
+          ]
+        },
+        {
+          "id": 2, "name": "Times or more?", "newIdea": "Same numbers. 'Times as long' and 'longer' build different ramps.",
+          "items": [
+            { "type": "product", "unit": 3, "relation": "times", "n": 4, "target": 12, "par": 4, "scored": true,
+              "story": "Static's ramp is 3 planks. Tally wants one 4 times as long.", "equation": "12 = 4 x 3", "after": "4 copies of 3. Twelve planks." },
+            { "type": "product", "unit": 3, "relation": "more", "n": 4, "target": 7, "par": 5, "scored": true,
+              "story": "Static's ramp is 3 planks. Pip wants one 4 planks longer.", "equation": "7 = 3 + 4", "after": "3 and 4 more make 7. Same numbers, different story!" },
+            { "type": "product", "unit": 5, "relation": "more", "n": 2, "target": 7, "par": 3, "scored": true,
+              "story": "A bench is 5 planks. The new bench is 2 planks longer.", "equation": "7 = 5 + 2", "after": "One copy, then 2 nudges." },
+            { "type": "product", "unit": 5, "relation": "times", "n": 2, "target": 10, "par": 2, "scored": true,
+              "story": "A bench is 5 planks. The long bench is 2 times as long.", "equation": "10 = 2 x 5", "after": "2 copies of 5. Ten planks." },
+            { "type": "product", "unit": 6, "relation": "times", "n": 4, "target": 24, "par": 4, "scored": true,
+              "story": "Static's ramp is 6 planks. Tally wants one 4 times as long.", "equation": "24 = 4 x 6", "after": "4 more than 6 is 10. But 4 times 6 is 24!" }
+          ]
+        },
+        {
+          "id": 3, "name": "Read the story", "newIdea": "The words tell you which move. The equation says the same thing in numbers.",
+          "items": [
+            { "type": "product", "unit": 4, "relation": "times", "n": 3, "target": 12, "par": 3, "scored": true,
+              "story": "Pip did 4 tricks. Tally did 3 times as many.", "equation": "12 = 3 x 4", "after": "12 is 3 times as many as 4." },
+            { "type": "product", "unit": 7, "relation": "more", "n": 5, "target": 12, "par": 6, "scored": true,
+              "story": "The taco line has 7 people. The churro line has 5 more.", "equation": "12 = 7 + 5", "after": "12 again! But this 12 is 7 and 5 more." },
+            { "type": "product", "unit": 8, "relation": "times", "n": 2, "target": 16, "par": 2, "scored": true,
+              "story": "Static's ramp is 8 planks. Tally's is twice as long.", "equation": "16 = 2 x 8", "after": "Twice means 2 times. 2 copies of 8." },
+            { "type": "product", "unit": 9, "relation": "more", "n": 2, "target": 11, "par": 3, "scored": true,
+              "story": "A board is 9 planks long. The bench is 2 planks longer.", "equation": "11 = 9 + 2", "after": "One copy, 2 nudges. Eleven." },
+            { "type": "product", "unit": 7, "relation": "times", "n": 5, "target": 35, "par": 5, "scored": true,
+              "story": "35 is 5 times as many as 7. Show it.", "equation": "35 = 5 x 7", "after": "5 copies of 7 make 35." }
+          ]
+        },
+        {
+          "id": 4, "name": "Whose is the tiny one?", "newIdea": "Sometimes the story gives the big amount and asks for the small one.",
+          "note": "The short ramp is hidden under a tarp. NUDGE and TAKE BACK set how long it is. Each STAMP lays one copy of it under the long ramp, up to the number of times in the story. GO rides when the copies fill the long ramp exactly.",
+          "items": [
+            { "type": "unit", "total": 24, "n": 4, "target": 6, "guided": true, "scored": false,
+              "story": "Tally's ramp is 24. It is 4 times as long as Static's. Build Static's.",
+              "predict": { "ask": "Static's ramp will be...", "choices": ["SHORTER than 24", "LONGER than 24"], "answer": 0 },
+              "equation": "24 = 4 x 6", "after": "4 copies of 6 fill 24. Static's ramp is the small one." },
+            { "type": "unit", "total": 15, "n": 3, "target": 5, "scored": true,
+              "story": "The big rail is 15. It is 3 times as long as the small one. Build it.",
+              "predict": { "ask": "The small rail will be...", "choices": ["SHORTER than 15", "LONGER than 15"], "answer": 0 },
+              "equation": "15 = 3 x 5", "after": "3 copies of 5 fill 15." },
+            { "type": "unit", "total": 28, "n": 4, "target": 7, "scored": true,
+              "story": "Tally landed 28 tricks. That is 4 times as many as Static. Build Static's.",
+              "predict": { "ask": "Static landed...", "choices": ["FEWER than 28", "MORE than 28"], "answer": 0 },
+              "equation": "28 = 4 x 7", "after": "Times, but smaller! 4 copies of 7 make 28." },
+            { "type": "unit", "total": 18, "n": 2, "target": 9, "scored": true,
+              "story": "The long bench is 18. It is twice as long as the short one. Build it.",
+              "predict": { "ask": "The short bench will be...", "choices": ["SHORTER than 18", "LONGER than 18"], "answer": 0 },
+              "equation": "18 = 2 x 9", "after": "2 copies of 9 fill 18." }
+          ]
+        },
+        {
+          "id": 5, "name": "How many times?", "newIdea": "Count the copies that fit. That is how many times as long.",
+          "note": "Both lengths are given. The long ramp is an outline on your lane. STAMP copies of the short ramp into it; NUDGE fills a leftover space plank by plank.",
+          "items": [
+            { "type": "times", "unit": 6, "total": 24, "target": 4, "par": 4, "scored": true,
+              "story": "Static's ramp is 6. Tally's is 24. How many times as long is Tally's?", "equation": "24 = 4 x 6", "after": "4 copies fit. 24 is 4 times as long as 6." },
+            { "type": "times", "unit": 4, "total": 20, "target": 5, "par": 5, "scored": true,
+              "story": "A step is 4 planks. The stair is 20. How many times as long?", "equation": "20 = 5 x 4", "after": "5 copies fit. 20 is 5 times as long as 4." },
+            { "type": "times", "unit": 7, "total": 21, "target": 3, "par": 3, "scored": true,
+              "story": "Pip's rail is 7. The park rail is 21. How many times as long?", "equation": "21 = 3 x 7", "after": "3 copies fit." },
+            { "type": "times", "unit": 8, "total": 12, "target": null, "stamps": 1, "nudges": 4, "par": 5, "scored": true,
+              "story": "Static's ramp is 8. Tally's is 12. Compare them.", "equation": "12 = 8 + 4", "after": "Only one copy of 8 fits. 12 is 4 MORE than 8." }
+          ]
+        },
+        {
+          "id": 6, "name": "Open the big ramp", "newIdea": "Read it and picture the two ramps. Then choose your move.",
+          "items": [
+            { "type": "product", "unit": 9, "relation": "times", "n": 3, "target": 27, "par": 3, "scored": true,
+              "story": "The kicker is 9 planks. The launch ramp is 3 times as long.", "equation": "27 = 3 x 9", "after": "3 copies of 9." },
+            { "type": "product", "unit": 9, "relation": "more", "n": 3, "target": 12, "par": 4, "scored": true,
+              "story": "The kicker is 9 planks. The mini ramp is 3 planks longer.", "equation": "12 = 9 + 3", "after": "Same 9, same 3. 27 one way, 12 the other." },
+            { "type": "unit", "total": 32, "n": 4, "target": 8, "scored": true,
+              "story": "The half-pipe is 32. It is 4 times as long as the quarter-pipe. Build it.",
+              "predict": { "ask": "The quarter-pipe will be...", "choices": ["SHORTER than 32", "LONGER than 32"], "answer": 0 },
+              "equation": "32 = 4 x 8", "after": "4 copies of 8 fill 32." },
+            { "type": "times", "unit": 5, "total": 35, "target": 7, "par": 7, "scored": true,
+              "story": "A 5-plank ramp and a 35-plank ramp. How many times as long?", "equation": "35 = 7 x 5", "after": "35 is 7 times as many as 5." },
+            { "type": "times", "unit": 7, "total": 35, "target": 5, "par": 5, "scored": true,
+              "story": "Now a 7-plank ramp and the same 35. How many times as long?", "equation": "35 = 5 x 7", "after": "Same 35. 7 fives, or 5 sevens. One equation, two stories." },
+            { "type": "product", "unit": 4, "relation": "times", "n": 6, "target": 24, "par": 6, "scored": true, "finale": true,
+              "story": "The park's big ramp must be 6 times as long as this 4-plank piece.", "equation": "24 = 6 x 4", "after": "The big ramp is open. Static rides first. Tally counts it." },
+            { "type": "half", "unit": 12, "target": 6, "scored": false, "spicy": true,
+              "story": "The stamp is set to one half: make a ramp half as long as 12.", "equation": "6 = 1/2 x 12", "after": "Half a copy. Times can make things smaller too." }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "addedNotCopied": "That is {unit} and {n} more. {n} times means {n} whole copies!",
+        "copiedNotAdded": "That is {n} copies. {n} more means one copy, then {n} planks.",
+        "short": "Too short! The ramp ran out {gap} planks early.",
+        "long": "That ramp goes on and on. It is {gap} planks too long.",
+        "unitTooSmall": "{n} copies of {guess} only reach {reach}. Make the hidden ramp longer.",
+        "unitTooBig": "{n} copies of {guess} stick out. Make the hidden ramp shorter.",
+        "land": "Landed! {equation}",
+        "predictRight": "You guessed right! What made you think so?",
+        "predictSurprise": "Surprise! It says 'times', but this one is the small one.",
+        "notTimes": "The copies do not fit evenly. Try one copy and some nudges."
+      },
+      "hints": {
+        "product": [
+          "(Static points at one word in the story: 'times' or 'more'.)",
+          "Is the story asking for whole copies, or for a few extra planks?",
+          "2 times as long as 3: stamp, stamp. 2 longer: stamp, nudge, nudge.",
+          "I'll do the first move. You finish it!"
+        ],
+        "unit": [
+          "(Static lifts a corner of the tarp and peeks.)",
+          "The long ramp is all the copies together. Is one copy shorter?",
+          "12 is 3 times as long. Try 3: 3 copies reach 9. Try 4: they fill 12!",
+          "I'll grow it to one plank short. You finish it!"
+        ],
+        "times": [
+          "(Static hops along the long ramp, one copy at a time.)",
+          "Stamp one copy. Does another whole copy still fit?",
+          "A 3 ramp inside a 12 ramp: stamp, stamp, stamp, stamp. Four fit!",
+          "I'll stamp twice. You stamp the rest and count!"
+        ]
+      },
+      "remix": {
+        "mode": "story-maker",
+        "ask": "Write a ramp story for a friend. Then hide one number.",
+        "units": [2, 3, 4, 5, 6, 7, 8, 9],
+        "ns": [2, 3, 4, 5, 6],
+        "relations": ["times", "more"],
+        "hide": ["the long ramp", "the short ramp", "how many times"],
+        "templates": {
+          "times": "{a}'s ramp is {unit} planks. {b}'s ramp is {n} times as long.",
+          "more": "{a}'s ramp is {unit} planks. {b}'s ramp is {n} planks longer."
+        },
+        "rule": "The game builds the story card and hides the number you chose. 'How many times' can only be hidden in a 'times' story.",
+        "saveKey": "myRampStories",
+        "maxSaved": 5
+      },
+      "captions": {
+        "stamp": "ka-chunk! one whole copy",
+        "nudge": "tick, one plank",
+        "undo": "pop, one move taken back",
+        "ride": "wheels rolling",
+        "land": "ding! landed the trick",
+        "short": "whoosh... flump, into the foam pit",
+        "long": "roll, roll, roll... snore"
+      }
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Write a comparing story for another crew. Hide one number. Can they build it?",
+      "Swap your STAMP's sponge for something else springy. What makes the best stamp? Why?",
+      "Use your sticks: show '2 times as many' and '2 more' with the same start. Draw both."
+    ],
+    "inGame": "Story maker: pick 'times' or 'more', pick a number, hide one. A friend builds your story."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "How is '4 more' different from '4 times as many'?",
+      "model": "'2 more' adds two planks. '2 times as many' makes two copies.",
+      "frames": ["'4 more' means...", "'4 times as many' means... because...", "At first I thought... Now I think...", "I knew the answer would be smaller because..."]
+    },
+    "exitTicket": [
+      { "q": "Static's ramp is 6 planks long. Tally's ramp is 4 times as long. How long is Tally's ramp?",
+        "choices": ["10 planks", "24 planks", "2 planks", "46 planks"], "answer": 1,
+        "why": "4 times as long means 4 whole copies of 6. Stamp, stamp, stamp, stamp: 24 planks.",
+        "nudge": "Picture the ramp. Stamp it four whole times.", "show": "tape:6x4",
+        "reveals": ["adding 4 planks instead of making 4 copies of 6", "correct", "taking 4 away without picturing the two ramps", "putting the digits 4 and 6 side by side"] },
+      { "q": "Which sentence matches 35 = 5 x 7?",
+        "choices": ["35 is 5 more than 7", "7 is 5 times as many as 35", "35 is 5 times as many as 7", "5 is 7 times as many as 35"], "answer": 2,
+        "why": "5 copies of 7 make 35. So 35 is 5 times as many as 7.",
+        "nudge": "Which amount is the big one? Picture the copies.", "show": "tape:7x5",
+        "reveals": ["reading the x sign as 'more than'", "flipping which amount is the big one", "correct", "reading left to right without picturing the copies"] },
+      { "q": "Tally landed 28 tricks. That is 4 times as many as Static landed. How many tricks did Static land?",
+        "choices": ["7", "112", "24", "32"], "answer": 0,
+        "why": "Tally's 28 is the big amount: 4 copies of Static's. 4 copies of 7 make 28.",
+        "nudge": "28 is the big ramp. How big is one copy?", "show": "tape:7x4",
+        "reveals": ["correct", "multiplying because of the word 'times', when Static has the smaller amount", "taking 4 away instead of finding 4 equal copies", "adding 4 instead of finding 4 equal copies"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews build a two-move controller: a big STAMP they press with a fist and a small NUDGE dot they touch with a fingertip. In the game, STAMP copies a whole ramp and NUDGE adds one plank, so multiplicative comparison ('4 times as long') and additive comparison ('4 planks longer') are two different actions of the hand, and the screen draws the tape diagram as they build. The unknown then moves to the smaller amount and to the number of times, and each solved ramp writes its equation.",
+    "prep": "5 minutes on the day. One tray per crew: board, cable, 6 clips, cardboard, foil, tape, sponge strips, 12 craft sticks, marker. Before the day: cut the cardboard squares and sponge strips (10 min). Keep the Pocket Scoreboard bracelets from math-01.",
+    "launch": "Put 2 cubes on the table. Ask: 'Show me 3 more. Now start again and show me 3 times as many. Are they the same?' Take a quick vote, do not settle it, and play the scene.",
+    "facilitation": [
+      "Ask: did the story want whole copies or a few extra planks? Which word told you?",
+      "Point at the brackets on screen: how many copies do you see? How many single planks?",
+      "In level 4, before they build, ask: will the hidden ramp be longer or shorter than 24? How do you know?",
+      "When a crew multiplies 28 by 4, ask: who has more tricks, Tally or Static? Could Static have 112?",
+      "Ask the Recorder to read the finished equation as a sentence: '24 is 4 times as many as 6.'",
+      "At the 8 and 12 ramp, ask: why will a second copy not fit? What kind of story is this one?"
+    ],
+    "lookFors": [
+      "Students say 'copies' or 'times as many' for STAMP and 'more' for NUDGE.",
+      "Students lay the stick ramps for '3 more' and '3 times as many' and can say why one is longer.",
+      "Students decide which amount is bigger before choosing an operation.",
+      "Students read an equation both ways: 35 is 5 times as many as 7, and 7 times as many as 5.",
+      "Students use the tape diagram (the two lanes) to explain a wrong ramp."
+    ],
+    "differentiation": {
+      "support": "Stay in levels 1 to 3 with the craft sticks beside the screen: build every story with sticks first, then with the pads. Use factors 2, 3 and 5 only (grade 3 band).",
+      "stretch": "Play the spicy half stamp. Ask: when does 'times' make an amount smaller? Write a two-step story: 'Tally's ramp is 3 times as long as Static's, and Pip's is 4 planks longer than Tally's.'",
+      "el": "The two key phrases are printed on cards with a picture: 'times as many' with three copied bars, 'more than' with one bar and a small piece. Sentence frame: '__ is __ times as many as __.' Students may tell the story in a home language first, then build it."
+    },
+    "roles": "BUILDER (builds the pads and lays the stick ramps), PLAYER (stamps and nudges); a third child is the RECORDER (reads each story aloud and writes its equation). Swap BUILDER and PLAYER at the pit stop, and again every couple of levels; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket puts the unknown in three places: the larger amount (item 1), the meaning of the equation (item 2) and the smaller amount (item 3). Each wrong choice maps to a known error, listed in 'reveals': additive reading, reversed comparison, and multiplying on the keyword 'times'. The journal shows whether the student can say the difference in their own words.",
+    "rubric": [
+      "1 Treats 'times as many' as 'more'; adds in every story.",
+      "2 Builds 'times as many' with copies when the larger amount is unknown, but multiplies whenever the word 'times' appears.",
+      "3 Tells multiplicative from additive comparison, finds the unknown in any position, and writes a matching equation.",
+      "4 Also explains with a tape diagram why the answer is smaller or larger, and reads one equation as two comparisons."
+    ],
+    "extensions": [
+      "Compare real things: 'My arm span is __ times as long as my hand.' Measure with paper strips.",
+      "Stack the copies: lay 4 copies of a 6-stick ramp in rows instead of a line. What shape is it? (Leads into Pave the Park.)",
+      "Class story wall: each crew posts one comparing story with a hidden number for others to solve."
+    ],
+    "sources": [
+      { "title": "Math research: quest 2, Times as Many; hard spot 3.4 (multiplicative comparison)", "url": "docs/research/03-standards-math.md" },
+      { "title": "Exit-ticket items 2.1 to 2.3", "url": "docs/research/03-standards-math.md" },
+      { "title": "Build pattern: switch sandwich; foil pad on cardboard; foil bracelet", "url": "docs/research/02-instructables.md" }
+    ]
+  },
+  "reward": { "keycap": "x4", "name": "The Copy Cap", "line": "Tally: 'Four more is a nudge. Four times is four whole ramps. Counted!'" }
+}

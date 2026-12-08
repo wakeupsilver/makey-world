@@ -1,0 +1,462 @@
+{
+  "id": "math-07",
+  "pathway": "math",
+  "order": 7,
+  "title": "Long Jump Line Plot",
+  "tagline": "The record board is blank. Jump, measure, and chalk an X for every jump.",
+  "minutes": 60,
+  "standards": [
+    { "code": "4.MD.B.4", "set": "CCSS-M", "role": "primary",
+      "text": "Make a line plot to display a data set of measurements in fractions of a unit (1/2, 1/4, 1/8). Solve problems involving addition and subtraction of fractions by using information presented in line plots. For example, from a line plot find and interpret the difference in length between the longest and shortest specimens in an insect collection." },
+    { "code": "4.NF.B.3c", "set": "CCSS-M", "role": "primary",
+      "text": "Add and subtract mixed numbers with like denominators, e.g., by replacing each mixed number with an equivalent fraction, and/or by using properties of operations and the relationship between addition and subtraction." },
+    { "code": "4.NF.B.3d", "set": "CCSS-M", "role": "primary",
+      "text": "Solve word problems involving addition and subtraction of fractions referring to the same whole and having like denominators, e.g., by using visual fraction models and equations to represent the problem." },
+    { "code": "3.MD.B.4", "set": "CCSS-M", "role": "onramp",
+      "text": "Generate measurement data by measuring lengths using rulers marked with halves and fourths of an inch. Show the data by making a line plot, where the horizontal scale is marked off in appropriate units: whole numbers, halves, or quarters." },
+    { "code": "5.MD.B.2", "set": "CCSS-M", "role": "stretch",
+      "text": "Make a line plot to display a data set of measurements in fractions of a unit (1/2, 1/4, 1/8). Use operations on fractions for this grade to solve problems involving information presented in line plots." },
+    { "code": "MP.4", "set": "CCSS-MP", "role": "practice", "text": "Model with mathematics." }
+  ],
+  "bigIdea": "Measure real jumps and put one X above the line for each one. Where an X sits tells how long that jump was. How tall a stack is tells how many jumps were that long. The line is a number line, so you can hop along it to add jumps end to end, or to find how much farther one jump went than another. Eighths plus eighths are still eighths: you count the pieces.",
+  "objectives": [
+    "I can measure a jump to the nearest eighth of a unit and show all my jumps on a line plot.",
+    "I can read a line plot: which length happened most, which jump was longest, and how many jumps were longer than 1.",
+    "I can add and subtract jump lengths in eighths, even past 1, and write the answer as a mixed number like 1 4/8."
+  ],
+  "vocabulary": [
+    { "word": "line plot", "kid": "a number line with one X above it for each thing you measured (some people say dot plot)" },
+    { "word": "data", "kid": "the facts you collect, like how long each jump was" },
+    { "word": "scale", "kid": "the number line under the Xs, with every mark the same distance apart" },
+    { "word": "eighth", "kid": "one of 8 equal parts of a unit" },
+    { "word": "mixed number", "kid": "a whole number and a fraction together, like 1 3/8" },
+    { "word": "difference", "kid": "how much more one number is than another" }
+  ],
+  "misconception": "The tallest stack of Xs is the longest jump, so a stack that is 3 tall means a jump of 3. A mark with no X above it can be left off the line. To add fractions you add the tops and add the bottoms, so 6/8 + 7/8 = 13/16. Really: each X is one jump, and its place on the line tells its length; the stack height only tells how many; every eighth keeps its place on a number line; and eighths plus eighths are still eighths.",
+  "materials": {
+    "perGroup": [
+      "1 Makey Makey + USB cable",
+      "4 alligator clips",
+      "your hop pads from The Fraction Rail (a cardboard base, a foil strip and 3 folded foil cards on spacers)",
+      "1 strip of stiff cardboard about 30 cm long and 10 cm wide, and 1 book (the kicker)",
+      "1 plastic bottle cap (the jumper)",
+      "2 paper strips, each cut from the long side of a sheet of paper",
+      "tape and a marker",
+      "the jump log sheet and a pencil"
+    ],
+    "prep": "Cut two paper strips per crew from the long side of a sheet of paper, about 3 cm wide. One strip is one park unit. Bench-test one kicker first: fold up the long edges of the cardboard strip to make a chute, lean it on one book, set a bottle cap flat side down at the top and give it one gentle push with a finger. The cap should slide out across the table and stop beside the tape, most often between 1/2 and 1 1/2 units from the kicker's foot. A few practice pushes are enough to find the right push. If the quest 5 hop pads were not kept, crews need about 10 extra minutes to rebuild them, or use three flat foil pads and a foil bracelet on EARTH.",
+    "noKit": "Use the keyboard: the left arrow is BACK, the right arrow is HOP and Space is X. Build the kicker and the jump tape the same way, and draw each X on the paper line plot in your jump log too."
+  },
+  "crew": { "builder": "pushes the cap and measures each jump to the nearest eighth", "player": "hops the chalk along the line and drops each X", "recorder": "writes every jump in the jump log and reads the Judge's questions out loud" },
+  "scene": {
+    "where": "The long jump pit, Angle Park",
+    "minutes": 4,
+    "summary": "The long jump record board at Angle Park is blank: the sprinklers washed every chalk X away, and the clip that held Tally's list of jumps is missing too. Pip jumps, and Tally has new data, but 'between 1 and 2' is not a number she can post. Cut each unit into eighths and every landing has a name. Tally is sure the tallest stack of Xs will be the longest jump. Pip is not so sure.",
+    "lines": [
+      { "who": "tally", "mood": "proud", "text": "The long jump pit! Every jump in the park goes up on my record board." },
+      { "who": "you", "mood": "action", "text": "(The board is blank. Chalk water drips off it. The sprinklers ran all night.)" },
+      { "who": "tally", "mood": "worried", "text": "Every X, washed away. And clip number eleven is gone. It held my list of jumps." },
+      { "who": "static", "mood": "crackle", "text": "Kssh. Kssh?" },
+      { "who": "tally", "mood": "amused", "text": "Don't look at the board like that, fuzzball. It's for jumpers." },
+      { "who": "tally", "mood": "amused", "when": "otherReelStarted", "text": "Staring at boards in the other districts too? Counted." },
+      { "who": "you", "mood": "action", "text": "(Pip rolls down the kicker ramp, flies, and lands in the sand.)" },
+      { "who": "tally", "mood": "excited", "text": "New data! That jump was between 1 and 2. Hmm. 'Between' is not a number." },
+      { "who": "tally", "mood": "thinking", "text": "Unless we cut each unit into eighths. Then every landing has a name." },
+      { "who": "tally", "mood": "explaining", "text": "One X for one jump. Each X goes right above its number on the line." },
+      { "who": "tally", "mood": "sly", "text": "Then the tallest stack of Xs is the longest jump. Easy!" },
+      { "who": "you", "mood": "action", "text": "(Pip looks at the far end of the line. Then at Tally. Then shrugs.)" },
+      { "who": "tally", "mood": "daring", "text": "A kicker, a bottle cap and a tape cut in eighths. Let's fill this board back up." }
+    ]
+  },
+  "build": {
+    "title": "Kicker and Jump Tape",
+    "minutes": 18,
+    "what": "Your three hop pads from The Fraction Rail, with new jobs: BACK (LEFT), X (SPACE) and HOP (RIGHT). A kicker: a cardboard chute leaning on one book. A bottle cap is the jumper: give it one gentle push at the top and it slides down the kicker and out across the table. Beside its path lies your jump tape: two paper strips end to end, each folded into eighths and marked 0, 1 and 2. One strip is one park unit.",
+    "wiring": {
+      "order": "listed",
+      "earth": { "to": "the rail strip", "note": "The long foil strip under the three cards is clipped to EARTH. Nobody holds EARTH: each card closes the loop when it is pressed onto the strip." },
+      "connections": [
+        { "key": "left", "to": "the BACK card", "thing": "foil" },
+        { "key": "space", "to": "the X card", "thing": "foil" },
+        { "key": "right", "to": "the HOP card", "thing": "foil" }
+      ]
+    },
+    "steps": [
+      { "text": "Plug in the board. Touch EARTH and SPACE with two fingers.", "tip": "The board on screen lights up. First test done.", "tipWhen": "ok", "check": { "keys": ["space"], "expect": "lit" } },
+      { "text": "Get your hop pads from The Fraction Rail. Clip EARTH to the foil rail.", "tip": "No pads? Tape three foil cards on spacers over one foil strip.", "art": "cards-strip", "earth": true },
+      { "text": "Label the three cards BACK, X and HOP, from left to right.", "tip": "The middle card was CUT. Today it chalks an X.", "art": "label" },
+      { "text": "Clip LEFT to BACK, SPACE to X and RIGHT to HOP. Press each.", "tip": "One card at a time. Let go: all dark.", "art": "board", "wires": ["left", "space", "right"], "check": { "keys": ["left", "space", "right"], "expect": "lit" } },
+      { "text": "Fold each paper strip in half three times. Open it. Count the parts.", "tip": "Eight equal parts. Each part is one eighth of a unit.", "art": "fold" },
+      { "text": "Tape the two strips end to end. Mark each fold. Write 0, 1 and 2.", "tip": "This is your jump tape. One strip is one park unit.", "art": "label" },
+      { "text": "Fold up both long edges of the cardboard. Lean it on a book at 0.", "tip": "This is your kicker. Tape its foot down beside the tape.", "art": "fold" },
+      { "text": "Predict: push the cap down the kicker. Which mark will it stop by?", "tip": "One gentle push, then let go. Try twice. Measure to the front edge.", "art": "predict" }
+    ],
+    "test": { "keys": ["left", "right", "space"], "say": "Press BACK, HOP and X. Three keys light, one at a time. Let go: all dark." },
+    "pitStop": "Three pads work? Think about your two practice jumps. Did they stop by the same mark? Then the BUILDER and the PLAYER switch jobs.",
+    "pitStopMinutes": 2,
+    "troubleshoot": [
+      { "if": "A card does nothing", "try": "Is its clip biting the foil tab? Is EARTH clipped to the long foil strip?" },
+      { "if": "A card stays lit", "try": "Its foil is resting on the strip. Add a thicker spacer so it springs back up." },
+      { "if": "The cap stops on the kicker", "try": "Turn it flat side down. Push a little more, and let go before the end." },
+      { "if": "The cap slides past the end of the tape", "try": "That jump does not count. Use a gentler push and jump again." },
+      { "if": "The cap stops between two marks", "try": "Which mark is its front edge closer to? That is the nearest eighth." }
+    ],
+    "safety": [
+      "Makey Makey power is tiny, like 3 AA batteries: not enough to hurt you. Never plug anything into a wall socket.",
+      "One gentle finger push. Nobody throws the cap or flicks it at a person.",
+      "Keep the kicker low: one book, flat on the table, away from the edge.",
+      "Foil edges can be sharp. Fold them under.",
+      "Alligator clips pinch. Open them wide and clip the foil, not a finger."
+    ]
+  },
+  "play": {
+    "where": "portal",
+    "game": "jump-plot",
+    "minutes": 18,
+    "pitch": "Bring back the long jump record board. Chalk an X for every real jump you measure, then answer the Jump Judge by hopping along the line.",
+    "mechanic": "The long jump pit at Angle Park, seen from the side: a kicker ramp, a strip of sand, and along its front edge a chalk line from 0 to 2 with a mark at every eighth. Above the pit hangs the blank record board. HOP and BACK move a stick of chalk along the line, one eighth at a time, and a flag over the chalk always says where it is, like 1 3/8. X leaves a mark. First you fill the board with your own data: the BUILDER pushes the real cap down the kicker, the crew measures the jump on the paper tape, and the PLAYER hops the chalk to that mark and presses X. Pip jumps on screen and lands right there, and an X floats up from the sand to the board. Two jumps of the same length stack up. Then the Jump Judge asks questions, first about your board and then about boards saved from old meets. You answer by hopping. For 'how much farther', plant the chalk on one X and hop to the other: every hop is one eighth, and a tape stretches out behind you to count them. For 'end to end', hop one jump and then the next. Past 1 the flag shows both names: 12/8 and 1 4/8.",
+    "controls": {
+      "left": "BACK: the chalk goes one eighth left (on a card: last choice)",
+      "right": "HOP: the chalk goes one eighth right (on a card: next choice)",
+      "space": "X: chalk an X here, or lock your answer (also: choose, next)"
+    },
+    "levels": [
+      { "name": "Chalk it", "goal": "Play with the chalk. Then jump for real, measure, and chalk your first three Xs.",
+        "content": { "jumps": 3, "idea": "One X is one jump. Its place on the line tells how long." } },
+      { "name": "Fill the board", "goal": "Five more jumps, a new jumper each time. Watch where the Xs pile up.",
+        "content": { "jumps": 5, "idea": "This is your line plot. Nobody else has one like it." } },
+      { "name": "Read your board", "goal": "Hop to the length that happened most. Then hop to your longest jump. Are they the same?",
+        "content": { "data": "your own", "twist": "Tally says the tallest stack is the longest jump" } },
+      { "name": "Stack or length?", "goal": "Pip's old board turns up. Catch Tally's mistake, and find how much farther the longest jump went.",
+        "content": { "board": "pip", "twist": "Static rubs out the marks that have no X" } },
+      { "name": "End to end", "goal": "Lay jumps end to end and hop them. Some land past 1.",
+        "content": { "sums": [[6, 7], [9, 5]], "idea": "Eighths plus eighths are still eighths." } },
+      { "name": "Jump Judge", "goal": "Chalk the big meet's board from the judge's list. Then answer every question.",
+        "content": { "finale": true, "board": "meet", "twist": "a tiny X at 1/8 with no name", "spicy": "a jump measured in fourths" } }
+    ],
+    "showed": "One X is one jump. Its place tells how long. Hop the line to add.",
+    "starWords": ["the record board is back", "10 answers first try", "stack trap dodged twice"],
+    "win": "Chalk the big meet's board and answer the Jump Judge. Stars are for answers that are right the first time and for telling a stack's height from a jump's length without a hint, never for speed and never for how far your cap went.",
+    "feedback": "A miss is funny, not a fail. Say the tallest stack is the longest jump and Pip climbs the stack of Xs like a ladder, looks around from the top, and then points far down the line at one small X, all alone and way out past it. Add the tops and the bottoms and the pit is suddenly cut into sixteenths: the chalk takes thirteen tiny hops and lands short, and Pip, who was waiting at the real spot, waves from far away. Chalk an X on the wrong mark and Pip jumps there anyway, looks down, looks at the judge's list, and scratches a helmet. Then Tally shows the model: each X drops straight down to its mark on the line, the hops are counted out loud in eighths, and 8 of them snap together into 1 whole. The chalk comes back so you can try again.",
+    "config": {
+      "seed": 707,
+      "pit": "The long jump pit at Angle Park, seen from the side: an orange kicker ramp on the left, a long tray of pale sand, and along the tray's front edge a white chalk line from 0 to 2 with a mark at every eighth. Above the sand hangs the record board, a big gray slate with the same marks along its bottom edge. Pip waits at the top of the ramp. Tally stands at the judge's table on the right.",
+      "pads": {
+        "back": "left", "hop": "right", "x": "space",
+        "note": "Three pads only. All keys are first-press only; nothing is held. During a choice card, BACK and HOP move the reading light and X chooses."
+      },
+      "scale": {
+        "unit": "park unit",
+        "parts": 8,
+        "from": 0,
+        "to": 2,
+        "sumTo": 3,
+        "rule": "The chalk moves one eighth for each HOP or BACK and cannot leave the line. Every eighth has a mark, even when no X is above it. Whole numbers are written big. The flag over the chalk names the spot as a fraction below 1 (5/8), a whole number (1), or both ways past 1 (12/8 and 1 4/8). For end-to-end sums the view pulls back and the line grows to 3.",
+        "words": { "1": "one eighth", "many": "eighths" }
+      },
+      "jumps": {
+        "count": 8,
+        "enough": 6,
+        "rule": "Each real jump: give the cap one gentle push down the kicker, measure from the kicker's foot to the cap's front edge, name the nearest eighth on the paper tape, then hop the chalk there and press X. The game cannot see the real cap. It believes the crew. A jump past 2 does not count: the crew jumps again with a gentler push. A slow crew may stop after 6 jumps; the Judge works with 6 or more."
+      },
+      "model": {
+        "line": "The chalk line is a number line. Its marks are equal steps of one eighth, and 0, 1 and 2 are written big. The same marks run along the bottom of the record board, right above the sand, so an X on the board is straight above its landing spot.",
+        "x": "One X is one jump. When X is pressed, Pip jumps and lands on that mark, and the X floats straight up from the sand to the board. Xs on the same mark stack. A small count sits on top of a stack only when a hint asks for it.",
+        "hops": "Each hop of the chalk draws one arc over one eighth. A counter says how many hops since the chalk was planted. At 8 hops the arcs snap together into one bar marked 1.",
+        "likeNotLike": "Like a real line plot: one mark for each measurement, on a number line with equal steps. Not like a real one: on paper nobody jumps where you put the X, so you have to check each X against your list yourself."
+      },
+      "boards": {
+        "pip": { "title": "Pip's old board", "eighths": [3, 4, 4, 5, 5, 5, 7, 9, 9, 10], "say": "3/8, two at 4/8, three at 5/8, 7/8, two at 1 1/8 and 1 2/8" },
+        "meet": { "title": "The big meet", "list": ["6/8", "1 1/8", "6/8", "1 4/8", "2/8", "1 1/8", "6/8"], "eighths": [6, 9, 6, 12, 2, 9, 6], "tiny": 1 }
+      },
+      "stars": { "one": "the record board is back", "two": "10 or more of the Judge's 14 questions right on the first try", "three": "you also told stack height from jump length both times with no hint: your own longest jump, and Tally's mistake" },
+      "levels": [
+        {
+          "id": 1, "name": "Chalk it", "newIdea": "One X is one jump. Its place on the line tells how long the jump was.",
+          "items": [
+            { "type": "toy", "seconds": 15, "scored": false,
+              "prompt": "Hop the chalk along the line.", "after": "Each hop is one eighth, and each X is one jump. Now the board is clean for real jumps." },
+            { "type": "record", "jumps": 1, "guided": true, "scored": false,
+              "prompt": "Push the cap. Measure it. Chalk its X.",
+              "after": "One jump, one X. Pip landed right where your cap did." },
+            { "type": "record", "jumps": 2, "scored": false,
+              "prompt": "Two new jumpers. Measure, then chalk each X.",
+              "after": "Three jumps, three Xs. Same length? The Xs make a stack." }
+          ]
+        },
+        {
+          "id": 2, "name": "Fill the board", "newIdea": "A line plot shows all your data at once. You can see where the jumps pile up.",
+          "items": [
+            { "type": "predict", "scored": false, "observe": true,
+              "ask": "Where will most of your jumps land?",
+              "choices": ["Shorter than 1", "Right around 1", "Longer than 1"],
+              "after": "Now say why. Then jump and find out." },
+            { "type": "record", "jumps": 5, "scored": false,
+              "prompt": "Take turns. Measure each jump. Chalk its X.",
+              "after": "Eight jumps. That is your line plot. Was your guess close?" },
+            { "type": "count", "from": "own", "want": "total", "scored": true,
+              "ask": "How many jumps are on your board?",
+              "wrongFrom": ["stacks", "tallest"],
+              "after": "One X for each jump. Count every X, not the stacks." }
+          ]
+        },
+        {
+          "id": 3, "name": "Read your board", "newIdea": "The tallest stack shows the length that happened most. The X farthest right is the longest jump.",
+          "items": [
+            { "type": "hopTo", "from": "own", "want": "most", "scored": true,
+              "ask": "Find the jump length that happened most.",
+              "after": "The tallest stack: more jumps landed there than anywhere else.",
+              "afterNoRepeat": "No length happened twice. Any stack is a fair answer." },
+            { "type": "hopTo", "from": "own", "want": "longest", "scored": true, "starThree": true, "twist": "tallyTallest",
+              "story": "Tally points at your tallest stack: 'There it is. The longest jump!'",
+              "ask": "Is she right? Find your longest jump.",
+              "after": "The longest jump is the X farthest right. Height does not matter." },
+            { "type": "count", "from": "own", "want": "atLeast", "eighths": 8, "scored": true,
+              "ask": "How many jumps were 1 or longer?",
+              "wrongFrom": ["stacksAtLeast", "total"],
+              "after": "Count the Xs on 1 and to the right of 1." }
+          ]
+        },
+        {
+          "id": 4, "name": "Stack or length?", "newIdea": "How tall a stack is tells how many. Where it stands tells how long.",
+          "items": [
+            { "type": "critique", "board": "pip", "scored": true, "starThree": true, "twist": "tallyStack",
+              "story": "Tally: 'The 5/8 stack is 3 tall. So the longest jump is 3!'",
+              "ask": "Is Tally right?",
+              "choices": ["Yes. The tallest stack is the longest jump.", "No. 3 is how many jumps landed on 5/8.", "No. The longest jump was 5/8."], "answer": 1,
+              "after": "Three jumps were 5/8. The longest, 1 2/8, stands alone far right." },
+            { "type": "gap", "board": "pip", "scored": true, "fromEighths": 3, "toEighths": 10, "answerEighths": 7,
+              "ask": "How much farther was the longest jump?",
+              "equation": "1 2/8 − 3/8 = 10/8 − 3/8 = 7/8",
+              "after": "7 hops: 7/8. And 10 eighths minus 3 eighths is 7 eighths." },
+            { "type": "card", "board": "pip", "scored": true, "twist": "staticErase",
+              "story": "No X sits on 6/8 or 1. Static rubs those marks off!",
+              "ask": "Should the empty marks stay on the line?",
+              "choices": ["No. Nobody landed there.", "Only the 1 should stay.", "Yes. Every eighth keeps its place."], "answer": 2,
+              "after": "Without them, 5/8 and 7/8 look like neighbors. Empty marks matter." },
+            { "type": "count", "board": "pip", "extra": true, "scored": true,
+              "ask": "How many jumps were longer than 1?",
+              "choices": ["2", "10", "3"], "answer": 2,
+              "after": "Three Xs stand to the right of 1." }
+          ]
+        },
+        {
+          "id": 5, "name": "End to end", "newIdea": "To add lengths, hop one and then the other. Eighths plus eighths are still eighths.",
+          "items": [
+            { "type": "sum", "scored": true, "guided": true, "parts": [6, 7], "answerEighths": 13,
+              "predict": { "ask": "6/8 and 7/8 end to end: how far?", "choices": ["13/16", "13/8", "1/8"], "answer": 1 },
+              "prompt": "From 0, hop 6 eighths, then 7 more.",
+              "equation": "6/8 + 7/8 = 13/8 = 1 5/8",
+              "after": "13 eighths: 8 make 1 whole, and 5 are left. 1 5/8!" },
+            { "type": "sum", "scored": true, "startEighths": 9, "parts": [5], "answerEighths": 14,
+              "story": "Bo jumped 1 1/8. Then Bo jumped 5/8 more.",
+              "ask": "Where does Bo land, end to end?",
+              "equation": "1 1/8 + 5/8 = 1 6/8",
+              "after": "Bo lands on 1 6/8: one whole and 6 eighths." },
+            { "type": "gap", "scored": true, "fromEighths": 7, "toEighths": 10, "answerEighths": 3,
+              "story": "The park record is 1 2/8. Bo's best jump is 7/8.",
+              "ask": "How much farther to tie the record?",
+              "equation": "1 2/8 − 7/8 = 10/8 − 7/8 = 3/8",
+              "after": "3 hops: 3/8. Bo needs 3/8 more to tie." },
+            { "type": "sum", "scored": true, "extra": true, "parts": [5, 5, 5], "answerEighths": 15,
+              "story": "Three of Pip's jumps were 5/8. Lay them end to end.",
+              "ask": "How far do the three reach?",
+              "equation": "5/8 + 5/8 + 5/8 = 15/8 = 1 7/8",
+              "after": "3 jumps of 5 eighths: 15 eighths. That is 1 7/8." }
+          ]
+        },
+        {
+          "id": 6, "name": "Jump Judge", "newIdea": "Make the plot from the list. Then let the plot answer the questions.",
+          "items": [
+            { "type": "build", "board": "meet", "scored": true,
+              "story": "The judge's list from the big meet turned up!",
+              "prompt": "Chalk an X for every jump on the list.",
+              "after": "Seven jumps, seven Xs. You made a line plot from a list." },
+            { "type": "gap", "board": "meet", "withTiny": true, "scored": true, "twist": "tinyX", "fromEighths": 1, "toEighths": 12, "answerEighths": 11,
+              "story": "A tiny X popped up at 1/8. Count it anyway!",
+              "ask": "How much farther was the longest jump?",
+              "equation": "1 4/8 − 1/8 = 1 3/8",
+              "after": "11 hops: 11/8. That is 1 whole and 3 eighths." },
+            { "type": "count", "board": "meet", "withTiny": true, "scored": true,
+              "ask": "How many jumps at the big meet were shorter than 1?",
+              "choices": ["3", "5", "2"], "answer": 1,
+              "after": "Five Xs stand left of 1, the tiny one too." },
+            { "type": "sum", "scored": true, "finale": true, "startEighths": 12, "parts": [9], "answerEighths": 21,
+              "story": "Last question! The two longest jumps were 1 4/8 and 1 1/8.",
+              "predict": { "ask": "End to end, how far do they reach?", "choices": ["2 5/16", "3/8", "2 5/8"], "answer": 2 },
+              "prompt": "From 1 4/8, hop 9 eighths more.",
+              "equation": "1 4/8 + 1 1/8 = 2 5/8",
+              "after": "2 wholes and 5 eighths: 2 5/8. The record board is back!" },
+            { "type": "hopTo", "scored": false, "spicy": true, "answerEighths": 10,
+              "story": "A judge who counts in fourths calls out 1 1/4.",
+              "ask": "Where does 1 1/4 go on your line?",
+              "after": "1/4 is 2/8. So 1 1/4 is 1 2/8. Same spot!" }
+          ]
+        }
+      ],
+      "feedbackLines": {
+        "hop": "{name}.",
+        "edge": "That is the end of the line.",
+        "x": "X! One jump of {name}.",
+        "stack": "X! That makes {n} jumps of {name}.",
+        "recorded": "Jump {n} of {total} is on the board.",
+        "past": "Past 2? That one does not count. Push gentler and jump again.",
+        "mostOff": "Open circuit! Which mark has the most Xs above it?",
+        "longestOff": "Open circuit! Tall stack, yes. But which X is farthest along?",
+        "countOff": "Open circuit! Touch each X with your eyes and count again.",
+        "gapOff": "Open circuit! Count the hops between the two Xs.",
+        "gapStack": "Open circuit! That is how many Xs, not how far.",
+        "sumOff": "Open circuit! Hop the first jump, then keep going.",
+        "sumSixteenths": "Open circuit! They are still eighths. Only the count grows.",
+        "buildOff": "Open circuit! Read that length on the list again.",
+        "buildLeft": "{n} jumps on the list still need an X.",
+        "mixed": "{n} eighths. That is {whole} whole and {rest} eighths: {name}.",
+        "predictRight": "You predicted it! What made you think so?",
+        "predictSurprise": "A surprise! Hop it and count the pieces.",
+        "observed": "Thanks! That goes in the jump log."
+      },
+      "hints": {
+        "record": [
+          "(Static slides down the kicker on a bottle cap and stops beside a mark.)",
+          "Where is the cap's front edge? Which mark is it closest to?",
+          "Watch Tally: a pencil that ends between two marks on a ruler. She picks the closer mark.",
+          "Static points at your recorder's mark. You chalk the X."
+        ],
+        "read": [
+          "(Static hugs the tallest stack, then runs to the X farthest right.)",
+          "How MANY, or how FAR? Up the stack, or along the line?",
+          "Watch Tally: three kids are 8 years old and one is 10. Most are 8. The oldest is 10.",
+          "Static lights two marks. One is the answer. You choose."
+        ],
+        "count": [
+          "(Static taps each X, one at a time, with a tiny paw.)",
+          "Which Xs fit the question? Find the first one and the last.",
+          "Watch Tally: counting shoes by the door. Every shoe, not every pile of shoes.",
+          "Static crosses out one answer that does not fit. You count."
+        ],
+        "gap": [
+          "(Static stands on the shortest X's mark and stretches a tape toward the longest.)",
+          "Where do you start? Where do you stop? How many eighths between?",
+          "Watch Tally: you are 7 steps from the door, your friend is 3. You are 4 steps farther.",
+          "Static plants the chalk on the first X. You hop."
+        ],
+        "sum": [
+          "(Static lays two toy jumps end to end along the line.)",
+          "How many eighths in the first jump? And in the second?",
+          "Watch Tally: 3 slices of pizza and 7 more slices, all cut in eighths. 10 slices: one whole pizza and 2.",
+          "Static hops the first jump. You hop the second one."
+        ],
+        "build": [
+          "(Static points at the next length on the list, then at the line.)",
+          "Is that length less than 1, or more than 1?",
+          "Watch Tally: finding 1 1/8 on a ruler. First find 1. Then one more small mark.",
+          "Static moves the chalk to the right mark. You chalk it."
+        ]
+      },
+      "remix": {
+        "mode": "jump-remix",
+        "ask": "Change one thing about your jumps. Jump six more times. Your new Xs are yellow, on the same line.",
+        "rule": "The crew says what they changed (a different cap, the other hand, a paper landing strip). Six new jumps are chalked in banana yellow above the orange ones. Then the Judge asks two questions about both boards: which set had the longer longest jump, and by how much. The game saves boards, never people.",
+        "saveKey": "myBoards",
+        "maxSaved": 5
+      },
+      "noKitNote": "With no kit the keys do the same jobs. Tally asks the RECORDER to draw each X on the paper line plot in the jump log, so the plot is still made by hand.",
+      "captions": {
+        "hop": "tok: the chalk hops one eighth",
+        "back": "tok: the chalk hops back",
+        "edge": "bump: the end of the line",
+        "chalk": "skritch: an X is chalked",
+        "jump": "whoosh: Pip flies",
+        "land": "poof: Pip lands in the sand",
+        "stack": "clack: the X lands on its stack",
+        "plant": "thock: the chalk is planted",
+        "tape": "zzzip: the tape stretches out",
+        "whole": "clunk: 8 eighths snap into 1",
+        "ladder": "tap tap tap: Pip climbs the stack",
+        "erase": "squeak: Static rubs out a mark",
+        "tiny": "pip: a tiny X pops up",
+        "board": "ta-da: the record board is back",
+        "static": "kssh: Static looks at the board"
+      },
+      "done": "The record board is full again. Under the ramp, something fuzzy is practicing its jump."
+    }
+  },
+  "remix": {
+    "minutes": 10,
+    "prompts": [
+      "Change one thing: the cap, the push or the landing. Jump six more times. Compare the two line plots.",
+      "Draw your line plot on paper. Write three Jump Judge questions for another crew.",
+      "Lay your three longest jumps end to end. Write the equation. How many whole units is it?"
+    ],
+    "inGame": "Jump remix: change one thing, jump six more times, and see both sets of Xs on one line."
+  },
+  "reflect": {
+    "minutes": 8,
+    "journal": {
+      "prompt": "What does one X on your line plot tell you?",
+      "model": "It is one jump. Where it sits on the line tells how long that jump was.",
+      "frames": ["One X on my line plot means...", "The tallest stack tells me... but it does not tell me...", "My longest jump was ___ farther than my shortest because...", "To add two jumps I... The pieces stay eighths because..."]
+    },
+    "exitTicket": [
+      { "q": "Seven jumps, in park units: 3/8, 4/8, 4/8, 5/8, 5/8, 5/8, 7/8. Which jump length happened most often?",
+        "choices": ["7/8", "3", "5/8", "6/8"], "answer": 2, "show": "numberline:0-1/8@5",
+        "why": "Three jumps were 5/8 long, more than any other length. The 3 is how many jumps, not how long they were.",
+        "nudge": "Which length shows up the most times in the list?",
+        "reveals": ["picking the longest jump when the question asks which happened most", "giving how tall the stack is and not the length it stands on", "correct", "picking a length in the middle of the line that nobody jumped"] },
+      { "q": "The longest jump was 7/8 of a unit. The shortest was 3/8. How much longer was the longest jump?",
+        "choices": ["4/8", "10/8", "3/8", "4"], "answer": 0, "show": "numberline:0-1/8@3+4",
+        "why": "From 3/8 to 7/8 is 4 hops of one eighth. 7 eighths − 3 eighths = 4 eighths. The pieces stay eighths.",
+        "nudge": "Hop from 3/8 to 7/8. Count the hops.",
+        "reveals": ["correct", "adding the two jumps when the question asks how much longer", "counting the marks in between and not the hops", "counting the hops but leaving off what size each hop is"] },
+      { "q": "Tally's two jumps were 5/8 and 7/8 of a unit. Put end to end, how far do they reach?",
+        "choices": ["12/16", "2/8", "35/64", "1 4/8"], "answer": 3, "show": "numberline:0-2/8@5+7",
+        "why": "5 eighths and 7 more eighths are 12 eighths. 8 eighths make 1 whole, and 4 eighths are left: 1 4/8.",
+        "nudge": "Count the eighths. Do the pieces change size?",
+        "reveals": ["adding the tops and also adding the bottoms", "subtracting when the jumps are put end to end", "multiplying the tops and the bottoms", "correct"] }
+    ]
+  },
+  "teacher": {
+    "overview": "Crews generate their own measurement data and display it on a line plot (4.MD.B.4). They build a low cardboard kicker, push a bottle cap down it so that it slides out across the table, and measure each 'jump' to the nearest eighth of a unit on a paper tape they fold themselves. In the game they record eight jumps with the quest 5 hop pads: HOP and BACK move a stick of chalk along a 0 to 2 line in eighths, and X drops one X for one jump. Then the Jump Judge asks both kinds of question the Progressions call for: questions about counts (which length happened most, how many jumps were longer than 1) and questions about values (how much farther the longest was than the shortest, how far two jumps reach end to end). Value questions are answered by hopping on the scale, so 1 2/8 − 3/8 is seven hops and 6/8 + 7/8 lands on 13/8, shown as 1 5/8 (4.NF.B.3c, 4.NF.B.3d). The level-3 questions are generated from the crew's own board; later levels use two fixed boards so that every crew meets the same cases: a stack that is tall but not long, marks with no data, and a difference that needs 1 2/8 rewritten as 10/8. Texas teachers: a line plot is the same display as a dot plot.",
+    "prep": "10 to 15 minutes. Per crew: the quest 5 hop pads (or materials to rebuild them: a 50 cm cardboard base, a foil strip, 3 index cards, spacers), 4 clips, a strip of stiff cardboard and 1 book for the kicker, 1 bottle cap, 2 paper strips, tape, a marker, the jump log. Bench-test one kicker on your own tables before class. How far a pushed cap slides depends on the cap, the push and the table top, and has not been bench-tested for this lesson [UNVERIFIED]: you want most slides to stop between 1/2 and 1 1/2 units, with some spread, and children find the push within three or four tries. If caps will not slide on your tables, lay a strip of smooth paper as the landing, or use a toy car or a finger skateboard and no push at all. Crews need about 80 cm of clear table or floor in a straight line. The jump log and an optional pre-marked jump tape are not in the print pack yet: until they are, a sheet of paper with a table of 8 rows and a hand-drawn line from 0 to 2 will do.",
+    "launch": "Push a cap down a kicker at the front, twice, so it stops in two different places. Ask: 'I am going to do this twenty times. How could I show all twenty jumps in one picture, so you can see at a glance what usually happens?' Take ideas, do not settle it, and play the scene.",
+    "facilitation": [
+      "At each jump, ask: which two marks is the cap between? Which one is its front edge closer to?",
+      "After a few Xs, ask: what does this X stand for? What does this stack tell you?",
+      "When a child points up a stack to find the longest jump, ask: are you looking for how many, or how far?",
+      "On a 'how much farther' question, ask: where do you start hopping? Where do you stop?",
+      "On a sum past 1, ask: how many eighths in all? How many of them make one whole?",
+      "Ask the RECORDER to read each equation aloud: 'one and two eighths minus three eighths is seven eighths.'"
+    ],
+    "lookFors": [
+      "Students measure to the nearest eighth and place each X on the right mark, including marks past 1.",
+      "Students say that one X is one jump, and tell the height of a stack (how many) from its place (how long).",
+      "Students keep every eighth on the scale, including marks with no X.",
+      "Students add and subtract lengths by counting eighths, and never change the 8.",
+      "Students rename 12/8 as 1 4/8, and rename 1 2/8 as 10/8 when they need to subtract."
+    ],
+    "differentiation": {
+      "support": "Use one strip folded into fourths and a very gentle push, so the scale runs 0 to 1 in halves and fourths (grade 3 band: 3.MD.B.4). Turn on 'labels on' in the pause menu so every mark keeps its name. Record six jumps and stop.",
+      "stretch": "Play the spicy card. Then use both boards from the jump remix: find the total length of all eight jumps, and ask how long each jump would be if the same total were shared equally among eight jumps (toward 5.MD.B.2).",
+      "el": "Picture card: a line plot with arrows labelled 'one X = one jump', 'how many' (up a stack) and 'how long' (along the line). Frames: 'The jump of ___ happened most often.' 'The longest jump was ___ longer than the shortest.' '___ and ___ end to end make ___.' Practice saying mixed numbers aloud: 'one and three eighths'."
+    },
+    "roles": "BUILDER (pushes the cap and measures each jump to the nearest eighth), PLAYER (hops the chalk along the line and drops each X); a third child is the RECORDER (writes every jump in the jump log and reads the Judge's questions out loud). The jumper changes with every jump, so every child has Xs on the board. Swap BUILDER and PLAYER at the pit stop and again every level; in a crew of three, rotate BUILDER → PLAYER → RECORDER → BUILDER.",
+    "assessment": "The exit ticket checks reading the most common value from measurement data (item 1, 4.MD.B.4), finding a difference of two lengths with like denominators (item 2, 4.MD.B.4 with 4.NF.B.3d) and adding two lengths to a sum greater than 1, written as a mixed number (item 3, 4.NF.B.3c, 4.NF.B.3d). 'reveals' names the idea behind each wrong choice: longest for most common, stack height for length, adding or subtracting denominators, and counting marks for hops. The jump log, with eight measured jumps, a hand-drawn line plot and two equations from the Judge's questions, is the main evidence that a child can make a line plot (the first half of 4.MD.B.4) and model with mathematics (MP.4).",
+    "rubric": [
+      "1 Places Xs without a steady scale, or reads the height of a stack as the length of a jump.",
+      "2 Makes a correct line plot of the crew's jumps and answers 'how many' questions, but adds or subtracts lengths by changing the 8, or cannot go past 1.",
+      "3 Makes and reads a line plot in eighths, tells how many from how long, and solves sum and difference problems with like denominators, including mixed numbers.",
+      "4 Also explains why empty marks stay on the scale, writes an equation for each answer, and compares two plots from the jump remix."
+    ],
+    "extensions": [
+      "Class board: every crew adds its eight Xs to one big line plot on the wall. What does the class plot show that one crew's plot cannot?",
+      "Measure eight pencils to the nearest eighth of an inch with a real ruler. Make a line plot. Find the difference between the longest and the shortest.",
+      "For Texas classrooms: show the same eight jumps in a frequency table and compare it with the line plot."
+    ],
+    "sources": [
+      { "title": "Math research: quest 7, Long Jump Line Plot; hard spot 3.9 (line plots); exit-ticket items 7.1 to 7.3", "url": "docs/research/03-standards-math.md" },
+      { "title": "The hop pads (three folded foil cards over one EARTH strip), from quest 5 (The Fraction Rail)", "url": "web/data/quests/math-05.json" },
+      { "title": "Build patterns: foil-sandwich pads on spacers; foil tabs for clips", "url": "docs/research/02-instructables.md" }
+    ]
+  },
+  "reward": { "keycap": "✕", "name": "The Chalk Cap", "line": "Tally: 'One X, one jump. Its spot says how far. Even the tiny one. Counted!'" }
+}
