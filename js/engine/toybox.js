@@ -54,6 +54,15 @@ export function roundedBoxGeometry(w, h, d, r, seg = 2) {
   g.translate(0, 0, -(d - 2 * b) / 2); g.computeVertexNormals(); return g;
 }
 
+/** A cylinder with soft rims (a lathe): the toy roundness of the box, for cells, posts, pucks and towers. b = rim radius. */
+export function roundedCylGeometry(rt, rb, h, b, seg = 18, arc = 2) {
+  const pts = [new THREE.Vector2(0, -h / 2)], Q = Math.PI / 2;
+  for (let i = 0; i <= arc; i++) { const a = (i / arc) * Q; pts.push(new THREE.Vector2(rb - b + Math.sin(a) * b, -h / 2 + b - Math.cos(a) * b)); }
+  for (let i = 0; i <= arc; i++) { const a = (i / arc) * Q; pts.push(new THREE.Vector2(rt - b + Math.cos(a) * b, h / 2 - b + Math.sin(a) * b)); }
+  pts.push(new THREE.Vector2(0, h / 2));
+  return new THREE.LatheGeometry(pts, seg);
+}
+
 /** A canvas texture (sRGB). draw(g, w, h). o.repeat = [u, v] tiles it. */
 export function canvasTex(w, h, draw, o = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
@@ -209,7 +218,11 @@ export function toySet({ r = 0.34 } = {}) {
     /** A box standing on y (x, z = its center). color or o.mat. */
     block(w, h, d, color, x, y, z, o = {}) { return T.put(T.boxGeo(w, h, d, o.r ?? r), o.mat || toon(color), x, y + h / 2, z, o); },
     /** A cylinder standing on y. */
-    cyl(rt, rb, h, color, x, y, z, o = {}) { return T.put(new THREE.CylinderGeometry(rt, rb, h, o.seg || (low ? 10 : 18)), o.mat || toon(color), x, y + h / 2, z, o); },
+    cyl(rt, rb, h, color, x, y, z, o = {}) {
+      const b = o.r ?? Math.min(0.1, h * 0.4, Math.min(rt, rb) * 0.3);   // soft rims on MEDIUM+ (not on textured or hair-thin parts)
+      const g = (low || o.mat || o.seg < 12 || b < 0.03) ? new THREE.CylinderGeometry(rt, rb, h, o.seg || (low ? 10 : 18)) : roundedCylGeometry(rt, rb, h, b, o.seg || 18);
+      return T.put(g, o.mat || toon(color), x, y + h / 2, z, o);
+    },
     /** A sphere centered at y. */
     ball(rad, color, x, y, z, o = {}) { return T.put(new THREE.SphereGeometry(rad, o.seg || (low ? 8 : 14), low ? 6 : 10), o.mat || toon(color), x, y, z, o); },
     /** A cone standing on y (tip up; o.rx = Math.PI points it down). */

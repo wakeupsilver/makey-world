@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makey Makey World · Tour</title>
+<link rel="stylesheet" href="shared/brand.css">
+<style>
+  body { margin: 0; background: var(--mm-paper); color: var(--mm-ink); font-family: var(--font-read); }
+  header { background: var(--mm-red); color: #fff; padding: 16px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+  header h1 { font: 400 28px/1.1 var(--font-shout); margin: 0; }
+  header p { margin: 0; font-size: 18px; }
+  .go { margin-left: auto; font: 400 20px/1 var(--font-shout); color: var(--mm-lime-ink); background: var(--mm-lime); border: 4px solid #173300;
+        border-radius: 14px; box-shadow: 0 5px 0 #173300; padding: 12px 18px; text-decoration: none; }
+  main { max-width: 1280px; margin: 0 auto; padding: 8px 16px 60px; }
+  h2 { font: 400 22px/1.1 var(--font-shout); margin: 28px 0 12px; }
+  h2 span { font: 400 18px/1 var(--font-label); letter-spacing: .04em; color: var(--mm-grey); margin-left: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .card { display: block; background: #fff; color: inherit; text-decoration: none; border: 4px solid var(--mm-ink); border-radius: 16px;
+          box-shadow: 5px 5px 0 var(--mm-ink); overflow: hidden; transition: transform .12s, box-shadow .12s; }
+  .card:hover, .card:focus-visible { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--mm-ink); outline: none; }
+  .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--mm-trace); }
+  .card b { display: block; padding: 8px 12px 10px; font: 400 20px/1.15 var(--font-label); letter-spacing: .02em; }
+  .card b i { font-style: normal; color: #fff; border-radius: 99px; padding: 1px 9px; margin-right: 6px; font-size: 16px; }
+  .math i { background: var(--path-math); } .ela i { background: var(--path-ela); } .sci i { background: var(--path-sci); } .start i { background: var(--path-start); }
+  .card.noimg img { display: none; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>MAKEY MAKEY WORLD</h1>
+  <p>Tap any picture to jump there. Nothing is saved.</p>
+  <a class="go" href="index.html">PLAY FROM THE START</a>
+</header>
+<main>
+  <h2>THE WORLD <span>walk around: arrows, Space</span></h2>
+  <div class="grid" id="world"></div>
+  <h2>MATH GAMES</h2><div class="grid" id="math"></div>
+  <h2>READING GAMES</h2><div class="grid" id="ela"></div>
+  <h2>SCIENCE GAMES</h2><div class="grid" id="sci"></div>
+  <h2>LESSONS IN THE WORLD <span>these play in 3D</span></h2><div class="grid" id="inworld"></div>
+</main>
+<script type="module">
+// A picture contact sheet for visitors. Every link uses the test save (nothing stored, all places open).
+const W = 'index.html?profile=test&unlock=all#warp=';
+const DISTRICT = { math: 'anglepark', ela: 'storyharbor', sci: 'sparkworks' };
+const WORLDS = [['lot', 'The Lot'], ['junction', 'The Junction'], ['anglepark', 'Angle Park'], ['storyharbor', 'Story Harbor'], ['sparkworks', 'Spark Works']];
+const card = (href, img, label, cls = '', tag = '') =>
+  `<a class="card ${cls}" href="${href}"><img src="${img}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><b>${tag ? `<i>${tag}</i>` : ''}${label}</b></a>`;
+document.getElementById('world').innerHTML = WORLDS.map(([id, name]) => card(W + id, `tour/world-${id}.jpg`, name)).join('');
+const idx = await fetch('data/index.json').then((r) => r.json());
+const quests = Object.entries(idx.quests).sort((a, b) => a[1].order - b[1].order);
+for (const p of ['math', 'ela', 'sci']) {
+  document.getElementById(p).innerHTML = quests.filter(([, m]) => m.pathway === p && m.game && m.where !== 'world')
+    .map(([id, m]) => card(`play/index.html?game=${m.game}&quest=${id}&profile=test`, `tour/game-${m.game}.jpg`, m.title, p, m.order)).join('');
+}
+document.getElementById('inworld').innerHTML = quests.filter(([, m]) => m.where === 'world')
+  .map(([, m]) => card(W + (m.pathway === 'start' ? 'lot,truck' : DISTRICT[m.pathway] + ',s' + m.order),
+    `tour/world-${m.pathway === 'start' ? 'lot' : DISTRICT[m.pathway]}.jpg`, m.title, m.pathway, m.order)).join('');
+</script>
+</body>
+</html>
