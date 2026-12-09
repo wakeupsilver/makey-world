@@ -579,7 +579,7 @@ async function worldLesson(id, q, station) {
   // a station can bring the guide over to its set (guideSpot, set-local) and choose its own SCENE shot (sceneShot)
   if (station && station.guideSpot && current.guide) {
     const g = current.guide, p = set.localToWorld(new THREE.Vector3(...station.guideSpot));
-    g.char.position.copy(p); g.pos.copy(p); g.char.rotation.y = facing; g.bubble.position.set(p.x, p.y + 2.2, p.z); g.baseY = p.y + 2.2;
+    g.char.position.copy(p); g.pos.copy(p); if (g.wallAt) g.wallAt(p); g.char.rotation.y = facing; g.bubble.position.set(p.x, p.y + 2.2, p.z); g.baseY = p.y + 2.2;
   }
   const shot = (station && station.sceneShot) || { pos: [0, 2.3, 3.4], look: [0, 1.8, -1] };
   await cutsceneRunner.shot({ pos: set.localToWorld(new THREE.Vector3(...shot.pos)).toArray(), look: set.localToWorld(new THREE.Vector3(...shot.look)).toArray(), fov: shot.fov || (station && station.lessonFov) || null }, save.settings().motion === 'reduced' ? 0 : 0.8);

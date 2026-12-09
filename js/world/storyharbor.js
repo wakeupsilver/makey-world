@@ -290,7 +290,9 @@ export default {
           // front on, the whole hill and its five landings in view; a wide lens for PLAY too (the hill's shots were
           // framed for one: through the 30° follow lens they were a wall of foil; QA3 P1-7)
           pm.sceneShot = { pos: [0, 6.8, 13.5], look: [0, 1.7, 0], fov: 46 }; pm.lessonFov = 60;
-          const wrenAt = anchor.clone().add(new THREE.Vector3(1.0, 3.2, -0.5).applyAxisAngle(new THREE.Vector3(0, 1, 0), f));
+          // left of the door, on the foil (x = 1.0 floated 0.3 above the slope and the summit lantern's post ran
+          // through the toy Wren's hand and face)
+          const wrenAt = anchor.clone().add(new THREE.Vector3(-1.0, 2.89, -0.5).applyAxisAngle(new THREE.Vector3(0, 1, 0), f));
           k.npc({ who: 'wren', at: wrenAt, yaw: f, height: 2.35, bark: ['Mind the book drop, dear.', 'Every story has a shape. Ours is a hill.', 'A topic is a word. A theme is an idea you can keep.'] });
           const right = new THREE.Vector3(Math.cos(f), 0, -Math.sin(f));
           for (let t = -8.5; t <= 8.5; t += 1) { const p = anchor.clone().addScaledVector(right, t); h.reserve(p.x - 2, p.x + 2, p.z - 2, p.z + 2); }

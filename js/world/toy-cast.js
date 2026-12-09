@@ -55,12 +55,12 @@ const mouthGeo = (w = 0.1) => bake([[at(new THREE.SphereGeometry(w, 12, 8), 0, 0
  * The shared motion: breathe, look at you, blink, talk, and the gestures dialogue and the activities ask for
  * ('wave' | 'cheer' | 'point'). mitts = [left, right] meshes with a rest position; o.cook = Memo's flipping hand.
  */
-function rig(root, { name, body, head, eyes, mouth, mitts, anchor, cook = false, clampY = 1.0 }) {
+function rig(root, { name, body, head, eyes, mouth, mitts, anchor, cook = false, clampY = 1.0, foot }) {
   const st = { blink: 2, talk: 0, gesture: null, gt: 0 };
   const tmp = new THREE.Vector3(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), eul = new THREE.Euler();
   const rest = mitts.map((m) => m.position.clone()), goal = new THREE.Vector3();
   root.userData = {
-    name, head: anchor, st,
+    name, head: anchor, st, foot,   // foot: the body's half width in metres (before the root's scale); kit.js sizes the collision box from it
     say(seconds = 2) { st.talk = seconds; },
     gesture(g, seconds = 1.6) { st.gesture = g; st.gt = seconds; },
     update(dt, t, lookAt) {
@@ -163,7 +163,7 @@ export function makeToyPerson(spec) {
     const m = mesh(bake(g), skinMat()); m.position.set(sd * 0.63, 0.66, 0.1); return m;
   });
   const anchor = new THREE.Object3D(); anchor.position.y = (HEAD.y + HEAD.b + (s.hat === 'beanie' ? 0.3 : 0.12)) * s.scale + fig.position.y - 0.3; root.add(anchor);
-  return rig(root, { name: s.name, body, head, eyes, mouth, mitts, anchor, cook: has('spatula') });
+  return rig(root, { name: s.name, body, head, eyes, mouth, mitts, anchor, cook: has('spatula'), foot: 0.48 * s.scale });
 }
 
 // ---------------------------------------------------------------- Ohm
@@ -201,7 +201,7 @@ export function makeToyOhm() {
   const mouth = mesh(mouthGeo(0.07), flatMat(), head, false); mouth.position.set(0, -0.17, FZ + 0.07); mouth.visible = false;
   const mitts = [-1, 1].map((sd) => { const m = mesh(new THREE.SphereGeometry(0.15, ring, low ? 6 : 8), toon(GREEN)); m.position.set(sd * 0.68, 0.62, 0.08); return m; });
   const anchor = new THREE.Object3D(); anchor.position.y = 1.85; root.add(anchor);
-  return rig(root, { name: 'OHM', body, head, eyes, mouth, mitts, anchor, clampY: 1.2 });
+  return rig(root, { name: 'OHM', body, head, eyes, mouth, mitts, anchor, clampY: 1.2, foot: 0.52 });
 }
 
 // ---------------------------------------------------------------- Static
@@ -234,7 +234,7 @@ export function makeToyStatic() {
   const anchor = new THREE.Object3D(); anchor.position.y = 0.55; root.add(anchor);
   const st = { talk: 0, cheer: 0 }, tmp = new THREE.Vector3(), q = new THREE.Quaternion(), eul = new THREE.Euler(); let turn = 0;
   root.userData = {
-    name: 'STATIC', head: anchor, st,
+    name: 'STATIC', head: anchor, st, foot: 0.42,
     say(sec = 2) { st.talk = sec; },
     gesture(g, sec = 1) { if (g === 'cheer') st.cheer = sec; },
     update(dt, t, lookAt) {

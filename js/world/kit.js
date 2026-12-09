@@ -94,7 +94,14 @@ export function makeWorld(ctx, o) {
       rec.setBubble = (m) => { rec.mark = m; pin.el.textContent = m || ''; pin.el.classList.toggle('bang', m === '!'); a.visible = !!m; };
       rec.setBubble(opts.sideQuest ? '!' : '…');
       scene.add(rec.char, rec.bubble); this.npcs.push(rec); this.bobbers.push(rec);
-      terrain.wall(rec.pos.x - 0.35, rec.pos.x + 0.35, rec.pos.z - 0.35, rec.pos.z + 0.35, 2);
+      // the collision box fits the toy body (docs/design/13 §12: the old 0.7 m box was narrower than the chunky cast),
+      // plus 0.3 of the keycap hero, who reaches ~0.9 m to its side but collides as a 0.32 m circle.
+      // wallAt(p): a character that changes place (the district guides) drops its box. A guide stands 2.2 m to a
+      // ring's side, which for a ring that faces east or west is right on its walk-in path (the old box stayed
+      // behind at the guide's first spot, an invisible wall; the guide itself never blocked).
+      const half = Math.max(0.35, (rec.char.userData.foot || 0.35) * rec.char.scale.x + 0.3);
+      const wall = terrain.wall(rec.pos.x - half, rec.pos.x + half, rec.pos.z - half, rec.pos.z + half, 2);
+      rec.wallAt = () => { wall.active = false; };
       return rec;
     },
     sparks(points) { this.sparkSet = buildSparks(o.id, points, ctx.save, { size: 0.4, color: CLIP.banana.base }); scene.add(this.sparkSet.mesh); return this.sparkSet; },

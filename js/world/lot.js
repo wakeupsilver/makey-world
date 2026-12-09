@@ -213,8 +213,10 @@ export default {
     block(2.0, 0.25, 0.7, C.banana, 2.3, 0, -0.25, { r: 0.06, cast: false });                  // the door step (terrain box 0.25)
     for (let i = 0; i < 8; i++) {   // the awning: eight boards, each ending in a round scallop that hangs from its front edge
       const c = i % 2 ? '#ffffff' : C.banana, ax = -3.25 + i * 0.64;
-      block(0.64, 0.12, 1.05, c, ax, 2.82, -0.2, { r: 0.05, rx: 0.36 });
-      T.slab(scallopShape(0.64, 0.2, 2), 0.1, c, ax, 2.69, 0.3, { bevel: 0.03, cast: false });   // shallow: Memo's face stays in view in the lesson shot
+      // flatter than it was (0.36): the back edge stays put, the front rides 0.15 higher so the scallops clear the top
+      // of Memo's cap in the lesson shot (it used to cut across it)
+      block(0.64, 0.12, 1.05, c, ax, 2.92, -0.16, { r: 0.05, rx: 0.16 });
+      T.slab(scallopShape(0.64, 0.2, 2), 0.1, c, ax, 2.84, 0.36, { bevel: 0.03, cast: false });   // shallow: Memo's face stays in view in the lesson shot
     }
     // the cab on the left (it fills the left standoff wall)
     T.tblock(1.75, 2.0, 2.5, '#ffffff', -4.45, 0.45, -2.0, { r: 0.5, top: 0.86, topZ: 0.9 }); T.tblock(1.5, 0.26, 2.25, C.red, -4.4, 2.4, -2.0, { r: 0.12, top: 0.9 });

@@ -514,7 +514,7 @@ export function buildSubjectTray(ctx, cfg) {
     const i = Math.max(0, order.findIndex((id) => !ctx.save.isDone(id)));
     const s = stations[i === -1 ? 9 : i];
     const to = s.pos.clone().add(new THREE.Vector3(Math.cos(s.facing) * 2.2, 0, -Math.sin(s.facing) * 2.2));
-    guide.char.position.copy(to); guide.pos.copy(to); guide.bubble.position.set(to.x, to.y + 2.75, to.z); guide.baseY = to.y + 2.75;
+    guide.char.position.copy(to); guide.pos.copy(to); guide.wallAt(to); guide.bubble.position.set(to.x, to.y + 2.75, to.z); guide.baseY = to.y + 2.75;
   };
   if (cfg.side) {
     const [sx, sz] = cfg.side.at;
