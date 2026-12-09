@@ -779,9 +779,9 @@ export function mount(root, ctx) {
   if (kit.el) kit.el.classList.add('hp-on');
   const style = document.createElement('style'); style.textContent = GAME_CSS; S.shell.appendChild(style);
   const lights = { hemi: null, dir: null };
-  for (const L2 of S.scene.children) {   // white lights that add to ~1 (doc 08 §5): colors show their hex
+  for (const L2 of S.scene.children) {   // the sky light warms with the shop lamp (lampGlow); the sun stays the kit's
     if (L2.isHemisphereLight) { L2.intensity = 1.85; L2.groundColor.set('#fff0d0'); lights.hemi = L2; }
-    else if (L2.isDirectionalLight) { L2.intensity = 1.5; L2.position.set(-8, 18, 14); lights.dir = L2; }
+    else if (L2.isDirectionalLight) lights.dir = L2;
   }
   const railBtn = (key) => Array.from(S.shell.querySelectorAll('.s25-tool')).find((x) => (x.getAttribute('aria-label') || '').endsWith(`(${S.keycap(key)})`));
   const GLYPH = {
@@ -824,10 +824,11 @@ export function mount(root, ctx) {
   // the shop lamp right over the switch: a cord, an orange shade, a bulb that lights, a cone of light, a halo and a warm pool
   const LAMP_TOP = 15, LAMP_LIFT = LEAN ? 0.55 : 0;   // lean: it hangs a little higher, clear of the card
   const lampG = S.group({ at: [LAMP.x, LAMP_TOP, LAMP.z] });
-  S.cyl(0.06, 0.06, LAMP_TOP - LAMP.y - 0.9, { color: K.grayDeep, parent: lampG, at: [0, -(LAMP_TOP - LAMP.y - 0.9) / 2, 0], seg: 5 });
+  S.cyl(0.06, 0.06, LAMP_TOP - LAMP.y - 0.9, { color: K.grayDeep, parent: lampG, at: [0, -(LAMP_TOP - LAMP.y - 0.9) / 2, 0], seg: 5 }).userData.noShadow = true;   // no streak on the back wall
   const shade = S.cone(1.05, 0.85, { color: K.orange, parent: lampG, at: [0, -(LAMP_TOP - LAMP.y) + 0.45, 0], seg: 16 });
   const bulbOff = S.mat(LEAN ? '#5a5470' : '#d8d2c0'), bulbOn = new T.MeshBasicMaterial({ color: '#fff6a0' });
   const bulb = S.sphere(0.38, { parent: lampG, at: [0, -(LAMP_TOP - LAMP.y), 0], seg: 12, mat: bulbOff });
+  shade.userData.noShadow = true; bulb.userData.noShadow = true;   // the hanging lamp leaves no smudge on the back wall
   // lean: the lamp is the goal, so it reads at a glance: a bigger shade and a big dark bulb hanging under it
   if (LEAN) { shade.scale.setScalar(1.2); bulb.scale.setScalar(1.4); bulb.position.y -= 0.12; lampG.position.y += LAMP_LIFT; }
   const glow = new T.Mesh(new T.CircleGeometry(1, 28), new T.MeshBasicMaterial({ color: '#fff27a', transparent: true, opacity: 0, depthWrite: false }));
@@ -840,11 +841,12 @@ export function mount(root, ctx) {
   halo.position.set(LAMP.x, LAMP.y + LAMP_LIFT, LAMP.z + 0.3); halo.scale.set(4, 4, 1); halo.visible = false; S.scene.add(halo);
   // the drying string and its pages, across the back wall on the right (instanced: pages, pegs, heading bars, text rows)
   const STR = { x0: 4.2, x1: 12.4, y: 10.4, z: -6.2 };
-  S.box(STR.x1 - STR.x0, 0.05, 0.05, { color: K.grayDeep, at: [(STR.x0 + STR.x1) / 2, STR.y, STR.z] });
+  S.box(STR.x1 - STR.x0, 0.05, 0.05, { color: K.grayDeep, at: [(STR.x0 + STR.x1) / 2, STR.y, STR.z] }).userData.noShadow = true;
   const pgM = S.instanced(S.geo.box(0.72, 0.96, 0.03), S.mat('#ffffff'), 24, { colors: true });
   const pegM = S.instanced(S.geo.box(0.12, 0.3, 0.08), S.mat('#ffffff'), 24, { colors: true });
   const barM = S.instanced(S.geo.box(0.56, 0.12, 0.02), S.mat('#ffffff'), 24, { colors: true });
   const rowM = S.instanced(S.geo.box(0.5, 0.05, 0.02), S.mat('#ffffff'), 72, { colors: true });
+  for (const m of [pgM, pegM, barM, rowM]) m.mesh.userData.noShadow = true;   // a metre off the wall their sun shadow read as a smudge
   // characters
   function drawStatic(g, W, H, mood) {
     drawTo(g, 'static', mood, W / 2, H / 2, W * 0.98);

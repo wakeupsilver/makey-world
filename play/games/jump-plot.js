@@ -357,7 +357,7 @@ const FALLBACK = {
 };
 
 const GAME_CSS = `
-.s25.jp-shell{background:${K.tint};background-image:linear-gradient(${K.trace}66 2px,transparent 2px),linear-gradient(90deg,${K.trace}66 2px,transparent 2px);background-size:34px 34px}
+.s25.jp-shell{background-color:${K.tint}}   /* the board round the bezel: the kit's calm glow (docs/design/13 §9b), no graph paper */
 .jp-shell .s25-count{background:#fff;border:3px solid ${INK};box-shadow:0 3px 0 ${INK};color:${INK}}
 .jp-shell .s25-count__l{color:${K.orangeDeep}}.jp-shell .s25-count__v{color:${INK}}
 .jp-shell .s25-view{background:#9be7ff}
@@ -558,7 +558,7 @@ export function mount(root, ctx) {
     // lean: the view pulls back a little and the pit moves left, so Tally and her balloon get the open air on the right
     camera: LEAN ? { fov: 22, tilt: TILT, target: faceAt(LEAN_CAM_Y, LEAN_CAM_DX), fit: [LEAN_FIT_W, LEAN_FIT_H], sway: 0 }
       : { fov: 22, tilt: TILT, target: faceAt(6.55), fit: [31, 16.3], sway: 0 },
-    sky: ['#39c8ff', '#9be7ff', '#d8f6ff'], ground: K.tint,
+    sky: ['#39c8ff', '#9be7ff', '#d8f6ff'],        // ground: the kit's calm math mat (the district tint with a soft glow)
     say: (t) => say(t, 'puzzled'),
     lean: true,                     // no face on the instruction line: Tally already stands in the scene (owner, Dec 4: one face, one place)
   });
@@ -572,10 +572,6 @@ export function mount(root, ctx) {
   S.shell.classList.add('jp-shell');
   if (kit.el) kit.el.classList.add('jp-on');
   const style = document.createElement('style'); style.textContent = GAME_CSS; S.shell.appendChild(style);
-  for (const L2 of S.scene.children) {   // white lights that add to ~1 (doc 08 §5): colors show their hex
-    if (L2.isHemisphereLight) { L2.intensity = 1.85; L2.groundColor.set('#ffe3e8'); }
-    else if (L2.isDirectionalLight) { L2.intensity = 1.5; L2.position.set(-8, 18, 14); }
-  }
   // the rail pads drawn as what they do: a chalk arrow back, a chalk arrow on, a chalk X
   const railBtn = (key) => Array.from(S.shell.querySelectorAll('.s25-tool')).find((x) => (x.getAttribute('aria-label') || '').endsWith(`(${S.keycap(key)})`));
   const GLYPH = {
@@ -587,23 +583,10 @@ export function mount(root, ctx) {
   if (!LEAN) for (const k of ['left', 'right', 'space']) { const b = railBtn(k); const g = b && b.querySelector('.s25-tool__glyph'); if (g) { g.innerHTML = GLYPH[k]; g.classList.remove('is-word'); } }
   const railEl = S.shell.querySelector('.s25-rail');
 
-  // ── Angle Park in the daytime: hills, clip-color trees, far skate ramps, graph-paper ground ──
+  // ── Angle Park in the daytime: hills, the kit's trees and calm ground, far skate ramps ──
   // lean (show less): hills and sky only; no far skate ramps, no trees, no judge's table
-  S.backdrop({ hills: [K.lime, K.green, K.limeHi, K.greenHi], clouds: 4, trees: false,
+  S.backdrop({ hills: [K.lime, K.green, K.limeHi, K.greenHi], clouds: 4, trees: LEAN ? false : [[-19, -9], [-29, -12], [20, -9], [30, -12]],
     ramps: LEAN ? [] : [{ x: -21, z: -14, ry: 0.35, color: K.orange, h: 3.4, w: 7 }, { x: 22, z: -15, ry: Math.PI - 0.35, color: K.banana, h: 3.8, w: 7 }, { x: 4, z: -19, ry: 0, color: K.red, h: 2.6, w: 8 }] });
-  S.mat2d(80, 30, (g, w, hh) => {
-    g.fillStyle = K.tint; g.fillRect(0, 0, w, hh);
-    g.strokeStyle = K.trace; g.lineWidth = 3;
-    for (let x = 0; x < w; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, hh); g.stroke(); }
-    for (let y = 0; y < hh; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-  }, { at: [0, 0.01, -3], px: 14 });
-  if (!LEAN) {
-    const spots = [[-19, -9], [-25, -7], [-29, -12], [20, -9], [27, -7], [30, -12], [-9, -12], [11, -12]];
-    const trunk = S.instanced(S.geo.cyl(0.3, 0.38, 1.8, 6), S.mat('#b9793f'), spots.length);
-    const crown = S.instanced(S.geo.sphere(1.6, 9), S.mat('#ffffff'), spots.length, { colors: true });
-    spots.forEach(([x, z], i) => { const s = 0.9 + ((i * 37) % 7) / 12; trunk.set(i, x, 0.9 * s, z, s); crown.set(i, x, 2.9 * s, z, s * 1.05, s * 1.15, s * 1.05, 0, i % 3 ? K.green : K.lime); });
-    trunk.count(spots.length); crown.count(spots.length); trunk.commit(); crown.commit();
-  }
 
   // ── the pit group (scales for the pull-back) and the face plane inside it (line + board, square to the camera) ──
   const pit = S.group({ at: [X0, 0, 0] });

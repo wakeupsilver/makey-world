@@ -617,6 +617,35 @@ function drawEnvelope(g, W, H) {
   g.fillStyle = K.red; g.fillRect(68 * s, 30 * s, 14 * s, 12 * s);
 }
 
+/**
+ * The quiet board mat (docs/design/13 §9b), the same in every lesson game that prints a mat: the overworld's solder
+ * mask at mat size. Two tones of the mat's own color in a big checker and a few thin traces ending in vias, low
+ * contrast (the cast and the pads stay the loudest things). g = 2D canvas, w × h in px, px = px per world unit.
+ * o = { base, trace, r: corner radius px, ground: the color round the corners (else they print black), rim: an
+ * optional clip-color rim, rimW, seed, checker: false for no checker (a mat under a counting lesson) }.
+ */
+function quietMat(g, w, h, px, o) {
+  const cell = 3 * px;
+  if (o.ground) { g.fillStyle = o.ground; g.fillRect(0, 0, w, h); }
+  g.save();
+  g.beginPath(); g.roundRect(0, 0, w, h, o.r || 0); g.clip();
+  g.fillStyle = o.base; g.fillRect(0, 0, w, h);
+  g.globalAlpha = 0.16; g.fillStyle = o.trace;
+  if (o.checker !== false) for (let i = 0; i * cell < w; i++) for (let j = 0; j * cell < h; j++) if ((i + j) & 1) g.fillRect(i * cell, j * cell, cell, cell);
+  let s = (o.seed || 7) >>> 0; const R = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  g.globalAlpha = 0.5; g.strokeStyle = o.trace; g.lineWidth = Math.max(1.5, 0.1 * px); g.lineCap = 'round'; g.lineJoin = 'round';
+  const n = Math.max(3, Math.round((w * h) / (px * px) / 80));
+  for (let k = 0; k < n; k++) {
+    const x = px + R() * (w - 6 * px), y = px + R() * (h - 2 * px), a = px * (1.5 + R() * 2.5), b = px * (1 + R() * 2);
+    const d = (y > h / 2 ? -1 : 1) * px * (0.6 + R() * 0.6);
+    const pts = [[x, y], [x + a, y], [x + a + Math.abs(d), y + d], [x + a + Math.abs(d) + b, y + d]];
+    g.beginPath(); pts.forEach(([X, Y], i) => (i ? g.lineTo(X, Y) : g.moveTo(X, Y))); g.stroke();
+    for (const [X, Y] of [pts[0], pts[3]]) { g.fillStyle = o.base; g.beginPath(); g.arc(X, Y, 0.2 * px, 0, 7); g.fill(); g.stroke(); }
+  }
+  g.restore();
+  if (o.rim) { const lw = o.rimW || 0.4 * px, i = lw / 2 + 2; g.strokeStyle = o.rim; g.lineWidth = lw; g.beginPath(); g.roundRect(i, i, w - 2 * i, h - 2 * i, Math.max(0, (o.r || 0) - i)); g.stroke(); }
+}
+
 export function mount(root, ctx) {
   const { kit } = ctx;
   const { keys, sfx, hud } = kit;
@@ -691,10 +720,6 @@ export function mount(root, ctx) {
   S.shell.classList.add('tr-shell');
   if (kit.el) kit.el.classList.add('tr-on');
   const style = document.createElement('style'); style.textContent = GAME_CSS; S.shell.appendChild(style);
-  for (const L2 of S.scene.children) {   // white lights that add to ~1 (doc 08 §5): colors show their hex
-    if (L2.isHemisphereLight) { L2.intensity = 1.8; L2.groundColor.set('#f0fff4'); }
-    else if (L2.isDirectionalLight) { L2.intensity = 1.45; L2.position.set(-8, 18, 14); }
-  }
   const railBtn = (key) => Array.from(S.shell.querySelectorAll('.s25-tool')).find((x) => (x.getAttribute('aria-label') || '').endsWith(`(${S.keycap(key)})`));
   // (lean: the keycap keeps its SPACE word; the key's picture sits beside its verb, see leanKey)
   if (!S.lean) { const b = railBtn('space'), g = b && b.querySelector('.s25-tool__glyph'); if (g) { g.innerHTML = KEYGLYPH; g.classList.remove('is-word'); } }
@@ -705,12 +730,10 @@ export function mount(root, ctx) {
   // ── the yard ──
   const V3 = (x, y, z) => new T.Vector3(x, y, z);
   // (lean: no trees between the stations: the lamps stand against plain hills)
-  S.backdrop(S.lean ? { hills: [K.limeHi, '#9be8bb', K.greenHi, K.lime], clouds: 3, trees: false } : { hills: [K.limeHi, '#9be8bb', K.greenHi, K.lime], clouds: 4, trees: [[-21, -15], [-25, -11], [21, -16], [25, -12], [-17, -19], [18, -20], [7.5, -17], [-1, -18]] });
-  // the lawn: a green circuit board with gray traces between the stations and the tower
+  S.backdrop(S.lean ? { hills: [K.limeHi, '#9be8bb', K.greenHi, K.lime], clouds: 3, trees: false } : { hills: [K.limeHi, '#9be8bb', K.greenHi, K.lime], clouds: 4, trees: [[-21, -15], [-25, -11], [21, -16], [25, -12]] });   // the kit's default count (4)
+  // the lawn: the shared quiet board mat (docs/design/13 §9b), with the gray wires between the stations and the tower
   S.mat2d(46, 20, (g, w, h) => {
-    g.fillStyle = '#7fdc9c'; g.beginPath(); g.roundRect(0, 0, w, h, 70); g.fill();
-    g.strokeStyle = '#6fc98a'; g.lineWidth = 6;
-    for (let k = 0; k < 14; k++) { const y = 30 + ((k * 61) % (h - 60)), x = 40 + ((k * 197) % (w - 260)); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 120, y); g.lineTo(x + 150, y + (k % 2 ? 30 : -30)); g.stroke(); }
+    quietMat(g, w, h, 26, { base: '#7fdc9c', trace: '#6fc98a', ground: '#cdf5dc', r: 70, seed: 13 });
     g.strokeStyle = K.gray; g.lineWidth = 14; g.lineCap = 'round'; g.lineJoin = 'round';
     const px = (X) => ((X + 23) / 46) * w, pz = (Z) => ((Z + 13.5) / 20) * h;
     for (const id of ['power', 'greenhouse', 'workshop']) { g.beginPath(); g.moveTo(px(TOWER.x), pz(5.5)); g.lineTo(px(TOWER.x), pz(-1)); g.lineTo(px(ST[id].x), pz(-1)); g.lineTo(px(ST[id].x), pz(ST[id].z + 1.6)); g.stroke(); }

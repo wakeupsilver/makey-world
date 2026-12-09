@@ -378,7 +378,7 @@ const LEAN_GUIDED = { 'Touch three wedges. Then SERVE.': 'fill three slices.', '
 const titleCase = (w) => String(w || '').charAt(0) + String(w || '').slice(1).toLowerCase();
 
 const GAME_CSS = `
-.s25.ss-shell{background:${K.tint};background-image:linear-gradient(${K.trace}66 2px,transparent 2px),linear-gradient(90deg,${K.trace}66 2px,transparent 2px);background-size:34px 34px}
+.s25.ss-shell{background-color:${K.tint}}   /* the board round the bezel: the kit's calm glow (docs/design/13 §9b), no graph paper */
 .ss-shell .s25-count{background:#fff;border:3px solid ${INK};box-shadow:0 3px 0 ${INK};color:${INK}}
 .ss-shell .s25-count__l{color:${K.orangeDeep}}.ss-shell .s25-count__v{color:${INK}}
 .ss-shell .s25-tool__glyph svg{display:block;filter:drop-shadow(0 2px 0 ${INK})}
@@ -606,6 +606,35 @@ function makeVoice(sfx) {
   };
 }
 
+/**
+ * The quiet board mat (docs/design/13 §9b), the same in every lesson game that prints a mat: the overworld's solder
+ * mask at mat size. Two tones of the mat's own color in a big checker and a few thin traces ending in vias, low
+ * contrast (the cast and the pads stay the loudest things). g = 2D canvas, w × h in px, px = px per world unit.
+ * o = { base, trace, r: corner radius px, ground: the color round the corners (else they print black), rim: an
+ * optional clip-color rim, rimW, seed, checker: false for no checker (a mat under a counting lesson) }.
+ */
+function quietMat(g, w, h, px, o) {
+  const cell = 3 * px;
+  if (o.ground) { g.fillStyle = o.ground; g.fillRect(0, 0, w, h); }
+  g.save();
+  g.beginPath(); g.roundRect(0, 0, w, h, o.r || 0); g.clip();
+  g.fillStyle = o.base; g.fillRect(0, 0, w, h);
+  g.globalAlpha = 0.16; g.fillStyle = o.trace;
+  if (o.checker !== false) for (let i = 0; i * cell < w; i++) for (let j = 0; j * cell < h; j++) if ((i + j) & 1) g.fillRect(i * cell, j * cell, cell, cell);
+  let s = (o.seed || 7) >>> 0; const R = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  g.globalAlpha = 0.5; g.strokeStyle = o.trace; g.lineWidth = Math.max(1.5, 0.1 * px); g.lineCap = 'round'; g.lineJoin = 'round';
+  const n = Math.max(3, Math.round((w * h) / (px * px) / 80));
+  for (let k = 0; k < n; k++) {
+    const x = px + R() * (w - 6 * px), y = px + R() * (h - 2 * px), a = px * (1.5 + R() * 2.5), b = px * (1 + R() * 2);
+    const d = (y > h / 2 ? -1 : 1) * px * (0.6 + R() * 0.6);
+    const pts = [[x, y], [x + a, y], [x + a + Math.abs(d), y + d], [x + a + Math.abs(d) + b, y + d]];
+    g.beginPath(); pts.forEach(([X, Y], i) => (i ? g.lineTo(X, Y) : g.moveTo(X, Y))); g.stroke();
+    for (const [X, Y] of [pts[0], pts[3]]) { g.fillStyle = o.base; g.beginPath(); g.arc(X, Y, 0.2 * px, 0, 7); g.fill(); g.stroke(); }
+  }
+  g.restore();
+  if (o.rim) { const lw = o.rimW || 0.4 * px, i = lw / 2 + 2; g.strokeStyle = o.rim; g.lineWidth = lw; g.beginPath(); g.roundRect(i, i, w - 2 * i, h - 2 * i, Math.max(0, (o.r || 0) - i)); g.stroke(); }
+}
+
 export function mount(root, ctx) {
   const { kit } = ctx;
   const { keys, sfx, hud } = kit;
@@ -647,7 +676,7 @@ export function mount(root, ctx) {
     transport: [{ key: 'f', label: 'HINT' }, { key: 'g', label: 'MENU' }],
     hud: [{ id: 'served', label: 'SERVED', value: 0 }, { id: 'first', label: 'FIRST TRY', value: 0 }, { id: 'why', label: 'REASONS', value: 0 }],
     camera: LEAN ? LEAN_CAM : { fov: 24, tilt: 42, target: [0, 1.0, 3.1], fit: [31, 15.6], sway: 0.15 },
-    sky: ['#39c8ff', '#9be7ff', '#d8f6ff'], ground: K.tint,
+    sky: ['#39c8ff', '#9be7ff', '#d8f6ff'],        // ground: the kit's calm math mat (the district tint with a soft glow)
     say: (t) => say(t, 'puzzled'),
     lean: true,                                    // no face on the instruction line: Tally already stands in the scene (owner, Dec 4: one face, one place)
   });
@@ -663,10 +692,6 @@ export function mount(root, ctx) {
   S.shell.classList.add('ss-shell');
   if (kit.el) kit.el.classList.add('ss-on');
   const style = document.createElement('style'); style.textContent = GAME_CSS; S.shell.appendChild(style);
-  for (const L2 of S.scene.children) {   // white lights that add to ~1 (doc 08 §5): colors show their hex
-    if (L2.isHemisphereLight) { L2.intensity = 1.85; L2.groundColor.set('#ffe3e8'); }
-    else if (L2.isDirectionalLight) { L2.intensity = 1.55; L2.position.set(-10, 20, 5); }
-  }
   // the four wedge pads on the rail are drawn as the four quarters of a little plate (the rail is a picture of the controller)
   const plateGlyph = (q) => {
     const arc = (k) => { const a0 = (-135 + k * 90) * Math.PI / 180, a1 = a0 + Math.PI / 2, r = 13; return `M17 17L${(17 + r * Math.cos(a0)).toFixed(1)} ${(17 + r * Math.sin(a0)).toFixed(1)}A${r} ${r} 0 0 1 ${(17 + r * Math.cos(a1)).toFixed(1)} ${(17 + r * Math.sin(a1)).toFixed(1)}Z`; };
@@ -675,31 +700,16 @@ export function mount(root, ctx) {
   const railBtn = (key) => Array.from(S.shell.querySelectorAll('.s25-tool')).find((x) => (x.getAttribute('aria-label') || '').endsWith(`(${S.keycap(key)})`));
   if (!S.lean) WEDGE_KEYS.forEach((k, q) => { const b = railBtn(k); const g = b && b.querySelector('.s25-tool__glyph'); if (g) { g.innerHTML = plateGlyph(q); g.classList.remove('is-word'); } });
 
-  // ── Angle Park at noon: graph-paper ground, skate ramps, clip-color trees, bunting ──
+  // ── Angle Park at noon: the kit's calm ground, skate ramps, the kit's trees, bunting ──
   // lean (show less, docs/design/12): no ramps, trees or bunting behind the stand; they crowded the edges of the pizza
-  S.backdrop({ hills: [K.lime, K.green, K.limeHi, K.greenHi], clouds: 4, trees: false,
+  S.backdrop({ hills: [K.lime, K.green, K.limeHi, K.greenHi], clouds: 4, trees: LEAN ? false : [[-19, -11], [-28, -14], [19, -11], [29, -14]],
     ramps: LEAN ? [] : [{ x: -22, z: -13, ry: 0.35, color: K.orange, h: 3.4, w: 7 }, { x: 23, z: -13.5, ry: Math.PI - 0.35, color: K.banana, h: 3.8, w: 7 },
       { x: -7, z: -17, ry: 0, color: K.orangeHi, h: 3, w: 9 }, { x: 9, z: -16.5, ry: Math.PI, color: K.red, h: 2.8, w: 7 }] });
-  S.mat2d(70, 34, (g, w, hh) => {
-    g.fillStyle = K.tint; g.fillRect(0, 0, w, hh);
-    g.strokeStyle = K.trace; g.lineWidth = 3;
-    for (let x = 0; x < w; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, hh); g.stroke(); }
-    for (let y = 0; y < hh; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-  }, { at: [0, 0.01, -2], px: 16 });
-  if (!LEAN) {
-    const spots = [[-19, -11], [-25, -8], [-28, -14], [19, -11], [26, -8], [29, -14], [-12, -15], [13, -15], [-33, -5], [33, -5]];
-    const trunk = S.instanced(S.geo.cyl(0.3, 0.38, 1.8, 6), S.mat('#b9793f'), spots.length);
-    const crown = S.instanced(S.geo.sphere(1.6, 9), S.mat('#ffffff'), spots.length, { colors: true });
-    spots.forEach(([x, z], i) => { const s = 0.9 + ((i * 37) % 7) / 12; trunk.set(i, x, 0.9 * s, z, s); crown.set(i, x, 2.9 * s, z, s * 1.05, s * 1.15, s * 1.05, 0, i % 3 ? K.green : K.lime); });
-    trunk.count(spots.length); crown.count(spots.length); trunk.commit(); crown.commit();
-  }
   // the stand: counter, front face, awning, poles
   const CX = 12.6, CZ0 = -5.6, CZ1 = 9.7;
   S.box(CX * 2, PY, CZ1 - CZ0, { color: K.orange, at: [0, PY / 2, (CZ0 + CZ1) / 2] });
   S.mat2d(CX * 2 - 0.2, CZ1 - CZ0 - 0.2, (g, w, hh) => {
-    g.fillStyle = K.orangeHi; g.fillRect(0, 0, w, hh);
-    g.strokeStyle = '#ffb07a'; g.lineWidth = 5; g.lineCap = 'round';
-    for (let i = 0; i < 20; i++) { const y = 30 + ((i * 89) % (hh - 60)), x = 20 + ((i * 173) % (w - 200)); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 70, y); g.lineTo(x + 100, y + (i % 2 ? 24 : -24)); g.lineTo(x + 170, y + (i % 2 ? 24 : -24)); g.stroke(); g.beginPath(); g.arc(x, y, 8, 0, 7); g.stroke(); }
+    quietMat(g, w, hh, 20, { base: K.orangeHi, trace: '#ffb07a', seed: 3 });
   }, { at: [0, PY + 0.01, (CZ0 + CZ1) / 2], px: 20 });
   S.mat2d(CX * 2, PY, (g, w, hh) => { const n = 26; for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? K.orange : K.orangeShade; g.fillRect((i * w) / n, 0, w / n + 1, hh); } g.fillStyle = INK; g.fillRect(0, 0, w, hh * 0.12); }, { at: [0, PY / 2, CZ1 + 0.01], upright: true, px: 24 });
   S.box(CX * 2 + 0.3, 0.22, 0.5, { color: K.white, at: [0, PY + 0.06, CZ1], r: 0.08 });

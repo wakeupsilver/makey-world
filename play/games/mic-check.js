@@ -484,17 +484,15 @@ export function mount(root, ctx) {
   const starPos = [];
   { const r = kit.rng('mic-stars'); for (let i = 0; i < 70; i++) starPos.push([r.range(-75, 75), r.range(18, 46), r.range(-70, -58), r.range(0.6, 1.4), r.range(0, 6)]); }
 
-  // far shore: little houses with lit windows (two instanced draws)
-  const houses = S.instanced(S.geo.box(1, 1, 1), S.mat('#ffffff'), 22, { colors: true });
-  const windows = S.instanced(S.geo.box(0.7, 0.8, 0.1), S.mat('#ffe566', { basic: true }), 44);
+  // far shore: a thin row of soft toy houses (docs/design/13 §9b: rounded, fewer, no window dots), one instanced draw
+  const houses = S.instanced(S.geo.box(1, 1, 1, 0.16), S.mat('#ffffff'), 11, { colors: true });
   {
-    const r = kit.rng('mic-town'); let w = 0;
-    for (let i = 0; i < 22; i++) {
-      const x = -44 + i * 4.1 + r.range(-0.6, 0.6), hh = r.range(2.2, 6.5), z = -27 - (i % 3) * 2.5, ww = r.range(2.4, 3.6);
+    const r = kit.rng('mic-town');
+    for (let i = 0; i < 11; i++) {
+      const x = -42 + i * 8.2 + r.range(-0.8, 0.8), hh = r.range(2.2, 6.5) * 0.8, z = -27 - (i % 2) * 2.5, ww = r.range(2.8, 3.8);
       houses.set(i, x, hh / 2 - 0.4, z, ww, hh, 2.4, 0, ['#ffd21a', '#ffffff', '#ff6a13', '#e8112d', '#00b85c'][i % 5]);
-      if (i % 2 === 0 || hh > 4.5) { windows.set(w++, x - ww * 0.22, hh * 0.62, z + 1.25); if (w < 44) windows.set(w++, x + ww * 0.22, hh * 0.35, z + 1.25); }
     }
-    houses.count(22); houses.commit(); windows.count(w); windows.commit();
+    houses.count(11); houses.commit();
   }
   // lighthouse (right, far) with a sweeping beam
   const LH = S.group({ at: [-21, 0, -13] });
@@ -503,7 +501,7 @@ export function mount(root, ctx) {
   S.cyl(1.15, 1.35, 2.4, { color: '#ffffff', parent: LH, at: [0, 6.0, 0] });
   S.cyl(1.0, 1.15, 2.2, { color: '#e8112d', parent: LH, at: [0, 8.3, 0] });
   const lhLamp = S.sphere(1.0, { parent: LH, at: [0, 10.0, 0], mat: S.mat('#fff3b8', { basic: true }) });
-  S.cone(1.4, 1.3, { color: INK, parent: LH, at: [0, 11.4, 0], seg: 8 });
+  S.sphere(1.3, { color: '#e8112d', parent: LH, at: [0, 11.4, 0], sy: 0.55 });   // a soft red dome cap (was a sharp ink cone)
   const beam = new T.Mesh(S.geo.cone(3.6, 26, 12), S.mat('#fff3b8', { basic: true, transparent: true, opacity: 0.22 }));
   const beamPivot = S.group({ parent: LH, at: [0, 10, 0] });
   beam.rotation.z = -Math.PI / 2; beam.position.x = -13; beamPivot.add(beam);
@@ -511,7 +509,7 @@ export function mount(root, ctx) {
   // moored boats out in the harbor, bobbing, with mast lights (three instanced draws)
   const MOOR = [[-12.5, -17, '#ff5068'], [-6, -20, '#35dc8a'], [1.5, -18, '#ffd21a'], [8.5, -21, '#8ec640'], [14, -16.5, '#ff6a13']];
   const hulls = S.instanced(S.geo.box(3.4, 1.0, 1.4, 0.4), S.mat('#ffffff'), MOOR.length, { colors: true });
-  const sails = S.instanced(S.geo.cone(1.25, 3.4, 3), S.mat('#fff8f6'), MOOR.length);
+  const sails = S.instanced(S.geo.cone(1.25, 3.4, 16), S.mat('#fff8f6'), MOOR.length);   // a smooth sail (flattened below), not a 3-sided spike
   const masts = S.instanced(S.geo.cyl(0.08, 0.08, 4.2, 5), S.mat(INK), MOOR.length);
   const mastLights = S.instanced(S.geo.sphere(0.3, 8), S.mat('#ffffff', { basic: true }), MOOR.length, { colors: true });
   // the dock: a wide plank stage on pilings
@@ -544,7 +542,7 @@ export function mount(root, ctx) {
   // string lights: poles at the ends, catenaries to the sign's top corners (one instanced draw)
   S.cyl(0.22, 0.26, 10.5, { color: INK, at: [-16.4, 5.2, -1.2] });
   S.cyl(0.22, 0.26, 10.5, { color: INK, at: [16.4, 5.2, -1.2] });
-  const strBulbs = S.instanced(S.geo.sphere(0.26, 8), S.mat('#ffffff', { basic: true }), 110, { colors: true });
+  const strBulbs = S.instanced(S.geo.sphere(0.26, 12), S.mat('#ffffff', { basic: true }), 110, { colors: true });
   let strings = [];
   // radio boat + Quill (right)
   const BOAT = S.group({ at: [QUILL_X + 0.6, 0, 1.6] });
@@ -590,9 +588,6 @@ export function mount(root, ctx) {
   const whites = S.instanced(S.geo.sphere(0.15, 8), S.mat('#ffffff', { basic: true }), (NMAX + CROWD.length) * 2);
   const pupils = S.instanced(S.geo.sphere(0.085, 6), S.mat(INK, { basic: true }), (NMAX + CROWD.length) * 2);
   const shadows = S.blobs(NMAX + 4);
-  const ripples = S.instanced(S.geo.cyl(1, 1, 0.04, 20), S.mat('#ffffff', { basic: true, transparent: true, opacity: 0.4 }), 16, { colors: true });
-  const glints = [];
-  { const r = kit.rng('mic-glint'); for (let i = 0; i < 16; i++) glints.push({ x: r.range(-30, 30), z: i % 2 ? r.range(5.8, 12) : r.range(-22, -7), s: r.range(0.8, 2.2), v: r.range(0.3, 0.9), p: r.range(0, 6) }); }
 
   // ── DOM: marquee, bubbles, legend ──
   const marq = document.createElement('div'); marq.className = 'mc-marq';
@@ -937,8 +932,8 @@ export function mount(root, ctx) {
     const tr = screenToWorld(top.x + marqW / 2, top.y, SIGN_Z), tl = screenToWorld(top.x - marqW / 2, top.y, SIGN_Z);
     const hgt = Math.max(1, bl.y - DOCK_Y + 0.3);
     for (const [p, x] of [[signPostL, bl.x], [signPostR, br.x]]) { p.geometry = S.geo.box(0.55, hgt, 0.55); p.position.set(x, DOCK_Y + hgt / 2 - 0.3, SIGN_Z); }
-    strings = [[[-16.4, 10.3, -1.2], [tl.x + 0.6, tl.y - 0.2, SIGN_Z], 1.6], [[tr.x - 0.6, tr.y - 0.2, SIGN_Z], [16.4, 10.3, -1.2], 1.6],
-      [[-16.4, 10.0, -1.2], [-26, 6, -6], 1.2], [[16.4, 10.0, -1.2], [QUILL_X + 3.2, 7.6, 1.0], 1.4], [[-16.4, 10.1, -1.2], [16.4, 10.1, -1.2], 3.3, 30]];
+    // just the two strings that hang the sign (docs/design/13 §9b: the three over the town were bunting dots)
+    strings = [[[-16.4, 10.3, -1.2], [tl.x + 0.6, tl.y - 0.2, SIGN_Z], 1.6, 9], [[tr.x - 0.6, tr.y - 0.2, SIGN_Z], [16.4, 10.3, -1.2], 1.6, 9]];
   }
   function alignCritters() {
     const L = G.L;
@@ -2105,9 +2100,7 @@ export function mount(root, ctx) {
     // stars twinkle
     starPos.forEach(([x, y, z, s, p], k) => stars.set(k, x, y, z, s * (RM ? 1 : 0.75 + 0.35 * Math.sin(t * 1.7 + p)), undefined, undefined, 0, k % 9 === 0 ? '#ffd21a' : '#ffffff'));
     stars.count(starPos.length); stars.commit();
-    // water: ripples drift, boat bobs
-    glints.forEach((gq, k) => { gq.x += gq.v * dt * (RM ? 0.3 : 1); if (gq.x > 32) gq.x = -32; ripples.set(k, gq.x, 0.03, gq.z, gq.s * (1 + 0.2 * Math.sin(t + gq.p)), 1, gq.s * 0.3, 0, ['#ffd6d0', '#ffe566', '#cdf5dc', '#ffffff'][k % 4]); });
-    ripples.count(glints.length); ripples.commit();
+    // water: the boats bob (no ripple ellipses: docs/design/13 §9b)
     MOOR.forEach(([x, z, c], k) => { const y = 0.35 + (RM ? 0 : Math.sin(t * 1.2 + k * 1.7) * 0.15), rz = RM ? 0 : Math.sin(t * 1.0 + k) * 0.05;
       hulls.set(k, x, y, z, 1, 1, 1, 0, c, 0, rz); masts.set(k, x - 0.4, y + 2.4, z, 1, 1, 1, 0, null, 0, rz); sails.set(k, x + 0.25 - rz * 2.4, y + 2.35, z, 1, 1, 0.14, 0, null, 0, rz); mastLights.set(k, x - 0.4 - rz * 4.5, y + 4.6, z, 1 + G.lightsBeat * 0.4, undefined, undefined, 0, ['#ffe566', '#ffd6d0', '#cdf5dc'][k % 3]); });
     hulls.count(MOOR.length); sails.count(MOOR.length); sails.commit(); masts.count(MOOR.length); mastLights.count(MOOR.length); hulls.commit(); masts.commit(); mastLights.commit();

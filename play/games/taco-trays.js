@@ -474,6 +474,35 @@ function makeVoice(sfx) {
   };
 }
 
+/**
+ * The quiet board mat (docs/design/13 §9b), the same in every lesson game that prints a mat: the overworld's solder
+ * mask at mat size. Two tones of the mat's own color in a big checker and a few thin traces ending in vias, low
+ * contrast (the cast and the pads stay the loudest things). g = 2D canvas, w × h in px, px = px per world unit.
+ * o = { base, trace, r: corner radius px, ground: the color round the corners (else they print black), rim: an
+ * optional clip-color rim, rimW, seed, checker: false for no checker (a mat under a counting lesson) }.
+ */
+function quietMat(g, w, h, px, o) {
+  const cell = 3 * px;
+  if (o.ground) { g.fillStyle = o.ground; g.fillRect(0, 0, w, h); }
+  g.save();
+  g.beginPath(); g.roundRect(0, 0, w, h, o.r || 0); g.clip();
+  g.fillStyle = o.base; g.fillRect(0, 0, w, h);
+  g.globalAlpha = 0.16; g.fillStyle = o.trace;
+  if (o.checker !== false) for (let i = 0; i * cell < w; i++) for (let j = 0; j * cell < h; j++) if ((i + j) & 1) g.fillRect(i * cell, j * cell, cell, cell);
+  let s = (o.seed || 7) >>> 0; const R = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  g.globalAlpha = 0.5; g.strokeStyle = o.trace; g.lineWidth = Math.max(1.5, 0.1 * px); g.lineCap = 'round'; g.lineJoin = 'round';
+  const n = Math.max(3, Math.round((w * h) / (px * px) / 80));
+  for (let k = 0; k < n; k++) {
+    const x = px + R() * (w - 6 * px), y = px + R() * (h - 2 * px), a = px * (1.5 + R() * 2.5), b = px * (1 + R() * 2);
+    const d = (y > h / 2 ? -1 : 1) * px * (0.6 + R() * 0.6);
+    const pts = [[x, y], [x + a, y], [x + a + Math.abs(d), y + d], [x + a + Math.abs(d) + b, y + d]];
+    g.beginPath(); pts.forEach(([X, Y], i) => (i ? g.lineTo(X, Y) : g.moveTo(X, Y))); g.stroke();
+    for (const [X, Y] of [pts[0], pts[3]]) { g.fillStyle = o.base; g.beginPath(); g.arc(X, Y, 0.2 * px, 0, 7); g.fill(); g.stroke(); }
+  }
+  g.restore();
+  if (o.rim) { const lw = o.rimW || 0.4 * px, i = lw / 2 + 2; g.strokeStyle = o.rim; g.lineWidth = lw; g.beginPath(); g.roundRect(i, i, w - 2 * i, h - 2 * i, Math.max(0, (o.r || 0) - i)); g.stroke(); }
+}
+
 export function mount(root, ctx) {
   const { kit } = ctx;
   const { keys, sfx, hud } = kit;
@@ -603,7 +632,7 @@ export function mount(root, ctx) {
   else S.backdrop({
     ramps: [{ x: -21, z: -11.5, ry: 0.35, color: '#ff6a13', h: 3.4, w: 7 }, { x: 22.5, z: -12, ry: Math.PI - 0.35, color: '#ffd21a', h: 3.8, w: 7 },
       { x: -5, z: -15.5, ry: 0, color: '#e8112d', h: 3, w: 9 }, { x: 8.5, z: -15.2, ry: Math.PI, color: '#ff6a13', h: 2.8, w: 7 }],
-    trees: [[-14, -12], [-27, -9], [-19, -16], [3, -14.5], [15, -13], [27, -8.5], [-9, -17], [20, -17], [31, -4], [-31, -2]],
+    trees: [[-27, -9], [-19, -16], [20, -17], [27, -8.5]],   // the kit's default count (4): show less
     clouds: 0,
   });
   const skyC = document.createElement('canvas'); skyC.width = 8; skyC.height = 256;
@@ -633,10 +662,6 @@ export function mount(root, ctx) {
     gr.addColorStop(0, mix('#39c8ff', '#39c8ff', k)); gr.addColorStop(0.55, mix('#9be7ff', '#d8f6ff', k));
     gr.addColorStop(0.82, mix('#ffd6d0', '#ffd6d0', k)); gr.addColorStop(1, mix('#fff3b8', '#ffe3c2', k));
     g.fillStyle = gr; g.fillRect(0, 0, 8, 256); skyTex.needsUpdate = true;
-    for (const L of S.scene.children) {   // white lights that add to ~1 (docs/design/08 §5)
-      if (L.isHemisphereLight) { L.color.set('#ffffff'); L.intensity = 1.85; }
-      else if (L.isDirectionalLight) { L.color.set('#ffffff'); L.intensity = 1.55; }
-    }
   }
   function setNight(k) {
     if (rm()) { SKY.k = k; paintSky(k); return; }
@@ -658,28 +683,12 @@ export function mount(root, ctx) {
   const GCOL = ['#35dc8a', '#ffd21a', '#39c8ff', '#8ec640', '#ff6a13', '#35dc8a', '#ff5068', '#ffd21a'];
   for (const sx of [-1.6, 1.6]) { const leg = S.box(0.35, 10, 0.35, { color: '#39c8ff', at: [23.5 + sx * 1.0, 4.6, -16.6] }); leg.rotation.z = sx * 0.2; if (LEAN) leg.visible = false; }
   if (LEAN) ferris.visible = false;
-  // the midway path in front (brand circuit traces), where customers line up
-  S.mat2d(62, 13, (g, w, hh) => {
-    g.fillStyle = '#fff8f6'; g.beginPath(); g.roundRect(0, 0, w, hh, 50); g.fill();
-    g.strokeStyle = '#ffd6d0'; g.lineWidth = 8; g.lineCap = 'round';
-    for (let i = 0; i < 14; i++) {
-      const y = 40 + ((i * 97) % (hh - 80)), x = 30 + ((i * 211) % (w - 260));
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 110, y); g.lineTo(x + 150, y + (i % 2 ? 30 : -30)); g.lineTo(x + 260, y + (i % 2 ? 30 : -30)); g.stroke();
-      g.beginPath(); g.arc(x, y, 12, 0, 7); g.stroke();
-    }
-  }, { at: [2, 0.02, 9.2], px: 24 });
+  // the midway path in front, where customers line up: the shared quiet board mat (docs/design/13 §9b)
+  S.mat2d(62, 13, (g, w, hh) => quietMat(g, w, hh, 24, { base: '#fff8f6', trace: '#ffd6d0', ground: '#ffe3c2', r: 50, seed: 9 }), { at: [2, 0.02, 9.2], px: 24 });
 
   // ── the stand: counter, canopy poles, awning, string lights, the taco sign ──
   S.box(34, PY, 12.4, { color: '#ffe3c2', at: [0, PY / 2, -0.7] });
-  S.mat2d(33.6, 12.0, (g, w, hh) => {
-    g.fillStyle = '#fff8f6'; g.fillRect(0, 0, w, hh);
-    g.strokeStyle = '#ffe3c2'; g.lineWidth = 6; g.lineCap = 'round';
-    for (let i = 0; i < 26; i++) {
-      const y = 30 + ((i * 89) % (hh - 60)), x = 20 + ((i * 173) % (w - 200));
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 80, y); g.lineTo(x + 110, y + (i % 2 ? 26 : -26)); g.lineTo(x + 190, y + (i % 2 ? 26 : -26)); g.stroke();
-      g.beginPath(); g.arc(x, y, 9, 0, 7); g.stroke();
-    }
-  }, { at: [0, PY + 0.01, -0.7], px: 22 });
+  S.mat2d(33.6, 12.0, (g, w, hh) => quietMat(g, w, hh, 22, { base: '#fff8f6', trace: '#ffe3c2', seed: 4 }), { at: [0, PY + 0.01, -0.7], px: 22 });
   S.mat2d(34, PY, (g, w, hh) => {
     const n = 28; for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? '#ffffff' : '#35dc8a'; g.fillRect((i * w) / n, 0, w / n + 1, hh); }
     g.fillStyle = '#e8112d'; g.fillRect(0, 0, w, hh * 0.16);

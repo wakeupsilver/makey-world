@@ -15,8 +15,8 @@
 // dome you can walk into (its door faces you), so #warp=sparkworks,greenhouse lands inside it instead of inside
 // a solid wall.
 import * as THREE from 'three';
-import { buildSubjectTray } from './toy-kit.js';
-import { toon } from '../engine/toybox.js';
+import { buildSubjectTray, pennant } from './toy-kit.js';
+import { toon, archShape, roundShape } from '../engine/toybox.js';
 import { CLIP, C, INK, SILVER, CYAN, WOOD } from '../engine/clip-palette.js';
 import { Q } from '../engine/quality.js';
 
@@ -41,18 +41,18 @@ export default {
           intro: ['I am setting up an experiment. The steps go in order.', 'Repeat my steps with W A S D from the back of your board!'], done: ['Same steps, same result. That is how scientists check!'] } },
       instruments: [
         { at: [-14, 0, 10], label: 'Tap the battery bank', solid: 1.2, capY: 2.4,
-          build: (T, h, x, y, z) => { T.foot(x, z, 3.4, 1.4); for (let i = 0; i < 4; i++) { const bx = x - 1.2 + i * 0.8; T.cyl(0.38, 0.38, 1.6, i % 2 ? INK : C.green, bx, 0, z, { seg: 12, pop: true }); T.cyl(0.39, 0.39, 0.4, C.banana, bx, 1.2, z, { seg: 12 }); T.cyl(0.14, 0.14, 0.2, SILVER, bx, 1.6, z, { seg: 8 }); } T.tube([[x - 1.2, 1.85, z], [x - 0.8, 2.15, z], [x - 0.4, 1.85, z]], 0.06, C.red); T.tube([[x + 0.4, 1.85, z], [x + 0.8, 2.15, z], [x + 1.2, 1.85, z]], 0.06, INK); },
+          build: (T, h, x, y, z) => { T.foot(x, z, 3.4, 1.4); for (let i = 0; i < 4; i++) { const bx = x - 1.2 + i * 0.8; T.lathe([[0.3, 0], [0.38, 0.1], [0.38, 1.46], [0.3, 1.6]], i % 2 ? INK : C.green, bx, 0, z, { smooth: false, pop: true }); T.lathe([[0.36, 1.0], [0.4, 1.06], [0.4, 1.4], [0.36, 1.46]], C.banana, bx, 0, z, { smooth: false }); T.lathe([[0.15, 1.6], [0.15, 1.74], [0.1, 1.8]], SILVER, bx, 0, z, { smooth: false }); } T.block(3.5, 0.16, 1.3, '#ffffff', x, 0, z, { r: 0.08, cast: false }); /* four turned cells on a white tray */ T.tube([[x - 1.2, 1.85, z], [x - 0.8, 2.15, z], [x - 0.4, 1.85, z]], 0.06, C.red); T.tube([[x + 0.4, 1.85, z], [x + 0.8, 2.15, z], [x + 1.2, 1.85, z]], 0.06, INK); },
           onUse: (c) => { [64, 67, 71, 74].forEach((n, i) => c.sfx.note(n, 0.25, 'square', 0.07, i * 0.09)); c.caption('[bzzt-bzzt: the batteries hum a chord]'); } },
         { at: [22, 0, 14], label: 'Ring the wind chimes', capY: 3.2,
-          build: (T, h, x, y, z) => { T.cyl(0.08, 0.1, 3.4, '#ffffff', x, 0, z, { seg: 6 }); T.block(1.6, 0.16, 0.16, C.green, x, 3.3, z, { r: 0 }); for (let i = 0; i < 5; i++) T.cyl(0.06, 0.06, 0.6 + i * 0.15, [SILVER, C.banana, SILVER, C.orange, SILVER][i], x - 0.6 + i * 0.3, 3.2 - 0.6 - i * 0.15, z, { seg: 6, pop: true }); T.foot(x, z, 1.4, 0.8); },
+          build: (T, h, x, y, z) => { T.lathe([[0.42, 0], [0.44, 0.1], [0.24, 0.22], [0.11, 0.4], [0.09, 3.2], [0.16, 3.3], [0.1, 3.46]], '#ffffff', x, 0, z, { smooth: false }); T.cyl(0.18, 0.18, 0.14, C.green, x, 0.42, z, { seg: 12 }); T.put(new THREE.CapsuleGeometry(0.11, 1.5, 3, 8).rotateZ(Math.PI / 2), toon(C.green), x, 3.38, z); T.ball(0.16, C.banana, x, 3.56, z); for (let i = 0; i < 5; i++) T.put(new THREE.CapsuleGeometry(0.075, 0.5 + i * 0.15, 3, 8), toon([SILVER, C.banana, SILVER, C.orange, SILVER][i]), x - 0.6 + i * 0.3, 3.2 - 0.3 - i * 0.075, z, { pop: true }); T.foot(x, z, 1.4, 0.8); },
           onUse: (c) => { [84, 88, 91, 86, 93].forEach((n, i) => c.sfx.note(n, 0.6, 'sine', 0.08, i * 0.13)); c.caption('[ting-a-ling: wind chimes]'); } },
         { at: [-30, 0, -34], label: 'Turn on the sprinkler', capY: 1.6,
-          build: (T, h, x, y, z) => { T.cyl(0.12, 0.16, 1.0, C.green, x, 0, z, { seg: 8, pop: true }); T.cyl(0.3, 0.3, 0.14, C.banana, x, 1.0, z, { seg: 10 }); T.put(new THREE.TorusGeometry(0.5, 0.07, 6, 14).rotateX(Math.PI / 2), toon(C.green), x + 0.6, 0.08, z + 0.3); },
+          build: (T, h, x, y, z) => { T.lathe([[0.4, 0], [0.42, 0.1], [0.24, 0.2], [0.13, 0.36], [0.12, 0.9], [0.2, 1.0]], C.green, x, 0, z, { smooth: false, pop: true }); T.lathe([[0.2, 1.0], [0.34, 1.04], [0.34, 1.14], [0.12, 1.26]], C.banana, x, 0, z, { smooth: false }); T.put(new THREE.TorusGeometry(0.5, 0.07, 6, 14).rotateX(Math.PI / 2), toon(C.green), x + 0.6, 0.08, z + 0.3); },
           onUse: (c) => { c.sfx.noise(0.8, { filter: 3000, gain: 0.08 }); c.caption('[pssshh: the sprinkler sprays]'); c.fx.burst(new THREE.Vector3(-30, 1.2, -34), { n: 40, colors: ['#9ff', '#bff', '#fff'], speed: 4, size: 0.1, grav: -10 }); } },
         { at: [16, 0, 26], label: 'Squeeze the potato battery', capY: 1.8,
           build: (T, h, x, y, z) => {
-            T.foot(x, z, 3, 1.6); T.block(3.0, 0.3, 1.4, WOOD, x, 0, z, { r: 0.1 });
-            for (let i = 0; i < 3; i++) { const px = x - 1 + i * 1.0; T.ball(0.42, '#c8935a', px, 0.68, z, { sy: 0.8, pop: true }); T.block(0.08, 0.5, 0.2, '#d98a4a', px - 0.15, 0.75, z, { r: 0 }); T.block(0.08, 0.5, 0.2, SILVER, px + 0.15, 0.75, z, { r: 0 }); }
+            T.foot(x, z, 3, 1.6); T.block(3.0, 0.3, 1.4, '#ffffff', x, 0, z, { r: 0.14 });
+            for (let i = 0; i < 3; i++) { const px = x - 1 + i * 1.0; T.ball(0.42, '#c8935a', px, 0.68, z, { sy: 0.8, pop: true }); T.block(0.1, 0.5, 0.22, C.orange, px - 0.15, 0.75, z, { r: 0.04 }); T.block(0.1, 0.5, 0.22, SILVER, px + 0.15, 0.75, z, { r: 0.04 }); }
             T.tube([[x - 0.85, 1.0, z], [x - 0.5, 1.4, z], [x - 0.15, 1.0, z]], 0.05, C.red); T.tube([[x + 0.15, 1.0, z], [x + 0.5, 1.4, z], [x + 0.85, 1.0, z]], 0.05, C.red);
             T.tube([[x + 1.15, 1.0, z], [x + 1.6, 1.5, z + 0.2], [x + 1.75, 1.2, z + 0.5]], 0.05, INK);
             potLed = h.anim(x + 1.75, 0.3, z + 0.5, (S) => { S.cyl(0.03, 0.03, 0.9, SILVER, -0.08, 0, 0, { seg: 4 }); S.cyl(0.03, 0.03, 0.9, SILVER, 0.08, 0, 0, { seg: 4 }); });
@@ -98,18 +98,24 @@ export default {
         {
           const cx = 4, cz = -44;
           foot(cx, cz, 23, 9);
-          block(22, 7.0, 8, '#ffffff', cx, 0, cz - 1.2);
-          block(22.6, 0.6, 8.6, C.green, cx, 6.9, cz - 1.2, { r: 0.3 });
-          for (let i = 0; i < 5; i++) block(1.8, 1.4, 0.2, CYAN, cx - 8 + i * 4, 4.2, cz + 2.82, { r: 0.12, cast: false });
-          block(2.8, 3.6, 0.3, INK, cx, 0, cz + 2.8, { r: 0.3 });
+          // a toy hall (docs/design/13 §11): it leans in under a loaf roof, round-topped windows and door
+          T.tblock(22, 7.0, 8, '#ffffff', cx, 0, cz - 1.2, { r: 0.6, top: 0.98, topZ: 0.93 });
+          T.slab(roundShape(22.7, 1.5, 1.1, { top: true }), 8.7, C.green, cx, 6.82, cz - 1.2, { bevel: 0.2 });
+          const frame = (w, h, d, c, x, y, z, sill = true) => { T.slab(archShape(w + 0.44, h + 0.22), d * 0.7, c, x, y - 0.22, z - 0.06, { cast: false }); if (sill) T.block(w + 0.8, 0.18, 0.4, c, x, y - 0.36, z + 0.02, { r: 0.08, cast: false }); };   // window and door trim (docs/design/13 §12)
+          for (let i = 0; i < 5; i++) if (i !== 2) { frame(1.9, 1.9, 0.24, C.green, cx - 8 + i * 4, 3.3, cz + 2.62); T.slab(archShape(1.9, 1.9), 0.24, CYAN, cx - 8 + i * 4, 3.3, cz + 2.62, { cast: false }); }
+          T.slab(archShape(3.7, 4.15), 0.3, C.green, cx, 0, cz + 2.6, { cast: false });   // the door's green surround
+          T.slab(archShape(3.0, 3.8), 0.4, INK, cx, 0, cz + 2.68);
+          pennant(T, cx + 9.4, 8.3, cz - 1.2, C.banana, { h: 1.8, s: 1.2 });
           put(new THREE.TorusGeometry(0.9, 0.18, 8, 20), toon(C.banana), cx, 5.9, cz + 2.9);            // the Ω-ish lightning badge
           block(0.5, 1.1, 0.2, C.banana, cx - 0.12, 5.6, cz + 3.0, { r: 0.04, rz: 0.4 });
           for (let i = 0; i < 4; i++) {   // AA cells standing in front, + up
             const bx = cx - 9 + i * 6, bz = cz + 5.0;
             foot(bx, bz, 2.6, 2.6);
-            cyl(1.25, 1.25, 7.0, i % 2 ? INK : C.green, bx, 0, bz, { seg: low ? 14 : 20 });
-            cyl(1.26, 1.26, 2.4, i % 2 ? C.banana : '#ffffff', bx, 4.6, bz, { seg: low ? 14 : 20 });
-            cyl(0.55, 0.55, 0.6, SILVER, bx, 7.0, bz, { seg: 12 });
+            // a real AA cell, turned: a rounded foot, the wrapper, a label band with soft shoulders, the plated nub
+            const sg = low ? 14 : 22;
+            T.lathe([[1.05, 0], [1.22, 0.1], [1.27, 0.3], [1.27, 4.6]], i % 2 ? INK : C.green, bx, 0, bz, { seg: sg, smooth: false });
+            T.lathe([[1.28, 4.6], [1.28, 6.5], [1.2, 6.82], [0.95, 7.0]], i % 2 ? C.banana : '#ffffff', bx, 0, bz, { seg: sg, smooth: false });
+            T.lathe([[0.56, 6.98], [0.58, 7.42], [0.5, 7.58], [0.3, 7.62]], SILVER, bx, 0, bz, { seg: 12, smooth: false });
             block(0.9, 0.18, 0.12, '#ffffff', bx, 2.6, bz + 1.24, { r: 0 }); block(0.18, 0.9, 0.12, '#ffffff', bx, 2.24, bz + 1.24, { r: 0 });
           }
           tube([[cx - 9, 7.6, cz + 5], [cx - 6, 8.8, cz + 5.2], [cx - 3, 7.6, cz + 5]], 0.14, C.red);
@@ -119,11 +125,13 @@ export default {
           h.reserve(-9, 17, -50, -36.5);
         }
         // ---- the solar field (north-east): blue panels on posts
-        for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) {
-          const px = 26 + i * 3.4, pz = -42 + r * 3;
-          cyl(0.08, 0.08, 1.0, CLIP.gray.base, px, 0, pz, { seg: 5 });
-          block(3.0, 0.12, 1.8, BLUE, px, 0.95, pz, { r: 0, rx: -0.5 });
-          block(3.02, 0.02, 0.06, '#ffffff', px, 1.07, pz, { r: 0, rx: -0.5, cast: false });
+        for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) {   // toy panels: a turned foot and post, a white tray with soft corners, a blue face cut in three cells, a banana pivot
+          const px = 26 + i * 3.4, pz = -42 + r * 3, g = new THREE.Group(); g.position.set(px, 1.04, pz); g.rotation.x = -0.5; T.root.add(g);
+          T.lathe([[0.34, 0], [0.35, 0.08], [0.2, 0.16], [0.1, 0.3], [0.09, 0.86], [0.15, 0.94]], '#ffffff', px, 0, pz, { smooth: false, seg: low ? 8 : 12 });
+          ball(0.17, C.banana, px, 0.98, pz, { seg: 8 });
+          block(3.0, 0.16, 1.8, '#ffffff', 0, -0.08, 0, { parent: g, r: 0.08 });
+          if (low) block(2.76, 0.04, 1.56, BLUE, 0, 0.07, 0, { parent: g, r: 0, cast: false });
+          else for (let c = 0; c < 3; c++) block(0.86, 0.05, 1.54, BLUE, -0.92 + c * 0.92, 0.065, 0, { parent: g, r: 0.03, cast: false });
         }
         foot(33, -39, 17, 9); h.reserve(24, 42, -45, -34);
 
@@ -138,7 +146,7 @@ export default {
           for (let i = 0; i < N; i++) {
             const a = (i / N) * Math.PI * 2, x = gx + Math.cos(a) * rx, z = gz + Math.sin(a) * rz;
             if (z > gz + 3 && x > -33.2 && x < -29.8) continue;   // the doorway
-            block(1.45, 0.7, 0.5, '#ffffff', x, 0, z, { r: 0.15, ry: -a + Math.PI / 2, cast: false });
+            T.tblock(1.5, 0.74, 0.66, '#ffffff', x, 0, z, { r: 0.22, top: 0.96, topZ: 0.8, ry: -a + Math.PI / 2, cast: false });   // a pillowy kerb
             terrain.wall(x - 0.55, x + 0.55, z - 0.55, z + 0.55, 3.4);
           }
           // the glass dome (one transparent shell) + white ribs
@@ -150,8 +158,12 @@ export default {
             tube(pts, 0.08, '#ffffff', { seg: low ? 16 : 24 });
           }
           // a door frame + plants inside: pots, lollipop shrubs, a tomato vine
-          for (const s of [-1, 1]) block(0.3, 3.0, 0.3, C.green, -31.5 + s * 1.7, 0, gz + rz - 0.1, { r: 0.08 });
-          block(3.7, 0.3, 0.3, C.green, -31.5, 3.0, gz + rz - 0.1, { r: 0.08 });
+          // the door: two turned green posts and a round arch (a toy croquet hoop), a banana keystone ball
+          for (const s of [-1, 1]) { T.lathe([[0.36, 0], [0.38, 0.12], [0.24, 0.26], [0.17, 0.5], [0.16, 2.3]], C.green, -31.5 + s * 1.7, 0, gz + rz - 0.1, { smooth: false }); cyl(0.24, 0.24, 0.16, '#ffffff', -31.5 + s * 1.7, 0.5, gz + rz - 0.1, { seg: 12 }); }
+          put(new THREE.TorusGeometry(1.7, 0.16, low ? 6 : 8, low ? 12 : 20, Math.PI), toon(C.green), -31.5, 2.3, gz + rz - 0.1);
+          ball(0.3, C.banana, -31.5, 4.0, gz + rz - 0.1);
+          // a turned cap where the ribs meet, and a green band where the glass meets the kerb
+          T.lathe([[0.9, 0], [0.86, 0.14], [0.5, 0.26], [0.22, 0.5], [0.2, 0.7]], '#ffffff', gx, 5.12, gz, { smooth: false }); ball(0.3, C.green, gx, 5.98, gz);
           for (const [px, pz, c, s] of [[-34.2, -24.5, C.red, 1], [-33.0, -26.6, C.orange, 0.8], [-30.0, -27.4, '#ff8fb0', 0.9], [-26.6, -26.0, C.banana, 0.8], [-25.4, -23.4, C.red, 0.7]]) {
             cyl(0.42, 0.32, 0.6, C.orange, px, 0, pz, { seg: 10 }); ball(0.55 * s, C.green, px, 1.0 * s + 0.4, pz); ball(0.16, c, px + 0.3, 1.2 * s + 0.4, pz + 0.3, { seg: 6 }); ball(0.14, c, px - 0.25, 1.0 * s + 0.5, pz + 0.35, { seg: 6 });
             terrain.wall(px - 0.45, px + 0.45, pz - 0.45, pz + 0.45, 1.6);
@@ -174,9 +186,11 @@ export default {
         {
           const wx = 36, wz = -16;
           foot(wx, wz, 3, 3);
-          for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; cyl(0.1, 0.16, 15, '#ffffff', wx + Math.cos(a) * 1.1, 0, wz + Math.sin(a) * 1.1, { seg: 5 }); }
-          for (let y = 2; y < 15; y += 3) put(new THREE.TorusGeometry(1.15, 0.07, 4, 4).rotateX(Math.PI / 2).rotateY(Math.PI / 4), toon(C.green), wx, y, wz, { cast: false });
-          cyl(1.4, 1.4, 0.4, C.green, wx, 15, wz, { seg: 12 }); ball(0.4, C.banana, wx, 15.8, wz);
+          // a turned mast (docs/design/13 §11): a wide foot, a slim shaft with three green collars, a crow's-nest deck
+          const WR = (y) => 0.46 + 0.95 * Math.pow(1 - Math.min(1, y / 9), 2.2);
+          T.lathe([[1.5, 0], [1.55, 0.22], [WR(0.5), 0.5], [WR(1.5), 1.5], [WR(3), 3], [WR(5), 5], [WR(8), 8], [0.46, 14.3]], '#ffffff', wx, 0, wz, { seg: low ? 8 : 14, smooth: false });
+          for (const y of [3.2, 7, 10.8]) cyl(WR(y) + 0.1, WR(y) + 0.12, 0.6, C.green, wx, y, wz, { seg: 12, cast: false });
+          T.lathe([[0.46, 14.2], [0.9, 14.7], [1.45, 14.95], [1.5, 15.3], [1.3, 15.4]], C.green, wx, 0, wz, { seg: low ? 8 : 14, smooth: false }); ball(0.4, C.banana, wx, 15.8, wz);
           cups = h.anim(wx, 16.3, wz, (S) => { for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2; S.cyl(0.03, 0.03, 1.2, SILVER, Math.cos(a) * 0.6, 0, -Math.sin(a) * 0.6, { rz: Math.PI / 2, ry: a, seg: 4 }); S.ball(0.26, [C.red, '#ffffff', C.banana][i], Math.cos(a) * 1.2, 0, -Math.sin(a) * 1.2); } S.cyl(0.08, 0.08, 0.5, SILVER, 0, -0.25, 0, { seg: 5 }); });
           terrain.wall(34.5, 37.5, -17.5, -14.5, 18);
           h.placeSign('WEATHER TOWER', wx, 3.6, wz + 1.6);
@@ -187,12 +201,13 @@ export default {
         {
           const cx = -40, cz = 26;
           foot(cx, cz, 9.4, 10.4);
-          block(9.0, 4.2, 10.0, '#ffffff', cx, 0, cz);
-          block(9.6, 0.5, 10.6, C.green, cx, 4.1, cz, { r: 0.25 });
-          cyl(1.4, 1.4, 1.4, '#ffffff', cx - 1.5, 4.5, cz - 1.5, { seg: 14 }); put(new THREE.SphereGeometry(1.4, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), toon(CYAN), cx - 1.5, 5.9, cz - 1.5);   // an observatory bump
+          T.tblock(9.0, 4.2, 10.0, '#ffffff', cx, 0, cz, { r: 0.5, top: 0.96 });
+          T.slab(roundShape(9.7, 1.0, 0.7, { top: true }), 10.7, C.green, cx, 4.06, cz, { bevel: 0.18 });
+          cyl(1.4, 1.4, 1.6, '#ffffff', cx - 1.5, 4.7, cz - 1.5, { seg: 14 }); put(new THREE.SphereGeometry(1.4, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), toon(CYAN), cx - 1.5, 6.3, cz - 1.5);   // an observatory bump
           block(2.0, 3.0, 0.3, INK, cx + 4.55, 0, cz + 2.5, { r: 0.2, ry: Math.PI / 2 });
           for (const wz2 of [-2.5, 0]) block(0.2, 1.4, 1.8, CYAN, cx + 4.55, 1.6, cz + wz2, { r: 0.1, cast: false });
-          for (let i = 0; i < 3; i++) block(1.6, 1.3, 0.2, CYAN, cx - 2.6 + i * 2.6, 1.6, cz + 5.05, { r: 0.1, cast: false });
+          const frame = (w, h, d, c, x, y, z, sill = true) => { T.slab(archShape(w + 0.44, h + 0.22), d * 0.7, c, x, y - 0.22, z - 0.06, { cast: false }); if (sill) T.block(w + 0.8, 0.18, 0.4, c, x, y - 0.36, z + 0.02, { r: 0.08, cast: false }); };   // window and door trim (docs/design/13 §12)
+          for (let i = 0; i < 3; i++) { frame(1.6, 1.6, 0.24, C.green, cx - 2.6 + i * 2.6, 1.5, cz + 4.88); T.slab(archShape(1.6, 1.6), 0.24, CYAN, cx - 2.6 + i * 2.6, 1.5, cz + 4.88, { cast: false }); }
           terrain.wall(-44.5, -35.5, 21, 31, 4.5);
           h.placeSign('TEST LAB', cx, 5.6, cz + 5.2);
           h.reserve(-46, -34, 19.5, 33);

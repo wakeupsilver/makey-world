@@ -15,8 +15,8 @@
 // and Two Sides of the Story (ela-04) on the radio boat. Two fixes: a jetty at x 18…23 so #warp=…,boat lands on
 // planks (it used to drop you into the water), and the buoy bell floats where you can reach it from the beach.
 import * as THREE from 'three';
-import { buildSubjectTray, vcGeometry } from './toy-kit.js';
-import { toon, canvasTex } from '../engine/toybox.js';
+import { buildSubjectTray, vcGeometry, pennant } from './toy-kit.js';
+import { toon, canvasTex, archShape, roundShape } from '../engine/toybox.js';
 import { CLIP, C, INK, SILVER, CYAN, WOOD } from '../engine/clip-palette.js';
 import { Q } from '../engine/quality.js';
 import { buildPlotHill } from './activities/harbor.js';
@@ -61,7 +61,9 @@ export default {
           build: (T, h, x, y, z) => { buoyBob = h.anim(x, -0.3, z, (S) => { S.cyl(0.75, 0.9, 0.7, C.red, 0, 0, 0, { pop: true }); S.cyl(0.78, 0.78, 0.18, '#ffffff', 0, 0.55, 0); for (const s of [-1, 1]) S.block(0.12, 1.3, 0.12, SILVER, s * 0.4, 0.7, 0, { r: 0 }); S.block(1.0, 0.14, 0.14, SILVER, 0, 1.95, 0, { r: 0 }); S.cone(0.36, 0.5, C.banana, 0, 1.4, 0, { pop: true }); S.ball(0.1, INK, 0, 1.35, 0); }); },
           onUse: (c) => { c.sfx.play('buoyBell'); c.caption('[clang… the buoy bell rings]'); if (buoyBob) buoyBob.userData.ring = 1; } },
         { at: [16, 0, -16], label: 'Blow the foghorn', capY: 2.4,
-          build: (T, h, x, y, z) => { T.cyl(0.35, 0.4, 1.6, '#ffffff', x, -0.6, z); T.cyl(0.42, 0.42, 0.2, C.red, x, 0.4, z); T.put(new THREE.CylinderGeometry(0.22, 0.62, 1.3, 14, 1, true).rotateX(Math.PI / 2).rotateY(-0.6), toon(C.banana, { side: THREE.DoubleSide }), x, 1.5, z + 0.1, { pop: true }); T.ball(0.26, C.red, x, 1.3, z - 0.4); },
+          build: (T, h, x, y, z) => { T.cyl(0.35, 0.4, 1.6, '#ffffff', x, -0.6, z); T.lathe([[0.4, 0.4], [0.46, 0.46], [0.46, 0.58], [0.3, 0.7], [0.16, 0.9], [0.14, 1.3]], C.red, x, 0, z, { smooth: false });
+            const bell = [[0.12, 0], [0.14, 0.4], [0.24, 0.75], [0.44, 1.02], [0.7, 1.2], [0.78, 1.24], [0.7, 1.25], [0.36, 1.05], [0.12, 0.6]].map(([r, hh]) => new THREE.Vector2(r, hh));   // a turned horn with a flared lip
+            T.put(new THREE.LatheGeometry(bell, 18).rotateX(Math.PI / 2).rotateY(-0.6), toon(C.banana), x + 0.32, 1.5, z - 0.46, { pop: true }); T.ball(0.3, C.red, x + 0.42, 1.5, z - 0.62); },
           onUse: (c) => { c.sfx.note(43, 1.4, 'sawtooth', 0.12); c.caption('[BWAAAMP — the foghorn]'); } },
         { at: [-6, 0, 18], label: 'Play the dock planks', solid: 1.2, capY: 1.6,
           build: (T, h, x, y, z) => { T.block(3.0, 0.55, 1.5, WOOD, x, 0, z, { r: 0.12 }); T.foot(x, z, 3, 1.5); for (let i = 0; i < 7; i++) T.block(0.34, 0.14, 1.25 - i * 0.08, [C.red, C.orange, C.banana, C.green, '#39c8ff', '#7a5cff', '#ff8fb0'][i], x - 1.05 + i * 0.35, 0.55, z, { r: 0.04, pop: true }); for (const s of [-1, 1]) T.ball(0.12, '#ffffff', x + s * 1.35, 0.95, z + 0.6, { seg: 8 }); },
@@ -136,18 +138,23 @@ export default {
         {
           const [lx, lz] = LH;
           foot(lx, lz, 6.4, 6.4);
-          cyl(3.2, 3.4, 0.6, '#ffffff', lx, 0, lz);
-          cyl(2.2, 2.95, 15.4, '#ffffff', lx, 0.6, lz, { seg: low ? 14 : 22 });
-          for (let i = 0; i < 4; i++) cyl(2.75 - i * 0.2 + 0.08, 2.88 - i * 0.2 + 0.08, 1.6, C.red, lx, 2.4 + i * 3.4, lz, { seg: low ? 14 : 22, cast: false });
-          cyl(2.7, 2.7, 0.35, '#ffffff', lx, 15.9, lz, { seg: low ? 14 : 22 });                          // the gallery
+          // a turned tower (docs/design/13 §11): a stepped foot, a shaft that flares out toward the ground, four red
+          // bands that follow the same curve, a gallery that swells out under the lamp room, an onion roof
+          const seg = low ? 14 : 24, RT = (y) => 2.15 + 1.05 * Math.pow(1 - Math.min(1, y / 15.8), 1.8);
+          const prof = (y0, y1, grow = 0, n = 6) => Array.from({ length: n + 1 }, (_, i) => { const y = y0 + (y1 - y0) * i / n; return [RT(y) + grow, y]; });
+          T.lathe([[3.55, 0], [3.6, 0.22], [3.36, 0.5], [3.3, 0.66]], '#ffffff', lx, 0, lz, { seg, smooth: false });
+          T.lathe(prof(0.5, 15.9, 0, low ? 6 : 10), '#ffffff', lx, 0, lz, { seg, smooth: false });
+          for (let i = 0; i < 4; i++) T.lathe(prof(2.4 + i * 3.4, 4.0 + i * 3.4, 0.07, 3), C.red, lx, 0, lz, { seg, smooth: false, cast: false });
+          T.lathe([[2.1, 15.5], [2.5, 15.75], [2.95, 15.95], [3.0, 16.2], [2.8, 16.28]], '#ffffff', lx, 0, lz, { seg, smooth: false });   // the gallery
           for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; cyl(0.06, 0.06, 0.8, INK, lx + Math.cos(a) * 2.55, 16.2, lz + Math.sin(a) * 2.55, { seg: 4, cast: false }); }
           put(new THREE.TorusGeometry(2.55, 0.07, 4, low ? 18 : 28).rotateX(Math.PI / 2), toon(INK), lx, 17.0, lz, { cast: false });
           cyl(1.6, 1.6, 2.2, CYAN, lx, 16.25, lz, { seg: low ? 12 : 18 });                              // the lamp room
           ball(0.85, C.banana, lx, 17.2, lz);
-          cone(2.25, 1.9, C.red, lx, 18.45, lz, { seg: low ? 12 : 18 }); ball(0.35, C.banana, lx, 20.5, lz);
-          block(1.4, 2.2, 0.5, INK, lx, 0.5, lz + 2.65, { r: 0.3 });                                    // the door (faces you)
-          block(1.9, 0.5, 0.6, C.banana, lx, 2.65, lz + 2.7, { r: 0.12 });
-          for (let i = 0; i < 3; i++) block(0.9, 0.9, 0.6, CYAN, lx, 5.2 + i * 3.4, lz + 2.55 - i * 0.18, { r: 0.2, cast: false });   // round windows
+          T.lathe([[2.45, 18.4], [2.4, 18.56], [1.7, 18.95], [0.9, 19.6], [0.36, 20.3], [0.16, 20.7]], C.red, lx, 0, lz, { seg: low ? 12 : 18 }); ball(0.35, C.banana, lx, 20.8, lz);
+          pennant(T, lx, 20.9, lz, C.banana, { h: 1.6 });
+          T.slab(archShape(2.2, 3.1), 0.5, C.banana, lx, 0.55, lz + RT(1.6) - 0.2);                     // the door (faces you): a banana arch round an ink door
+          T.slab(archShape(1.5, 2.6), 0.5, INK, lx, 0.6, lz + RT(1.6) - 0.1, { cast: false });
+          for (let i = 0; i < 3; i++) { const wy = 5.6 + i * 3.4; put(new THREE.CylinderGeometry(0.52, 0.52, 0.3, low ? 10 : 16).rotateX(Math.PI / 2), toon(CYAN), lx, wy, lz + RT(wy) - 0.06, { cast: false }); }   // round windows
           k.terrain.wall(-36, -30, -47, -41, 20);
           h.placeSign('LIGHTHOUSE', lx, 4.4, lz + 3.2);
           // the beam: two pale cones that sweep the harbor (its own mesh)
@@ -161,16 +168,19 @@ export default {
           const [bx, bz] = BOAT;
           k.terrain.wall(17, 27, -40, -36, 3);
           boatGrp = h.anim(bx, 0, bz, (S) => {
-            S.block(10.2, 1.7, 4.2, C.banana, 0, -0.65, 0, { r: 0.7 });
-            S.block(10.4, 0.28, 4.4, C.red, 0, 0.25, 0, { r: 0.14 });
-            S.block(9.4, 0.08, 3.5, '#ffffff', 0, 0.98, 0, { r: 0 });
-            S.block(2.6, 1.7, 2.6, C.banana, 4.6, -0.65, 0, { r: 0.7, ry: Math.PI / 4 });   // the bow
-            S.block(4.0, 2.25, 3.0, '#ffffff', -1, 1.05, 0, { r: 0.3 });                  // the cabin
-            S.block(4.4, 0.3, 3.4, C.red, -1, 3.25, 0, { r: 0.14 });
-            for (const wx of [-2.1, 0.1]) S.block(1.1, 0.8, 0.1, CYAN, wx, 2.1, 1.52, { r: 0.08, cast: false });
-            S.cyl(0.08, 0.08, 8.3, SILVER, 2, 1.05, 0, { seg: 6 });                         // the radio mast
+            // a boat-shaped hull (docs/design/13 §11): one outline (round stern, pointed bow) pushed up three times —
+            // the banana hull, the red gunwale, the white deck. Same length, beam and deck height as before.
+            const hull = (len, wid, bow) => { const s = new THREE.Shape(), a = len / 2, b = wid / 2; s.moveTo(-a + 0.9, -b); s.lineTo(a - 1.4, -b); s.quadraticCurveTo(a + bow * 0.45, -b * 0.82, a + bow, 0); s.quadraticCurveTo(a + bow * 0.45, b * 0.82, a - 1.4, b); s.lineTo(-a + 0.9, b); s.quadraticCurveTo(-a, b, -a, b - 0.9); s.lineTo(-a, -b + 0.9); s.quadraticCurveTo(-a, -b, -a + 0.9, -b); return s; };
+            const up = { rx: -Math.PI / 2 };
+            S.slab(hull(10.2, 4.2, 2.3), 1.7, C.banana, 0, 0.2, 0, { ...up, bevel: 0.34 });
+            S.slab(hull(10.5, 4.5, 2.45), 0.3, C.red, 0, 0.39, 0, { ...up, bevel: 0.12 });
+            S.slab(hull(9.4, 3.5, 1.9), 0.1, '#ffffff', 0, 1.01, 0, { ...up, bevel: 0 });
+            S.tblock(4.0, 2.25, 3.0, '#ffffff', -1, 1.05, 0, { r: 0.45, top: 0.88 });                  // the cabin
+            S.slab(roundShape(4.5, 0.6, 0.34, { top: true }), 3.5, C.red, -1, 3.18, 0, { bevel: 0.12 });
+            for (const wx of [-2.0, 0.0]) S.put(new THREE.CylinderGeometry(0.44, 0.44, 0.14, low ? 10 : 16).rotateX(Math.PI / 2), toon(CYAN), wx, 2.15, 1.4, { cast: false });   // portholes
+            S.lathe([[0.2, 1.05], [0.12, 1.5], [0.08, 4], [0.07, 9.35]], SILVER, 2, 0, 0, { seg: 6, smooth: false });   // the radio mast
             S.ball(0.32, C.red, 2, 9.6, 0);
-            S.block(1.4, 0.55, 0.12, '#ffffff', 2, 6.6, 0, { r: 0.04 });                    // a little flag
+            { const f = new THREE.Shape(); f.moveTo(0, 0); f.lineTo(1.5, -0.38); f.lineTo(0, -0.76); f.closePath(); S.slab(f, 0.07, '#ffffff', 2.08, 7.3, 0, { bevel: 0, sway: 1.6, cast: false }); }   // a pennant: it drifts in the breeze
             for (const s of [-1, 1]) for (let i = 0; i < 4; i++) S.cyl(0.26, 0.26, 0.2, i % 2 ? C.red : '#ffffff', -3.6 + i * 2.4, 0.42, s * 2.25, { rx: Math.PI / 2, seg: 10 });   // fenders
             S.put(new THREE.TorusGeometry(0.42, 0.13, 6, 14), toon(C.red), -1, 2.1, -1.55);
           });
@@ -184,12 +194,13 @@ export default {
         {
           const cx = -40, cz = 2;
           foot(cx, cz, 10, 8);
-          block(9.6, 5.0, 7.6, '#ffffff', cx, 0, cz);
-          block(10.2, 0.5, 8.2, C.banana, cx, 4.9, cz, { r: 0.24 });
-          block(2.2, 3.0, 0.4, INK, cx - 2.6, 0, cz + 3.75, { r: 0.2 });                         // the door
-          block(3.6, 1.8, 0.2, CYAN, cx + 2.1, 1.8, cz + 3.82, { r: 0.12, cast: false });          // the shop window
+          T.tblock(9.6, 5.0, 7.6, '#ffffff', cx, 0, cz, { r: 0.5, top: 0.96, topZ: 0.94 });      // a toy shop: it leans in, under a loaf roof
+          T.slab(roundShape(10.3, 1.2, 0.8, { top: true }), 8.3, C.banana, cx, 4.86, cz, { bevel: 0.18 });
+          T.slab(archShape(2.9, 3.5), 0.3, C.banana, cx - 2.6, 0, cz + 3.6, { cast: false });   // a banana surround (docs/design/13 §12)
+          T.slab(archShape(2.3, 3.2), 0.4, INK, cx - 2.6, 0, cz + 3.66);                           // the door
+          T.slab(roundShape(3.6, 1.8, 0.6), 0.24, CYAN, cx + 2.1, 1.7, cz + 3.66, { cast: false });   // the shop window
           // the pencil lying across the roof
-          const g = new THREE.Group(); g.position.set(cx + 0.4, 6.0, cz - 0.6); g.rotation.y = 0.35; T.root.add(g);
+          const g = new THREE.Group(); g.position.set(cx + 0.4, 6.62, cz - 0.6); g.rotation.y = 0.35; T.root.add(g);
           put(new THREE.CylinderGeometry(0.6, 0.6, 7.6, 6).rotateZ(Math.PI / 2), toon(C.banana), 0, 0, 0, { parent: g });
           put(new THREE.ConeGeometry(0.6, 1.5, 6).rotateZ(-Math.PI / 2), toon('#f3d2a2'), 4.55, 0, 0, { parent: g });
           put(new THREE.ConeGeometry(0.22, 0.55, 6).rotateZ(-Math.PI / 2), toon(INK), 5.1, 0, 0, { parent: g });
@@ -210,13 +221,17 @@ export default {
         {
           const cx = 40, cz = 20;
           foot(cx, cz, 12, 9);
-          block(11.6, 6.2, 8.6, C.red, cx, 0, cz);
-          block(12.2, 0.6, 9.2, C.banana, cx, 6.1, cz, { r: 0.28 });
-          block(8.4, 4.6, 0.3, '#ffffff', cx, 0.2, cz + 4.35, { r: 0.1 });                     // the stage frame
-          for (const s of [-1, 1]) block(3.6, 4.0, 0.3, '#b80c22', cx + s * 2.05, 0.3, cz + 4.5, { r: 0.4 });   // curtains
-          block(8.4, 0.9, 0.5, C.banana, cx, 4.55, cz + 4.5, { r: 0.16 });                      // the marquee
+          T.tblock(11.6, 6.2, 8.6, C.red, cx, 0, cz, { r: 0.5, top: 0.97, topZ: 0.95 });
+          T.slab(roundShape(12.3, 1.5, 1.2, { top: true }), 9.3, C.banana, cx, 6.02, cz, { bevel: 0.2 });   // a loaf roof
+          T.slab(roundShape(8.8, 4.9, 1.4, { top: true }), 0.4, '#ffffff', cx, 0.1, cz + 4.3);               // the proscenium
+          T.slab(roundShape(7.9, 4.4, 1.1, { top: true }), 0.4, INK, cx, 0.1, cz + 4.36, { cast: false });   // the dark stage
+          for (const s of [-1, 1]) {   // curtains drawn back
+            const c = new THREE.Shape(); c.moveTo(s * 0.1, 4.3); c.lineTo(s * 3.4, 4.3); c.quadraticCurveTo(s * 3.9, 4.2, s * 3.9, 3.6); c.lineTo(s * 3.9, 0); c.lineTo(s * 2.7, 0); c.quadraticCurveTo(s * 2.4, 2.7, s * 0.1, 4.3);
+            T.slab(c, 0.3, '#b80c22', cx, 0.14, cz + 4.52, { bevel: 0.08, cast: false });
+          }
+          block(8.4, 0.9, 0.5, C.banana, cx, 4.8, cz + 4.5, { r: 0.3 });                        // the marquee
           for (let i = 0; i < 2; i++) {   // two sets of bulbs that take turns
-            const pos = []; for (let j = 0; j < 11; j++) pos.push([cx - 4.0 + j * 0.8, 5.0 + (j % 2 === i ? 0 : 0.0), cz + 4.82]);
+            const pos = []; for (let j = 0; j < 11; j++) pos.push([cx - 4.0 + j * 0.8, 5.25, cz + 4.82]);
             const geos = pos.filter((_, j) => j % 2 === i).map(([x2, y2, z2]) => new THREE.SphereGeometry(0.16, 8, 6).translate(x2, y2, z2));
             const m = new THREE.Mesh(mergeAll(geos), toon(i ? '#ffffff' : C.orange, { basic: true })); scene.add(m); bulbs.push(m);
           }
@@ -229,10 +244,12 @@ export default {
         {
           const fx = 4, fz = 14;
           foot(fx, fz, 6.6, 6.6);
-          cyl(3.2, 3.4, 0.75, '#ffffff', fx, 0, fz, { seg: low ? 18 : 28 });
+          T.lathe([[3.55, 0], [3.6, 0.2], [3.3, 0.44], [3.36, 0.66], [3.2, 0.78], [2.96, 0.74], [2.94, 0.56]], '#ffffff', fx, 0, fz, { seg: low ? 18 : 28, smooth: false });   // a turned basin
           put(new THREE.TorusGeometry(3.2, 0.28, 8, low ? 22 : 32).rotateX(Math.PI / 2), toon(C.banana), fx, 0.78, fz);
           cyl(2.9, 2.9, 0.06, WATER, fx, 0.66, fz, { seg: low ? 18 : 28, cast: false });
-          cyl(0.6, 0.8, 1.6, '#ffffff', fx, 0.7, fz, { seg: 12 }); cyl(1.4, 1.2, 0.3, C.banana, fx, 2.2, fz, { seg: 14 }); ball(0.55, '#39c8ff', fx, 2.75, fz);
+          T.lathe([[0.95, 0.66], [0.7, 0.9], [0.42, 1.4], [0.46, 1.9], [0.8, 2.2]], '#ffffff', fx, 0, fz, { seg: low ? 10 : 16 });   // the stem
+          T.lathe([[0.5, 2.05], [1.2, 2.2], [1.6, 2.42], [1.66, 2.6], [1.5, 2.64]], C.banana, fx, 0, fz, { seg: low ? 12 : 18 });   // the bowl
+          ball(0.55, '#39c8ff', fx, 2.9, fz);
           k.terrain.wall(fx - 3.2, fx + 3.2, fz - 3.2, fz + 3.2, 1.0);
           h.reserve(fx - 7, fx + 7, fz - 7, fz + 7);
         }
@@ -274,7 +291,7 @@ export default {
           // framed for one: through the 30° follow lens they were a wall of foil; QA3 P1-7)
           pm.sceneShot = { pos: [0, 6.8, 13.5], look: [0, 1.7, 0], fov: 46 }; pm.lessonFov = 60;
           const wrenAt = anchor.clone().add(new THREE.Vector3(1.0, 3.2, -0.5).applyAxisAngle(new THREE.Vector3(0, 1, 0), f));
-          k.npc({ who: 'wren', at: wrenAt, yaw: f, height: 2.0, bark: ['Mind the book drop, dear.', 'Every story has a shape. Ours is a hill.', 'A topic is a word. A theme is an idea you can keep.'] });
+          k.npc({ who: 'wren', at: wrenAt, yaw: f, height: 2.35, bark: ['Mind the book drop, dear.', 'Every story has a shape. Ours is a hill.', 'A topic is a word. A theme is an idea you can keep.'] });
           const right = new THREE.Vector3(Math.cos(f), 0, -Math.sin(f));
           for (let t = -8.5; t <= 8.5; t += 1) { const p = anchor.clone().addScaledVector(right, t); h.reserve(p.x - 2, p.x + 2, p.z - 2, p.z + 2); }
           h.sign('PLOT MOUNTAIN', anchor.x, 6.4, anchor.z, 'pin-sub', h.near(anchor.x, anchor.z, 13));   // only when you walk up

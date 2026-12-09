@@ -142,7 +142,7 @@ function bubbleMat(kind) {
  * npc({ who, at, yaw, bark: [lines], sideQuest? }) → record with .char (the character), .bubble.
  * bark lines are strings or { who, text }. sideQuest: { id, title, intro: [lines], start(ctx, rec) } — see kit.js.
  */
-export function npc({ who, at, yaw = 0, bark = [], sideQuest = null, name, char = null, height = 2.2 }) {
+export function npc({ who, at, yaw = 0, bark = [], sideQuest = null, name, char = null, height = 2.75 }) {
   const c = char || makeCast(who);
   c.position.copy(at); c.rotation.y = yaw;
   const bubble = M(new THREE.PlaneGeometry(0.5, 0.5), bubbleMat(sideQuest ? '!' : '…'));

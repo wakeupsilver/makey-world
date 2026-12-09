@@ -63,6 +63,27 @@ export function roundedCylGeometry(rt, rb, h, b, seg = 18, arc = 2) {
   return new THREE.LatheGeometry(pts, seg);
 }
 
+/** Narrow a geometry toward its top (x by `top`, z by `topZ` at its highest point; its base stays). Returns it. */
+export function tapered(g, top = 0.86, topZ = top) {
+  g.computeBoundingBox(); const y0 = g.boundingBox.min.y, hh = (g.boundingBox.max.y - y0) || 1, p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const t = (p.getY(i) - y0) / hh; p.setX(i, p.getX(i) * (1 + (top - 1) * t)); p.setZ(i, p.getZ(i) * (1 + (topZ - 1) * t)); }
+  g.computeVertexNormals(); return g;
+}
+// ---- designed outlines for T.slab (docs/design/13 §11): x right, y up, the base on y = 0, centered on x ----
+/** A doorway / window / gable with a round top: w wide, h tall to the crown. */
+export function archShape(w, h) { const s = new THREE.Shape(), r = w / 2; s.moveTo(-r, 0); s.lineTo(r, 0); s.lineTo(r, Math.max(0, h - r)); s.absarc(0, Math.max(0, h - r), r, 0, Math.PI, false); s.lineTo(-r, 0); return s; }
+/** A rounded rectangle, w × h, corner radius cr (o.top: only the top corners are round). */
+export function roundShape(w, h, cr, o = {}) {
+  const s = new THREE.Shape(), a = w / 2, c = Math.min(cr, a, h / 2), b = o.top ? 0 : c;
+  s.moveTo(-a + b, 0); s.lineTo(a - b, 0); if (b) s.quadraticCurveTo(a, 0, a, b); s.lineTo(a, h - c); s.quadraticCurveTo(a, h, a - c, h); s.lineTo(-a + c, h); s.quadraticCurveTo(-a, h, -a, h - c); s.lineTo(-a, b); if (b) s.quadraticCurveTo(-a, 0, -a + b, 0);
+  return s;
+}
+/** An awning's edge: a band w wide and h tall whose lower edge is n round scallops (it hangs down from y = 0). */
+export function scallopShape(w, h, n) {
+  const s = new THREE.Shape(), sw = w / n, r = sw / 2; s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, -h + r);
+  for (let i = n - 1; i >= 0; i--) s.absarc(-w / 2 + sw * (i + 0.5), -h + r, r, 0, Math.PI, true);
+  s.lineTo(-w / 2, 0); return s;
+}
 /** A canvas texture (sRGB). draw(g, w, h). o.repeat = [u, v] tiles it. */
 export function canvasTex(w, h, draw, o = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
@@ -143,6 +164,54 @@ export function boardStub(g, a, b, w, px) {
 export function boardEdge(g, x0, z0, w, d, inset = 1.5, lw = 0.2) {
   g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = lw; g.beginPath(); g.roundRect(x0 + inset, z0 + inset, w - 2 * inset, d - 2 * inset, 2.4); g.stroke();
 }
+/**
+ * The board's solder mask (docs/design/13 §11): what makes a flat mat read as a Makey Makey board at first glance.
+ * Two tones of the district's own tint in a big quiet checker (it also shows speed as you walk), and copper under
+ * the mask: bundles of thin traces with 45° bends that end in vias, in the district's trace color. No words, no
+ * symbols; low contrast on purpose (the lime next-lesson pin stays the loudest thing). Paint it right after the
+ * ground fill, under the roads. D = { ground, trace }; o.cell = checker size, o.seed, o.density (bundles per 100 m²).
+ */
+export function boardMask(g, x0, z0, w, d, D, o = {}) {
+  if (!GFX.on) return;
+  const cell = o.cell || 6, x1 = x0 + w, z1 = z0 + d;
+  g.save(); g.beginPath(); g.rect(x0, z0, w, d); g.clip();
+  g.globalAlpha = o.tone ?? 0.3; g.fillStyle = D.trace;
+  for (let ix = Math.floor(x0 / cell); ix * cell < x1; ix++) for (let iz = Math.floor(z0 / cell); iz * cell < z1; iz++) if ((ix + iz) & 1) g.fillRect(ix * cell, iz * cell, cell, cell);
+  let s = (o.seed || 5) >>> 0; const R = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const n = Math.round(w * d / 100 * (o.density ?? 0.6));
+  g.globalAlpha = o.ink ?? 0.8; g.strokeStyle = D.trace; g.lineCap = 'round'; g.lineJoin = 'round';
+  for (let i = 0; i < n; i++) {
+    let x = x0 + 2 + R() * (w - 4), z = z0 + 2 + R() * (d - 4), dir = Math.floor(R() * 8);
+    const pts = [[x, z]], segs = 2 + Math.floor(R() * 3), lanes = 1 + Math.floor(R() * 3);
+    for (let k = 0; k < segs; k++) { const len = 3 + R() * 7, a = dir * Math.PI / 4; x += Math.cos(a) * len; z += Math.sin(a) * len; pts.push([x, z]); dir = (dir + (R() < 0.5 ? 1 : 7)) % 8; }
+    for (let l = 0; l < lanes; l++) {
+      const off = (l - (lanes - 1) / 2) * 0.62;
+      const ps = pts.map(([px, pz], j) => {   // the lane, offset sideways (mitred at the 45° bends)
+        const [ax, az] = pts[Math.max(0, j - 1)], [bx, bz] = pts[Math.min(pts.length - 1, j + 1)], [cx, cz] = pts[j];
+        const n1 = j > 0 ? norm(cx - ax, cz - az) : null, n2 = j < pts.length - 1 ? norm(bx - cx, bz - cz) : null;
+        const mx = ((n1 ? -n1[1] : -n2[1]) + (n2 ? -n2[1] : -n1[1])) / 2, mz = ((n1 ? n1[0] : n2[0]) + (n2 ? n2[0] : n1[0])) / 2, m = (mx * mx + mz * mz) || 1;
+        return [px + mx / m * off, pz + mz / m * off];
+      });
+      g.lineWidth = 0.2; g.beginPath(); ps.forEach(([px, pz], j) => (j ? g.lineTo(px, pz) : g.moveTo(px, pz))); g.stroke();
+      for (const [vx, vz] of [ps[0], ps.at(-1)]) { g.fillStyle = D.ground; g.lineWidth = 0.16; g.beginPath(); g.arc(vx, vz, 0.3, 0, 7); g.fill(); g.stroke(); }   // a via at each end
+    }
+  }
+  g.restore();
+}
+const norm = (x, z) => { const l = Math.hypot(x, z) || 1; return [x / l, z / l]; };
+/**
+ * The EARTH strip: the row of plated clip holes along the near edge of a Makey Makey board. A tin-silver bar from
+ * (xa, z) to (xb, z), `h` deep, with a dark hole every `step`. Paint (no meshes); roads painted later cross it.
+ */
+export function boardEarth(g, xa, xb, z, px, o = {}) {
+  if (!GFX.on) return;
+  const h = o.h || 1.25, step = o.step || 2.6, n = Math.max(1, Math.floor((xb - xa - 1) / step)), x0 = (xa + xb) / 2 - (n - 1) * step / 2;
+  const bar = (dz, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(xa, z - h / 2 + dz, xb - xa, h, h / 2); g.fill(); };
+  lift(g, px, true, o.shadow || 'rgba(90,40,70,.3)'); bar(0.1, CLIP.gray.hi); lift(g, px, false); bar(0, SILVER);
+  g.strokeStyle = CLIP.gray.base; g.lineWidth = 0.08; g.beginPath(); g.roundRect(xa + 0.04, z - h / 2 + 0.04, xb - xa - 0.08, h - 0.08, h / 2); g.stroke();
+  for (let i = 0; i < n; i++) { g.fillStyle = CLIP.gray.base; g.beginPath(); g.arc(x0 + i * step, z, h * 0.25, 0, 7); g.fill(); g.fillStyle = D_HOLE; g.beginPath(); g.arc(x0 + i * step, z + h * 0.04, h * 0.16, 0, 7); g.fill(); }
+}
+const D_HOLE = CLIP.gray.shade;
 export function trace(g, pts, color, w) { g.strokeStyle = color; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); pts.forEach(([x, z], i) => (i ? g.lineTo(x, z) : g.moveTo(x, z))); g.stroke(); }
 export function via(g, x, z, r, color, hole) { g.fillStyle = color; g.beginPath(); g.arc(x, z, r, 0, 7); g.fill(); g.fillStyle = hole; g.beginPath(); g.arc(x, z, r * 0.45, 0, 7); g.fill(); }
 export function star(g, x, z, r) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; g[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rr, z + Math.sin(a) * rr); } g.closePath(); g.fill(); }
@@ -222,6 +291,23 @@ export function toySet({ r = 0.34 } = {}) {
       const b = o.r ?? Math.min(0.1, h * 0.4, Math.min(rt, rb) * 0.3);   // soft rims on MEDIUM+ (not on textured or hair-thin parts)
       const g = (low || o.mat || o.seg < 12 || b < 0.03) ? new THREE.CylinderGeometry(rt, rb, h, o.seg || (low ? 10 : 18)) : roundedCylGeometry(rt, rb, h, b, o.seg || 18);
       return T.put(g, o.mat || toon(color), x, y + h / 2, z, o);
+    },
+    /** A pillowy box that narrows toward the top (top = its width at the top, 1 = straight): the chunky toy stance. */
+    tblock(w, h, d, color, x, y, z, o = {}) { return T.put(tapered(T.boxGeo(w, h, d, o.r ?? r), o.top ?? 0.86, o.topZ ?? o.top ?? 0.86), o.mat || toon(color), x, y + h / 2, z, o); },
+    /** A turned shape standing on y: pts = [[radius, height], …] from the bottom up, drawn as a smooth curve through
+     *  them (o.smooth: false keeps the corners; LOW always does). Its ends are closed. */
+    lathe(pts, color, x, y, z, o = {}) {
+      let v = pts.map(([rr, hh]) => new THREE.Vector2(Math.max(0.001, rr), hh));
+      if (o.smooth !== false && !low && v.length > 2) v = new THREE.SplineCurve(v).getPoints(o.div || v.length * 3).map((q) => new THREE.Vector2(Math.max(0.001, q.x), q.y));
+      if (v[0].x > 0.002) v.unshift(new THREE.Vector2(0.001, v[0].y)); if (v.at(-1).x > 0.002) v.push(new THREE.Vector2(0.001, v.at(-1).y));
+      return T.put(new THREE.LatheGeometry(v, o.seg || (low ? 12 : 22)), o.mat || toon(color), x, y, z, o);
+    },
+    /** A flat outline (a THREE.Shape: x right, y up) made `depth` thick with soft edges, centered on its depth. */
+    slab(shape, depth, color, x, y, z, o = {}) {
+      const b = low ? 0 : Math.min(o.bevel ?? 0.1, depth * 0.4);
+      const g = new THREE.ExtrudeGeometry(shape, { depth: depth - 2 * b, bevelEnabled: b > 0.01, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 2, curveSegments: low ? 4 : (o.curve || 8) });
+      g.translate(0, 0, -(depth - 2 * b) / 2);
+      return T.put(g, o.mat || toon(color), x, y, z, o);
     },
     /** A sphere centered at y. */
     ball(rad, color, x, y, z, o = {}) { return T.put(new THREE.SphereGeometry(rad, o.seg || (low ? 8 : 14), low ? 6 : 10), o.mat || toon(color), x, y, z, o); },

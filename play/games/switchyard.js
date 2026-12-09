@@ -394,6 +394,35 @@ function makeHum(sfx) {
   return { start, set, stop, get on() { return !!h && h.on; } };
 }
 
+/**
+ * The quiet board mat (docs/design/13 §9b), the same in every lesson game that prints a mat: the overworld's solder
+ * mask at mat size. Two tones of the mat's own color in a big checker and a few thin traces ending in vias, low
+ * contrast (the cast and the pads stay the loudest things). g = 2D canvas, w × h in px, px = px per world unit.
+ * o = { base, trace, r: corner radius px, ground: the color round the corners (else they print black), rim: an
+ * optional clip-color rim, rimW, seed, checker: false for no checker (a mat under a counting lesson) }.
+ */
+function quietMat(g, w, h, px, o) {
+  const cell = 3 * px;
+  if (o.ground) { g.fillStyle = o.ground; g.fillRect(0, 0, w, h); }
+  g.save();
+  g.beginPath(); g.roundRect(0, 0, w, h, o.r || 0); g.clip();
+  g.fillStyle = o.base; g.fillRect(0, 0, w, h);
+  g.globalAlpha = 0.16; g.fillStyle = o.trace;
+  if (o.checker !== false) for (let i = 0; i * cell < w; i++) for (let j = 0; j * cell < h; j++) if ((i + j) & 1) g.fillRect(i * cell, j * cell, cell, cell);
+  let s = (o.seed || 7) >>> 0; const R = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  g.globalAlpha = 0.5; g.strokeStyle = o.trace; g.lineWidth = Math.max(1.5, 0.1 * px); g.lineCap = 'round'; g.lineJoin = 'round';
+  const n = Math.max(3, Math.round((w * h) / (px * px) / 80));
+  for (let k = 0; k < n; k++) {
+    const x = px + R() * (w - 6 * px), y = px + R() * (h - 2 * px), a = px * (1.5 + R() * 2.5), b = px * (1 + R() * 2);
+    const d = (y > h / 2 ? -1 : 1) * px * (0.6 + R() * 0.6);
+    const pts = [[x, y], [x + a, y], [x + a + Math.abs(d), y + d], [x + a + Math.abs(d) + b, y + d]];
+    g.beginPath(); pts.forEach(([X, Y], i) => (i ? g.lineTo(X, Y) : g.moveTo(X, Y))); g.stroke();
+    for (const [X, Y] of [pts[0], pts[3]]) { g.fillStyle = o.base; g.beginPath(); g.arc(X, Y, 0.2 * px, 0, 7); g.fill(); g.stroke(); }
+  }
+  g.restore();
+  if (o.rim) { const lw = o.rimW || 0.4 * px, i = lw / 2 + 2; g.strokeStyle = o.rim; g.lineWidth = lw; g.beginPath(); g.roundRect(i, i, w - 2 * i, h - 2 * i, Math.max(0, (o.r || 0) - i)); g.stroke(); }
+}
+
 export function mount(root, ctx) {
   const { kit } = ctx;
   const { keys, sfx, hud } = kit;
@@ -496,7 +525,7 @@ export function mount(root, ctx) {
   const V3 = (x, y, z) => new T.Vector3(x, y, z);
 
   S.backdrop({
-    trees: [[-17, -10], [-21, -13], [17, -11], [21, -8.5], [-24, -6], [24, -14], [-13, -14], [14, -15.5]],
+    trees: [[-17, -10], [-21, -13], [17, -11], [24, -14]],   // the kit's default count (4)
     clouds: 5,
   });
   // Spark Works skyline: chunky factory blocks with roofs, a white stripe, lit windows and smokestacks, and a
@@ -529,17 +558,9 @@ export function mount(root, ctx) {
   }
   const puffs = S.instanced(S.geo.sphere(1, 9), S.mat('#ffffff'), 9);
   if (S.lean) { puffs.count(0); puffs.commit(); }
-  // The yard mat: mint with our own circuit traces and a red rim (brand), under the whole track.
-  S.mat2d(24.4, 17.4, (g, w, h) => {
-    g.fillStyle = '#cdf5dc'; g.beginPath(); g.roundRect(0, 0, w, h, 60); g.fill();
-    g.strokeStyle = '#cdf5dc'; g.lineWidth = 9; g.lineCap = 'round';
-    for (let i = 0; i < 16; i++) {
-      const y = 40 + ((i * 97) % (h - 80)), x = 30 + ((i * 211) % (w - 220)), d = i % 2 ? 36 : -36;
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 110, y); g.lineTo(x + 146, y + d); g.lineTo(x + 250, y + d); g.stroke();
-      g.beginPath(); g.arc(x, y, 14, 0, 7); g.stroke(); g.beginPath(); g.arc(x + 250, y + d, 9, 0, 7); g.fillStyle = '#cdf5dc'; g.fill();
-    }
-    g.strokeStyle = '#e8112d'; g.lineWidth = 14; g.beginPath(); g.roundRect(10, 10, w - 20, h - 20, 52); g.stroke();
-  }, { at: [-1.4, 0.03, 0.15], px: 36 });
+  // The yard mat under the whole track: the shared quiet board mat (docs/design/13 §9b), mint with a red rim.
+  S.mat2d(24.4, 17.4, (g, w, h) => quietMat(g, w, h, 36, { base: '#cdf5dc', trace: '#9be8bb', ground: '#cdf5dc', r: 60, rim: '#e8112d', rimW: 14, seed: 19 }),
+    { at: [-1.4, 0.03, 0.15], px: 36 });
 
   // ── the board (the source box: "a very good listener") ──
   const boardG = S.group({ at: [BOARD.x, 0, BOARD.z] });

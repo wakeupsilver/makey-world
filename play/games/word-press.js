@@ -640,34 +640,32 @@ export function mount(root, ctx) {
   const starPos = [];
   { const r = kit.rng('wp-stars'); for (let i = 0; i < 60; i++) starPos.push([r.range(-75, 75), r.range(18, 46), r.range(-70, -58), r.range(0.6, 1.4), r.range(0, 6)]); }
 
-  const houses = S.instanced(S.geo.box(1, 1, 1), S.mat('#ffffff'), 22, { colors: true });
-  const windows = S.instanced(S.geo.box(0.7, 0.8, 0.1), S.mat('#ffe566', { basic: true }), 44);
+  // far shore: a thin row of soft toy houses (docs/design/13 §9b: rounded, fewer, no window dots), one instanced draw
+  const houses = S.instanced(S.geo.box(1, 1, 1, 0.16), S.mat('#ffffff'), 11, { colors: true });
   {
-    const r = kit.rng('wp-town'); let w = 0;
-    for (let i = 0; i < 22; i++) {
-      const x = -44 + i * 4.1 + r.range(-0.6, 0.6), hh = r.range(2.6, 7.5), z = -27 - (i % 3) * 2.5, ww = r.range(2.4, 3.6);
+    const r = kit.rng('wp-town');
+    for (let i = 0; i < 11; i++) {
+      const x = -42 + i * 8.2 + r.range(-0.8, 0.8), hh = r.range(2.6, 7.5) * 0.8, z = -27 - (i % 2) * 2.5, ww = r.range(2.8, 3.8);
       houses.set(i, x, hh / 2 - 0.4, z, ww, hh, 2.4, 0, ['#ffd21a', '#ffffff', '#ff6a13', '#e8112d', '#00b85c'][i % 5]);
-      if (i % 2 === 0 || hh > 4.5) { windows.set(w++, x - ww * 0.22, hh * 0.62, z + 1.25); if (w < 44) windows.set(w++, x + ww * 0.22, hh * 0.35, z + 1.25); }
     }
-    houses.count(22); houses.commit(); windows.count(w); windows.commit();
+    houses.count(11); houses.commit();
   }
+  if (LEAN) houses.mesh.visible = false;   // lean: the far shore sat half-cut by the bezel's top edge (show less)
   const LH = S.group({ at: [-22, 0, -14] });
   S.cyl(1.6, 2.1, 2.4, { color: '#ffffff', parent: LH, at: [0, 1.2, 0] });
   S.cyl(1.35, 1.6, 2.4, { color: '#e8112d', parent: LH, at: [0, 3.6, 0] });
   S.cyl(1.15, 1.35, 2.4, { color: '#ffffff', parent: LH, at: [0, 6.0, 0] });
   S.cyl(1.0, 1.15, 2.2, { color: '#e8112d', parent: LH, at: [0, 8.3, 0] });
   const lhLamp = S.sphere(1.0, { parent: LH, at: [0, 10.0, 0], mat: S.mat('#fff3b8', { basic: true }) });
-  S.cone(1.4, 1.3, { color: INK, parent: LH, at: [0, 11.4, 0], seg: 8 });
+  S.sphere(1.3, { color: '#e8112d', parent: LH, at: [0, 11.4, 0], sy: 0.55 });   // a soft red dome cap (was a sharp ink cone)
   const beam = new T.Mesh(S.geo.cone(3.6, 26, 12), S.mat('#fff3b8', { basic: true, transparent: true, opacity: 0.2 }));
   const beamPivot = S.group({ parent: LH, at: [0, 10, 0] });
   beam.rotation.z = -Math.PI / 2; beam.position.x = -13; beamPivot.add(beam);
   const MOOR = [[-15, -18, '#ff5068'], [-4, -21, '#35dc8a'], [5, -19, '#ffd21a'], [16, -20, '#8ec640']];
   const hulls = S.instanced(S.geo.box(3.4, 1.0, 1.4, 0.4), S.mat('#ffffff'), MOOR.length, { colors: true });
-  const sails = S.instanced(S.geo.cone(1.25, 3.4, 3), S.mat('#fff8f6'), MOOR.length);
+  const sails = S.instanced(S.geo.cone(1.25, 3.4, 16), S.mat('#fff8f6'), MOOR.length);   // a smooth sail (flattened below), not a 3-sided spike
   const mastLights = S.instanced(S.geo.sphere(0.3, 8), S.mat('#ffffff', { basic: true }), MOOR.length, { colors: true });
-  const ripples = S.instanced(S.geo.cyl(1, 1, 0.04, 20), S.mat('#ffffff', { basic: true, transparent: true, opacity: 0.4 }), 12, { colors: true });
-  const glints = [];
-  { const r = kit.rng('wp-glint'); for (let i = 0; i < 12; i++) glints.push({ x: r.range(-30, 30), z: i % 2 ? r.range(6.5, 12) : r.range(-22, -9), s: r.range(0.8, 2.2), v: r.range(0.3, 0.9), p: r.range(0, 6) }); }
+  if (LEAN) for (const m of [hulls, sails, mastLights]) m.mesh.visible = false;   // lean: the moored boats sat half-cut by the bezel's top edge (show less)
 
   // ── the dock + the print shop ──
   S.box(33, DOCK_Y, 12.4, { r: 0.25, color: '#b9733f', at: [0, DOCK_Y / 2, -0.4] });
@@ -694,8 +692,8 @@ export function mount(root, ctx) {
   // string lights over the shop
   S.cyl(0.22, 0.26, 10.5, { color: INK, at: [-16.6, 5.2, 1.2] });
   S.cyl(0.22, 0.26, 10.5, { color: INK, at: [16.6, 5.2, 1.2] });
-  const strBulbs = S.instanced(S.geo.sphere(0.26, 8), S.mat('#ffffff', { basic: true }), 70, { colors: true });
-  const strings = [[[-16.6, 10.3, 1.2], [16.6, 10.3, 1.2], 2.4, 34], [[-16.6, 10.0, 1.2], [-26, 6, -6], 1.2, 12], [[16.6, 10.0, 1.2], [26, 6, -6], 1.2, 12]];
+  const strBulbs = S.instanced(S.geo.sphere(0.26, 12), S.mat('#ffffff', { basic: true }), 70, { colors: true });
+  const strings = [[[-16.6, 10.3, 1.2], [16.6, 10.3, 1.2], 2.4, 18]];   // one string over the shop, thinly lit (docs/design/13 §9b: was 3 strings, 56 bulbs)
 
   // the desk + five drawers (type trays) across the front, one per pad
   S.box(31.4, DESK_TOP - DOCK_Y, 3.4, { r: 0.25, color: '#39c8ff', at: [0, (DESK_TOP + DOCK_Y) / 2, DESK_Z] });
@@ -2110,8 +2108,6 @@ export function mount(root, ctx) {
     strBulbs.count(sN); strBulbs.commit();
     starPos.forEach(([x, y, z, s, p], k) => stars.set(k, x, y, z, s * (RM ? 1 : 0.75 + 0.35 * Math.sin(t * 1.7 + p)), undefined, undefined, 0, k % 9 === 0 ? '#ffd21a' : '#ffffff'));
     stars.count(starPos.length); stars.commit();
-    glints.forEach((gq, k) => { gq.x += gq.v * dt * (RM ? 0.3 : 1); if (gq.x > 32) gq.x = -32; ripples.set(k, gq.x, 0.03, gq.z, gq.s * (1 + 0.2 * Math.sin(t + gq.p)), 1, gq.s * 0.3, 0, ['#ffd6d0', '#ffe566', '#cdf5dc', '#ffffff'][k % 4]); });
-    ripples.count(glints.length); ripples.commit();
     MOOR.forEach(([x, z, c], k) => { const y = 0.35 + (RM ? 0 : Math.sin(t * 1.2 + k * 1.7) * 0.15), rz = RM ? 0 : Math.sin(t + k) * 0.05;
       hulls.set(k, x, y, z, 1, 1, 1, 0, c, 0, rz); sails.set(k, x + 0.25 - rz * 2.4, y + 2.35, z, 1, 1, 0.14, 0, null, 0, rz); mastLights.set(k, x - 0.4 - rz * 4.5, y + 4.4, z, 1 + G.lightsBeat * 0.4, undefined, undefined, 0, ['#ffe566', '#ffd6d0', '#cdf5dc'][k % 3]); });
     hulls.count(MOOR.length); sails.count(MOOR.length); mastLights.count(MOOR.length); hulls.commit(); sails.commit(); mastLights.commit();

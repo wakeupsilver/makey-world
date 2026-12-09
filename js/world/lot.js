@@ -13,10 +13,12 @@
 import * as THREE from 'three';
 import { makeWorld } from './kit.js';
 import { sudsMaterial, vortexMaterial } from '../engine/shaders.js';
+import { glow } from '../engine/materials.js';
 import { Q } from '../engine/quality.js';
-import { toySet, toon, canvasTex, matFinish, lift, outlineMesh, roundedBoxGeometry, boardEdge } from '../engine/toybox.js';
+import { toySet, toon, canvasTex, matFinish, lift, outlineMesh, roundedBoxGeometry, boardEdge, boardMask, boardEarth, archShape, roundShape, scallopShape } from '../engine/toybox.js';
 import { CLIP, C, INK, SILVER, CYAN, WOOD, DISTRICTS } from '../engine/clip-palette.js';
 import { makeCharacter } from './characters.js';
+import { horizon } from './horizon.js';
 
 const D = DISTRICTS.lot;
 // the tray top (walkable inside the old boundary walls: x ±22, z −11.7 … 30)
@@ -29,8 +31,10 @@ function groundTexture() {
   return canvasTex(Math.round(w * px), Math.round(d * px), (g) => {
     g.scale(px, px); g.translate(-X0, -Z0);
     g.fillStyle = D.ground; g.fillRect(X0, Z0, w, d);
-    matFinish(g, X0, Z0, w, d);   // the calm mat (docs/design/13): no faint traces or stars printed on it
+    boardMask(g, X0, Z0, w, d, D, { seed: 3, density: 1.7 });   // the solder mask: two quiet tones and copper traces (docs/design/13 §11)
+    matFinish(g, X0, Z0, w, d);   // the calm mat (docs/design/13)
     boardEdge(g, X0, Z0, w, d, 1.0, 0.16);   // the board outline (silkscreen; docs/design/13 §10)
+    boardEarth(g, X0 + 2.6, X1 - 2.6, Z1 - 1.05, px, { h: 1.2, step: 2.4 });   // the EARTH strip along the near edge
     // roads: white boards with a soft shade edge on the down-screen side (reads raised from the high camera)
     const roads = [[-22, 22, -9.3, -4.6],                          // the back road along the laundromat
       [-14.6, -12.2, -4.6, 29.6], [12.2, 14.6, -4.6, 29.6],       // parking aisles
@@ -93,9 +97,13 @@ export default {
     terrain.wall(-23, 23, -17.7, -11.7, 7);
     const shop = (x0, x1, h, wall, roof, trim) => {
       const w = x1 - x0, cx = (x0 + x1) / 2; foot(cx, -14.6, w, 5.6);
-      block(w, h, 5.6, wall, cx, 0, -14.6);
-      block(w + 0.5, 0.55, 6.1, roof, cx, h - 0.05, -14.6, { r: 0.26 });
-      if (trim) block(Math.min(6, w * 0.34), 0.5, 2.2, trim, cx + w * 0.18, h + 0.5, -15.2);
+      // a designed toy shop (docs/design/13 §11): a body that leans in a little on a plinth, a loaf roof (a round-topped
+      // outline pushed front to back), a scalloped valance under its front edge, and a keycap for a roof sign
+      block(w, 0.5, 5.7, CLIP.white.shade, cx, 0, -14.6, { r: 0.16 });
+      T.tblock(w - 0.25, h, 5.5, wall, cx, 0, -14.6, { r: 0.5, top: 1 - 0.5 / w, topZ: 0.93 });
+      T.slab(roundShape(w + 0.5, 1.25, 0.8, { top: true }), 6.3, roof, cx, h - 0.12, -14.6, { bevel: 0.18 });
+      T.slab(scallopShape(w - 0.1, 0.72, Math.round(w / 1.25)), 0.22, roof === '#ffffff' ? C.red : '#ffffff', cx, h - 0.06, -11.5, { bevel: 0.06, cast: false });
+      if (trim) { const kx = cx + w * 0.18; T.tblock(2.3, 1.05, 2.3, trim, kx, h + 1.0, -14.9, { r: 0.3, top: 0.74 }); T.tblock(1.5, 0.22, 1.5, '#ffffff', kx, h + 2.0, -14.9, { r: 0.1, top: 0.9 }); }   // a keycap
       return cx;
     };
     // SPIN CITY 24H LAUNDROMAT
@@ -105,15 +113,15 @@ export default {
       put(new THREE.CylinderGeometry(0.62, 0.62, 0.14, low ? 14 : 20).rotateX(Math.PI / 2), toon(SILVER), px, 1.7, -11.74, { cast: false });
       put(new THREE.CylinderGeometry(0.44, 0.44, 0.16, low ? 14 : 20).rotateX(Math.PI / 2), toon(CYAN), px, 1.7, -11.7, { cast: false });
     }
-    block(1.3, 2.3, 0.16, C.red, -8.0, 0, -11.72, { r: 0.1, cast: false });
+    T.slab(archShape(1.5, 2.6), 0.24, C.red, -8.0, 0.15, -11.74, { cast: false });   // a round-topped door
     // (no SPIN CITY / 24H LAUNDROMAT signs, no alley hedge: docs/design/13 §8 — the shops are a backdrop, not a goal)
     // the dryer den (the three dryers stand outside it)
     const dd = shop(4.6, 9.6, 3.4, '#ffffff', C.red, null);
-    block(4.2, 1.2, 0.14, CYAN, dd, 1.6, -11.74, { r: 0.08, cast: false });
+    T.slab(roundShape(3.9, 1.15, 0.5), 0.2, CYAN, dd, 1.35, -11.76, { cast: false });
     // BIKE FIX
     shop(9.6, 21.6, 5.2, C.orange, '#ffffff', C.red);
-    for (const wx of [12.6, 18.6]) block(1.6, 1.1, 0.14, CYAN, wx, 2.9, -11.74, { r: 0.1, cast: false });
-    block(1.3, 2.2, 0.14, INK, 15.6, 0, -11.72, { r: 0.1, cast: false });
+    for (const wx of [12.6, 18.6]) { T.slab(archShape(2.14, 1.72), 0.14, '#ffffff', wx, 1.98, -11.82, { cast: false }); T.block(2.5, 0.18, 0.4, '#ffffff', wx, 1.84, -11.74, { r: 0.08, cast: false }); T.slab(archShape(1.7, 1.5), 0.2, CYAN, wx, 2.2, -11.76, { cast: false }); }   // white frames and sills (docs/design/13 §12)
+    T.slab(archShape(2.1, 2.85), 0.18, '#ffffff', 15.6, 0.15, -11.8, { cast: false }); T.slab(archShape(1.6, 2.6), 0.24, INK, 15.6, 0.15, -11.74, { cast: false });
     // (no BIKE FIX sign, striped awning, toy bikes, corner hedges, water tank or billboard: docs/design/13 §8)
 
     // ---------------- parked toy cars (terrain: the same walls) ----------------
@@ -124,8 +132,9 @@ export default {
       {
         const c = CAR_COLORS[ci++ % CAR_COLORS.length], x = side * 17.2;
         foot(x, z, 4.2, 1.9);
-        block(4.0, 0.8, 1.8, c, x, 0.28, z, { r: 0.3 });
-        block(2.0, 0.66, 1.6, c === '#ffffff' ? C.red : '#ffffff', x + side * 0.35, 1.0, z, { r: 0.24 });
+        T.tblock(4.0, 0.86, 1.86, c, x, 0.26, z, { r: 0.36, top: 0.93 });   // a chunky toy car: the body and the cabin both lean in
+        T.tblock(2.3, 0.74, 1.62, c === '#ffffff' ? C.red : '#ffffff', x + side * 0.35, 1.0, z, { r: 0.3, top: 0.7, topZ: 0.86 });
+        for (const e of [-1, 1]) block(0.2, 0.26, 1.5, SILVER, x + e * 2.0, 0.34, z, { r: 0.08, cast: false });   // bumpers
         block(0.12, 0.42, 1.3, CYAN, x - side * 0.68, 1.12, z, { r: 0, cast: false });
         for (const wx of [-1.3, 1.3]) for (const wz of [-0.82, 0.82]) put(new THREE.CylinderGeometry(0.36, 0.36, 0.3, low ? 10 : 14).rotateX(Math.PI / 2), toon(INK), x + wx, 0.36, z + wz, { cast: false });
         terrain.wall(side * 17.2 - 2.2, side * 17.2 + 2.2, z - 1.0, z + 1.0, 1.6);
@@ -147,7 +156,7 @@ export default {
     const tree = (x, z, s = 1) => {
       foot(x, z, 1.7 * s, 1.7 * s);
       cyl(0.2 * s, 0.26 * s, 1.3 * s, WOOD, x, 0, z, { seg: 8 });
-      ball(1.05 * s, C.green, x, 2.0 * s, z); ball(0.7 * s, C.lime, x + 0.55 * s, 2.75 * s, z + 0.25 * s); ball(0.55 * s, C.lime, x - 0.6 * s, 2.5 * s, z + 0.3 * s);
+      ball(1.05 * s, C.green, x, 2.0 * s, z, { sway: 1 }); ball(0.7 * s, C.lime, x + 0.55 * s, 2.75 * s, z + 0.25 * s, { sway: 1.5 }); ball(0.55 * s, C.lime, x - 0.6 * s, 2.5 * s, z + 0.3 * s, { sway: 1.5 });   // the crowns drift a little (MEDIUM+)
       terrain.wall(x - 0.4 * s, x + 0.4 * s, z - 0.4 * s, z + 0.4 * s, 2.5 * s);
     };
     tree(-9.6, 11.4, 1.05); tree(-10.0, 24.6, 1.0);   // one tree per lawn (were ten, with bushes, flowers, lamps and picnic tables)
@@ -186,10 +195,12 @@ export default {
     block(7.4, 0.42, 2.7, CLIP.gray.deep, 0, 0.1, -2.0, { r: 0.12 });                        // chassis
     block(7.2, 0.06, 2.75, CLIP.gray.hi, 0, 0.47, -2.0, { r: 0, cast: false });              // the floor you walk on
     for (const wx of [-2.4, 2.4]) for (const wz of [-0.45, -3.55]) {
-      put(new THREE.CylinderGeometry(0.5, 0.5, 0.34, low ? 12 : 16).rotateX(Math.PI / 2), toon(INK), wx, 0.48, wz, { cast: false });
-      put(new THREE.CylinderGeometry(0.22, 0.22, 0.38, 10).rotateX(Math.PI / 2), toon('#ffffff'), wx, 0.48, wz, { cast: false });
+      put(new THREE.TorusGeometry(0.36, 0.2, low ? 6 : 10, low ? 12 : 20), toon(INK), wx, 0.5, wz, { cast: false });                              // a fat toy tire
+      put(new THREE.CylinderGeometry(0.24, 0.24, 0.42, 12).rotateX(Math.PI / 2), toon('#ffffff'), wx, 0.5, wz, { cast: false });                  // a white hub with a banana cap
+      put(new THREE.SphereGeometry(0.1, 8, 6), toon(C.banana), wx, 0.5, wz + Math.sign(wz + 2) * 0.2, { cast: false });
     }
     block(7.2, 2.9, 0.2, C.red, 0, 0.5, -3.3, { r: 0.08 });                                    // back wall
+    for (const sx of [-3.5, 3.5]) block(0.3, 0.22, 2.9, '#ffffff', sx, 3.18, -2.0, { r: 0.08, cast: false });   // white caps on the side walls, under the lid
     for (const sx of [-3.5, 3.5]) block(0.2, 2.9, 2.8, C.red, sx, 0.5, -2.0, { r: 0.08 });    // side walls
     block(4.85, 1.05, 0.18, C.red, -1.175, 0.5, -0.66, { r: 0.06 });                        // the counter wall under the window
     block(4.85, 0.16, 0.18, '#ffffff', -1.175, 1.5, -0.66, { r: 0 });                        // its white trim
@@ -200,10 +211,15 @@ export default {
     block(0.3, 2.9, 0.18, C.red, 3.45, 0.5, -0.66, { r: 0.06 });                              // right of the door
     for (const dx of [1.36, 3.24]) block(0.12, 2.75, 0.24, '#ffffff', dx, 0.5, -0.64, { r: 0.04, cast: false });   // door posts
     block(2.0, 0.25, 0.7, C.banana, 2.3, 0, -0.25, { r: 0.06, cast: false });                  // the door step (terrain box 0.25)
-    for (let i = 0; i < 8; i++) block(0.64, 0.12, 1.05, i % 2 ? '#ffffff' : C.banana, -3.25 + i * 0.64, 2.82, -0.2, { r: 0.04, rx: 0.36 });   // awning
+    for (let i = 0; i < 8; i++) {   // the awning: eight boards, each ending in a round scallop that hangs from its front edge
+      const c = i % 2 ? '#ffffff' : C.banana, ax = -3.25 + i * 0.64;
+      block(0.64, 0.12, 1.05, c, ax, 2.82, -0.2, { r: 0.05, rx: 0.36 });
+      T.slab(scallopShape(0.64, 0.2, 2), 0.1, c, ax, 2.69, 0.3, { bevel: 0.03, cast: false });   // shallow: Memo's face stays in view in the lesson shot
+    }
     // the cab on the left (it fills the left standoff wall)
-    block(1.75, 2.0, 2.5, '#ffffff', -4.45, 0.45, -2.0, { r: 0.3 }); block(1.55, 0.22, 2.3, C.red, -4.4, 2.42, -2.0, { r: 0.1 });
-    block(0.14, 0.75, 2.0, CYAN, -5.3, 1.45, -2.0, { r: 0.05, cast: false }); block(0.12, 0.22, 0.4, C.banana, -5.33, 0.8, -2.85, { r: 0 }); block(0.12, 0.22, 0.4, C.banana, -5.33, 0.8, -1.15, { r: 0 });
+    T.tblock(1.75, 2.0, 2.5, '#ffffff', -4.45, 0.45, -2.0, { r: 0.5, top: 0.86, topZ: 0.9 }); T.tblock(1.5, 0.26, 2.25, C.red, -4.4, 2.4, -2.0, { r: 0.12, top: 0.9 });
+    block(0.24, 0.3, 2.6, SILVER, -5.38, 0.36, -2.0, { r: 0.1 });   // the bumper
+    block(0.14, 0.75, 2.0, CYAN, -5.3, 1.45, -2.0, { r: 0.05, cast: false }); for (const hz of [-2.85, -1.15]) { put(new THREE.CylinderGeometry(0.2, 0.2, 0.1, 12).rotateZ(Math.PI / 2), toon(SILVER), -5.32, 0.92, hz, { cast: false }); put(new THREE.SphereGeometry(0.16, 10, 8), toon(C.banana), -5.34, 0.92, hz, { cast: false }); }   // round headlamps in plated rings
     // inside: the prep counter, the grill, a shelf of toppings (terrain: the same inside walls)
     block(4.6, 1.0, 0.7, SILVER, -1.0, 0.5, -1.1, { r: 0.06 });
     block(2.2, 0.95, 0.6, CLIP.gray.shade, -2.2, 0.5, -3.0, { r: 0.08 }); block(2.0, 0.06, 0.5, C.orange, -2.2, 1.45, -3.0, { r: 0, cast: false });
@@ -225,7 +241,11 @@ export default {
     const shell = toon(C.banana, { side: THREE.DoubleSide });
     for (const s of [-1, 1]) L.put(new THREE.CylinderGeometry(1.25, 1.25, 0.18, low ? 12 : 18, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).rotateY(Math.PI / 2), shell, 0.4, 3.62, -2.0 + s * 0.3, { rx: s * 0.3 });
     L.ball(0.44, C.green, -0.35, 4.3, -2.0); L.ball(0.42, C.red, 0.4, 4.5, -2.0); L.ball(0.44, C.lime, 1.15, 4.3, -2.0); L.ball(0.32, C.orange, 0.8, 4.62, -1.95);
+    // a string of bulbs along the header: two sets that take turns (MEDIUM+; still on LOW and on Less motion)
+    const bulbAt = (i) => [-3.3 + i * 0.6, 3.02, -0.5];
+    if (low) for (let i = 0; i < 12; i++) L.put(new THREE.SphereGeometry(0.12, 6, 4), toon(i % 2 ? C.banana : '#ffffff'), ...bulbAt(i), { cast: false });   // lit toon: they bake into the lid's one mesh (no draw call)
     L.finish(lid);
+    const bulbs = low ? [] : [0, 1].map((par) => { const S2 = toySet(); for (let i = par; i < 12; i += 2) S2.put(new THREE.SphereGeometry(0.12, 10, 7), glow(par ? C.banana : '#fff3d0', 2), ...bulbAt(i), { cast: false }); const grp = new THREE.Group(); S2.finish(grp); lid.add(grp); return grp; });
     // (no floating MEMO'S TACOS sign: the next circle's pin is the one label over the truck — docs/design/13 §8)
 
     // ---- the washer (front-loader facing you; its door animates) ----
@@ -312,6 +332,7 @@ export default {
     k.sparks([[-12, 0.8, 8], [12, 0.8, 6], [0, 0.8, 22], [-18, 0.8, -6], [18, 0.8, 24], [7.8, 1.6, 2.5], [-15, 0.8, 26], [3, 0.8, -8.5]].map((p) => new THREE.Vector3(...p)));
 
     T.finish(scene, { contact: true });   // MEDIUM+: contact shadows where props meet the board
+    horizon(scene, { id: 'lot', box: [X0, X1, Z0, Z1], motif: 'keys', seed: 5, hills: 16, gaps: [[-3.7, 37]] });   // the horizon (docs/design/13 §12)
 
     const memoTalk = () => {
       const next = ['start-01', 'start-02', 'start-03', 'start-04', 'start-05', 'start-06'].find((id) => !ctx.save.isDone(id));
@@ -331,6 +352,7 @@ export default {
       const want = near ? 1 : 0;
       lidOpen = ctx.save.settings().motion === 'reduced' ? want : lidOpen + (want - lidOpen) * Math.min(1, dt * 5);
       hinge.rotation.x = -1.25 * (lidOpen * lidOpen * (3 - 2 * lidOpen));
+      bulbs.forEach((b, i) => { b.visible = ctx.save.settings().motion === 'reduced' || (Math.floor(t * 1.6) % 2) === i; });
       memoRec.bubble.visible = lidOpen > 0.5;   // Memo's "…" only when you can see Memo
       dryBangA.visible = !ctx.save.hasSeen('side:lot-dryers') && (trained() || (Math.abs(p.x - 7.4) < 5 && p.z < -5));
     });

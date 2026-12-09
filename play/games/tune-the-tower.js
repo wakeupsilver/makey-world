@@ -512,7 +512,7 @@ export function mount(root, ctx) {
   const own = (x) => { mine.push(x); return x; };
 
   // ── Spark Works at noon: hills, clouds, a few clip trees behind the pond ──
-  S.backdrop({ hills: [K.lime, K.green, K.limeHi, K.greenHi], clouds: low ? 2 : 4, trees: [[-26, -12], [-30, -7], [-8, -16], [6, -18], [22, -13], [27, -8], [-19, -17], [32, -15]] });
+  S.backdrop({ hills: [K.lime, K.green, K.limeHi, K.greenHi], clouds: low ? 2 : 4, trees: [[-26, -12], [-30, -7], [22, -13], [32, -15]] });   // the kit's default count (4)
 
   // ── the bank (left), the tank, the tower (right) ──
   S.box(9.6, BANK, 6, { color: K.green, at: [-17.4, BANK / 2, 0.2] });

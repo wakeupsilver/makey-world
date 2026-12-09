@@ -338,6 +338,35 @@ function makeVoice(sfx) {
   };
 }
 
+/**
+ * The quiet board mat (docs/design/13 §9b), the same in every lesson game that prints a mat: the overworld's solder
+ * mask at mat size. Two tones of the mat's own color in a big checker and a few thin traces ending in vias, low
+ * contrast (the cast and the pads stay the loudest things). g = 2D canvas, w × h in px, px = px per world unit.
+ * o = { base, trace, r: corner radius px, ground: the color round the corners (else they print black), rim: an
+ * optional clip-color rim, rimW, seed, checker: false for no checker (a mat under a counting lesson) }.
+ */
+function quietMat(g, w, h, px, o) {
+  const cell = 3 * px;
+  if (o.ground) { g.fillStyle = o.ground; g.fillRect(0, 0, w, h); }
+  g.save();
+  g.beginPath(); g.roundRect(0, 0, w, h, o.r || 0); g.clip();
+  g.fillStyle = o.base; g.fillRect(0, 0, w, h);
+  g.globalAlpha = 0.16; g.fillStyle = o.trace;
+  if (o.checker !== false) for (let i = 0; i * cell < w; i++) for (let j = 0; j * cell < h; j++) if ((i + j) & 1) g.fillRect(i * cell, j * cell, cell, cell);
+  let s = (o.seed || 7) >>> 0; const R = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  g.globalAlpha = 0.5; g.strokeStyle = o.trace; g.lineWidth = Math.max(1.5, 0.1 * px); g.lineCap = 'round'; g.lineJoin = 'round';
+  const n = Math.max(3, Math.round((w * h) / (px * px) / 80));
+  for (let k = 0; k < n; k++) {
+    const x = px + R() * (w - 6 * px), y = px + R() * (h - 2 * px), a = px * (1.5 + R() * 2.5), b = px * (1 + R() * 2);
+    const d = (y > h / 2 ? -1 : 1) * px * (0.6 + R() * 0.6);
+    const pts = [[x, y], [x + a, y], [x + a + Math.abs(d), y + d], [x + a + Math.abs(d) + b, y + d]];
+    g.beginPath(); pts.forEach(([X, Y], i) => (i ? g.lineTo(X, Y) : g.moveTo(X, Y))); g.stroke();
+    for (const [X, Y] of [pts[0], pts[3]]) { g.fillStyle = o.base; g.beginPath(); g.arc(X, Y, 0.2 * px, 0, 7); g.fill(); g.stroke(); }
+  }
+  g.restore();
+  if (o.rim) { const lw = o.rimW || 0.4 * px, i = lw / 2 + 2; g.strokeStyle = o.rim; g.lineWidth = lw; g.beginPath(); g.roundRect(i, i, w - 2 * i, h - 2 * i, Math.max(0, (o.r || 0) - i)); g.stroke(); }
+}
+
 export function mount(root, ctx) {
   const { kit } = ctx;
   const { keys, sfx, hud } = kit;
@@ -463,7 +492,7 @@ export function mount(root, ctx) {
   const V3 = (x, y, z) => new T.Vector3(x, y, z);
 
   // ── the Spark Works backdrop (same district dress as switchyard) ──
-  S.backdrop({ trees: [[-17, -11], [-21, -14], [17, -12], [21, -9.5], [-24, -7], [24, -15], [-14, -15], [14, -16.5]], clouds: 5 });
+  S.backdrop({ trees: [[-17, -11], [-21, -14], [17, -12], [24, -15]], clouds: 5 });   // the kit's default count (4)
   {
     const B = [[-9.5, -15, 5, 3.4, 2.6, '#ff6a13', '#d94a00'], [-3.6, -16, 4.4, 5, 2.6, '#39c8ff', '#1a9fd6'], [2.2, -15.5, 5, 3, 2.6, '#35dc8a', '#0a5f8a'],
       [7.9, -16, 4.2, 4.2, 2.6, '#ff5068', '#e8112d'], [-15, -14.5, 4, 2.4, 2.2, '#ffd21a', '#e0a400'], [13.6, -14.5, 4.4, 2.8, 2.2, '#8ec640', '#5fae12']];
@@ -484,17 +513,9 @@ export function mount(root, ctx) {
     stacks.count(3); stacks.commit();
   }
   const puffs = S.instanced(S.geo.sphere(1, 9), S.mat('#ffffff'), 9);
-  // The lab floor: mint with our own circuit traces and a red rim (brand), like the yard mat in Close the Loop.
-  S.mat2d(30, 17.5, (g, w, h) => {
-    g.fillStyle = '#cdf5dc'; g.beginPath(); g.roundRect(0, 0, w, h, 50); g.fill();
-    g.strokeStyle = '#cdf5dc'; g.lineWidth = 8; g.lineCap = 'round';
-    for (let i = 0; i < 18; i++) {
-      const y = 40 + ((i * 97) % (h - 80)), x = 30 + ((i * 211) % (w - 220)), d = i % 2 ? 34 : -34;
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 100, y); g.lineTo(x + 134, y + d); g.lineTo(x + 230, y + d); g.stroke();
-      g.beginPath(); g.arc(x, y, 12, 0, 7); g.stroke(); g.beginPath(); g.arc(x + 230, y + d, 8, 0, 7); g.fillStyle = '#cdf5dc'; g.fill();
-    }
-    g.strokeStyle = '#e8112d'; g.lineWidth = 12; g.beginPath(); g.roundRect(9, 9, w - 18, h - 18, 44); g.stroke();
-  }, { at: [0, 0.03, 1.4], px: 30 });
+  // The lab floor: the shared quiet board mat (docs/design/13 §9b), mint with a red rim, like the yard mat in Close the Loop.
+  S.mat2d(30, 17.5, (g, w, h) => quietMat(g, w, h, 30, { base: '#cdf5dc', trace: '#9be8bb', ground: '#cdf5dc', r: 50, rim: '#e8112d', rimW: 12, seed: 17 }),
+    { at: [0, 0.03, 1.4], px: 30 });
   // Pegboard wall of the Test Lab behind the belt (upright). Show less (docs/design/12): the TEST LAB sign and the
   // painted check / cross board are gone from both screens; lean also drops the hanging tools, so the answer tiles
   // that hang over this wall read on a quiet background.

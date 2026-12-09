@@ -36,21 +36,24 @@ export function buildRailStation(T, k, x, z) {
   const { block, cyl, ball, put, foot } = T;
   const y = RAIL_Y;
   // the ledge under the rail (orange with a white lip), the stands at both ends
-  block(LEN + OVER * 2 + 0.6, 0.22, 1.0, C.orange, x, 0, z - 0.1, { r: 0.08 });
+  T.tblock(LEN + OVER * 2 + 0.6, 0.22, 1.0, C.orange, x, 0, z - 0.1, { r: 0.1, top: 0.995, topZ: 0.9 });
   block(LEN + OVER * 2 + 0.4, 0.04, 0.16, '#ffffff', x, 0.22, z + 0.32, { r: 0 , cast: false });
   for (const dx of [X0 - OVER + 0.15, X0 + LEN + OVER - 0.15]) {
-    cyl(0.09, 0.09, y - 0.22, CLIP.gray.shade, x + dx, 0.22, z, { seg: 8 });
-    ball(0.13, C.orange, x + dx, y, z, { seg: 10 });
+    // a turned stand: a flared white foot, a slim post, an orange collar, a banana ball on the rail's end
+    T.lathe([[0.3, 0], [0.31, 0.06], [0.17, 0.14], [0.085, 0.26], [0.075, y - 0.42], [0.12, y - 0.36], [0.1, y - 0.24]], '#ffffff', x + dx, 0.22, z, { smooth: false });
+    cyl(0.14, 0.14, 0.1, C.orange, x + dx, 0.22 + 0.12, z, { seg: 12 });
+    ball(0.16, C.banana, x + dx, y, z, { seg: 12 });
   }
   put(new THREE.CylinderGeometry(0.075, 0.075, LEN + OVER * 2, 10).rotateZ(Math.PI / 2), toon(SILVER), x, y, z, { pop: true });
   // the foam pit in front (white rim, a heap of foam cubes in the clip colors)
   const pz = z + 1.75, pw = LEN + 0.8, pd = 1.5;
-  for (const s of [-1, 1]) { block(pw, 0.34, 0.14, '#ffffff', x, 0, pz + s * (pd / 2), { r: 0.05 }); block(0.14, 0.34, pd, '#ffffff', x + s * (pw / 2), 0, pz, { r: 0.05 }); }
+  for (const s of [-1, 1]) { block(pw + 0.22, 0.36, 0.22, '#ffffff', x, 0, pz + s * (pd / 2), { r: 0.1 }); block(0.22, 0.36, pd + 0.22, '#ffffff', x + s * (pw / 2), 0, pz, { r: 0.1 }); }   // a pillowy rim
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(0.17, 0.17, 0.42, C.orange, x + sx * (pw / 2), 0, pz + sz * (pd / 2), { seg: 12 });                                                  // orange corner pegs
   block(pw - 0.1, 0.06, pd - 0.1, CLIP.gray.base, x, 0, pz, { r: 0, cast: false });
   const cols = [C.red, C.banana, C.green, '#ffffff', C.orange, '#2ee6e6', '#ff8fb0'];
   for (let i = 0; i < 26; i++) {
     const fx = -pw / 2 + 0.4 + ((i * 0.417) % 1) * (pw - 0.8), fz = -pd / 2 + 0.3 + ((i * 0.619) % 1) * (pd - 0.6);
-    block(0.3, 0.26, 0.3, cols[i % cols.length], x + fx, 0.05 + (i % 3) * 0.06, pz + fz, { r: 0.04, ry: (i * 0.7) % 1.5 });
+    block(0.3, 0.26, 0.3, cols[i % cols.length], x + fx, 0.05 + (i % 3) * 0.06, pz + fz, { r: 0.08, ry: (i * 0.7) % 1.5 });
   }
   foot(x, z + 0.8, LEN + 1.6, 3.2);
   k.terrain.wall(x - LEN / 2 - 1.2, x + LEN / 2 + 1.2, z - 0.7, z + 2.6, 1.0);
@@ -927,7 +930,7 @@ registerActivity('rail-hop', {
       cam.mode = 'whole';
       setRail([0, 1, 2]); setLamps([]); placePip(true);
       if (guide && guide.char === tally) { tally.position.copy(a.set.localToWorld(v3.set(X0 - 1.5, 0, 0.9))); tally.rotation.y = 0.5; }
-      if (guide && guide.char === tally) { guide.pos.copy(tally.position); if (guide.bubble) guide.bubble.position.set(tally.position.x, tally.position.y + 2.2, tally.position.z); guide.baseY = tally.position.y + 2.2; }
+      if (guide && guide.char === tally) { guide.pos.copy(tally.position); if (guide.bubble) guide.bubble.position.set(tally.position.x, tally.position.y + 2.75, tally.position.z); guide.baseY = tally.position.y + 2.75; }
       let startLevel = Math.max(1, Math.min(6, Number(store.get('railLevel', 1)) || 1));
       if (startLevel > 1) {   // welcome back: a quiet recap grind of the rail, then the level you were on
         a.toast(`Welcome back! Level ${startLevel}.`, 2200);

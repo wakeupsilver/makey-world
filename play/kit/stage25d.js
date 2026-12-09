@@ -46,6 +46,8 @@
 //   S.backdrop({ hills, clouds, trees, ramps })              parallax layers: far hills, drifting clouds,
 //                                                            trees and quarter-pipe ramps (cheap, instanced)
 //   S.mat2d(w, h, draw(ctx, w, h)) → a flat textured plane lying on the ground (a play mat, a sign)
+//   S.merged(parts, { at, parent }) → many parts as ONE vertex-colored toon mesh (one draw call)
+//   S.glowPoints(max, { size }) → soft glowing dots in one draw call: { set(i, x,y,z, color, k), dim, count, commit }
 //
 // CHARACTERS
 //   S.sprite({ cast: 'tally', mood: 'happy', h: 3.6, at }) or S.sprite({ draw(ctx, w, h), w: 256, h: 256, height })
@@ -64,7 +66,9 @@
 //   S.pin(content, target, { cls, anchor, offset:[dx,dy], html }) → { el, set(text|html), show(on), remove() }
 //     target: an Object3D, a Vector3, [x,y,z] or a function returning a Vector3. anchor: center|top|bottom|left|right.
 //     Ready-made classes: s25-pill, s25-pill--big, s25-pill--ink, s25-key (keycap), s25-digit, s25-bubble
-//   S.keycap(name) → the glyph text for a key name ('right' → '→', 'space' → 'SPACE')
+//   S.keycap(name) → the glyph text for a key name ('right' → '→', 'space' → 'SPACE'); S.keyFace(name) → keycap HTML
+//     (the vector arrow, or the board word). A text arrow put into a .s25-key or a lean key-bar cap becomes the vector
+//     arrow by itself.
 //   S.card({ kicker, title, lines, stars:[n, max], body, keys:[{ key, label, primary }] }) → Promise<keyName>
 //     a brand card (white, ink outline, hard shadow, red ribbon). S.cardOpen is true while one is up;
 //     S.closeCard(key) closes it from code (tests, win()).
@@ -103,12 +107,19 @@
 //                               bubble or prompt box is up; the next waits until the current one was readable (1.5 s),
 //                               a `hold` box (a chalk panel) is never cut short. The sound caption hides meanwhile.
 //
+// THE LOOK (docs/design/13 §9a): the same soft-toy recipe as the 3D world, from one shared file (js/engine/toy-recipe.js).
+//   LOW  : the soft tinted toon ramp, the calm ground, the sky's sun-glow, violet contact blobs (all free).
+//   HIGH : + the soft-toy shader on every toon material (rim sheen, highlight dab), + ONE soft, violet-tinted sun
+//          shadow (every solid toon mesh casts and receives by itself; mesh.userData.noShadow = true opts one out).
+//   ?gfx=0 turns the recipe off (the look before it). Never a lens or blur here: game screens carry text.
+//
 // RULES IT KEEPS: inputs only via kit.keys (rail buttons call kit.keys.press); pixel ratio ≤ 1 on LOW,
 // ≤ 1.5 on HIGH; LOW renders at ~30 fps and halves particles; a slow machine drops to LOW by itself;
 // reduced motion = no sway, bump, flying confetti or big squash (colors and sound stay).
 
 import * as THREE from '../../vendor/three/three.module.js';
 import { drawTo as drawCast, portrait as castPortrait } from '../../shared/cast.js';
+import { RECIPE, rampBytes, patchToon } from '../../js/engine/toy-recipe.js';   // the world's soft-toy recipe (docs/design/13)
 
 /** The Makey Makey clip palette of the 3D world (docs/design/08 §5): hi · base · shade · deep per clip color. */
 export const CLIP = Object.freeze({
@@ -139,6 +150,21 @@ export const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.m
 
 const KEYCAP = { up: '↑', down: '↓', left: '←', right: '→', space: 'SPACE', click: 'CLICK', w: 'W', a: 'A', s: 'S', d: 'D', f: 'F', g: 'G' };
 const INK = '#1f1a2e';
+// ── vector key arrows (ported from the Makey Holiday World kit: "never a text glyph as an icon"). A text arrow comes
+// from whatever fallback font has it, so ← and ↑ never matched; these are one drawn arrow, turned four ways. ──
+const ARROW_PATH = 'M20 5.5L34 20.5H25.5V33a2.5 2.5 0 0 1-2.5 2.5h-6A2.5 2.5 0 0 1 14.5 33V20.5H6z';
+const ROT = { up: 0, right: 90, down: 180, left: 270 };
+const GLYPH_DIR = { '↑': 'up', '↓': 'down', '←': 'left', '→': 'right' };
+/** SVG markup for a key arrow (dir: up | down | left | right), drawn in currentColor. */
+export function arrowSvg(dir, cls = 's25-ico') {
+  return `<svg class="${cls}" viewBox="0 0 40 40" aria-hidden="true"><path d="${ARROW_PATH}" transform="rotate(${ROT[dir] || 0} 20 20)" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+}
+/** The inner HTML of a keycap: the vector arrow, or the word printed on the board (SPACE, CLICK, W …). */
+export function keyFace(name) {
+  const dir = ROT[name] != null ? name : GLYPH_DIR[name];
+  if (dir) return arrowSvg(dir);
+  return String(KEYCAP[name] || name).replace(/[&<>]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+}
 // The three faces (docs/design/12-TYPE-AND-CLARITY.md). The tokens live in shared/brand.css; the names after the comma
 // only cover the moment before that stylesheet has loaded.
 const SHOUT = "var(--font-shout,'Bungee','Arial Black',sans-serif)";
@@ -150,6 +176,11 @@ const CSS = `
   background-image:linear-gradient(var(--trace,#ffb0b6) 2px,transparent 2px),linear-gradient(90deg,var(--trace,#ffb0b6) 2px,transparent 2px);background-size:34px 34px;background-position:-1px -1px;
   font-family:${READ};color:${INK};user-select:none;-webkit-user-select:none}
 .s25 *{box-sizing:border-box}
+.s25 .s25-ico{display:block;width:1.3em;height:1.3em;overflow:visible}
+.s25-key .s25-ico{width:1.25em;height:1.25em}
+.s25--lean .s25-tool__glyph .s25-ico{width:24px;height:24px}
+.s25-kc .s25-ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em}
+.s25.s25--calm{background-image:radial-gradient(ellipse 75% 70% at 50% 42%,rgba(255,255,255,.5),rgba(255,255,255,0));background-size:100% 100%;background-position:0 0}
 .s25-rail{flex:none;width:84px;display:flex;flex-direction:column;gap:8px;justify-content:center;padding:4px 0}
 .s25-tool{appearance:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   width:84px;min-height:64px;flex:1 1 0;max-height:92px;padding:6px 4px;border:4px solid ${INK};border-radius:18px;cursor:pointer;
@@ -397,8 +428,13 @@ export function createStage25d(root, kit, opts = {}) {
   if (tier !== 'low' && tier !== 'high') {
     const cores = (win.navigator && win.navigator.hardwareConcurrency) || 4;
     const mem = (win.navigator && win.navigator.deviceMemory) || 8;
-    tier = cores <= 4 || mem <= 4 || kit.lowPower ? 'low' : 'high';
+    // a Chromebook is LOW whatever it reports (as in the world, js/engine/quality.js): HIGH now carries a sun shadow
+    const cros = /cros/i.test((win.navigator && win.navigator.userAgent) || '');
+    tier = cores <= 4 || mem <= 4 || kit.lowPower || cros ? 'low' : 'high';
   }
+  // The soft-toy recipe (docs/design/13): `gfxOn` = the free parts (every tier), `soft()` = the shader + sun shadow (HIGH).
+  const gfxOn = params.get('gfx') !== '0';
+  const soft = () => gfxOn && tier === 'high';
   if (kit.el) kit.el.classList.add('s25-on');
   // Lean (the default, docs/design/11; ?ui=classic opts out): every stage gets the key bar under the play area; a game that opts in (lean: true) gets
   // the instruction line, one voice at a time and its counters on the level-clear card.
@@ -411,6 +447,7 @@ export function createStage25d(root, kit, opts = {}) {
   shell.style.setProperty('--tint', district.tint); shell.style.setProperty('--trace', district.trace); shell.style.setProperty('--deep', district.deep);
   if (reducedMotion) shell.dataset.motion = 'reduced';
   shell.dataset.tier = tier;
+  if (gfxOn) shell.classList.add('s25--calm');       // the board around the bezel: no printed grid, a soft glow
   if (lean) shell.classList.add('s25--lean');
   if (full) shell.classList.add('s25--full');
   const rail = h(doc, 'div', 's25-rail');
@@ -505,6 +542,29 @@ export function createStage25d(root, kit, opts = {}) {
     railBtns.f = hintBtn;
     if (!railList.length) rail.style.display = '';
   }
+  // Text arrows ('→') in a keycap, an instruction key cap or a lean key-bar cap become the vector arrow, also the ones
+  // a game writes later with S.keycap(). The classic side rail keeps its outlined glyphs (white on a clip color).
+  const KEY_SEL = '.s25-key,.s25-kc' + (lean ? ',.s25-tool__glyph' : '');
+  function upgradeKeys(rootEl) {
+    const list = rootEl.matches && rootEl.matches(KEY_SEL) ? [rootEl] : [];
+    if (rootEl.querySelectorAll) list.push(...rootEl.querySelectorAll(KEY_SEL));
+    for (const el of list) {
+      if (el.firstElementChild) continue;
+      const dir = GLYPH_DIR[el.textContent.trim()];
+      if (dir) { el.innerHTML = arrowSvg(dir); el.classList.add('is-icon'); }
+    }
+  }
+  upgradeKeys(shell);
+  if (typeof win.MutationObserver === 'function') {
+    const mo = new win.MutationObserver((recs) => {
+      for (const r of recs) {
+        const n = r.type === 'characterData' ? r.target.parentElement : r.target;
+        if (n && n.nodeType === 1) { upgradeKeys(n); if (n.closest) { const k = n.closest(KEY_SEL); if (k && k !== n) upgradeKeys(k); } }
+      }
+    });
+    mo.observe(shell, { childList: true, subtree: true, characterData: true });
+    offs.push(() => mo.disconnect());
+  }
   // ── easier controls (all optional on the kit side, so an older kit still works) ──
   const holdList = railItems.filter((it) => it.hold).map((it) => it.key);
   if (holdList.length && kit.keys.holds) offs.push(kit.keys.holds(holdList));
@@ -578,33 +638,68 @@ export function createStage25d(root, kit, opts = {}) {
 
   const sky = opts.sky || CLIP.sky;
   {
-    const c = doc.createElement('canvas'); c.width = 4; c.height = 256;
+    // a day sky gets the world's warm sun-glow where the light comes from (upper left); a dark sky stays as it is
+    const glow = gfxOn && lum(sky[0]) > 0.25;
+    const c = doc.createElement('canvas'); c.width = glow ? 256 : 4; c.height = 256;
     const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 256);
     gr.addColorStop(0, sky[0]); gr.addColorStop(0.75, sky[1]); gr.addColorStop(1, sky[2] || sky[1]);
-    g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+    g.fillStyle = gr; g.fillRect(0, 0, c.width, 256);
+    if (glow) {
+      const sg = g.createRadialGradient(51, 15, 0, 51, 15, 154); for (const [k, col] of RECIPE.sunGlow) sg.addColorStop(k, col);
+      g.fillStyle = sg; g.fillRect(0, 0, 256, 256);
+    }
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
     scene.background = tex;
   }
   // White lights that add up to ~1 (docs/design/08 §5): a lit top face shows its hex, like the world.
   const hemi = new THREE.HemisphereLight(0xffffff, 0xffe3e8, 1.85);
   const sun = new THREE.DirectionalLight(0xffffff, 1.55);
-  sun.position.set(-10, 20, 8);
-  scene.add(hemi, sun);
+  sun.position.set(-10, 20, gfxOn ? 5 : 8);      // one sun direction everywhere: the world's (world/kit.js)
+  scene.add(hemi, sun, sun.target);
+  // HIGH: ONE soft, violet-tinted sun shadow over the play area, so every prop sits on the board (the world's MEDIUM
+  // recipe). The box is fitted to the camera's `fit`; LOW has no shadow map (contact blobs only).
+  if (soft()) {
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;      // PCF honors shadow.radius
+    const E = Math.max(15, Math.min(30, Math.max(camO.fit[0], camO.fit[1] * 1.6) / 2 + 4));
+    sun.castShadow = true; sun.shadow.mapSize.set(E > 21 ? 2048 : 1024, E > 21 ? 2048 : 1024);
+    sun.shadow.intensity = RECIPE.shadowStrength; sun.shadow.radius = 2.6; sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.06;
+    const sc = sun.shadow.camera; sc.left = -E; sc.right = E; sc.top = E; sc.bottom = -E; sc.near = -40; sc.far = 110;
+    sun.target.position.set(camO.target[0], 0, camO.target[2]);
+  }
 
-  // Toon ramp: three soft steps, bright, so candy colors stay candy.
-  const ramp = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 215, 215, 215, 255, 255, 255, 255, 255]), 3, 1, THREE.RGBAFormat);
-  ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.generateMipmaps = false; ramp.needsUpdate = true;
+  // Toon ramp: the world's three steps with soft shoulders and a cool violet shade step (?gfx=0: three hard grays).
+  const rb = rampBytes(gfxOn);
+  const ramp = new THREE.DataTexture(rb.data, rb.width, 1, THREE.RGBAFormat);
+  ramp.minFilter = ramp.magFilter = rb.linear ? THREE.LinearFilter : THREE.NearestFilter; ramp.generateMipmaps = false; ramp.needsUpdate = true;
 
   const owned = new Set();           // every geometry/material/texture we make, for destroy()
   const own = (x) => { owned.add(x); return x; };
   own(ramp); own(scene.background);
+  // The soft-toy shader (HIGH): one set of uniforms for every toon material of this stage. `flat` = lying mats and the
+  // ground: they take the tinted shadow but no sheen, so a printed mat keeps its exact colors.
+  const toyU = {
+    uToyShade: { value: new THREE.Color(...RECIPE.shadowTint) },
+    uToyRim: { value: new THREE.Color(...RECIPE.rim).multiplyScalar(RECIPE.rimStrength) },
+    uToySpec: { value: RECIPE.spec },
+    uToySun: { value: sun.intensity },
+  };
+  const toyFlatU = { ...toyU, uToyRim: { value: new THREE.Color(0, 0, 0) }, uToySpec: { value: 0 } };
+  const toyDone = new WeakSet();
+  function softToy(m, flat = false) {
+    if (!m || !m.isMeshToonMaterial || toyDone.has(m)) return m;
+    toyDone.add(m);
+    if (!soft() || Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile')) return m;
+    m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, flat ? toyFlatU : toyU); patchToon(sh); };
+    m.customProgramCacheKey = () => 's25toy1';
+    return m;
+  }
   const matCache = new Map();
   function mat(color = '#ffffff', o = {}) {
     const key = `${color}|${o.emissive || ''}|${o.basic ? 1 : 0}|${o.transparent ? 1 : 0}|${o.opacity == null ? 1 : o.opacity}|${o.side || 0}`;
     let m = matCache.get(key);
     if (m) return m;
     const common = { color: new THREE.Color(color), transparent: !!o.transparent, opacity: o.opacity == null ? 1 : o.opacity, side: o.side || THREE.FrontSide };
-    m = o.basic ? new THREE.MeshBasicMaterial(common) : new THREE.MeshToonMaterial({ ...common, gradientMap: ramp, emissive: new THREE.Color(o.emissive || '#000000') });
+    m = o.basic ? new THREE.MeshBasicMaterial(common) : softToy(new THREE.MeshToonMaterial({ ...common, gradientMap: ramp, emissive: new THREE.Color(o.emissive || '#000000') }));
     if (o.transparent) m.depthWrite = false;
     matCache.set(key, own(m));
     return m;
@@ -624,9 +719,11 @@ export function createStage25d(root, kit, opts = {}) {
     return obj;
   }
   const box = (w, hh, d, o = {}) => place(new THREE.Mesh(geo.box(w, hh, d, o.r || 0), o.mat || mat(o.color)), o);
-  const cyl = (rt, rb, hh, o = {}) => place(new THREE.Mesh(geo.cyl(rt, rb, hh, o.seg || 16), o.mat || mat(o.color)), o);
-  const sphere = (r, o = {}) => { const m = place(new THREE.Mesh(geo.sphere(r, o.seg || 12), o.mat || mat(o.color)), o); if (o.sy) m.scale.y = o.sy; return m; };
-  const cone = (r, hh, o = {}) => place(new THREE.Mesh(geo.cone(r, hh, o.seg || 8), o.mat || mat(o.color)), o);
+  // Round things with no `seg` of their own are smoother on HIGH (clean silhouettes, no faceted toon bands).
+  const SEG = soft() ? { cyl: 24, sphere: 20, cone: 14 } : { cyl: 16, sphere: 12, cone: 8 };
+  const cyl = (rt, rb, hh, o = {}) => place(new THREE.Mesh(geo.cyl(rt, rb, hh, o.seg || SEG.cyl), o.mat || mat(o.color)), o);
+  const sphere = (r, o = {}) => { const m = place(new THREE.Mesh(geo.sphere(r, o.seg || SEG.sphere), o.mat || mat(o.color)), o); if (o.sy) m.scale.y = o.sy; return m; };
+  const cone = (r, hh, o = {}) => place(new THREE.Mesh(geo.cone(r, hh, o.seg || SEG.cone), o.mat || mat(o.color)), o);
   const group = (o = {}) => place(new THREE.Group(), o);
 
   const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
@@ -652,7 +749,8 @@ export function createStage25d(root, kit, opts = {}) {
   const blobTex = (() => {
     const c = doc.createElement('canvas'); c.width = c.height = 64;
     const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, 'rgba(31,26,46,.42)'); gr.addColorStop(0.55, 'rgba(31,26,46,.2)'); gr.addColorStop(1, 'rgba(31,26,46,0)');
+    const ink = gfxOn ? RECIPE.contact.join(',') : '31,26,46';      // the world's contact-shadow violet, not gray
+    gr.addColorStop(0, `rgba(${ink},${gfxOn ? 0.5 : 0.42})`); gr.addColorStop(0.55, `rgba(${ink},.2)`); gr.addColorStop(1, `rgba(${ink},0)`);
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
     return own(new THREE.CanvasTexture(c));
   })();
@@ -673,13 +771,71 @@ export function createStage25d(root, kit, opts = {}) {
     return { set(i, x, z, r, y = 0.03) { ins.set(i, x, y, z, r * 2, 1, r * 2); }, count: ins.count, commit: ins.commit, mesh: ins.mesh };
   }
 
+  // ── merged props and glow points (ported from the Makey Holiday World kit, festive.js) ──
+  /** Many parts → ONE vertex-colored toon mesh (one draw call): S.merged([{ g: a FRESH geometry (it is consumed),
+   *  at: [x,y,z], rot: [x,y,z], s: n | [x,y,z], color }], { at, parent }). Same ramp and soft-toy shader as S.mat(). */
+  let vcMat = null;
+  function merged(parts, o = {}) {
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), sc = new THREE.Vector3(), c = new THREE.Color();
+    const chunks = []; let total = 0;
+    for (const pt of parts) {
+      const g = pt.g.index ? pt.g.toNonIndexed() : pt.g.clone();
+      p.set(...(pt.at || [0, 0, 0])); e.set(...(pt.rot || [0, 0, 0])); q.setFromEuler(e);
+      if (Array.isArray(pt.s)) sc.set(pt.s[0], pt.s[1], pt.s[2]); else sc.setScalar(pt.s == null ? 1 : pt.s);
+      m4.compose(p, q, sc); g.applyMatrix4(m4);
+      if (!g.attributes.normal) g.computeVertexNormals();
+      const n = g.attributes.position.count;
+      let col;
+      if (pt.color == null && g.attributes.color) col = g.attributes.color.array;
+      else { col = new Float32Array(n * 3); c.set(pt.color || '#ffffff'); for (let i = 0; i < n; i++) { col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; } }
+      chunks.push({ pos: g.attributes.position.array, nor: g.attributes.normal.array, col, n }); total += n;
+      g.dispose(); pt.g.dispose();
+    }
+    const pos = new Float32Array(total * 3), nor = new Float32Array(total * 3), col = new Float32Array(total * 3);
+    let k = 0;
+    for (const ch of chunks) { pos.set(ch.pos, k * 3); nor.set(ch.nor, k * 3); col.set(ch.col, k * 3); k += ch.n; }
+    const out = own(new THREE.BufferGeometry());
+    out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    out.computeBoundingSphere();
+    if (!vcMat) vcMat = own(softToy(new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: ramp })));
+    return place(new THREE.Mesh(out, o.mat || vcMat), o);
+  }
+  /** Soft glowing dots in ONE draw call (additive points): bulbs, windows, stars. S.glowPoints(max, { size, opacity,
+   *  parent }) → { obj, set(i, x,y,z, color, k = 1), dim(i, k), count(n), commit() }; k = brightness 0..1. */
+  let glowTex = null;
+  function glowPoints(max, o = {}) {
+    if (!glowTex) {
+      const c = doc.createElement('canvas'); c.width = c.height = 64;
+      const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.18, 'rgba(255,255,255,.85)'); gr.addColorStop(0.45, 'rgba(255,255,255,.25)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+      glowTex = own(new THREE.CanvasTexture(c));
+    }
+    const g = own(new THREE.BufferGeometry());
+    const pos = new Float32Array(max * 3), col = new Float32Array(max * 3), base = new Float32Array(max * 3);
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    // size is a world-space diameter: PointsMaterial wants it divided by tan(fov / 2)
+    const mt = own(new THREE.PointsMaterial({ size: (o.size || 1.4) / Math.tan((camera.fov * Math.PI) / 360), map: glowTex, vertexColors: true, transparent: true,
+      depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, opacity: o.opacity == null ? 1 : o.opacity }));
+    const pts = new THREE.Points(g, mt); pts.frustumCulled = false; pts.renderOrder = 2;
+    (o.parent || scene).add(pts); g.setDrawRange(0, 0);
+    const api = {
+      obj: pts, max,
+      set(i, x, y, z, color = '#ffffff', k = 1) { pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; _c.set(color); base[i * 3] = _c.r; base[i * 3 + 1] = _c.g; base[i * 3 + 2] = _c.b; api.dim(i, k); },
+      dim(i, k) { col[i * 3] = base[i * 3] * k; col[i * 3 + 1] = base[i * 3 + 1] * k; col[i * 3 + 2] = base[i * 3 + 2] * k; },
+      count(n) { g.setDrawRange(0, Math.min(max, n)); },
+      commit() { g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true; },
+    };
+    return api;
+  }
+
   // ── flat textured planes (mats, signs) ──
   function mat2d(w, hh, draw, o = {}) {
     const px = o.px || 64;
     const c = doc.createElement('canvas'); c.width = Math.round(w * px); c.height = Math.round(hh * px);
     draw(c.getContext('2d'), c.width, c.height);
     const tex = own(new THREE.CanvasTexture(c)); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-    const m = new THREE.Mesh(own(new THREE.PlaneGeometry(w, hh)), own(new THREE.MeshToonMaterial({ map: tex, gradientMap: ramp, transparent: !!o.transparent })));
+    const m = new THREE.Mesh(own(new THREE.PlaneGeometry(w, hh)), own(softToy(new THREE.MeshToonMaterial({ map: tex, gradientMap: ramp, transparent: !!o.transparent }), true)));
     if (!o.upright) m.rotation.x = -Math.PI / 2;
     return place(m, o);
   }
@@ -786,29 +942,49 @@ export function createStage25d(root, kit, opts = {}) {
   const clouds = [];
   let cloudIns = null;
   function backdrop(o = {}) {
-    // The ground echoes the district board in the world: its ground tint with the district's traces
-    // (math: graph paper, ELA: pier planks, science: circuit lawn). A game's own ground color still wins.
+    // The ground is the district board's tint as a calm play mat (docs/design/13): no printed pattern, a soft glow
+    // in the middle. A game's own ground color still wins. (?gfx=0: the old graph paper / planks / circuit traces.)
     const ground = new THREE.Mesh(own(new THREE.CircleGeometry(90, 40).rotateX(-Math.PI / 2)),
-      opts.ground ? mat(opts.ground) : own(new THREE.MeshToonMaterial({ map: groundTexture(), gradientMap: ramp })));
+      opts.ground ? mat(opts.ground) : own(softToy(new THREE.MeshToonMaterial({ map: groundTexture(), gradientMap: ramp }), true)));
     scene.add(ground);
-    // far hills (one instanced draw)
+    // far hills (one instanced draw), a breath of haze mixed into their color (no fog pass)
     const hills = o.hills || [CLIP.limeHi, '#9be8bb', '#cdf5dc', CLIP.greenHi];
-    const hIns = instanced(geo.sphere(1, 10), mat('#ffffff'), 12, { colors: true });
+    const haze = new THREE.Color(lum(sky[0]) > 0.25 ? RECIPE.haze.color : sky[1]);
+    const hIns = instanced(geo.sphere(1, soft() ? 24 : 10), mat('#ffffff'), 12, { colors: true });
+    hIns.mesh.userData.noShadow = true;
     for (let i = 0; i < 12; i++) {
       const x = -70 + i * 13 + (i % 2) * 4, s = 9 + ((i * 7) % 5) * 2.2;
-      hIns.set(i, x, -s * 0.35, -48 - (i % 3) * 6, s * 1.5, s * 0.55, s * 0.6, 0, hills[i % hills.length]);
+      hIns.set(i, x, -s * 0.35, -48 - (i % 3) * 6, s * 1.5, s * 0.55, s * 0.6, 0, gfxOn ? _c.set(hills[i % hills.length]).lerp(haze, 0.16 + (i % 3) * 0.07).clone() : hills[i % hills.length]);
     }
     hIns.count(12); hIns.commit();
-    // trees (two instanced draws)
+    // trees: the world's lollipop tree (a round crown with two lighter puffs). Two instanced draws + one for the
+    // contact blobs. With no list from the game there are 4, not 8 (show less).
     if (o.trees !== false) {
-      const spots = o.trees || [[-19, -10], [-23, -16], [20, -12], [25, -18], [-29, -6], [30, -6], [-14, -20], [15, -22]];
-      const trunk = instanced(geo.cyl(0.25, 0.32, 1.6, 6), mat(CLIP.trunk), spots.length);
-      const crown = instanced(geo.cone(1.5, 3.4, 7), mat('#ffffff'), spots.length, { colors: true });
-      spots.forEach(([x, z], i) => {
-        const s = 0.9 + ((i * 37) % 7) / 10;
-        trunk.set(i, x, 0.8 * s, z, s); crown.set(i, x, (1.6 + 1.6) * s, z, s, s, s, i * 0.7, [CLIP.green, CLIP.lime, CLIP.greenHi][i % 3]);
-      });
-      trunk.count(spots.length); crown.count(spots.length); trunk.commit(); crown.commit();
+      const all = [[-19, -10], [-23, -16], [20, -12], [25, -18], [-29, -6], [30, -6], [-14, -20], [15, -22]];
+      const spots = o.trees || (gfxOn ? all.slice(0, 4) : all);
+      if (!gfxOn) {
+        const trunk = instanced(geo.cyl(0.25, 0.32, 1.6, 6), mat(CLIP.trunk), spots.length);
+        const crown = instanced(geo.cone(1.5, 3.4, 7), mat('#ffffff'), spots.length, { colors: true });
+        spots.forEach(([x, z], i) => {
+          const s = 0.9 + ((i * 37) % 7) / 10;
+          trunk.set(i, x, 0.8 * s, z, s); crown.set(i, x, (1.6 + 1.6) * s, z, s, s, s, i * 0.7, [CLIP.green, CLIP.lime, CLIP.greenHi][i % 3]);
+        });
+        trunk.count(spots.length); crown.count(spots.length); trunk.commit(); crown.commit();
+      } else {
+        const hi = soft();
+        const trunk = instanced(geo.cyl(0.24, 0.32, 2, hi ? 12 : 7), mat(CLIP.trunk), spots.length);
+        const crown = instanced(geo.sphere(1, hi ? 18 : 9), mat('#ffffff'), spots.length * 3, { colors: true });
+        const feet = blobs(spots.length);
+        spots.forEach(([x, z], i) => {
+          const s = 0.9 + ((i * 37) % 7) / 10, top = i % 2 ? CLIP.limeHi : CLIP.lime;
+          trunk.set(i, x, 1 * s, z, s);
+          crown.set(i * 3, x, 3.1 * s, z, 1.55 * s, 1.45 * s, 1.55 * s, 0, CLIP.green);
+          crown.set(i * 3 + 1, x + 0.85 * s, 4.15 * s, z + 0.35 * s, 1.0 * s, 0.95 * s, 1.0 * s, 0, top);
+          crown.set(i * 3 + 2, x - 0.9 * s, 3.8 * s, z + 0.45 * s, 0.8 * s, 0.76 * s, 0.8 * s, 0, top);
+          feet.set(i, x, z, 1.5 * s);
+        });
+        trunk.count(spots.length); crown.count(spots.length * 3); feet.count(spots.length); trunk.commit(); crown.commit(); feet.commit();
+      }
     }
     // quarter-pipe ramps (a skate-park mid layer): extruded curve profiles
     for (const r of (o.ramps || [])) {
@@ -826,15 +1002,26 @@ export function createStage25d(root, kit, opts = {}) {
       lip.rotation.x = Math.PI / 2; lip.position.set(D, H, 0); m.add(lip);
     }
     // clouds: puffs in one instanced draw, drifting
-    const nC = o.clouds == null ? 5 : o.clouds;
+    const nC = gfxOn ? Math.min(3, o.clouds == null ? 3 : o.clouds) : (o.clouds == null ? 5 : o.clouds);      // show less: at most 3
     if (nC) {
-      cloudIns = instanced(geo.sphere(1, 9), mat('#ffffff'), nC * 3);
+      cloudIns = instanced(geo.sphere(1, soft() ? 16 : 9), mat('#ffffff'), nC * 3);
+      cloudIns.mesh.userData.noShadow = true;
       for (let i = 0; i < nC; i++) clouds.push({ x: -40 + i * 19, y: 15 + (i % 3) * 2.5, z: -36 - (i % 2) * 6, s: 1.6 + (i % 3) * 0.5, v: 0.5 + (i % 3) * 0.25 });
       cloudIns.count(nC * 3);
     }
     return ground;
   }
   function groundTexture() {
+    if (gfxOn) {
+      // one calm mat over the whole disc: the district tint, a soft glow where the play happens (the disc's middle)
+      const c = doc.createElement('canvas'); c.width = c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = district.tint; g.fillRect(0, 0, 256, 256);
+      const gl = g.createRadialGradient(128, 128, 4, 128, 128, 62); gl.addColorStop(0, 'rgba(255,255,255,.42)'); gl.addColorStop(0.5, 'rgba(255,255,255,.2)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gl; g.fillRect(0, 0, 256, 256);
+      const tex = own(new THREE.CanvasTexture(c)); tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
     const c = doc.createElement('canvas'); c.width = c.height = 128;
     const g = c.getContext('2d');
     g.fillStyle = district.tint; g.fillRect(0, 0, 128, 128);
@@ -1122,6 +1309,28 @@ export function createStage25d(root, kit, opts = {}) {
   }
   notYet.reset = () => { nopeRow = 0; };
 
+  // ── the look, kept by the kit: every toon material a game makes itself joins the family (the kit's ramp, the
+  // soft-toy shader), and on HIGH every solid toon mesh casts and receives the one sun shadow. Runs twice a second.
+  const FLAT_GEO = { PlaneGeometry: 1, CircleGeometry: 1, RingGeometry: 1, ShapeGeometry: 1 };
+  function dress() {
+    const sh = soft() && sun.castShadow;
+    scene.traverse((o) => {
+      if (!o.isMesh) return;
+      const m = o.material;
+      if (!m || Array.isArray(m) || !m.isMeshToonMaterial) return;
+      const flat = !!(o.geometry && FLAT_GEO[o.geometry.type]);
+      if (!toyDone.has(m)) {
+        if (!m.gradientMap) m.gradientMap = ramp;
+        softToy(m, flat);
+        m.needsUpdate = true;
+      }
+      if (!sh) return;
+      const no = !!o.userData.noShadow;
+      o.receiveShadow = !no;
+      o.castShadow = !no && !flat && !m.transparent && m.opacity >= 1;
+    });
+  }
+
   // ── sizing + camera ──
   function layout() {
     const r = view.getBoundingClientRect();
@@ -1148,7 +1357,7 @@ export function createStage25d(root, kit, opts = {}) {
 
   // ── the loop ──
   const fns = [];
-  let railScanning = false;
+  let railScanning = false, dressN = 0;
   let raf = 0, alive = true, lastKT = kit.time, lastRender = 0, fps = 60, fpsN = 0, fpsT = 0, slowFrames = 0, gameT = 0;
   function loop(now) {
     if (!alive) return;
@@ -1168,6 +1377,8 @@ export function createStage25d(root, kit, opts = {}) {
     stepClouds(dt);
     for (const f of followers) { f.obj.getWorldPosition(_p); f.m.position.set(_p.x, f.y, _p.z); const k = Math.max(0.3, 1 - Math.max(0, _p.y - (f.obj.userData.floor || 0)) * 0.12); f.m.scale.set(f.r * 2 * k, 1, f.r * 2 * k); }
     placeCamera(gameT);
+    if (gfxOn && (dressN++ % 30) === 0) dress();
+    toyU.uToySun.value = Math.max(0.05, sun.color.g * sun.intensity);      // a game may dim or tint the sun
     if (bumpAmt > 0.2) {
       const a = bumpAmt; bumpAmt *= Math.pow(0.0005, realDt);
       view.style.transform = `translate(${((Math.random() - 0.5) * 2 * a).toFixed(1)}px,${((Math.random() - 0.5) * 2 * a).toFixed(1)}px)`;
@@ -1179,10 +1390,12 @@ export function createStage25d(root, kit, opts = {}) {
   }
   function setTier(t) {
     tier = t; shell.dataset.tier = t;
+    if (t === 'low') sun.castShadow = false;      // a slow machine loses the sun shadow first
     renderer.setPixelRatio(Math.min(win.devicePixelRatio || 1, maxPR()));
     layout();
   }
   layout();
+  if (gfxOn) win.setTimeout(() => { if (alive) dress(); }, 0);      // once right after mount(), before the first frames
   raf = win.requestAnimationFrame(loop);
 
   const S = {
@@ -1203,7 +1416,7 @@ export function createStage25d(root, kit, opts = {}) {
     /** Close the open card (its promise resolves with `key`, default null). */
     closeCard(key = null) { if (cardOpen) cardOpen.close(key); },
     onFrame(fn) { fns.push(fn); return () => { const i = fns.indexOf(fn); if (i >= 0) fns.splice(i, 1); }; },
-    mat, geo, box, cyl, sphere, cone, group, instanced, blob, blobs, mat2d, sprite, backdrop,
+    mat, geo, box, cyl, sphere, cone, group, instanced, blob, blobs, mat2d, sprite, backdrop, merged, glowPoints,
     burst, bump, hitPause, shout, pin, project, card,
     /** True when the full lean shell is on (docs/design/11): not ?ui=classic, and the game passed lean: true. */
     lean: full,
@@ -1211,6 +1424,8 @@ export function createStage25d(root, kit, opts = {}) {
     /** Lean: show the F HINT key in the bar only while a hint exists. */
     hintKey(on) { if (hintBtn && full) hintBtn.hidden = !on; },
     keycap: (n) => KEYCAP[n] || String(n).toUpperCase(),
+    /** Keycap HTML for a key name: the vector arrow, or the board word. */
+    keyFace,
     colors: CANDY,
     clip: CLIP,
     district,
@@ -1241,8 +1456,10 @@ export function createStage25d(root, kit, opts = {}) {
       if (kit.el) { kit.el.classList.remove('s25-on'); delete kit.el.dataset.voice; }
       releaseCss(doc);
       fns.length = 0; pins.length = 0; sprites.length = 0; parts.length = 0;
+      if (win.__s25 === S) delete win.__s25;
     },
   };
+  win.__s25 = S;      // test hook: tools read window.__s25.stats() (draw calls, triangles) and the tier
   return S;
 }
 

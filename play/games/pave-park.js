@@ -546,6 +546,35 @@ function makeVoice(sfx) {
   };
 }
 
+/**
+ * The quiet board mat (docs/design/13 §9b), the same in every lesson game that prints a mat: the overworld's solder
+ * mask at mat size. Two tones of the mat's own color in a big checker and a few thin traces ending in vias, low
+ * contrast (the cast and the pads stay the loudest things). g = 2D canvas, w × h in px, px = px per world unit.
+ * o = { base, trace, r: corner radius px, ground: the color round the corners (else they print black), rim: an
+ * optional clip-color rim, rimW, seed, checker: false for no checker (a mat under a counting lesson) }.
+ */
+function quietMat(g, w, h, px, o) {
+  const cell = 3 * px;
+  if (o.ground) { g.fillStyle = o.ground; g.fillRect(0, 0, w, h); }
+  g.save();
+  g.beginPath(); g.roundRect(0, 0, w, h, o.r || 0); g.clip();
+  g.fillStyle = o.base; g.fillRect(0, 0, w, h);
+  g.globalAlpha = 0.16; g.fillStyle = o.trace;
+  if (o.checker !== false) for (let i = 0; i * cell < w; i++) for (let j = 0; j * cell < h; j++) if ((i + j) & 1) g.fillRect(i * cell, j * cell, cell, cell);
+  let s = (o.seed || 7) >>> 0; const R = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  g.globalAlpha = 0.5; g.strokeStyle = o.trace; g.lineWidth = Math.max(1.5, 0.1 * px); g.lineCap = 'round'; g.lineJoin = 'round';
+  const n = Math.max(3, Math.round((w * h) / (px * px) / 80));
+  for (let k = 0; k < n; k++) {
+    const x = px + R() * (w - 6 * px), y = px + R() * (h - 2 * px), a = px * (1.5 + R() * 2.5), b = px * (1 + R() * 2);
+    const d = (y > h / 2 ? -1 : 1) * px * (0.6 + R() * 0.6);
+    const pts = [[x, y], [x + a, y], [x + a + Math.abs(d), y + d], [x + a + Math.abs(d) + b, y + d]];
+    g.beginPath(); pts.forEach(([X, Y], i) => (i ? g.lineTo(X, Y) : g.moveTo(X, Y))); g.stroke();
+    for (const [X, Y] of [pts[0], pts[3]]) { g.fillStyle = o.base; g.beginPath(); g.arc(X, Y, 0.2 * px, 0, 7); g.fill(); g.stroke(); }
+  }
+  g.restore();
+  if (o.rim) { const lw = o.rimW || 0.4 * px, i = lw / 2 + 2; g.strokeStyle = o.rim; g.lineWidth = lw; g.beginPath(); g.roundRect(i, i, w - 2 * i, h - 2 * i, Math.max(0, (o.r || 0) - i)); g.stroke(); }
+}
+
 export function mount(root, ctx) {
   const { kit } = ctx;
   const { keys, sfx, hud } = kit;
@@ -672,7 +701,7 @@ export function mount(root, ctx) {
   else S.backdrop({
     ramps: [{ x: -21, z: -11.5, ry: 0.35, color: '#ff6a13', h: 3.4, w: 7 }, { x: 22, z: -12, ry: Math.PI - 0.35, color: '#ffd21a', h: 3.8, w: 7 },
       { x: -5, z: -15.5, ry: 0, color: '#e8112d', h: 3, w: 9 }, { x: 8.5, z: -15.2, ry: Math.PI, color: '#ff6a13', h: 2.8, w: 7 }],
-    trees: [[-14, -12], [-27, -9], [-19, -16], [3, -14.5], [15, -13], [27, -8.5], [-9, -17], [20, -17], [31, -4], [-31, -2]],
+    trees: [[-27, -9], [-19, -16], [20, -17], [27, -8.5]],   // the kit's default count (4): show less
     clouds: 0,
   });
   const skyC = document.createElement('canvas'); skyC.width = 8; skyC.height = 256;
@@ -704,11 +733,7 @@ export function mount(root, ctx) {
     starMat.opacity = 0;
     sun.position.y = 1.5 + k * 9;
     sunMat.color.set(mix('#ff9450', '#ffd21a', k));
-    // white lights that add to ~1 (docs/design/08 §5); only the sky and the sun tell the time of day
-    for (const L of S.scene.children) {
-      if (L.isHemisphereLight) { L.color.set('#ffffff'); L.intensity = 1.75 + 0.1 * k; }
-      else if (L.isDirectionalLight) { L.color.set('#ffffff'); L.intensity = 1.45 + 0.1 * k; }
-    }
+    // the lights stay the kit's (docs/design/13 §9b): only the painted sky and the sun disc tell the time of day
   }
   function setSunrise(k) {
     const from = SKY.k < 0 ? k : SKY.k;
@@ -719,17 +744,10 @@ export function mount(root, ctx) {
     const off = S.onFrame(() => { SKY.k = st.k; paintSky(st.k); if (st.k === k) off(); });
   }
   paintSky(0); SKY.k = 0;
-  // the skate pad under everything (brand circuit traces)
-  S.mat2d(62, 24, (g, w, hh) => {
-    g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(0, 0, w, hh, 60); g.fill();
-    g.strokeStyle = '#ffc890'; g.lineWidth = 8; g.lineCap = 'round';
-    for (let i = 0; i < 22; i++) {
-      const y = 40 + ((i * 97) % (hh - 80)), x = 30 + ((i * 211) % (w - 260));
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 110, y); g.lineTo(x + 150, y + (i % 2 ? 36 : -36)); g.lineTo(x + 260, y + (i % 2 ? 36 : -36)); g.stroke();
-      g.beginPath(); g.arc(x, y, 12, 0, 7); g.stroke();
-    }
-    g.strokeStyle = '#ff6a13'; g.lineWidth = 12; g.beginPath(); g.roundRect(10, 10, w - 20, hh - 20, 52); g.stroke();
-  }, { at: [1.5, 0.02, 1.2], px: 28 });
+  // the skate pad under everything: the shared quiet board mat (docs/design/13 §9b) with an orange rim; no checker
+  // here, so no printed square can be mistaken for an area tile
+  S.mat2d(62, 24, (g, w, hh) => quietMat(g, w, hh, 28, { base: '#ffffff', trace: '#ffc890', ground: '#ffe3c2', checker: false, r: 60, rim: '#ff6a13', rimW: 12, seed: 5 }),
+    { at: [1.5, 0.02, 1.2], px: 28 });
   // Static's home spot in the pad: playtest 2 + 3 read the jagged crack as a black zigzag shadow, so it is now
   // a soft round blob (darker middle, feathered rim) that Static sinks into
   S.mat2d(2.6, 2.6, (g, w, hh) => {

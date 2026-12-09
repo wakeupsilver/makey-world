@@ -308,6 +308,35 @@ function makeVoice(sfx) {
   };
 }
 
+/**
+ * The quiet board mat (docs/design/13 §9b), the same in every lesson game that prints a mat: the overworld's solder
+ * mask at mat size. Two tones of the mat's own color in a big checker and a few thin traces ending in vias, low
+ * contrast (the cast and the pads stay the loudest things). g = 2D canvas, w × h in px, px = px per world unit.
+ * o = { base, trace, r: corner radius px, ground: the color round the corners (else they print black), rim: an
+ * optional clip-color rim, rimW, seed, checker: false for no checker (a mat under a counting lesson) }.
+ */
+function quietMat(g, w, h, px, o) {
+  const cell = 3 * px;
+  if (o.ground) { g.fillStyle = o.ground; g.fillRect(0, 0, w, h); }
+  g.save();
+  g.beginPath(); g.roundRect(0, 0, w, h, o.r || 0); g.clip();
+  g.fillStyle = o.base; g.fillRect(0, 0, w, h);
+  g.globalAlpha = 0.16; g.fillStyle = o.trace;
+  if (o.checker !== false) for (let i = 0; i * cell < w; i++) for (let j = 0; j * cell < h; j++) if ((i + j) & 1) g.fillRect(i * cell, j * cell, cell, cell);
+  let s = (o.seed || 7) >>> 0; const R = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  g.globalAlpha = 0.5; g.strokeStyle = o.trace; g.lineWidth = Math.max(1.5, 0.1 * px); g.lineCap = 'round'; g.lineJoin = 'round';
+  const n = Math.max(3, Math.round((w * h) / (px * px) / 80));
+  for (let k = 0; k < n; k++) {
+    const x = px + R() * (w - 6 * px), y = px + R() * (h - 2 * px), a = px * (1.5 + R() * 2.5), b = px * (1 + R() * 2);
+    const d = (y > h / 2 ? -1 : 1) * px * (0.6 + R() * 0.6);
+    const pts = [[x, y], [x + a, y], [x + a + Math.abs(d), y + d], [x + a + Math.abs(d) + b, y + d]];
+    g.beginPath(); pts.forEach(([X, Y], i) => (i ? g.lineTo(X, Y) : g.moveTo(X, Y))); g.stroke();
+    for (const [X, Y] of [pts[0], pts[3]]) { g.fillStyle = o.base; g.beginPath(); g.arc(X, Y, 0.2 * px, 0, 7); g.fill(); g.stroke(); }
+  }
+  g.restore();
+  if (o.rim) { const lw = o.rimW || 0.4 * px, i = lw / 2 + 2; g.strokeStyle = o.rim; g.lineWidth = lw; g.beginPath(); g.roundRect(i, i, w - 2 * i, h - 2 * i, Math.max(0, (o.r || 0) - i)); g.stroke(); }
+}
+
 export function mount(root, ctx) {
   const { kit } = ctx;
   const { keys, sfx, hud } = kit;
@@ -402,19 +431,11 @@ export function mount(root, ctx) {
   if (LEAN) S.backdrop({ trees: false, clouds: 0 });
   else S.backdrop({
     ramps: [{ x: -21, z: -11, ry: 0.35, color: '#ff6a13', h: 3.4, w: 7 }, { x: 15, z: -13, ry: Math.PI - 0.3, color: '#ffd21a', h: 4, w: 7 }, { x: 22, z: -6, ry: Math.PI + 0.2, color: '#ff6a13', h: 2.6, w: 5 }],
-    trees: [[-18, -16], [-26, -12], [-30, -20], [24, -18], [29, -11], [-9, -24], [8, -26], [33, -24]],
+    trees: [[-18, -16], [-26, -12], [24, -18], [29, -11]],   // the kit's default count (4): show less
   });
-  // Play mat with our own circuit traces (brand), under the bins.
-  S.mat2d(26, 8.6, (g, w, hh) => {
-    g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(0, 0, w, hh, 60); g.fill();
-    g.strokeStyle = '#ffc890'; g.lineWidth = 10; g.lineCap = 'round';
-    for (let i = 0; i < 14; i++) {
-      const y = 40 + ((i * 97) % (hh - 80)), x = 30 + ((i * 211) % (w - 200));
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 120, y); g.lineTo(x + 160, y + (i % 2 ? 40 : -40)); g.lineTo(x + 280, y + (i % 2 ? 40 : -40)); g.stroke();
-      g.beginPath(); g.arc(x, y, 16, 0, 7); g.stroke(); g.beginPath(); g.arc(x + 280, y + (i % 2 ? 40 : -40), 10, 0, 7); g.fillStyle = '#ffc890'; g.fill();
-    }
-    g.strokeStyle = '#ff6a13'; g.lineWidth = 14; g.beginPath(); g.roundRect(10, 10, w - 20, hh - 20, 52); g.stroke();
-  }, { at: [BOARD_X, 0.03, 1.6], px: 48 });
+  // The play mat under the bins: the shared quiet board mat (docs/design/13 §9b) with an orange rim.
+  S.mat2d(26, 8.6, (g, w, hh) => quietMat(g, w, hh, 48, { base: '#ffffff', trace: '#ffc890', ground: '#ffe3c2', r: 60, rim: '#ff6a13', rimW: 14, seed: 11 }),
+    { at: [BOARD_X, 0.03, 1.6], px: 48 });
 
   // ── scoreboard ──
   const SB = S.group({ at: [BOARD_X, 0, SB_Z] });

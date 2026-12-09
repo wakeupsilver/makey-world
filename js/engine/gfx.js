@@ -10,6 +10,7 @@
 // `?gfx=0` turns the whole recipe off (the look before the study) so before/after pictures come from one build.
 import * as THREE from 'three';
 import { Q } from './quality.js';
+import { RECIPE, rampBytes, patchToon } from './toy-recipe.js';   // the numbers + shader text, shared with play/kit/stage25d.js
 
 const sp = new URLSearchParams(location.search);
 const OFF = sp.get('gfx') === '0';
@@ -22,14 +23,14 @@ export const GFX = {
   get soft() { return !OFF && Q.tier !== 'low'; },
   /** The post pass: HIGH only. */
   get lens() { return !OFF && Q.tier !== 'low' && (LENS === '1' || (LENS !== '0' && Q.tier === 'high')); },
-  // ---- the numbers ----
-  ramp: { shade: [150, 141, 178], mid: [218, 213, 228], lit: [255, 255, 255] },   // classic: 150 / 215 / 255 gray
-  shadowTint: new THREE.Color(0.93, 0.86, 1.0),     // what a cast shadow is multiplied by (a cool violet, not gray)
-  shadowStrength: 0.72,                             // 1 = the sun is fully blocked
-  rim: new THREE.Color(1.0, 0.97, 0.9),             // the sheen on edges that turn away from the camera
-  rimStrength: 0.34,
-  spec: 0.42,                                       // the soft highlight dab on rounded tops
-  haze: { color: '#d9f4ff', near: 62, far: 330 },   // distance haze: 0 at the player, ~8% at the far rim
+  // ---- the numbers live in engine/toy-recipe.js (shared with the lesson-game stage) ----
+  ramp: RECIPE.ramp,
+  shadowTint: new THREE.Color(...RECIPE.shadowTint),   // what a cast shadow is multiplied by (a cool violet, not gray)
+  shadowStrength: RECIPE.shadowStrength,               // 1 = the sun is fully blocked
+  rim: new THREE.Color(...RECIPE.rim),                 // the sheen on edges that turn away from the camera
+  rimStrength: RECIPE.rimStrength,
+  spec: RECIPE.spec,                                   // the soft highlight dab on rounded tops
+  haze: RECIPE.haze,                                   // distance haze: 0 at the player, ~8% at the far rim
 };
 
 /** Uniforms every soft-toy material shares (one object each, so a tweak reaches all of them). */
@@ -41,35 +42,6 @@ export const toyUniforms = {
   uToySun: { value: 1.55 },
 };
 
-const PARS = /* glsl */`
-varying vec3 vViewPosition;
-struct ToonMaterial { vec3 diffuseColor; };
-uniform vec3 uToyShade; uniform vec3 uToyRim; uniform float uToySpec; uniform float uToySun;
-float toyLit = 0.0; float toyGloss = 0.0;
-void RE_Direct_Toon( const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in ToonMaterial material, inout ReflectedLight reflectedLight ) {
-	vec3 irradiance = getGradientIrradiance( geometryNormal, directLight.direction ) * directLight.color;
-	reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
-	float sun = clamp( directLight.color.g / uToySun, 0.0, 1.0 );   // 0 inside a cast shadow
-	toyLit = max( toyLit, sun );
-	vec3 h = normalize( directLight.direction + geometryViewDir );
-	float nh = max( dot( geometryNormal, h ), 0.0 );
-	toyGloss += sun * ( pow( nh, 26.0 ) * 0.55 + smoothstep( 0.972, 0.992, nh ) * 0.45 );
-}
-void RE_IndirectDiffuse_Toon( const in vec3 irradiance, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in ToonMaterial material, inout ReflectedLight reflectedLight ) {
-	reflectedLight.indirectDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
-}
-#define RE_Direct				RE_Direct_Toon
-#define RE_IndirectDiffuse		RE_IndirectDiffuse_Toon
-`;
-const OUT = /* glsl */`
-	vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;
-	{
-		float lit = clamp( toyLit, 0.0, 1.0 );
-		outgoingLight *= mix( uToyShade, vec3( 1.0 ), lit );
-		float fr = pow( 1.0 - clamp( dot( normal, geometryViewDir ), 0.0, 1.0 ), 3.0 );
-		outgoingLight += ( uToyRim * fr + vec3( uToySpec * toyGloss ) ) * ( 0.3 + 0.7 * lit ) * ( 0.35 + 0.65 * diffuseColor.rgb );
-	}
-`;
 // leaf sway: vertices flagged aSway (tree crowns, flags) drift a little, phased by where they stand
 const SWAY_PARS = /* glsl */`
 attribute float aSway; uniform float uToyTime;
@@ -89,9 +61,7 @@ export function softToy(m, { sway = false } = {}) {
   if (!GFX.soft || !m.isMeshToonMaterial) return m;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, toyUniforms);
-    sh.fragmentShader = sh.fragmentShader
-      .replace('#include <lights_toon_pars_fragment>', PARS)
-      .replace('vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;', OUT);
+    patchToon(sh);
     if (sway) sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>' + SWAY_PARS).replace('#include <begin_vertex>', SWAY);
   };
   m.customProgramCacheKey = () => 'softToy2' + (sway ? 's' : '');
@@ -99,18 +69,7 @@ export function softToy(m, { sway = false } = {}) {
 }
 
 /** The toon ramp as RGBA bytes: soft shoulders and a cool shade step (recipe on), or the classic 3 hard steps. */
-export function rampData() {
-  if (!GFX.on) { const d = []; for (const v of [150, 215, 255]) d.push(v, v, v, 255); return { data: new Uint8Array(d), width: 3, linear: false }; }
-  const N = 128, d = new Uint8Array(N * 4), { shade, mid, lit } = GFX.ramp;
-  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  for (let i = 0; i < N; i++) {
-    const nl = (i + 0.5) / N * 2 - 1;                       // N·L; the classic steps change at −1/3 and +1/3
-    const a = ss(-0.47, -0.2, nl), b = ss(0.16, 0.46, nl);
-    for (let c = 0; c < 3; c++) d[i * 4 + c] = Math.round((shade[c] + (mid[c] - shade[c]) * a) * (1 - b) + lit[c] * b);
-    d[i * 4 + 3] = 255;
-  }
-  return { data: d, width: N, linear: true };
-}
+export function rampData() { return rampBytes(GFX.on); }
 
 /** Scene-level part of the recipe: softer, tinted sun shadow + distance haze. Call once per world scene. */
 export function dressScene(scene, sun) {

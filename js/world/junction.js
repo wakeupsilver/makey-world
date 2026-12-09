@@ -19,11 +19,12 @@ import * as THREE from 'three';
 import { makeWorld } from './kit.js';
 import { Q } from '../engine/quality.js';
 import { GFX } from '../engine/gfx.js';
-import { toySet, toon, canvasTex, trace, star, boardPad } from '../engine/toybox.js';
+import { toySet, toon, canvasTex, trace, star, boardPad, boardMask, archShape, roundShape } from '../engine/toybox.js';
 import { CLIP, C, INK, SILVER, CYAN, WOOD, DISTRICTS } from '../engine/clip-palette.js';
 import { vortexMaterial } from '../engine/shaders.js';
 import { canvasPanel, draw } from './activities/registry.js';
-import { toyStyles, clouds, tree, clipBridge, styleLoop, chuteGeometry, chuteRims, arcWall, roundTray } from './toy-kit.js';
+import { horizon } from './horizon.js';
+import { toyStyles, clouds, tree, clipBridge, clipPost, pennant, styleLoop, chuteGeometry, chuteRims, arcWall, roundTray } from './toy-kit.js';
 
 const R_PLAZA = 36, R_RING = 11, R_GATE = 32, R_ROOM = 7;
 export const BRANCHES = [
@@ -41,6 +42,7 @@ function groundTexture(branchCurves) {
   return canvasTex(R * 2 * px, R * 2 * px, (g) => {
     g.scale(px, px); g.translate(R, R);
     g.fillStyle = D.ground; g.fillRect(-R, -R, 2 * R, 2 * R);
+    boardMask(g, -R, -R, 2 * R, 2 * R, D, { seed: 9, density: 0.8 });   // the solder mask: two quiet tones and copper traces (docs/design/13 §11)
     if (GFX.on) {   // the play-mat (docs/design/13): the same pink, but it reads as a made thing — a soft glow in the
       // middle and the board darkening a little where it meets the rim. Nothing else is printed on it:
       // the faint board traces and stars of the first version are gone (owner, Dec 7: show less on every screen)
@@ -57,6 +59,13 @@ function groundTexture(branchCurves) {
     };
     const samples = (curve, n = 80) => { const out = []; for (let i = 0; i <= n; i++) { const p = curve.getPointAt(i / n); out.push([p.x, p.z]); } return out; };
     const offset = (pts, d) => pts.map(([x, z], i) => { const [ax, az] = pts[Math.max(0, i - 1)], [bx, bz] = pts[Math.min(pts.length - 1, i + 1)]; const tx = bx - ax, tz = bz - az, l = Math.hypot(tx, tz) || 1; return [x - tz / l * d, z + tx / l * d]; });
+    if (GFX.on) {   // the EARTH strip: plated clip holes along the near rim, either side of the Spark Works bridge
+      for (const [a0, a1] of [[0.2, 0.44], [0.56, 0.8]].map((v) => v.map((t) => t * Math.PI))) {
+        const arc = (c, lw, dz) => { g.strokeStyle = c; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.arc(0, dz, R - 2.6, a0, a1); g.stroke(); };
+        lifted(true); arc(CLIP.gray.hi, 1.5, 0.1); lifted(false); arc(CLIP.gray.base, 1.5, 0); arc(SILVER, 1.34, 0);
+        for (let a = a0 + 0.012; a <= a1; a += 2.6 / (R - 2.6)) { g.fillStyle = CLIP.gray.shade; g.beginPath(); g.arc(Math.cos(a) * (R - 2.6), Math.sin(a) * (R - 2.6), 0.3, 0, 7); g.fill(); }
+      }
+    }
     const lotRoad = [[0, -12], [0, -35.4]];
     road(lotRoad, 6.4);
     branchCurves.forEach((cv) => { const s = samples(cv); s.push([s.at(-1)[0] * 1.03, s.at(-1)[1] * 1.03]); road(s, 3.8); });
@@ -137,7 +146,7 @@ export default {
       const side = new THREE.Vector3(-Math.sin(b.angle), 0, Math.cos(b.angle));
       for (const s of [-1, 1]) {   // the bridge-head posts (same walls as the night gate)
         const p = at(R_GATE, b.angle).add(side.clone().multiplyScalar(s * 2.9)); terrain.wall(p.x - 0.5, p.x + 0.5, p.z - 0.5, p.z + 0.5, 7);
-        block(1.0, 2.3, 1.0, clip.base, p.x, 0, p.z, { r: 0.3, pop: true }); ball(0.48, '#ffffff', p.x, 2.65, p.z); foot(p.x, p.z, 1.2, 1.2);
+        clipPost(T, p.x, p.z, clip.base, { h: 2.1, ry: -b.angle });   // an alligator clip in the destination's color: you clip into a district
       }
       const e = at(R_PLAZA, b.angle);
       const br = clipBridge(T, k, { edge: [e.x, e.z], ang: b.angle, color: clip.base, shade: clip.shade, island: tint, label: b.title, glyph: b.glyph, inside: R_PLAZA - R_GATE + 2.6, len: 22, drop: -6 });
@@ -148,18 +157,28 @@ export default {
 
     // ---- the slide from the Lot: an open toy chute swooping out of the sky onto the north road ----
     const slide = new THREE.CatmullRomCurve3([at(6, -Math.PI / 2, 46), at(14, -Math.PI / 2 + 0.9, 34), at(20, -Math.PI / 2 - 0.6, 22), at(26, -Math.PI / 2 + 0.3, 11), at(25, -Math.PI / 2, 4), at(20, -Math.PI / 2, 0.6), at(16.5, -Math.PI / 2, 0.05)]);
-    k.add(new THREE.Mesh(chuteGeometry(slide, 1.15, low ? 90 : 140, low ? 8 : 12), toon(C.banana, { side: THREE.DoubleSide })));
+    {   // the chute: banana with a paler stripe every few boards (one mesh, vertex colors), red rims
+      const nSeg = low ? 90 : 140, mSeg = low ? 8 : 12, cg = chuteGeometry(slide, 1.15, nSeg, mSeg).toNonIndexed(), n = cg.attributes.position.count, col = new Float32Array(n * 3);
+      const c0 = new THREE.Color(C.banana), c1 = new THREE.Color(CLIP.banana.hi), per = mSeg * 6, band = low ? 5 : 7;
+      for (let i = 0; i < n; i++) { const c = Math.floor(Math.floor(i / per) / band) % 2 ? c1 : c0; col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+      cg.setAttribute('color', new THREE.BufferAttribute(col, 3)); cg.computeVertexNormals();
+      k.add(new THREE.Mesh(cg, toon('#ffffff', { vc: true, side: THREE.DoubleSide })));
+    }
     for (const rim of chuteRims(slide, 1.15, low ? 50 : 80)) T.tube(rim, 0.13, C.red, { seg: low ? 60 : 110 });
-    for (const tt of [0.62, 0.7, 0.78]) {   // three poles hold up the low swoop (none on the road)
+    for (const tt of [0.62, 0.7, 0.78]) {   // three turned posts hold up the low swoop (none on the road); the chute runs through a red hoop on each
       const p = slide.getPointAt(tt); if (Math.abs(p.x) < 4.5 || p.y < 2) continue;
-      cyl(0.2, 0.24, p.y - 1.0, CLIP.gray.base, p.x, 0, p.z, { seg: 8 }); cyl(0.5, 0.6, 0.3, CLIP.gray.shade, p.x, 0, p.z); foot(p.x, p.z, 0.9, 0.9);
+      const h = p.y - 1.15 - 0.42, tn = slide.getTangentAt(tt);
+      T.lathe([[0.62, 0], [0.66, 0.14], [0.56, 0.3], [0.3, 0.52], [0.24, 0.9], [0.22, Math.max(1.0, h - 0.5)], [0.3, Math.max(1.1, h - 0.3)], [0.34, Math.max(1.2, h - 0.12)], [0.2, Math.max(1.3, h)]], '#ffffff', p.x, 0, p.z, { smooth: false });
+      cyl(0.34, 0.34, 0.2, C.red, p.x, 0.52, p.z, { seg: 12 });
+      put(new THREE.TorusGeometry(1.52, 0.17, low ? 6 : 8, low ? 16 : 28), toon(C.red), p.x, p.y - 0.1, p.z, { ry: Math.atan2(tn.x, tn.z), pop: true });
+      foot(p.x, p.z, 1.2, 1.2);
     }
     clouds(T, [[4, 30, -12, 2.6], [10, 20, -18, 2.0], [-9, 12, -24, 1.6]]);
 
     // ---- back up to the Lot: a big front-loader at the top edge ----
     const lotDoor = new THREE.Object3D(); lotDoor.position.copy(at(R_PLAZA - 0.8, LOT_A)); scene.add(lotDoor);
-    block(3.0, 3.0, 1.8, '#ffffff', 0, 0, -35.3, { r: 0.4, pop: true }); foot(0, -35.3, 3.2, 2.0);
-    block(3.0, 0.3, 1.8, C.red, 0, 3.0, -35.3, { r: 0.12 });
+    T.tblock(3.1, 3.0, 1.8, '#ffffff', 0, 0, -35.3, { r: 0.5, top: 0.93, pop: true }); foot(0, -35.3, 3.2, 2.0);
+    T.slab(roundShape(3.0, 0.62, 0.3, { top: true }), 1.84, C.red, 0, 2.92, -35.3, { bevel: 0.1 });
     put(new THREE.TorusGeometry(1.0, 0.16, 8, low ? 20 : 28), toon(C.banana), 0, 1.45, -34.38, { pop: true });
     put(new THREE.CylinderGeometry(0.1, 0.1, 0.08, 10).rotateX(Math.PI / 2), toon(C.red), 1.1, 2.6, -34.38);
     put(new THREE.CylinderGeometry(0.1, 0.1, 0.08, 10).rotateX(Math.PI / 2), toon(C.green), 0.8, 2.6, -34.38);
@@ -181,9 +200,12 @@ export default {
     wallPart(Math.PI - 0.12, doorA + 2 * Math.PI - gap, 2.6);       // west → door (angles run π … 3π/2)
     wallPart(doorA + 2 * Math.PI + gap, 2 * Math.PI + 0.12, 2.6);   // door → east
     wallPart(0.12, Math.PI - 0.12, 0.9);                            // the near half
-    for (const a of [0.12, Math.PI - 0.12]) { const p = at(R_ROOM, a); block(0.75, 2.9, 0.75, C.red, p.x, 0, p.z, { r: 0.2 }); }
-    for (const s of [-1, 1]) { const p = at(R_ROOM, doorA + s * gap); block(0.8, 3.3, 0.8, C.red, p.x, 0, p.z, { r: 0.22, pop: true }); ball(0.42, C.banana, p.x, 3.6, p.z); }
-    block(5.2, 0.5, 0.7, C.red, 0, 3.05, -R_ROOM, { r: 0.2 });   // the lintel over the door
+    // turned posts (a foot, a waist, a collar) where the wall steps down and at the door; a keycap sits on each door post
+    const post = (x, z, h, pop) => T.lathe([[0.56, 0], [0.6, 0.14], [0.46, 0.4], [0.4, h * 0.5], [0.4, h - 0.5], [0.52, h - 0.34], [0.52, h - 0.12], [0.4, h]], C.red, x, 0, z, { seg: low ? 10 : 16, smooth: false, pop });
+    for (const a of [0.12, Math.PI - 0.12]) { const p = at(R_ROOM, a); post(p.x, p.z, 2.9, false); pennant(T, p.x, 2.9, p.z, a < 1 ? C.banana : C.green, { h: 1.5 }); }
+    for (const s of [-1, 1]) { const p = at(R_ROOM, doorA + s * gap); post(p.x, p.z, 3.3, true); T.tblock(0.86, 0.5, 0.86, C.banana, p.x, 3.3, p.z, { r: 0.16, top: 0.76 }); }
+    T.slab(roundShape(5.6, 1.05, 1.0, { top: true }), 0.7, C.red, 0, 2.95, -R_ROOM, { bevel: 0.14 });   // the lintel over the door: a round-shouldered arch
+    T.tblock(1.1, 0.62, 0.5, '#ffffff', 0, 3.2, -R_ROOM + 0.42, { r: 0.14, top: 0.8, cast: false });   // its keystone is a keycap
     // its name sits on the low front wall (a sign over the back door would hide you standing at it)
     label('THE GROUND FLOOR', 0, 1.6, R_ROOM + 0.4, 'pin-sign', near(0, 0, 12));
 
@@ -314,6 +336,7 @@ export default {
     k.sparks([at(20, 0.4, 1), at(28, 1.8, 1), at(14, 2.3, 1), at(24, 3.4, 1), at(30, 4.4, 1), at(20, 5.2, 1), at(9, 1.2, 1), at(4, 0, 1), at(16, 2.9, 1), at(27, 0.9, 1)]);
 
     T.finish(scene, { contact: true });   // MEDIUM+: contact shadows where props meet the board
+    horizon(scene, { id: 'junction', R: R_PLAZA, motif: 'keys', seed: 17, hills: 18, gaps: BRANCHES.flatMap((b) => [10, 22, 34].map((d) => { const p = at(R_PLAZA + d, b.angle); return [p.x, p.z]; })) });   // the horizon (docs/design/13 §12)
 
     const refresh = () => {
       const prog = ctx.save.progress();

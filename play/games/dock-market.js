@@ -424,10 +424,6 @@ export function mount(root, ctx) {
   if (LEAN) S.shell.classList.add('dm-lean');
   const style = document.createElement('style'); style.textContent = GAME_CSS; S.shell.appendChild(style);
   if (kit.el) kit.el.classList.add('dm-on');
-  for (const L2 of S.scene.children) {
-    if (L2.isHemisphereLight) { L2.intensity = 1.85; L2.groundColor.set('#fff0d0'); }
-    else if (L2.isDirectionalLight) { L2.intensity = 1.5; L2.position.set(-6, 18, 14); }
-  }
   const railBtn = (key) => Array.from(S.shell.querySelectorAll('.s25-tool')).find((x) => (x.getAttribute('aria-label') || '').endsWith(`(${S.keycap(key)})`));
 
   // ── the dock: sea, the radio boat, the counter, six things, Quill, Static and the fish-box stage ──

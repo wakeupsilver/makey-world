@@ -22,9 +22,10 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { makeWorld } from './kit.js';
 import { BIG_TRAY } from '../engine/followcam.js';
+import { horizon } from './horizon.js';
 import { Q } from '../engine/quality.js';
 import { shared } from '../engine/shaders.js';
-import { toySet, toon, canvasTex, trace, via, star, matFinish, lift, roundedBoxGeometry, outlineMesh, boardPad, boardLand, boardStub, boardEdge } from '../engine/toybox.js';
+import { toySet, toon, canvasTex, trace, via, star, matFinish, lift, roundedBoxGeometry, outlineMesh, boardPad, boardLand, boardStub, boardEdge, boardMask, boardEarth } from '../engine/toybox.js';
 import { CLIP, C, INK, SILVER, WOOD, DISTRICTS } from '../engine/clip-palette.js';
 
 const low = () => Q.tier === 'low';
@@ -89,11 +90,41 @@ export function tree(T, terrain, x, z, s = 1, crown = C.green, top = C.lime) {
   T.ball(1.05 * s, crown, x, 2.0 * s, z, o1); T.ball(0.7 * s, top, x + 0.55 * s, 2.75 * s, z + 0.25 * s, o2); T.ball(0.55 * s, top, x - 0.6 * s, 2.5 * s, z + 0.3 * s, o2);
   if (terrain) terrain.wall(x - 0.4 * s, x + 0.4 * s, z - 0.4 * s, z + 0.4 * s, 2.5 * s);
 }
-/** A toy lamp post (no wall: callers add one only where the night world had one). */
-export function lamp(T, x, z, y = 0, bulb = C.banana) {
+/** A toy lamp post (no wall: callers add one only where the night world had one): a turned foot and post, a white
+ *  cup, a round bulb in the district's color. */
+export function lamp(T, x, z, y = 0, bulb = C.banana, h = 4.4) {
   T.foot(x, z, 0.8, 0.8);
-  T.cyl(0.36, 0.42, 0.4, CLIP.gray.shade, x, y, z); T.cyl(0.12, 0.14, 4.4, CLIP.gray.base, x, y + 0.3, z, { seg: 8 });
-  T.ball(0.46, bulb, x, y + 4.9, z); T.cyl(0.5, 0.5, 0.16, '#ffffff', x, y + 4.4, z);
+  T.lathe([[0.46, 0], [0.48, 0.1], [0.34, 0.26], [0.17, 0.5], [0.13, 0.9], [0.11, h - 0.5], [0.13, h - 0.25], [0.3, h - 0.1], [0.5, h + 0.08], [0.5, h + 0.2]], CLIP.gray.base, x, y, z, { seg: low() ? 7 : 12, smooth: false });
+  T.lathe([[0.2, h + 0.02], [0.48, h + 0.12], [0.54, h + 0.3], [0.5, h + 0.36]], '#ffffff', x, y, z, { seg: low() ? 8 : 14, smooth: false });
+  T.ball(0.46, bulb, x, y + h + 0.6, z);
+}
+/** A pennant on a thin pole standing on y (docs/design/13 §11): it drifts in the breeze with the tree crowns (MEDIUM+,
+ *  the baked mesh's sway; still on LOW and on Less motion). No draw call of its own. */
+export function pennant(T, x, y, z, color, o = {}) {
+  const h = o.h || 1.7, s = o.s || 1, sw = o.sway ?? 1.6;
+  T.cyl(0.05 * s, 0.06 * s, h, '#ffffff', x, y, z, { seg: 5, cast: false });
+  const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(1.35 * s, -0.36 * s); sh.lineTo(0, -0.72 * s); sh.closePath();
+  T.slab(sh, 0.07, color, x + 0.03, y + h, z, { bevel: 0, sway: sw, cast: false, ry: o.ry || 0 });
+}
+/** The outline of one alligator-clip jaw, seen from the side: a plate that narrows to a blunt tip, teeth on its inner edge. sd = ±1. */
+function jawShape(sd) {
+  const s = new THREE.Shape(), X = (v) => v * sd;
+  s.moveTo(X(-0.02), 0); s.lineTo(X(0.36), 0); s.lineTo(X(0.36), 0.8); s.quadraticCurveTo(X(0.34), 1.3, X(0.12), 1.42); s.lineTo(X(-0.02), 1.36);
+  for (let i = 0; i < 4; i++) { const y = 1.36 - (i + 0.5) * 0.24; s.lineTo(X(-0.13), y + 0.02); s.lineTo(X(-0.02), y - 0.1); }
+  s.lineTo(X(-0.02), 0); return s;
+}
+/**
+ * An alligator-clip post (docs/design/13 §11): a rubber boot in `color` with a flared foot and a grip collar, and two
+ * tin-silver jaws open at the top. The gate posts of every board are these: you clip into a district. o.h = boot
+ * height, o.ry = which way the jaws face, o.y = base height.
+ */
+export function clipPost(T, x, z, color, o = {}) {
+  const h = o.h || 2.5, y = o.y || 0, l = low();
+  T.foot(x, z, 1.4, 1.4);
+  T.lathe([[0.64, 0], [0.68, 0.14], [0.6, 0.34], [0.5, 0.6], [0.47, h * 0.5], [0.56, h * 0.56], [0.58, h * 0.74], [0.47, h * 0.8], [0.4, h - 0.12], [0.3, h]], color, x, y, z, { pop: true, seg: l ? 10 : 18, smooth: false });
+  const g = new THREE.Group(); g.position.set(x, y + h - 0.16, z); g.rotation.y = o.ry || 0; T.root.add(g);
+  for (const sd of [-1, 1]) T.slab(jawShape(sd), 0.66, SILVER, sd * 0.1, 0, 0, { parent: g, rz: -sd * 0.2, bevel: 0.05, pop: true, curve: 3 });
+  T.put(new THREE.CylinderGeometry(0.1, 0.1, 0.8, 8).rotateX(Math.PI / 2), toon(CLIP.gray.shade), 0, 0.22, 0, { parent: g, cast: false });   // the hinge pin
 }
 
 /**
@@ -391,7 +422,7 @@ export function buildSubjectTray(ctx, cfg) {
     tree(x, z, s = 1, top = C.green, hi = C.lime) {
       T.foot(x, z, 1.7 * s, 1.7 * s);
       T.cyl(0.2 * s, 0.26 * s, 1.3 * s, WOOD, x, 0, z, { seg: 7 });
-      T.ball(1.05 * s, top, x, 2.0 * s, z); T.ball(0.7 * s, hi, x + 0.55 * s, 2.75 * s, z + 0.25 * s); T.ball(0.55 * s, hi, x - 0.6 * s, 2.5 * s, z + 0.3 * s);
+      T.ball(1.05 * s, top, x, 2.0 * s, z, { sway: 1 }); T.ball(0.7 * s, hi, x + 0.55 * s, 2.75 * s, z + 0.25 * s, { sway: 1.5 }); T.ball(0.55 * s, hi, x - 0.6 * s, 2.5 * s, z + 0.3 * s, { sway: 1.5 });   // the crowns drift in the breeze, as in the Junction (MEDIUM+)
       terrain.wall(x - 0.4 * s, x + 0.4 * s, z - 0.4 * s, z + 0.4 * s, 2.5 * s);
     },
     lolly(x, z, s = 1, color = C.green) {
@@ -402,9 +433,7 @@ export function buildSubjectTray(ctx, cfg) {
     bush(x, z, s = 1, c1 = C.green, c2 = CLIP.green.hi) { T.ball(0.62 * s, c1, x, 0.45 * s, z); T.ball(0.48 * s, c2, x + 0.45 * s, 0.38 * s, z + 0.2); T.foot(x, z, 1.4 * s, 1.2 * s); terrain.wall(x - 0.5 * s, x + 0.5 * s, z - 0.5 * s, z + 0.5 * s, 0.9); },
     flower(x, z, c) { T.cyl(0.05, 0.05, 0.4, C.green, x, 0, z, { seg: low ? 3 : 4, cast: false }); T.put(new THREE.SphereGeometry(0.2, low ? 5 : 6, low ? 3 : 10), toon(c), x, 0.5, z); },   // a few pixels wide: 5 × 3 on LOW
     lamp(x, z, head = C.banana, wall = true) {
-      T.foot(x, z, 0.8, 0.8);
-      T.cyl(0.36, 0.42, 0.4, CLIP.gray.shade, x, 0, z); T.cyl(0.12, 0.14, 4.2, CLIP.gray.base, x, 0.3, z, { seg: 7 });
-      T.ball(0.46, head, x, 4.7, z); T.cyl(0.5, 0.5, 0.16, '#ffffff', x, 4.2, z);
+      lamp(T, x, z, 0, head, 4.2);
       if (wall) terrain.wall(x - 0.25, x + 0.25, z - 0.25, z + 0.25, 8);
     },
     cloud(x, y, z, s, set = G) {
@@ -431,10 +460,7 @@ export function buildSubjectTray(ctx, cfg) {
   {
     const red = C.red;
     for (const s of [-1, 1]) {   // posts: red clip boots, silver jaws on top
-      const x = gx + s * 2.9;
-      T.foot(x, gz, 1.4, 1.4);
-      T.cyl(0.5, 0.6, 2.5, red, x, 0, gz, { pop: true });
-      T.block(0.8, 1.0, 0.4, SILVER, x, 2.45, gz - 0.23, { r: 0.12, pop: true }); T.block(0.8, 1.0, 0.4, SILVER, x, 2.45, gz + 0.23, { r: 0.12, pop: true });
+      clipPost(T, gx + s * 2.9, gz, red, { h: 2.5, ry: Math.PI / 2 });
     }
     const arch = []; for (let i = 0; i <= 14; i++) { const a = Math.PI * (i / 14); arch.push([gx - Math.cos(a) * 2.9, 3.4 + Math.sin(a) * 1.5, gz]); }
     T.tube(arch, 0.17, red);
@@ -488,7 +514,7 @@ export function buildSubjectTray(ctx, cfg) {
     const i = Math.max(0, order.findIndex((id) => !ctx.save.isDone(id)));
     const s = stations[i === -1 ? 9 : i];
     const to = s.pos.clone().add(new THREE.Vector3(Math.cos(s.facing) * 2.2, 0, -Math.sin(s.facing) * 2.2));
-    guide.char.position.copy(to); guide.pos.copy(to); guide.bubble.position.set(to.x, to.y + 2.2, to.z); guide.baseY = to.y + 2.2;
+    guide.char.position.copy(to); guide.pos.copy(to); guide.bubble.position.set(to.x, to.y + 2.75, to.z); guide.baseY = to.y + 2.75;
   };
   if (cfg.side) {
     const [sx, sz] = cfg.side.at;
@@ -519,6 +545,8 @@ export function buildSubjectTray(ctx, cfg) {
     for (const m of [...tmp.children]) { if (m.isMesh && (m.material === vcB || m.material === vc)) m.geometry = dropUnseen(m.geometry, half, false, balls); scene.add(m); }
   }
   bakeCells(T, scene, 30, { cellX: 30, cellZ: 30, half });
+  // the horizon beyond the board edge (one unlit mesh; docs/design/13 §12): the bridge's way out is kept clear
+  horizon(scene, { id: cfg.id, box: [-half, half, -half, half], motif: cfg.horizon || { storyharbor: 'sails', sparkworks: 'cells' }[cfg.id] || 'keys', seed: (cfg.seed || 7) * 13, y: cfg.id === 'storyharbor' ? -2.7 : undefined, gaps: [8, 20, 32, 44].map((d) => [gx - fwd.x * d, gz - fwd.z * d]) });
 
   let gateCool = 3;
   k.onUpdate((dt, t, cam, player) => {
@@ -667,7 +695,8 @@ function groundTexture(cfg, D, roadPts, [x0, x1, z0, z1], h) {
   return canvasTex(Math.round(w * px), Math.round(d * px), (g) => {
     g.scale(px, px); g.translate(-x0, -z0);
     g.fillStyle = D.ground; g.fillRect(x0, z0, w, d);
-    matFinish(g, x0, z0, w, d, D.trace + '70');   // the calm mat (docs/design/13): the 70 faint random traces are gone
+    boardMask(g, x0, z0, w, d, D, { seed: cfg.seed || 7 });   // the solder mask: two quiet tones and copper traces (docs/design/13 §11)
+    matFinish(g, x0, z0, w, d, D.trace + '70');   // the calm mat (docs/design/13)
     const P = {
       g, px, D,
       /** A white road board along [[x, z]…] with two gray circuit traces. */
@@ -693,6 +722,7 @@ function groundTexture(cfg, D, roadPts, [x0, x1, z0, z1], h) {
     }
     if (cfg.paintUnder) cfg.paintUnder(P, h);
     if (!cfg.land) boardEdge(g, x0, z0, w, d);   // the board outline (silkscreen), where the land fills the tray
+    boardEarth(g, x0 + 6, x1 - 6, z1 - 3.3, px);   // the EARTH strip along the near edge (the bridge crosses it)
     P.road(roadPts.map((p) => [p.x, p.z]));
     for (const [a, b] of h.lands || []) boardStub(g, a, b, 1.3, px);
     if (cfg.paint) cfg.paint(P, h);

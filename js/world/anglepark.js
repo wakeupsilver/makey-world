@@ -19,10 +19,11 @@ import * as THREE from 'three';
 import { makeWorld } from './kit.js';
 import { BIG_TRAY } from '../engine/followcam.js';
 import { Q } from '../engine/quality.js';
-import { toySet, toon, canvasTex, matFinish, lift, roundedBoxGeometry , boardPad, boardLand, boardStub, boardEdge } from '../engine/toybox.js';
+import { toySet, toon, canvasTex, matFinish, lift, roundedBoxGeometry, boardPad, boardLand, boardStub, boardEdge, boardMask, boardEarth, archShape, roundShape, scallopShape } from '../engine/toybox.js';
 import { CLIP, C, INK, SILVER, CYAN, WOOD, DISTRICTS } from '../engine/clip-palette.js';
-import { bakeTrayLow, toyStyles, clouds, tree, lamp, clipBridge, toyPortals, styleLoop } from './toy-kit.js';
+import { bakeTrayLow, toyStyles, clouds, tree, lamp, clipBridge, clipPost, pennant, toyPortals, styleLoop } from './toy-kit.js';
 import { buildRailStation } from './activities/railhop.js';
+import { horizon } from './horizon.js';
 
 const HALF = 60;
 const BOWL = { x: 0, z: 8, r: 9, depth: 2.4 };
@@ -43,11 +44,10 @@ function groundTexture(curve, lands = []) {
     g.scale(px, px); g.translate(HALF, HALF);
     g.fillStyle = D.ground; g.fillRect(-HALF, -HALF, S, S);
     // graph paper, kept quiet: only the bold line every 10 (the fine line every 2 is gone; docs/design/13)
+    boardMask(g, -HALF, -HALF, S, S, D, { seed: 17 });   // the solder mask every board shares (docs/design/13 §11); the graph-paper lines are gone
     matFinish(g, -HALF, -HALF, S, S, 'rgba(230,120,40,.18)');
     boardEdge(g, -HALF, -HALF, S, S);   // the board outline (silkscreen)
-
-    g.strokeStyle = 'rgba(255,170,110,.4)'; g.lineWidth = 0.14;
-    for (let v = -HALF; v <= HALF; v += 10) { g.beginPath(); g.moveTo(v, -HALF); g.lineTo(v, HALF); g.moveTo(-HALF, v); g.lineTo(HALF, v); g.stroke(); }
+    boardEarth(g, -HALF + 6, HALF - 6, HALF - 3.3, px);   // the EARTH strip along the near edge
     const pts = []; for (let i = 0; i <= 260; i++) { const p = curve.getPoint(i / 260); pts.push([p.x, p.z]); }
     const offset = (ps, d) => ps.map(([x, z], i) => { const [ax, az] = ps[Math.max(0, i - 1)], [bx, bz] = ps[Math.min(ps.length - 1, i + 1)]; const tx = bx - ax, tz = bz - az, l = Math.hypot(tx, tz) || 1; return [x - tz / l * d, z + tx / l * d]; });
     const road = (ps, w) => { for (const [col, dz] of [[CLIP.white.shade, 0.18], ['#ffffff', 0]]) { lift(g, px, dz > 0, 'rgba(150,80,30,.3)'); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); ps.forEach(([x, z], i) => (i ? g.lineTo(x, z + dz) : g.moveTo(x, z + dz))); g.stroke(); } };
@@ -140,7 +140,7 @@ export default {
       const i = Math.max(0, order.findIndex((id) => !ctx.save.isDone(id)));
       const s = stations[i === -1 ? 9 : i];
       const to = s.pos.clone().add(new THREE.Vector3(Math.cos(s.facing) * 2.2, 0, -Math.sin(s.facing) * 2.2));
-      guide.char.position.copy(to); guide.pos.copy(to); guide.bubble.position.set(to.x, to.y + 2.2, to.z); guide.baseY = to.y + 2.2;
+      guide.char.position.copy(to); guide.pos.copy(to); guide.bubble.position.set(to.x, to.y + 2.75, to.z); guide.baseY = to.y + 2.75;
     };
     // the side quest: a skater kid by the bowl
     // its "!" waits until you walk up while the ten rings are unfinished (the Lot's rule, docs/design/13 §8)
@@ -175,30 +175,45 @@ export default {
     clipBridge(T, k, { edge: [gx, TRAY_EDGE - 0.6], ang: Math.PI / 2, color: C.red, shade: CLIP.red.shade, island: DISTRICTS.junction.ground, label: 'THE JUNCTION', glyph: '★', inside: TRAY_EDGE - gz + 1.8, len: 22, drop: -6, when: nearGate });
     for (const s of [-1, 1]) {   // the bridge-head arch: two orange posts and a beam
       const p = new THREE.Vector3(gx, 0, gz).addScaledVector(side, s * 2.9);
-      block(1.0, 3.4, 1.0, C.orange, p.x, 0, p.z, { r: 0.3, pop: true }); ball(0.5, '#ffffff', p.x, 3.75, p.z); foot(p.x, p.z, 1.2, 1.2);
+      clipPost(T, p.x, p.z, C.orange, { h: 2.7, ry: Math.PI / 2 });   // two alligator clips bite the striped bar (docs/design/13 §11)
     }
-    block(7.0, 0.7, 0.9, C.orange, gx, 3.0, gz, { r: 0.3, pop: true });
-    for (let i = 0; i < 9; i++) block(0.62, 0.72, 0.94, i % 2 ? '#ffffff' : C.banana, gx - 2.48 + i * 0.62, 3.0, gz, { r: 0.04, cast: false });
+    block(6.9, 0.6, 0.44, C.orange, gx, 2.98, gz, { r: 0.2, pop: true });
+    for (let i = 0; i < 7; i++) block(0.62, 0.62, 0.48, i % 2 ? '#ffffff' : C.banana, gx - 1.86 + i * 0.62, 2.97, gz, { r: 0.04, cast: false });
     // (no district-name sign by the arch: the header band says where you are)
 
     // ---------------- the skate park ----------------
     {   // the bowl: a dish you can skate in (the terrain base shapes it), an orange coping ring and tick marks
       const prof = []; for (let i = 0; i <= 16; i++) { const d = i / 16; prof.push(new THREE.Vector2(d * BOWL.r, -BOWL.depth * (1 - d * d) + 0.01)); }
       put(new THREE.LatheGeometry(prof.reverse(), low ? 24 : 48), toon('#ffd9b8'), BOWL.x, 0, BOWL.z, { cast: false });
-      put(new THREE.TorusGeometry(BOWL.r, 0.24, 8, low ? 40 : 64).rotateX(Math.PI / 2), toon(C.orange), BOWL.x, 0.04, BOWL.z, { pop: true });
+      {   // the coping: a fat pillowy lip turned round the rim (orange), a white band below it inside the dish, a plated rail on its inner edge
+        const R = BOWL.r, seg = low ? 40 : 72, lip = [[R - 0.42, -0.1], [R - 0.44, 0.1], [R - 0.3, 0.24], [R, 0.3], [R + 0.42, 0.24], [R + 0.6, 0.1], [R + 0.62, -0.02]].map(([r, y]) => new THREE.Vector2(r, y)).reverse();
+        put(new THREE.LatheGeometry(low ? lip : new THREE.SplineCurve(lip).getPoints(14), seg), toon(C.orange), BOWL.x, 0, BOWL.z, { pop: true });
+        const band = []; for (let i = 0; i <= 3; i++) { const d = 0.9 + i * 0.022; band.push(new THREE.Vector2(d * R, -BOWL.depth * (1 - d * d) + 0.03)); }
+        put(new THREE.LatheGeometry(band.reverse(), seg), toon('#ffffff'), BOWL.x, 0, BOWL.z, { cast: false });
+        put(new THREE.TorusGeometry(R - 0.46, 0.09, 6, seg).rotateX(Math.PI / 2), toon(SILVER), BOWL.x, 0.12, BOWL.z, { cast: false });
+      }
       for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, r = BOWL.r - 1.1, x = BOWL.x + Math.cos(a) * r, z = BOWL.z + Math.sin(a) * r; block(0.14, 0.06, 1.0, '#ffffff', x, bowlH(x, z) + 0.02, z, { r: 0, ry: -a + Math.PI / 2, cast: false }); }
-      put(new THREE.CircleGeometry(1.1, 20).rotateX(-Math.PI / 2), toon(C.orange), BOWL.x, -BOWL.depth + 0.04, BOWL.z, { cast: false });
+      put(new THREE.CircleGeometry(1.3, 24).rotateX(-Math.PI / 2), toon('#ffffff'), BOWL.x, -BOWL.depth + 0.035, BOWL.z, { cast: false });   // the drain: a white ring, an orange button
+      put(new THREE.CircleGeometry(1.05, 24).rotateX(-Math.PI / 2), toon(C.orange), BOWL.x, -BOWL.depth + 0.045, BOWL.z, { cast: false });
     }
     // quarter pipes (terrain unchanged: a function ramp each), drawn as chunky orange wedges with silver coping
     for (const q of QP) {
       k.terrain.fn(q.x0 - 3, q.x0 + 3, q.z0, q.z1, (x) => qpH(q, x), { kind: 'skate' });
-      const sh = new THREE.Shape(); const n = 14;
-      for (let i = 0; i <= n; i++) { const x = q.x0 - 3 * q.s + 6 * q.s * i / n; (i ? sh.lineTo : sh.moveTo).call(sh, x, qpH(q, x) + 0.02); }
+      // a toy quarter pipe: the white riding surface (soft edges), two chunky orange cheeks that follow the curve, a
+      // leaning orange back with a white deck, a plated coping with banana end caps
+      const n = 14, len = q.z1 - q.z0, zc = (q.z0 + q.z1) / 2, X = (i) => q.x0 - 3 * q.s + 6 * q.s * i / n;
+      const sh = new THREE.Shape();
+      for (let i = 0; i <= n; i++) (i ? sh.lineTo : sh.moveTo).call(sh, X(i), qpH(q, X(i)) + 0.02);
       sh.lineTo(q.x0 + 3.6 * q.s, 2.52); sh.lineTo(q.x0 + 3.6 * q.s, 0); sh.closePath();
-      put(new THREE.ExtrudeGeometry(sh, { depth: q.z1 - q.z0, bevelEnabled: false, curveSegments: 2 }), toon('#ffffff'), 0, 0, q.z0);
-      block(0.7, 2.6, q.z1 - q.z0 + 0.2, C.orange, q.x0 + 3.35 * q.s, 0, (q.z0 + q.z1) / 2, { r: 0.12 });
-      put(new THREE.CylinderGeometry(0.13, 0.13, q.z1 - q.z0, 10).rotateX(Math.PI / 2), toon(SILVER), q.x0 + 3 * q.s, 2.55, (q.z0 + q.z1) / 2, { pop: true });
-      for (const z of [q.z0 + 0.05, q.z1 - 0.05]) block(0.5, 0.12, 0.06, C.orange, q.x0 + 2.2 * q.s, 1.2, z, { r: 0, cast: false });
+      put(new THREE.ExtrudeGeometry(sh, low ? { depth: len, bevelEnabled: false, curveSegments: 2 } : { depth: len - 0.12, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelOffset: -0.06, bevelSegments: 2, curveSegments: 2 }), toon('#ffffff'), 0, 0, q.z0 + (low ? 0 : 0.06));
+      const ck = new THREE.Shape(); ck.moveTo(X(0) - 0.5 * q.s, 0);
+      for (let i = 0; i <= n; i++) ck.lineTo(X(i), qpH(q, X(i)) + 0.34);
+      ck.quadraticCurveTo(q.x0 + 3.5 * q.s, 3.0, q.x0 + 3.9 * q.s, 3.0); ck.quadraticCurveTo(q.x0 + 4.25 * q.s, 3.0, q.x0 + 4.25 * q.s, 2.6); ck.lineTo(q.x0 + 4.25 * q.s, 0); ck.closePath();
+      for (const z of [q.z0 - 0.12, q.z1 + 0.12]) T.slab(ck, 0.44, C.orange, 0, 0, z, { bevel: 0.12, curve: 6 });
+      T.tblock(1.0, 2.62, len + 0.1, C.orange, q.x0 + 3.62 * q.s, 0, zc, { r: 0.2, top: 0.92, topZ: 1 });
+      block(0.9, 0.1, len - 0.3, '#ffffff', q.x0 + 3.62 * q.s, 2.6, zc, { r: 0.04, cast: false });
+      put(new THREE.CylinderGeometry(0.15, 0.15, len + 0.5, 12).rotateX(Math.PI / 2), toon(SILVER), q.x0 + 3 * q.s, 2.58, zc, { pop: true });
+      for (const z of [q.z0 - 0.34, q.z1 + 0.34]) ball(0.24, C.banana, q.x0 + 3 * q.s, 2.58, z);
       foot(q.x0 + 1.5 * q.s, (q.z0 + q.z1) / 2, 3.6, 8.2);
     }
     // the Fraction Rail (math-05's grind rail, baked into the tray): lime ring 5's lesson plays here, by the bowl
@@ -217,10 +232,10 @@ export default {
     const SEE = { x: -18, z: 12, half: 3.7 };
     const seesaw = new THREE.Group(); seesaw.position.set(SEE.x, 0.95, SEE.z); scene.add(seesaw);
     {
-      cone(0.8, 0.95, C.banana, SEE.x, 0, SEE.z, { seg: 4, ry: Math.PI / 4, pop: true }); foot(SEE.x, SEE.z, 8.0, 1.2);
+      T.lathe([[0.9, 0], [0.92, 0.12], [0.7, 0.3], [0.42, 0.62], [0.3, 0.86], [0.22, 0.95]], C.banana, SEE.x, 0, SEE.z, { pop: true });   // a turned fulcrum foot(SEE.x, SEE.z, 8.0, 1.2);
       k.terrain.wall(SEE.x - 0.45, SEE.x + 0.45, SEE.z - 0.45, SEE.z + 0.45, 1.0);
-      const S = toySet(); S.block(SEE.half * 2, 0.22, 0.8, C.orange, 0, -0.11, 0, { r: 0.08 });
-      for (const s of [-1, 1]) { S.block(0.8, 0.12, 0.86, '#ffffff', s * (SEE.half - 0.6), 0.1, 0, { r: 0.04 }); S.block(0.12, 0.6, 0.12, CLIP.gray.base, s * (SEE.half - 1.3), 0.1, 0, { r: 0 }); S.block(0.12, 0.12, 0.7, CLIP.gray.base, s * (SEE.half - 1.3), 0.66, 0, { r: 0 }); }
+      const S = toySet(); S.block(SEE.half * 2, 0.24, 0.84, C.orange, 0, -0.12, 0, { r: 0.12 });
+      for (const s of [-1, 1]) { S.block(0.8, 0.12, 0.86, '#ffffff', s * (SEE.half - 0.6), 0.1, 0, { r: 0.04 }); S.cyl(0.07, 0.07, 0.6, SILVER, s * (SEE.half - 1.3), 0.1, 0, { seg: 8 }); S.put(new THREE.CapsuleGeometry(0.09, 0.56, 3, 8).rotateX(Math.PI / 2), toon(C.banana), s * (SEE.half - 1.3), 0.72, 0); }
       S.finish(seesaw);
       label('STAND ON AN END', SEE.x, 2.2, SEE.z, 'pin-sub', () => seeNear);
     }
@@ -229,8 +244,8 @@ export default {
     // ---------------- the scoreboard stadium (top) ----------------
     k.terrain.wall(-6, 6, -41, -39, 14);
     // a big desk-calendar flip board leaning back at the camera (low, so you can read it from the plaza)
-    block(14.2, 0.8, 4.8, C.orange, 0, 0, -38.9, { r: 0.3, pop: true }); foot(0, -38.9, 14.6, 5.2);
-    for (const x of [-6.6, 6.6]) { block(0.9, 4.4, 0.9, C.orange, x, 0.6, -40.4, { r: 0.28, pop: true }); ball(0.5, '#ffffff', x, 5.3, -40.4); }
+    T.tblock(14.4, 0.8, 4.9, C.orange, 0, 0, -38.9, { r: 0.36, top: 0.985, topZ: 0.9, pop: true }); foot(0, -38.9, 14.6, 5.2);
+    for (const x of [-6.6, 6.6]) clipPost(T, x, -40.3, C.orange, { h: 3.9, y: 0.6, ry: Math.PI / 2 });   // the board hangs from a bar held by two alligator clips
     put(new THREE.CylinderGeometry(0.22, 0.22, 13.2, 10).rotateZ(Math.PI / 2), toon(SILVER), 0, 4.7, -40.2);
     for (let i = 0; i < 12; i++) put(new THREE.TorusGeometry(0.32, 0.07, 6, 12), toon(INK), -5.5 + i * 1.0, 4.7, -40.0, { ry: Math.PI / 2 });
     put(new THREE.PlaneGeometry(13.0, 5.6).rotateX(-0.78), toon(INK), 0, 2.75, -38.55, { cast: false });
@@ -250,9 +265,11 @@ export default {
     const BOOTHS = [[-36, C.red], [-18, '#ffffff'], [0, C.banana], [18, C.green], [36, C.red]];
     for (const [z, c] of BOOTHS) {
       const x = 45, y = 0.4; foot(x, z, 3.4, 3.4);
-      block(3, 2.4, 3, c, x, y, z, { r: 0.12 }); block(3.2, 0.16, 3.2, '#ffffff', x, y + 2.4, z, { r: 0.05 });
-      for (let i = 0; i < 8; i++) put(new THREE.CylinderGeometry(0, 2.6, 1.2, 2, 1, false, i * Math.PI / 4, Math.PI / 4), toon(i % 2 ? '#ffffff' : C.orange), x, y + 3.15, z);
-      ball(0.24, C.banana, x, y + 3.85, z);
+      // a toy booth: a body that leans in, a white scalloped valance all round, a bell-tent roof (turned) with a finial
+      T.tblock(3, 2.4, 3, c, x, y, z, { r: 0.4, top: 0.9 });
+      T.lathe([[2.1, 0], [2.42, 0.06], [2.46, 0.2], [2.0, 0.36]], '#ffffff', x, y + 2.36, z, { seg: low ? 8 : 16, smooth: false, cast: false });   // the white brim
+      T.lathe([[1.95, 0], [1.9, 0.14], [1.3, 0.42], [0.72, 0.82], [0.34, 1.3], [0.18, 1.7]], C.orange, x, y + 2.62, z, { seg: low ? 8 : 16 });
+      ball(0.26, C.banana, x, y + 4.36, z); pennant(T, x, y + 4.4, z, c === '#ffffff' ? C.red : c, { h: 1.2, s: 0.8 });
       block(0.7, 1.1, 2.8, '#ffffff', x - 1.75, y, z, { r: 0.1 });
       // (no counter games — cans, bottles, a jar of gumballs, a hoop: show less)
       k.terrain.wall(43.5, 46.5, z - 1.5, z + 1.5, 3);
@@ -279,12 +296,26 @@ export default {
     const wheelPin = label('?', WH.x, 5.3, WH.z, 'pin-score', () => wheelV === 0 && wheelSpun);
     k.touchable(wheel, { at: new THREE.Vector3(WH.x, 1.4, WH.z), capY: 2.6, radius: 2.8, label: 'Spin the prize wheel', onUse: () => { if (wheelV > 0) return; wheelV = 9 + Math.random() * 6; wheelSpun = true; ctx.sfx.play('wheelSpin'); ctx.caption('[clickety-click]'); } });
     // the boardwalk bell (touchable, same place and wall)
-    { const [x, y, z] = [41, 0.4, -20]; cyl(0.06, 0.06, 1.3, '#5a3a22', x, y, z, { seg: 6 }); put(new THREE.SphereGeometry(0.42, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), toon(C.banana), x, y + 1.25, z, { pop: true }); ball(0.1, C.red, x, y + 1.72, z); cyl(0.4, 0.45, 0.12, CLIP.gray.shade, x, y, z); foot(x, z, 1, 1); }
+    {   // a desk bell on a turned stand: a plated foot, a white post, a banana bell with a flared lip, a red button
+      const [x, y, z] = [41, 0.4, -20];
+      T.lathe([[0.5, 0], [0.52, 0.1], [0.3, 0.2], [0.14, 0.34], [0.12, 1.0], [0.2, 1.1], [0.2, 1.18]], '#ffffff', x, y, z);
+      cyl(0.5, 0.54, 0.1, SILVER, x, y, z);
+      T.lathe([[0.62, 1.12], [0.6, 1.2], [0.5, 1.3], [0.46, 1.5], [0.36, 1.68], [0.18, 1.78]], C.banana, x, y, z, { pop: true });
+      ball(0.13, C.red, x, y + 1.84, z); foot(x, z, 1.2, 1.2);
+    }
 
     // ---------------- the geometry garden (left): the protractor plaza is painted on the board; its giant solids and
     // its name are gone (show less, docs/design/13 §9)
     // the score horn (touchable, same place)
-    { const [x, , z] = [-36, 0, -14]; cyl(0.1, 0.1, 1.4, CLIP.gray.base, x, 0, z, { seg: 6 }); cyl(0.4, 0.45, 0.12, CLIP.gray.shade, x, 0, z); put(new THREE.ConeGeometry(0.5, 1.2, 14, 1, true).rotateZ(Math.PI / 2), toon(C.orange, { side: THREE.DoubleSide }), x + 0.2, 1.4, z); ball(0.2, INK, x - 0.42, 1.4, z); foot(x, z, 1, 1); }
+    {   // a bulb horn on a turned stand: a flared orange bell (turned), a red rubber bulb, a plated collar
+      const [x, , z] = [-36, 0, -14];
+      T.lathe([[0.5, 0], [0.52, 0.1], [0.3, 0.2], [0.14, 0.34], [0.12, 1.1], [0.2, 1.22], [0.14, 1.34]], '#ffffff', x, 0, z);
+      cyl(0.5, 0.54, 0.1, SILVER, x, 0, z);
+      const bell = [[0.1, 0], [0.12, 0.3], [0.2, 0.6], [0.36, 0.85], [0.62, 1.02], [0.7, 1.06], [0.62, 1.07], [0.3, 0.9], [0.1, 0.5]].map(([r, h]) => new THREE.Vector2(r, h));
+      put(new THREE.LatheGeometry(low ? bell : new THREE.SplineCurve(bell.slice(0, 6)).getPoints(12).concat(bell.slice(6)), low ? 12 : 20).rotateZ(-Math.PI / 2), toon(C.orange), x - 0.3, 1.45, z, { pop: true });
+      put(new THREE.TorusGeometry(0.13, 0.05, 6, 12).rotateY(Math.PI / 2), toon(SILVER), x - 0.3, 1.45, z, { cast: false });
+      ball(0.3, C.red, x - 0.56, 1.45, z, { sy: 0.9 }); foot(x, z, 1.2, 1.2);
+    }
 
     // ---------------- the abacus (bottom-right): Space slides a bead over and counts ----------------
     const AB = { x: 26, z: 52 };
@@ -328,6 +359,7 @@ export default {
     k.sparks([[0, -0.6, 8], [4, 0.8, 30], [-40, 0.8, 30], [42, 1.4, 0], [42, 1.4, 30], [-15, 0.8, -30], [20, 0.8, -35], [-44, 0.8, -40], [0, 3.2, 8], [30, 0.8, 46]].map((p) => new THREE.Vector3(...p)));
 
     if (low) bakeTrayLow(T, scene, HALF, -BOWL.depth - 0.3); else T.finish(scene, { contact: true });   // LOW: per-cell bake, merged outlines, unseen faces dropped
+    horizon(scene, { id: 'anglepark', box: [-HALF, HALF, -HALF, HALF], motif: 'solids', seed: 29, gaps: [8, 20, 32, 44].map((d) => [gx - fwd.x * d, gz - fwd.z * d]) });   // the horizon (docs/design/13 §12)
 
     // ---------------- per frame ----------------
     let gateCool = 3;
