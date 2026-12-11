@@ -1488,6 +1488,7 @@ export function mount(root, ctx) {
     if (easyNew.length) { sfx.play('good', { streak: 2 }); shout('EASY!', fw(...roomCenter(easyNew[0]).slice(0, 1), PLAT + 2, roomCenter(easyNew[0])[1]).clone(), { color: GOLD, size: 42 }); say(lines.easyRoom, 'proud'); }
     else if (!G.rooms.some(isEasy) && !G.saidNotEasy) { G.saidNotEasy = true; say(lines.notEasy, 'puzzled'); }
     G.phase = 'saw';
+    setRail();   // the first cut brings PAVE onto the bar
     if (it.guided) {
       const k = wantKey();
       if (k === 'click') dsay('Sawed! Now press PAVE to pour tiles.', 'happy');
