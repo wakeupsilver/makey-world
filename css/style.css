@@ -377,9 +377,10 @@ body.pm-top #toast { top: auto; bottom: 170px; }
 #title[data-view="new"] .fine { margin-top: 16px; }
 #titleMenu .crew-alt { display: flex; gap: 14px; }
 #titleMenu .crew-alt .btn { min-width: 0; width: 300px; white-space: nowrap; padding-left: 14px; padding-right: 14px; }
-/* like START!, each wears SPACE while it is the lit one (arrows reach them); fixed width, so nothing shifts (playtest 12-19 #15) */
-#titleMenu .crew-alt .btn > .cap { font-size: 13px; margin-right: 10px; background: #fff; vertical-align: 2px; }
-#titleMenu .crew-alt .btn:not(.nav-on) > .cap { display: none; }
+/* like START!, each wears SPACE while it is the lit one (arrows reach them); fixed width, so nothing shifts (playtest 12-19 #15).
+   The main view's Switch crew / New crew / I have a code wear it the same way (their 260px min-width holds it). */
+#titleMenu .crew-alt .btn > .cap, #titleMenu > .btn:not(.big) > .cap { font-size: 13px; margin: -4px 10px -4px 0; background: #fff; vertical-align: 2px; }
+#titleMenu .crew-alt .btn:not(.nav-on) > .cap, #titleMenu > .btn:not(.big):not(.nav-on) > .cap { display: none; }
 @media (max-width: 760px) { #titleMenu .crew-alt .btn { width: 86vw; } }
 #title[data-view="new"] #titleMenu .face-big { width: 100px; height: 100px; font-size: 62px; }
 @media (max-height: 760px) { #title h1 .shade { font-size: clamp(44px, 7vw, 96px); } #title h2 { margin: 14px 0; } #title .fine { margin-top: 16px; } }

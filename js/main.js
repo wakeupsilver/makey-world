@@ -866,12 +866,12 @@ function renderTitleMenu(view = 'main') {
     const picked = cur && (save.hasSeen('crew:picked') || save.progress().all.done > 0);
     if (picked) html += `<button class="btn big" data-nav data-a="go"><span class="cap">SPACE</span>▶ Continue as ${esc(cur.avatar)} ${esc(cur.name)}</button>`;
     else html += `<button class="btn big" data-nav data-a="${cur ? 'mine' : 'new'}"><span class="cap">SPACE</span>▶ Start</button>`;
-    if (all.length > 1) html += `<button class="btn" data-nav data-a="pick">Switch crew</button>`;
-    if (picked) html += `<button class="btn" data-nav data-a="new">✚ New crew</button>`;
-    html += `<button class="btn" data-nav data-a="code">I have a code</button>`;
+    if (all.length > 1) html += `<button class="btn" data-nav data-a="pick"><span class="cap">SPACE</span>Switch crew</button>`;
+    if (picked) html += `<button class="btn" data-nav data-a="new"><span class="cap">SPACE</span>✚ New crew</button>`;
+    html += `<button class="btn" data-nav data-a="code"><span class="cap">SPACE</span>I have a code</button>`;
   } else if (view === 'pick') {
-    html += all.map((p) => `<button class="btn" data-nav data-a="use" data-id="${esc(p.id)}">${esc(p.avatar)} ${esc(p.name)}</button>`).join('');
-    html += `<button class="btn" data-nav data-a="main">⟵ Back</button>`;
+    html += all.map((p) => `<button class="btn" data-nav data-a="use" data-id="${esc(p.id)}"><span class="cap">SPACE</span>${esc(p.avatar)} ${esc(p.name)}</button>`).join('');
+    html += `<button class="btn" data-nav data-a="main"><span class="cap">SPACE</span>⟵ Back</button>`;
   } else if (view === 'new') {
     html += `<div class="face-big" aria-hidden="true">${esc(cur.avatar)}</div><p class="you">You are <b>${esc(cur.avatar)} ${esc(cur.name)}</b></p><button class="btn big" data-nav data-a="go"><span class="cap">SPACE</span>▶ Start!</button><div class="crew-alt"><button class="btn" data-nav data-a="reroll"><span class="cap">SPACE</span>Different name</button><button class="btn" data-nav data-a="face"><span class="cap">SPACE</span>Different face</button></div>`;
   }

@@ -362,7 +362,9 @@ registerActivity('rail-hop', {
     const WHOLE = { pos: [-0.3, 7.0, 16.8], look: [-0.3, 1.4, 0] };
     function camTarget() {
       if (cam.mode === 'follow' && !reduced()) { const cx = THREE.MathUtils.clamp(pip.position.x * 0.35, -1.6, 1.2); cam.pos.set(cx, 6.8, 16.0); cam.look.set(cx, 1.4, 0); }
-      else if (cam.mode === 'card') { cam.pos.set(-0.3, 6.4, 17.4); cam.look.set(-0.3, 2.6, 0); }
+      // on a card the view steps back and tips up so the lamp tags sit just under the card (top 112 px, about 207 px tall
+      // for NAME THE LAMP) while the post numbers stay where they were: the tag a question asks about is never under it
+      else if (cam.mode === 'card') { cam.pos.set(-0.3, 6.6, 20.6); cam.look.set(-0.3, 3.0, 0); }
       else { cam.pos.set(...WHOLE.pos); cam.look.set(...WHOLE.look); }
     }
 
