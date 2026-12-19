@@ -224,7 +224,11 @@ const CSS = `
 .s25-tool__cardword{display:none}
 .s25-rail.is-carded .s25-tool{animation:none}
 .s25-rail.is-carded .s25-tool:not(.is-cardkey){filter:grayscale(1) brightness(1.12);opacity:.5}
-.s25-rail.is-carded .s25-tool.is-cardkey{filter:none;opacity:1}
+/* the card's own key is never greyed while its card is up: the game's state underneath may still say "off" or "wait"
+   (Jump Plot greys SPACE between jumps, .jp-wait dims it: SPACE · PLAY showed at .62), and rules like
+   .xx-rail.xx-wait .s25-tool.is-off outrank a plain class rule, so this one is !important */
+.s25-rail.is-carded .s25-tool.is-cardkey{filter:none!important;opacity:1!important}
+.s25.s25 .s25-rail.is-carded .s25-tool.is-cardkey.is-off{box-shadow:0 5px 0 ${INK},inset 0 -6px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.35);border-style:solid}
 .s25-rail.is-carded .s25-tool.is-cardkey>:not(.s25-tool__glyph):not(.s25-tool__cardword){display:none}
 .s25-rail.is-carded .s25-tool.is-cardkey>.s25-tool__cardword{display:inline}
 @keyframes s25-glow{50%{box-shadow:0 5px 0 ${INK},0 0 0 5px #fff,0 0 26px 8px var(--c)}}

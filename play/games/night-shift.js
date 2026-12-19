@@ -727,6 +727,7 @@ export function mount(root, ctx) {
   const railEl = S.shell.querySelector('.s25-rail');
   if (S.lean && railEl) railEl.classList.add('ns-rail');
   if (S.lean && kit.el) kit.el.classList.add('ns-on');
+  let steadySig = '';                  // steadyParts(): the machine ↑ / ↓ were last sized for
   /** Lean: keycap + small picture + one word; `hide` takes a key off the bar (it does nothing in this moment). */
   function railSet(key, label, pic, { off = false, hide = false } = {}) {
     const b = railBtn(key); if (!b) return;
@@ -1585,6 +1586,32 @@ export function mount(root, ctx) {
     const v = opts[(i + d + opts.length) % opts.length];
     return [(PART_WORD[slot] || {})[v] || labelOf(slot, v), slot === 'trigger' ? TRIG_ICON[v] : ICON[v] || ICON.none, false];
   }
+  /** Lean: ↑ / ↓ change word and picture with the slot and the part (BATTERY → PACK → LAMP), which changed their widths
+   *  and slid every key beside them 10–30 px between guided steps. Each keeps the width of the widest word + picture it
+   *  can show on this machine (every part of each slot the cursor can reach), measured once per machine in one frame
+   *  (nothing paints in between), so the bar stays put. No slots: the keys size themselves again (off the bench). */
+  function steadyParts(slots) {
+    const sig = slots ? `${G.level}|${slots.join(',')}|${window.innerWidth}` : '';
+    if (sig === steadySig) return;
+    steadySig = sig;
+    for (const [key, d] of [['up', 1], ['down', -1]]) {
+      const b = railBtn(key); if (!b) continue;
+      b.style.width = b.style.flex = '';
+      if (!sig) continue;
+      const words = [];
+      for (const slot of slots) {
+        if (slot === 'spacer') words.push(partKey(slot, d));
+        else if (slot === 'place') words.push(['TO THE EDGE', 'move'], ['TO THE HINGE', 'move']);
+        else for (const v of optionsFor(slot) || []) words.push([(PART_WORD[slot] || {})[v] || labelOf(slot, v), slot === 'trigger' ? TRIG_ICON[v] : ICON[v] || ICON.none]);
+      }
+      b.style.flex = 'none';                    // natural width, not what the bar squeezed it to
+      let w = 0;
+      for (const [word, pic] of words) { railSet(key, word, pic); w = Math.max(w, b.offsetWidth); }   // (unhides it: leanRail hides it again)
+      b.style.flex = '0 .75 auto';              // a full bar (1024 px) squeezes the steady keys too, a bit less than the
+      b.style.width = `${w}px`;                 // rest (their widest words fill them): steady either way
+      // (leanRail sets the real word right after, in the same frame)
+    }
+  }
   /** Lean: the key bar for this moment (keycap + picture + one word, never the same word twice). */
   function leanRail() {
     if (!S.lean) return;
@@ -1619,6 +1646,7 @@ export function mount(root, ctx) {
       railSet('left', 'BACK', 'back', { off: navOff || G.cursor <= 0, hide: navHide });
       railSet('right', 'NEXT', 'next', { off: navOff || G.cursor >= G.slots.length - 1, hide: navHide });
       const [uw, up, uEnd] = partKey(slot, 1), [dw, dp, dEnd] = partKey(slot, -1);
+      steadyParts(navHide ? [slot] : G.slots);
       const partsOff = allLocked || slotLocked || w === 'run' || (!!w && /^output/.test(w) && slot !== 'output');
       railSet('up', uw, up, { off: partsOff || uEnd, hide: allLocked });
       // two choices (near / edge): ↑ moves it; ↓ would say the same thing, so it rests off the bar
@@ -1634,6 +1662,7 @@ export function mount(root, ctx) {
   const d0Run = () => (G.def && G.def.type === 'store' ? 'TEST' : 'RUN');
   /** Lean: under a card (or between moments) only SPACE does something; the other keys leave the bar. */
   function leanKeysRest(card, label) {
+    steadyParts(null);
     for (const k of ['left', 'up', 'right', 'click']) railSet(k, '', '', { hide: true });
     railSet('down', 'PLAY AGAIN', '', { hide: card !== 'finish' || !label });   // no spicy: PLAY AGAIN is the main button, on SPACE
     if (card === 'finish') railSet('space', label || 'PLAY AGAIN', '', {});

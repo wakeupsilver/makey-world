@@ -523,6 +523,12 @@ const GAME_CSS = `
 .wp-bal::before,.wp-bal::after{content:'';position:absolute;pointer-events:none}
 .wp-bal::before{bottom:-23px;left:calc(var(--tx,30px) - 13px);width:26px;height:22px;background:${INK};clip-path:polygon(0 0,100% 0,50% 100%)}
 .wp-bal::after{bottom:-15px;left:calc(var(--tx,30px) - 8px);width:16px;height:16px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
+/* beside the speaker's head instead of over it (besidePassage): the tail points sideways at the speaker */
+.wp-bal.is-side-l::before,.wp-bal.is-side-l::after,.wp-bal.is-side-r::before,.wp-bal.is-side-r::after{bottom:auto}
+.wp-bal.is-side-l::before{left:-23px;top:calc(50% - 13px);width:22px;height:26px;clip-path:polygon(100% 0,100% 100%,0 50%)}
+.wp-bal.is-side-l::after{left:-15px;top:calc(50% - 8px);width:16px;height:16px;clip-path:polygon(100% 0,100% 100%,0 50%)}
+.wp-bal.is-side-r::before{left:calc(100% + 1px);top:calc(50% - 13px);width:22px;height:26px;clip-path:polygon(0 0,0 100%,100% 50%)}
+.wp-bal.is-side-r::after{left:calc(100% - 1px);top:calc(50% - 8px);width:16px;height:16px;clip-path:polygon(0 0,0 100%,100% 50%)}
 .s25--full .s25-tool.is-off{filter:grayscale(.5);border-style:solid}
 .s25--full .s25-ask__t mark{background:#ffd21a;color:${INK};border-radius:6px;padding:0 4px}
 .s25--full .s25-ask__t u{text-decoration:underline 4px #35dc8a;text-underline-offset:5px}
@@ -813,9 +819,28 @@ export function mount(root, ctx) {
   qBal.style.setProperty('--tx', 'calc(100% - 46px)'); sBal.style.setProperty('--tx', '34px');
   // (the pins stay placed every frame; only the balloon hides, so it never flashes at a stale spot when it comes back)
   for (const pn of [qBalPin, sBalPin]) { pn.show = (on = true) => { pn.inner.style.display = on ? '' : 'none'; pn.tagOn = !!on; return pn; }; pn.show(false); pn.el.style.zIndex = '6'; }
+  /** A balloon never covers the passage (Static stands right under it: "Tap, tap! Kssh!" sat on "telegraph"). One that
+   *  would sits beside its speaker's head instead, just under the passage, tail pointing sideways at the speaker. Decided
+   *  from where it would stand over the head; it keeps its place until its next line (`fresh`), so it never flip-flops. */
+  const BAL_HOME = new Map([[qBalPin, { anchor: 'bottom-right', offset: [46, -20], tail: 'calc(100% - 46px)', side: 'r' }], [sBalPin, { anchor: 'bottom-left', offset: [-34, -20], tail: '34px', side: 'l' }]]);
+  function besidePassage(pn, el, fresh) {
+    const home = BAL_HOME.get(pn);
+    if (fresh && pn.side) { pn.side = false; pn.o.anchor = home.anchor; pn.o.offset = home.offset.slice(); el.style.setProperty('--tx', home.tail); el.classList.remove('is-side-' + home.side); }
+    if (!pn.tagOn || !passEl) return;
+    const o = pn.el.parentNode.getBoundingClientRect(), p = passEl.getBoundingClientRect();
+    const x = o.left + pn.pt.x, y = o.top + pn.pt.y, w = el.offsetWidth, h = el.offsetHeight;   // the speaker's head
+    const dy = Math.round(Math.max(0, p.bottom + 10 - (y - h / 2)));                              // beside it, under the passage
+    if (pn.side) { if (dy !== pn.o.offset[1]) pn.o.offset = [pn.o.offset[0], dy]; return; }      // (a hop never lifts it back on)
+    const l = home.side === 'l' ? x + home.offset[0] : x + home.offset[0] - w, b = y + home.offset[1];
+    if (!w || l >= p.right || l + w <= p.left || b - h >= p.bottom || b <= p.top) return;
+    pn.side = true;
+    pn.o.anchor = home.side === 'l' ? 'left' : 'right';
+    pn.o.offset = [home.side === 'l' ? 56 : -56, dy];
+    el.classList.add('is-side-' + home.side);
+  }
   /** Keep a balloon inside the play view; its tail slides back the other way, so it still points at the speaker. */
   function keepInView(pn, el, baseX, tail) {
-    if (!pn.tagOn) return;
+    if (!pn.tagOn || pn.side) return;
     const v = S.view.getBoundingClientRect(), r = pn.el.getBoundingClientRect();
     if (!v.width || !r.width) return;
     const cur = pn.o.offset[0] - baseX, natL = r.left - cur, natR = r.right - cur, pad = 10;
@@ -845,7 +870,7 @@ export function mount(root, ctx) {
       const t = leanLine(text || '', LEAN_SAY);
       if (mood) setMood(mood, hold || 2.4);
       if (!t) { S.voice.hide('quill'); return; }
-      S.voice.say('quill', { on: () => { qBal.firstChild.textContent = t; qBalPin.show(true); qBal.classList.remove('is-new'); void qBal.offsetWidth; qBal.classList.add('is-new'); },
+      S.voice.say('quill', { on: () => { qBal.firstChild.textContent = t; qBalPin.show(true); besidePassage(qBalPin, qBal, true); qBal.classList.remove('is-new'); void qBal.offsetWidth; qBal.classList.add('is-new'); },
         off: () => qBalPin.show(false) }, hold ? Math.max(hold * 1000, balMs(t)) : balMs(t));
       hud.describe(t);
       return;
@@ -881,7 +906,7 @@ export function mount(root, ctx) {
     if (S.lean) {
       const t = leanLine(text || '', LEAN_SAY);
       if (!t) S.voice.hide('static');
-      else S.voice.say('static', { on: () => { sBal.firstChild.textContent = t; sBalPin.show(true); }, off: () => sBalPin.show(false) }, Math.max(ms, balMs(t)));
+      else S.voice.say('static', { on: () => { sBal.firstChild.textContent = t; sBalPin.show(true); besidePassage(sBalPin, sBal, true); }, off: () => sBalPin.show(false) }, Math.max(ms, balMs(t)));
       return;
     }
     sSay.textContent = text || ''; sPin.show(!!text);
@@ -2183,7 +2208,7 @@ export function mount(root, ctx) {
     { const at = (k) => S.project([DX[k], DESK_TOP + 1.25, DESK_Z + 0.35]).x;
       const xw = Math.max(120, Math.round(2 * (at('space') - at('right')) - typeEl.right.offsetWidth - 20));
       if (xw !== G.xw) { G.xw = xw; S.shell.style.setProperty('--xw', xw + 'px'); } }
-    if (S.lean) { syncBar(); keepInView(qBalPin, qBal, 46, 'calc(100% - 46px)'); keepInView(sBalPin, sBal, -34, '34px'); }
+    if (S.lean) { syncBar(); keepInView(qBalPin, qBal, 46, 'calc(100% - 46px)'); keepInView(sBalPin, sBal, -34, '34px'); besidePassage(qBalPin, qBal); besidePassage(sBalPin, sBal); }
     // toy timer + idle hint
     if (G.phase === 'toy') {
       G.toyT += dt / (kit.settings.timeScale || 1);
