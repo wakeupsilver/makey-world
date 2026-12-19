@@ -597,8 +597,10 @@ async function worldLesson(id, q, station) {
       hud.toast('BUILD is not finished yet. Step on the circle to keep going.', 3600);
       return;
     }
-    // the pit stop is its own small card (a toast here would linger over PLAY)
-    await hud.card({ kicker: 'PIT STOP', title: 'Check your clips', body: '<p>One on EARTH, one on the key. Then switch jobs!</p>', buttons: [{ label: 'Ready ✓', value: 'ok' }] });
+    // the pit stop is its own small card (a toast here would linger over PLAY). The Quest Runner's BUILD ends on its
+    // own PIT STOP (switch jobs, save code) and says so with a 'build' beat: then this one would only repeat it
+    // seconds later (playtest 12-19 #12). It stays for the placeholder BUILD card, which has no pit stop.
+    if (!r.beats.includes('build')) await hud.card({ kicker: 'PIT STOP', title: 'Check your clips', body: '<p>One on EARTH, one on the key. Then switch jobs!</p>', buttons: [{ label: 'Ready ✓', value: 'ok' }] });
   }
   // PLAY (right here in 3D)
   show('play');
@@ -871,7 +873,7 @@ function renderTitleMenu(view = 'main') {
     html += all.map((p) => `<button class="btn" data-nav data-a="use" data-id="${esc(p.id)}">${esc(p.avatar)} ${esc(p.name)}</button>`).join('');
     html += `<button class="btn" data-nav data-a="main">⟵ Back</button>`;
   } else if (view === 'new') {
-    html += `<div class="face-big" aria-hidden="true">${esc(cur.avatar)}</div><p class="you">You are <b>${esc(cur.avatar)} ${esc(cur.name)}</b></p><button class="btn big" data-nav data-a="go"><span class="cap">SPACE</span>▶ Start!</button><div class="crew-alt"><button class="btn" data-nav data-a="reroll">Different name</button><button class="btn" data-nav data-a="face">Different face</button></div>`;
+    html += `<div class="face-big" aria-hidden="true">${esc(cur.avatar)}</div><p class="you">You are <b>${esc(cur.avatar)} ${esc(cur.name)}</b></p><button class="btn big" data-nav data-a="go"><span class="cap">SPACE</span>▶ Start!</button><div class="crew-alt"><button class="btn" data-nav data-a="reroll"><span class="cap">SPACE</span>Different name</button><button class="btn" data-nav data-a="face"><span class="cap">SPACE</span>Different face</button></div>`;
   }
   titleEl.dataset.view = view;   // the crew step drops the subtitle and shrinks the logo so it fits 1280×720 (QA3 P1-2)
   box.innerHTML = html;
@@ -953,6 +955,9 @@ function tick(dt, draw = true) {
     const s = current.sparks; hud.toast(`Spark! ${s.found} of ${s.total} here.`, 1600);
   }
   if (activity) for (const f of activity.updaters) { try { f(dt, t); } catch (e) { console.error(e); } }
+  // While a guide talks, the keys go to the talk: the YOUR TURN card steps aside, like the goal line above, and comes
+  // back with the activity's next prompt (playtest 12-19 #13: Memo said the next thing while the old prompt stayed).
+  actPanel.classList.toggle('is-quiet', !!activity && dialogue.active);
   worldAmbience();
   fx.update(dt, camera);
   dialogue.update(camera);

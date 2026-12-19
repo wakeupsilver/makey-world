@@ -329,7 +329,7 @@ function finishedOnly() {
   // Outside the world (a teacher's ?beat=build link) there is no world to go back to (playtest 2): never a dead
   // button. Offer "Done ✓" (says it is saved and the tab can close) and "Open the full lesson".
   let buttons, c = null;
-  if (inFrame) buttons = [btn('Back to the world →', () => post('close'), 'btn--go')];
+  if (inFrame) { buttons = [btn('Back to the world →', () => post('close'), 'btn--go')]; buttons[0].prepend(keycap('space')); }
   else {
     const done = btn('Done ✓', () => {
       done.textContent = 'Saved ✓ You can close this tab.'; done.disabled = true;
@@ -615,6 +615,7 @@ function Build(stage) {
     const nokit = c === 0 && !noKit ? link('No kit today?', () => showNoKit()) : null;
     const mapBtn = map ? btn(mapOn ? 'Picture' : 'Wiring', () => { mapOn = !mapOn; renderCard(); choices && choices.select(choices.list.indexOf(nav.querySelector('.qx-mapbtn'))); }, 'btn--quiet qx-mapbtn') : null;
     const prim = btn(primaryLabel, onPrimary, 'btn--go' + (go ? ' is-works' : ''));
+    prim.prepend(keycap('space'));   // every NEXT shows its key, like the test card's IT WORKS! NEXT (playtest 12-19 #12)
     nav.textContent = '';
     nav.append(...[back, trouble, mapBtn, grow(), nokit, prim].filter(Boolean));
     choices = new Choices([back, prim, trouble, mapBtn].filter(Boolean), { start: back ? 1 : 0 });

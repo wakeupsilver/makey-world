@@ -380,6 +380,8 @@ body { --path: var(--mm-red); --path-pop: var(--clip-banana); --path-ink: #fff; 
 .qx-msg__pic { min-width: 0; }
 .qx-msg__pic svg { width: 100%; display: block; }
 .qx-msg__body { display: grid; gap: 16px; align-content: center; padding-bottom: 34px; }
+/* the picked GO button's focus ring + pulse reach ~14px above it: room so it never sits on the line above (playtest 12-19 #12) */
+.qx-msg__body > .qx-navrow { margin-top: 14px; }
 .qx-msg__guide { align-self: end; width: 220px; pointer-events: none; }
 .qx-msg__guide svg { width: 100%; height: auto; display: block; }
 .qx-msg:not(:has(.qx-msg__pic)) { grid-template-columns: 1fr auto; width: min(1000px, 100%); min-height: 380px; }

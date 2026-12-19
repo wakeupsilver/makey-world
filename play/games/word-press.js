@@ -385,7 +385,7 @@ const GAME_CSS = `
 .wp-type i{font-style:normal;font-family:var(--font-read);font-weight:500;font-size:var(--type-s);line-height:1.2;color:#3f444b;white-space:normal;text-align:center}
 .wp-type.is-prefix{border-radius:999px 16px 16px 999px;background:#ffd6d0;padding-left:22px}
 .wp-type.is-root{border-radius:16px;background:#fff3b8}
-.wp-type.is-suffix{border-radius:16px 999px 999px 16px;background:#cdf5dc;padding-right:22px;max-width:calc(var(--pw,250px) * 1.5)}
+.wp-type.is-suffix{border-radius:16px 999px 999px 16px;background:#cdf5dc;padding-right:22px;max-width:min(calc(var(--pw,250px) * 1.5),var(--xw,999px))}
 .wp-type.is-out{opacity:.5;border-style:dashed;transform:scale(.92)}
 .wp-type.is-empty{background:#d8f6ff;border-style:dashed;min-width:110px}
 .wp-type.is-empty b{color:#3f444b}
@@ -445,7 +445,7 @@ const GAME_CSS = `
 .s25.is-narrow .wp-order__t{font-size:30px}
 /* playtest 2: at 1024×768 the type cards overlapped and -er covered Quill. Tight = smaller cards that fit the drawer gap. */
 .s25.is-tight .wp-type{padding:3px 6px 5px;border-width:3px;min-width:0;max-width:calc(var(--pw,250px) - 18px)}
-.s25.is-tight .wp-type.is-prefix{padding-left:10px}.s25.is-tight .wp-type.is-suffix{padding-right:10px;max-width:calc(var(--pw,250px) * 1.15)}
+.s25.is-tight .wp-type.is-prefix{padding-left:10px}.s25.is-tight .wp-type.is-suffix{padding-right:10px;max-width:min(calc(var(--pw,250px) * 1.15),var(--xw,999px))}
 .s25.is-tight .wp-type b,.s25.is-tight .wp-slot{font-size:23px}
 .s25.is-tight .wp-type i{font-size:var(--type-xs);line-height:1.1}
 .wp-pass__p{font-family:var(--font-read);font-weight:500;font-size:var(--type-m);line-height:1.34;color:#3f444b;margin:0}
@@ -2178,6 +2178,11 @@ export function mount(root, ctx) {
       S.shell.style.setProperty('--sw', Math.round(S.project(slotPos(1)).x - S.project(slotPos(0)).x - 6) + 'px');
     }
     { const r = printPill.el.getBoundingClientRect(), v = S.view.getBoundingClientRect(); const over = r.right - printOpts.offset[0] - (v.right - 10); printOpts.offset[0] = over > 0 ? -Math.round(over) : 0; }
+    // The suffix pill may grow wider than the rest, but never onto the root pill beside it (playtest 12-19 #11: "-er" sat
+    // on "phone" at 1366×768). Both pills are centered on their drawers: half the suffix + the root's half + a margin.
+    { const at = (k) => S.project([DX[k], DESK_TOP + 1.25, DESK_Z + 0.35]).x;
+      const xw = Math.max(120, Math.round(2 * (at('space') - at('right')) - typeEl.right.offsetWidth - 20));
+      if (xw !== G.xw) { G.xw = xw; S.shell.style.setProperty('--xw', xw + 'px'); } }
     if (S.lean) { syncBar(); keepInView(qBalPin, qBal, 46, 'calc(100% - 46px)'); keepInView(sBalPin, sBal, -34, '34px'); }
     // toy timer + idle hint
     if (G.phase === 'toy') {
