@@ -1979,8 +1979,10 @@ export function mount(root, ctx) {
   const offs = [
     keys.on('space', () => onKey('space')), keys.on('right', () => onKey('right')), keys.on('left', () => onKey('left')),
     keys.on('click', () => onKey('click')), keys.on('f', onHint),
-    // finish nudge: a changed build with planks on it waits for GO (never says whether it is the right length)
-    S.rail.nudge('click', () => G.phase === 'input' && !G.pred && G.dirty && B().moves.length > 0),
+    // finish nudge: a changed build with planks on it waits for GO (never says whether it is the right length);
+    // not while GO would turn it back (a guided step that is not GO yet, or a unit ramp short of its copies)
+    S.rail.nudge('click', () => G.phase === 'input' && !G.pred && G.dirty && B().moves.length > 0
+      && !(G.item.guided && nextMove(G.item, B()) !== 'go') && judge(G.item, B()).result !== 'notReady'),
   ];
 
   // ── test hooks ──

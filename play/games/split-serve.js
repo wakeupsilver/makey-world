@@ -2295,6 +2295,7 @@ export function mount(root, ctx) {
   function onKey(key) {
     if (!canAct()) return;
     if (G.choice) { choiceKey(key); return; }
+    G.dirtyWas = G.dirty;           // a turned-back key (nope) changes nothing, so it leaves the finish nudge as it was
     const ph = G.phase;
     if (!LIVE.has(ph) || G.busy) { if (G.busy && LIVE.has(ph) && G.queue.length < 3) G.queue.push(key); else if (!LIVE.has(ph)) sfx.play('tick'); return; }
     G.idle = 0;
@@ -2329,6 +2330,7 @@ export function mount(root, ctx) {
   }
   const KEY_WORD = { left: '◀', up: '▲', right: '▶', down: '▼', click: 'SERVE', space: 'SPLIT' };
   function nope(key, text) {
+    G.dirty = !!G.dirtyWas;
     tally.squash(0.15);
     const want = it0().guided ? wantKey() : null;
     S.notYet(key, { right: want || undefined });
@@ -2346,7 +2348,9 @@ export function mount(root, ctx) {
   const offs = [];
   for (const k of ['up', 'down', 'left', 'right', 'space', 'click']) offs.push(keys.on(k, () => onKey(k)));
   // finish nudge: a plate made, split or picked waits for SERVE (SET); never says whether it is right
-  offs.push(S.rail.nudge('click', () => G.dirty && !G.busy && !G.choice && ['wheel', 'order', 'set', 'pair'].includes(G.phase) && (G.phase !== 'pair' || !!G.pickSide)));
+  // (a made plate needs filling on it: SERVE on an empty one is turned back)
+  offs.push(S.rail.nudge('click', () => G.dirty && !G.busy && !G.choice && ['wheel', 'order', 'set', 'pair'].includes(G.phase) && (G.phase !== 'pair' || !!G.pickSide)
+    && !(G.phase === 'wheel' && !['rename', 'join'].includes(it0().type) && !nm(G.W[0])[0])));
   offs.push(keys.on('f', () => onHint()));
 
   // ── what the next right key is (guided glow, the bot) ──

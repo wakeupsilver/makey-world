@@ -1592,7 +1592,8 @@ export function mount(root, ctx) {
     keys.on('space', () => { keyPadPress = 1; }),
     // finish nudge (never says whether it is right): a changed yard waits for HOLD; enough breaks wait for DONE
     S.rail.nudge('space', () => { const p = pz(); return G.phase === 'fix' && !G.toy && !!p && !!p.changed && !p.running && !(p.script >= 0) && !breaksDone(p); }),
-    S.rail.nudge('click', () => { const p = pz(); return G.phase === 'fix' && !G.toy && !!p && !p.running && breaksDone(p); }),
+    // (DONE waits out Ohm's trace: CLICK is turned back while it walks)
+    S.rail.nudge('click', () => { const p = pz(); return G.phase === 'fix' && !G.toy && !!p && !p.running && !p.trace && breaksDone(p); }),
   ];
   let keyPadPress = 0;
 

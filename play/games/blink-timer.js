@@ -1608,8 +1608,15 @@ export function mount(root, ctx) {
   const offs = [];
   for (const k of ['up', 'left', 'right', 'space']) offs.push(keys.on(k, () => onKey(k)));
   offs.push(keys.on('f', () => onHint()));
-  // finish nudge: a lantern moved and left standing waits for LOCK (never says whether the spot is right)
-  offs.push(S.rail.nudge('space', () => G.phase === 'rail' && !G.busy && !G.guide && !!G.task && !!G.moved));
+  // finish nudge: a lantern moved and left standing waits for LOCK (never says whether the spot is right),
+  // but only once the rail is zoomed as deep as the time needs: on a coarser rail the next step is UP, not LOCK
+  const depthOf = (m) => (m % 100 === 0 ? 0 : m % 10 === 0 ? 1 : 2);
+  function lockDepth() {
+    const tk = G.task; if (!tk) return 0;
+    const ms = tk.kind === 'build' ? (G.tagsLeft || []).map((h) => h * 10) : tk.kind === 'hopTo' ? (tk.set || []).map((h) => h * 10) : [tk.target];
+    return ms.length ? Math.min(...ms.map(depthOf)) : 0;
+  }
+  offs.push(S.rail.nudge('space', () => G.phase === 'rail' && !G.busy && !G.guide && !!G.task && !!G.moved && G.zoom >= lockDepth()));
 
   // ── hints (F): point → a question → another example → Static does the first part (spec §7) ──
   function hintOK() { return ['rail', 'card', 'duel', 'sign'].includes(G.phase) && !G.busy && !isRemix && !G.noHints && !(G.item && G.item.spicy); }

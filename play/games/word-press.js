@@ -2038,7 +2038,7 @@ export function mount(root, ctx) {
     switch (G.phase) {
       case 'toy': case 'build': case 'chop':
         if (key === 'click') { G.dirty = false; return onPrint(); }
-        if (PAD_KEYS.includes(key)) { G.dirty = true; return onPad(key); }      // the finish nudge: the stick changed
+        if (PAD_KEYS.includes(key)) return touched(() => onPad(key));      // the finish nudge: the stick changed
         return;
       // (lean: a wrong key only nudges the NEXT key; the line already says "read it out loud")
       case 'sheet': if (key === 'click') return G.item && G.item.type === 'nameTag' ? nameTagNext() : sheetNext(); if (S.lean) S.notYet(key, { right: 'click', shout: false }); else say(lines.readIt, 'happy', 3); printGlow(true); return;
@@ -2046,7 +2046,7 @@ export function mount(root, ctx) {
       case 'cards': case 'frames': if (cardIdx >= 0) return pickCard(cardIdx); sfx.play('bump'); return;
       case 'clue': if (cardIdx >= 0) return pickClue(cardIdx); sfx.play('bump'); return;
       case 'nameTag': if (key === 'click') return printNameTag(); return;
-      case 'invent': case 'remixInvent': if (key === 'click') { G.dirty = false; return printInvent(); } if (PAD_KEYS.includes(key)) { G.dirty = true; return onCycle(key); } return;
+      case 'invent': case 'remixInvent': if (key === 'click') { G.dirty = false; return printInvent(); } if (PAD_KEYS.includes(key)) return touched(() => onCycle(key)); return;
       default: return;
     }
   }
@@ -2057,10 +2057,20 @@ export function mount(root, ctx) {
     if (my !== run) return;
     nextItem(my);
   }
+  /** The finish nudge: only a pad press that really changed the stick (not a bumped, full or not-yet one) marks it changed. */
+  function touched(fn) {
+    const before = G.stick.slice();
+    const r = fn();
+    if (G.stick.length !== before.length || G.stick.some((p, i) => p !== before[i])) G.dirty = true;
+    return r;
+  }
   const offs = ['left', 'up', 'down', 'right', 'space', 'click'].map((k) => keys.on(k, () => onKey(k)));
   offs.push(keys.on('f', onHint));
-  // finish nudge: a changed stick of type waits for PRINT (never says whether the word is right)
-  offs.push(S.rail.nudge('click', () => G.dirty && !G.busy && !G.sheet && (['build', 'chop'].includes(G.phase) ? G.stick.length > 0 : ['invent', 'remixInvent'].includes(G.phase))));
+  // finish nudge: a changed, non-empty stick of type waits for PRINT (never says whether the word is right);
+  // not while a guided step still waits for a piece (PRINT is turned back then)
+  const printWait = () => { const it = G.item || {}; return !(it.guided && it.script && (it.script[G.script] || {}).wait !== 'print'); };
+  offs.push(S.rail.nudge('click', () => G.dirty && !G.busy && !G.sheet && G.stick.length > 0
+    && (['build', 'chop'].includes(G.phase) ? printWait() : ['invent', 'remixInvent'].includes(G.phase))));
 
   // ── the beat: the focus bed's pulse lights the masts (the kit sets the music's layers by level; no home-made loop) ──
   const stopBeat = onMusicBeat((bar) => { if (!S.cardOpen && G.phase !== 'done') G.lightsBeat = bar ? 0.6 : 0.3; });

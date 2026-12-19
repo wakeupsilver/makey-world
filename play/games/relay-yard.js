@@ -2313,8 +2313,8 @@ export function mount(root, ctx) {
       return;
     }
     // up / down: change the slot's tile (UP = next kind)
-    if (G.phase === 'build') G.changed = true;      // the finish nudge: the relay changed since its last RUN
-    if (P.type === 'volume' && P.cursor === P.knob) return turnKnob(P, -dy);
+    const changed = () => { if (G.phase === 'build') G.changed = true; };      // the finish nudge: the relay changed since its last RUN
+    if (P.type === 'volume' && P.cursor === P.knob) { changed(); return turnKnob(P, -dy); }
     const w = scriptWait();
     if (w && !/^tile:/.test(w)) { sfx.play('tick'); chip(/^at:/.test(w) ? 'Move right first' : 'Run it now!', V3(row.xs[P.cursor], 2.6, row.z), 1200); return; }
     if (!row.open.has(P.cursor)) {
@@ -2323,6 +2323,7 @@ export function mount(root, ctx) {
       chip(P.def.prefilled || !row.open.size ? 'This relay is built. Run it!' : 'This tile is locked', V3(row.xs[P.cursor], 2.6, row.z), 1300);
       return;
     }
+    changed();
     cycleTile(P, row, P.cursor, -dy);
   }
   function cycleTile(P, row, i, d) {
@@ -2385,7 +2386,8 @@ export function mount(root, ctx) {
     keys.on(['up', 'w'], () => onDir(0, -1)), keys.on(['down', 's'], () => onDir(0, 1)),
     keys.on('space', onSpace), keys.on('click', onClick), keys.on('f', onHint),
     // finish nudge: a changed relay waits for RUN (never says whether it carries the energy)
-    S.rail.nudge('space', () => G.phase === 'build' && !G.toy && !G.running && !!G.changed),
+    // (not while a guided step still waits for something other than RUN: SPACE is turned back then)
+    S.rail.nudge('space', () => G.phase === 'build' && !G.toy && !G.running && !!G.changed && !(scriptWait() && scriptWait() !== 'run')),
   ];
 
   // ── hints (F): Static's four rungs (spec §7) ──
