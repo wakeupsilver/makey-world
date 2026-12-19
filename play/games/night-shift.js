@@ -1625,8 +1625,8 @@ export function mount(root, ctx) {
       railSet('down', dw, dp, { off: partsOff || dEnd || !!w, hide: allLocked || slot === 'place' });
       railSet('space', 'MY SWITCH', '', { off: !!w && w !== 'run' });
       railSet('click', d0Run(), 'run', { off: !!w && w !== 'run' });
-      // a guided step names one key: the keys it does not use leave the bar
-      if (w) for (const k of ['left', 'right', 'up', 'down', 'space', 'click']) { const b = railBtn(k); if (b && b.classList.contains('is-off')) b.hidden = true; }
+      // a guided step names one key: the keys it turns back stay on the bar greyed out in place (railSet's `off` above,
+      // S.rail.off, the kit's bar-truth rule) and the one it takes glows (railFor), so the bar never jumps between steps
       return;
     }
     leanKeysRest(S.cardOpen || (kit.cards && kit.cards.open) ? S.cardKind || 'card' : null);

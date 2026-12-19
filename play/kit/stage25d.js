@@ -1257,6 +1257,17 @@ export function createStage25d(root, kit, opts = {}) {
     const sig = cardOpen ? 'c' + list.map((k) => k.key + '=' + (k.label || '')).join('|') : kitCard ? 'k' : '';
     if (sig === cardSig) return;
     cardSig = sig;
+    // The card word must not move the bar: a key showing it keeps the footprint it had with the game's label (measured
+    // un-carded, in the same frame, so nothing paints in between). Shorter word: the key keeps its width. Longer word:
+    // the key grows into the gaps beside it (negative margins), so its neighbours stay put.
+    for (const b of Object.values(railBtns)) if (b.dataset.cardW) { b.style.width = ''; b.style.marginLeft = b.style.marginRight = ''; delete b.dataset.cardW; }
+    rail.classList.remove('is-carded');
+    const wasW = {};
+    for (const key of Object.keys(railBtns)) {
+      const b = railBtns[key];
+      b.classList.remove('is-cardkey');
+      if (sig && !b.hidden && list.some((k) => k.key === key)) wasW[key] = parseFloat(win.getComputedStyle(b).width) || 0;
+    }
     rail.classList.toggle('is-carded', !!sig);
     for (const key of Object.keys(railBtns)) {
       const b = railBtns[key];
@@ -1268,6 +1279,16 @@ export function createStage25d(root, kit, opts = {}) {
         const t = String(ck.label || '').trim();
         if (w.textContent !== t) w.textContent = t;
       }
+    }
+    const gap = parseFloat(win.getComputedStyle(rail).columnGap) || 0;
+    for (const key of Object.keys(wasW)) {
+      const b = railBtns[key], was = wasW[key];
+      if (!was) continue;
+      const extra = Math.max(0, (parseFloat(win.getComputedStyle(b).width) || 0) - was);
+      const m = Math.min(extra / 2, Math.max(0, gap / 2 - 1));   // never closer than about half a gap to a neighbour
+      b.dataset.cardW = '1';
+      b.style.width = `${was + extra}px`;                         // the word is never clipped (past the gaps, it may shift)
+      if (m) { b.style.marginLeft = b.style.marginRight = `${-m}px`; }
     }
   }
 

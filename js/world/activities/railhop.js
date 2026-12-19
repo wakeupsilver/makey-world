@@ -125,6 +125,9 @@ function makePip() {
 // ---------------------------------------------------------------- styles (once)
 const CSS = `
 .rh-ui { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+/* the "0" post number stands right over the YOUR TURN tag's corner of the panel: on the rail the tag hangs from the
+   panel's bottom edge instead (same corner, same look), so the posts keep their place and neither covers the other */
+body:has(.rh-ui) #act::before { top: auto; bottom: -16px; }
 .rh-lab { position: absolute; left: 0; top: 0; will-change: transform; }
 .rh-lab[hidden] { display: none; }
 .rh-fr { display: inline-flex; flex-direction: column; align-items: center; line-height: .92; vertical-align: middle; margin: 0 2px; }
