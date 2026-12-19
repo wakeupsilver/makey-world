@@ -1021,6 +1021,7 @@ export function mount(root, ctx) {
     if (n.did === 'none') return;
     if (G.missLine === G.balTok && n.did !== 'edge') hush();
     if (n.did === 'edge') { snd('bump'); cap('edge', 900); LN.lean = key === 'right' ? 1 : -1; S.rail.flash(key); if (!G.said.edge) { G.said.edge = 1; talk(L_('edge'), 'neutral', 2200); } return; }
+    G.moved = true;                    // the finish nudge: the lantern moved since the last LOCK
     if (n.did === 'zoomIn' || n.did === 'zoomOut') {
       G.zoom = n.zoom; G.win = n.win;
       const into = n.did === 'zoomIn';
@@ -1120,7 +1121,7 @@ export function mount(root, ctx) {
   }
   /** The rail is live: hop, zoom, lock. */
   function railPhase(my, line) {
-    G.phase = 'rail'; lantern(true); setFlag();
+    G.phase = 'rail'; G.moved = false; lantern(true); setFlag();
     G.busy = false; setKeys('rail');
     if (G.guide) guideNow(); else ask(line);
     flushQueue();
@@ -1154,6 +1155,7 @@ export function mount(root, ctx) {
   async function lockNow(my) {
     const tk = G.task, it = it0();
     if (!tk) return;
+    G.moved = false;
     cap('slap', 500);
     if (tk.kind === 'build') return buildLock(my);
     let res;
@@ -1606,6 +1608,8 @@ export function mount(root, ctx) {
   const offs = [];
   for (const k of ['up', 'left', 'right', 'space']) offs.push(keys.on(k, () => onKey(k)));
   offs.push(keys.on('f', () => onHint()));
+  // finish nudge: a lantern moved and left standing waits for LOCK (never says whether the spot is right)
+  offs.push(S.rail.nudge('space', () => G.phase === 'rail' && !G.busy && !G.guide && !!G.task && !!G.moved));
 
   // ── hints (F): point → a question → another example → Static does the first part (spec §7) ──
   function hintOK() { return ['rail', 'card', 'duel', 'sign'].includes(G.phase) && !G.busy && !isRemix && !G.noHints && !(G.item && G.item.spicy); }

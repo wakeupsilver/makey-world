@@ -12,6 +12,7 @@
 //   } }
 import * as THREE from 'three';
 import { Terrain } from '../engine/terrain.js';
+import { RADIUS } from '../engine/player.js';
 import { Q } from '../engine/quality.js';
 import { touchable, toyLessonPad, questPortal, npc, setStationState } from './grammar.js';
 import { toon, inkMat, skyTexture } from '../engine/toybox.js';
@@ -94,14 +95,18 @@ export function makeWorld(ctx, o) {
       rec.setBubble = (m) => { rec.mark = m; pin.el.textContent = m || ''; pin.el.classList.toggle('bang', m === '!'); a.visible = !!m; };
       rec.setBubble(opts.sideQuest ? '!' : '…');
       scene.add(rec.char, rec.bubble); this.npcs.push(rec); this.bobbers.push(rec);
-      // the collision box fits the toy body (docs/design/13 §12: the old 0.7 m box was narrower than the chunky cast),
-      // plus 0.3 of the keycap hero, who reaches ~0.9 m to its side but collides as a 0.32 m circle.
-      // wallAt(p): a character that changes place (the district guides) drops its box. A guide stands 2.2 m to a
-      // ring's side, which for a ring that faces east or west is right on its walk-in path (the old box stayed
-      // behind at the guide's first spot, an invisible wall; the guide itself never blocked).
-      const half = Math.max(0.35, (rec.char.userData.foot || 0.35) * rec.char.scale.x + 0.3);
+      // the collision box fits the toy body (docs/design/13 §12: the old 0.7 m box was narrower than the chunky cast);
+      // the keycap hero's own width is its collision radius (engine/player.js RADIUS), so nothing is added here.
+      // wallAt(p, solid = true): a character that changes place (the district guides) takes its box along (the old
+      // box stayed behind at the guide's first spot, an invisible wall); solid = false drops it.
+      const half = Math.max(0.35, (rec.char.userData.foot || 0.35) * rec.char.scale.x);
       const wall = terrain.wall(rec.pos.x - half, rec.pos.x + half, rec.pos.z - half, rec.pos.z + half, 2);
-      rec.wallAt = () => { wall.active = false; };
+      // The box turns solid on the next frame you are clear of it (a guide that steps up beside you never traps you).
+      rec.wall = wall;
+      rec.wallAt = (p, solid = true) => {
+        wall.active = false; rec.wallWant = solid; if (!p) return;
+        wall.minX = p.x - half; wall.maxX = p.x + half; wall.minZ = p.z - half; wall.maxZ = p.z + half; wall.bottom = p.y; wall.top = p.y + 2;
+      };
       return rec;
     },
     sparks(points) { this.sparkSet = buildSparks(o.id, points, ctx.save, { size: 0.4, color: CLIP.banana.base }); scene.add(this.sparkSet.mesh); return this.sparkSet; },
@@ -207,6 +212,10 @@ function buildToyGuide(scene, terrain) {
 }
 function tickWorld(k, world, player, dt, t, camera) {
   for (const f of k.updaters) f(dt, t, camera, player);
+  for (const n of k.npcs) if (n.wallWant) {   // a moved guide's box waits until the hero is clear of it
+    const w = n.wall, p = player.pos, r = RADIUS + 0.05;
+    if (p.x < w.minX - r || p.x > w.maxX + r || p.z < w.minZ - r || p.z > w.maxZ + r || p.y > w.top || p.y + 1.75 < w.bottom) { w.active = true; n.wallWant = false; }
+  }
   toyUniforms.uToyTime.value = t;
   if (PIPE.on) { setBounce(k.bounce); setGlow(1.0 + Math.sin(t * 3.2) * 0.3); }   // the next lesson's lime breathes as light
   if (k.sun && k.sun.castShadow) {   // the shadow box follows you (the board is bigger than one shadow map)

@@ -1541,7 +1541,7 @@ export function mount(root, ctx) {
   /** "6 rings out of 10. Watch the miss. What is the failure point?" → the question on the line, the rest in Ohm's balloon. */
   const questionOf = (ask) => { const ss = sentences(ask).map((x) => x.trim()); const q = ss.filter((x) => x.endsWith('?')); return q.length ? q[q.length - 1] : ''; };
   const storyOf = (ask) => sentences(ask).map((x) => x.trim()).filter((x) => !x.endsWith('?')).join(' ');
-  const SCRIPT_GOAL = { 'store:laptop': 'Put the computer battery in the STORE.', 'output:chime': 'Now put the chime on the OUTPUT.', run: 'Test it: open the door ten times!' };
+  const SCRIPT_GOAL = { 'store:laptop': 'Put the computer battery in the STORE.', 'output:chime': 'Now put the chime on the OUTPUT.', run: 'Run it: open the door ten times!' };   // the CLICK key says RUN
   /** The goal right now, in plain words; null keeps the line as it is (a card has the floor). */
   function goalNow() {
     const d = G.def, ph = G.phase;
@@ -1560,12 +1560,12 @@ export function mount(root, ctx) {
     if (isRemix) return G.itemRuns ? 'Change one thing. Meet the card!' : 'Pick a trigger. Meet the card!';
     const w = scriptWait();
     if (w && SCRIPT_GOAL[w]) return SCRIPT_GOAL[w];
-    if (G.slots.every((k) => G.locked.has(k))) return d.type === 'store' ? 'Test it. Does the chime ring?' : 'Test it ten times. Check the card.';
-    if (G.itemRuns > 0) return 'Change one thing. Test it again.';
+    if (G.slots.every((k) => G.locked.has(k))) return d.type === 'store' ? 'Test it. Does the chime ring?' : 'Run it ten times. Check the card.';   // the key's word: TEST or RUN (d0Run)
+    if (G.itemRuns > 0) return `Change one thing. ${d0Run() === 'TEST' ? 'Test' : 'Run'} it again.`;
     if (d.type === 'fix') return d.twist === 'heavierDoor' ? 'A heavier door! Find the spacer that works.' : 'Find the spacer that meets the card.';
     if (d.spicy) return 'Make the cat flap ring the chime.';
     if (d.type === 'design') return 'Build a machine that rings AND lights up.';
-    return 'Build it, then test it.';
+    return `Build it, then ${d0Run().toLowerCase()} it.`;
   }
   function leanAsk(text) {
     if (!S.lean) return;
@@ -2096,7 +2096,7 @@ export function mount(root, ctx) {
       if (fp) await replay(res, fp);
       if (my !== run_) return;
       if (S.lean) {
-        // lean: the line says "Change one thing. Test it again."; Ohm's balloons say why (≤ 12 words each)
+        // lean: the line says "Change one thing. Run it again."; Ohm's balloons say why (≤ 12 words each)
         if (['generator', 'sunNight', 'noStore', 'noOutput'].includes(fp)) sayChain([lines[fp], ...modelParts()], 'happy');
         else if (fp === 'needBoth') say('It rings! My card also says: light up.', 'happy');
         else if (lines[fp]) say(lines[fp], 'happy');

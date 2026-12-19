@@ -254,7 +254,7 @@ const LINES = {
   toy: 'Try every pad.',
   send: 'Send a message down the yarn.',
   ready: 'Time it, or use Ms. Watt\'s times?',
-  calm: 'Tap the big pad for each logged time.',
+  calm: 'Show each logged time with the big pad.',   // the key says SHOW
   calmPath: 'Send a message for each logged time.',
   timeIt: 'We will time it',
   watt: 'Show Ms. Watt\'s times',

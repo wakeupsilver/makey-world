@@ -963,7 +963,7 @@ export function mount(root, ctx) {
     if (ph === 'won' || ph === 'done') return it.type === 'ask' || (it.type === 'missing' && it.fence) ? 'You got it!' : it.type === 'best' ? 'You found the best floor!' : 'Floor done!';
     if (ph === 'static') return "Watch Static's fast way.";
     if (ph === 'choose' && G.ask) return G.ask.asks === 'fence' ? 'How much fence goes all the way around?' : 'How many tiles cover this floor?';
-    if (it.type === 'best') return it.goal === 'mostTiles' ? `Use ${it.fence} fence pieces. Fit the most tiles.` : `Use ${it.tiles} tiles. Make the shortest fence.`;
+    if (it.type === 'best') return it.goal === 'mostTiles' ? `Use ${it.fence} fence pieces. Lock the floor with the most tiles.` : `Use ${it.tiles} tiles. Lock the floor with the shortest fence.`;
     if (it.type === 'missing' && ph === 'stretch') return G.w * G.l === it.tiles ? `${it.tiles} tiles! Lock in this floor.` : `Stretch it until it has ${it.tiles} tiles.`;
     if (ph === 'stretch') return `Make it ${it.w} wide and ${fmt(it.l)} long.`;
     if (ph === 'ready') return 'Just right! Now saw it into easy rooms.';
@@ -978,7 +978,7 @@ export function mount(root, ctx) {
       if (G.cuts.length) return 'Saw more, or pave the rooms.';
       return it.prestretched ? 'Saw a room for each place.' : 'Saw it at a tens line.';
     }
-    if ((ph === 'pave' || ph === 'busyPave') && G.rooms[G.cur]) { const r = G.rooms[G.cur]; return `Fill this room: ${r.w} ${r.w === 1 ? 'row' : 'rows'} of ${fmt(r.l)}.`; }
+    if ((ph === 'pave' || ph === 'busyPave') && G.rooms[G.cur]) { const r = G.rooms[G.cur]; return `Pave this room: ${r.w} ${r.w === 1 ? 'row' : 'rows'} of ${fmt(r.l)}.`; }
     return null;
   }
   function leanAsk() {

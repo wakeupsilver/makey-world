@@ -330,6 +330,7 @@ const DEFAULT_CAPS = { type: 'clack: type drops into the stick', takeBack: 'tick
 const GOAL = {
   toy: 'Build any word and print it!',
   order: 'Print the word for “{order}”',
+  orderPull: 'Build the word for “{order}”',   // when a PRINT piece of type is on a key (the lever's key then says PULL)
   read: 'Read the sentence out loud.',
   tag: 'Read your name tag out loud.',
   chop: 'Chop the glowing word into parts.',
@@ -867,7 +868,11 @@ export function mount(root, ctx) {
     S.instruct(text || '', { html: !!html, read: () => speak(plain) });
   }
   /** Lean: the order on the instruction line (marks from the hint, the suffix words underlined). */
-  function orderLine(inner) { leanAsk(fill(GOAL.order, { order: inner }), true); }
+  function orderLine(inner) {
+    // a PRINT piece of type on a pad key: "Print the word…" would point at that piece, not at the PULL lever
+    const dup = PAD_KEYS.some((k) => railLabels[k] && railLabels[k].textContent === 'PRINT');
+    leanAsk(fill(dup ? GOAL.orderPull : GOAL.order, { order: inner }), true);
+  }
   /** The PRINT lever is the next thing to touch: the lever ball pulses (and, in lean, the CLICK key glows). */
   function printGlow(on) { printPill.inner.classList.toggle('is-glow', !!on); if (S.lean) S.rail.glow('click', !!on); }
   /** Static's chatter: a second balloon the lean screen leaves out (doc 12: show less); his hop says it. */
@@ -1236,6 +1241,7 @@ export function mount(root, ctx) {
   const questLevel = (li) => (ctx.quest && ctx.quest.play && ctx.quest.play.levels && ctx.quest.play.levels[li]) || {};
   const levelName = (li) => questLevel(li).name || levels[li].name || `Level ${li + 1}`;
   function itemStart(my) {
+    G.dirty = false;
     const lv = levels[G.li];
     const item = lv.items[G.k];
     if (!item) return levelDone(my);
@@ -1285,8 +1291,8 @@ export function mount(root, ctx) {
     const item = G.item;
     G.phase = 'build';
     showOrder(item.guided ? 'FIRST ORDER' : `ORDER ${orderNo()}`, orderHtml(item.order, item), item.order);
-    orderLine(orderHtml(item.order, item));
     setDrawers(item);
+    orderLine(orderHtml(item.order, item));   // after the drawers: the line's verb depends on the keys' type
     renderStick();
     twist(item);
     if (item.guided && item.script) { G.script = 0; guidedStep(); }
@@ -2031,8 +2037,8 @@ export function mount(root, ctx) {
     const cardIdx = cardPads.indexOf(key);
     switch (G.phase) {
       case 'toy': case 'build': case 'chop':
-        if (key === 'click') return onPrint();
-        if (PAD_KEYS.includes(key)) return onPad(key);
+        if (key === 'click') { G.dirty = false; return onPrint(); }
+        if (PAD_KEYS.includes(key)) { G.dirty = true; return onPad(key); }      // the finish nudge: the stick changed
         return;
       // (lean: a wrong key only nudges the NEXT key; the line already says "read it out loud")
       case 'sheet': if (key === 'click') return G.item && G.item.type === 'nameTag' ? nameTagNext() : sheetNext(); if (S.lean) S.notYet(key, { right: 'click', shout: false }); else say(lines.readIt, 'happy', 3); printGlow(true); return;
@@ -2040,7 +2046,7 @@ export function mount(root, ctx) {
       case 'cards': case 'frames': if (cardIdx >= 0) return pickCard(cardIdx); sfx.play('bump'); return;
       case 'clue': if (cardIdx >= 0) return pickClue(cardIdx); sfx.play('bump'); return;
       case 'nameTag': if (key === 'click') return printNameTag(); return;
-      case 'invent': case 'remixInvent': if (key === 'click') return printInvent(); if (PAD_KEYS.includes(key)) return onCycle(key); return;
+      case 'invent': case 'remixInvent': if (key === 'click') { G.dirty = false; return printInvent(); } if (PAD_KEYS.includes(key)) { G.dirty = true; return onCycle(key); } return;
       default: return;
     }
   }
@@ -2053,6 +2059,8 @@ export function mount(root, ctx) {
   }
   const offs = ['left', 'up', 'down', 'right', 'space', 'click'].map((k) => keys.on(k, () => onKey(k)));
   offs.push(keys.on('f', onHint));
+  // finish nudge: a changed stick of type waits for PRINT (never says whether the word is right)
+  offs.push(S.rail.nudge('click', () => G.dirty && !G.busy && !G.sheet && (['build', 'chop'].includes(G.phase) ? G.stick.length > 0 : ['invent', 'remixInvent'].includes(G.phase))));
 
   // ── the beat: the focus bed's pulse lights the masts (the kit sets the music's layers by level; no home-made loop) ──
   const stopBeat = onMusicBeat((bar) => { if (!S.cardOpen && G.phase !== 'done') G.lightsBeat = bar ? 0.6 : 0.3; });

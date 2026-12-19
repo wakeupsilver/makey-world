@@ -972,7 +972,7 @@ export function mount(root, ctx) {
     const d = P.def, t = P.type;
     if (t === 'probe') {
       if (ph === 'choose' && P.roads) return `Which ${P.roads[P.ri].id} trial is the middle one?`;
-      return `Find where the ${(P.roads[P.ri] || {}).id || ''} road stops working.`.replace('  ', ' ');
+      return `Mark where the ${(P.roads[P.ri] || {}).id || ''} road stops working.`.replace('  ', ' ');
     }
     if (ph === 'choose' || ph === 'anim' || (ph === 'test' && t !== 'draw' && t !== 'swap')) {
       if (t === 'swap') return P.swapped ? 'Make the KEY side road easy to hear.' : 'Will the Listener hear it on the KEY side?';
@@ -1413,7 +1413,7 @@ export function mount(root, ctx) {
   async function runTest(o = {}) {
     const P = pz(); if (!P || G.testing) return null;
     const my = run;
-    G.testing = true;
+    G.testing = true; G.drew = false;
     const back = G.phase;
     G.phase = 'test';
     topSet(P); railFor();
@@ -1876,6 +1876,7 @@ export function mount(root, ctx) {
     if (G.phase === 'draw' || G.phase === 'toy') {
       if (P.def.guided && !(dx === 1 && dy === 0)) { sfx.play('tick'); pen.dip = 0.4; chip(S.lean ? 'Draw to the right →' : 'Use RIGHT', V3(pen.x, 2.4, pen.z), 1200); return; }
       if (scriptWait() === 'next') scriptEvent('next');
+      G.drew = true;
       return moveCursor(dx, dy, true);
     }
   }
@@ -1908,6 +1909,8 @@ export function mount(root, ctx) {
     keys.on(['left', 'a'], () => afterKey('left') || onDir(-1, 0)), keys.on(['right', 'd'], () => afterKey('right') || onDir(1, 0)),
     keys.on(['up', 'w'], () => afterKey('up') || onDir(0, -1)), keys.on(['down', 's'], () => afterKey('down') || onDir(0, 1)),
     keys.on('space', () => afterKey('space') || onSpace()), keys.on('click', () => afterKey('click') || onClick()), keys.on('f', () => afterKey('f') || onHint()),
+    // finish nudge: a freshly drawn road that reaches across waits for TEST (never says whether it is easy enough to hear)
+    S.rail.nudge('click', () => G.phase === 'draw' && !G.toy && !G.testing && G.drew && !!(LS && LS.connected)),
   ];
 
   // ── hints (F): Static's four rungs ──

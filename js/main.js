@@ -1030,6 +1030,7 @@ window.__world = {
   audio: () => { const e = sfx.engine; return e ? { theme: e.music.theme, state: e.music.state, requested: e.music.requested, settings: e.settings, holds: [...music.holds], unlocked: e.unlocked } : null; },
   get titleNav() { return titleNav; },
   scene: () => current && current.scene,
+  world: () => current,   // the live world record (terrain, stations, spots, npcs): for reach probes
   camera,
   overlayFrame: () => (overlay.isOpen && !overlay.frame.hidden ? overlay.frame : null),
   showTitle, enterGame, save, QX,

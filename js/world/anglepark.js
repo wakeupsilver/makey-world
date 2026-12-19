@@ -21,7 +21,7 @@ import { BIG_TRAY } from '../engine/followcam.js';
 import { Q } from '../engine/quality.js';
 import { toySet, toon, canvasTex, matFinish, lift, roundedBoxGeometry, boardPad, boardLand, boardStub, boardEdge, boardMask, boardEarth, archShape, roundShape, scallopShape } from '../engine/toybox.js';
 import { CLIP, C, INK, SILVER, CYAN, WOOD, DISTRICTS } from '../engine/clip-palette.js';
-import { bakeTrayLow, toyStyles, clouds, tree, lamp, clipBridge, clipPost, pennant, toyPortals, styleLoop } from './toy-kit.js';
+import { bakeTrayLow, toyStyles, clouds, tree, lamp, clipBridge, clipPost, pennant, toyPortals, guideBeside, styleLoop } from './toy-kit.js';
 import { buildRailStation } from './activities/railhop.js';
 import { horizon } from './horizon.js';
 
@@ -113,8 +113,8 @@ export default {
     // ---------------- the gate (same walls as the night arch) and the loop (same points) ----------------
     const [gx, gz, gyaw] = GATE;
     const fwd = new THREE.Vector3(Math.sin(gyaw), 0, Math.cos(gyaw)), side = new THREE.Vector3(fwd.z, 0, -fwd.x);
-    for (const s of [-1, 1]) { const p = new THREE.Vector3(gx, 0, gz).addScaledVector(side, s * 2.9); k.terrain.wall(p.x - 0.5, p.x + 0.5, p.z - 0.5, p.z + 0.5, 7); }
-    for (const sd of [-1, 1]) { const p = new THREE.Vector3(gx, 0, gz).addScaledVector(fwd, 4).addScaledVector(side, sd * 4.2); lamp(T, p.x, p.z, 0, C.orange); k.terrain.wall(p.x - 0.25, p.x + 0.25, p.z - 0.25, p.z + 0.25, 5); }
+    for (const s of [-1, 1]) { const p = new THREE.Vector3(gx, 0, gz).addScaledVector(side, s * 2.9); k.terrain.wall(p.x - 0.5, p.x + 0.5, p.z - 0.5, p.z + 0.5, 7, { round: true }); }
+    for (const sd of [-1, 1]) { const p = new THREE.Vector3(gx, 0, gz).addScaledVector(fwd, 4).addScaledVector(side, sd * 4.2); lamp(T, p.x, p.z, 0, C.orange); k.terrain.wall(p.x - 0.25, p.x + 0.25, p.z - 0.25, p.z + 0.25, 5, { round: true }); }
     const gatePt = new THREE.Vector3(gx, 0, gz).addScaledVector(fwd, 2.5);
     const sts = STATIONS.map(([x, z]) => new THREE.Vector3(x, 0, z));
     const loop = styleLoop(k.loop([gatePt, ...sts, gatePt.clone().addScaledVector(side, 0.01)], { accent: C.orange, width: 1.2, samplesPerSeg: 28, heightAt: rampsH }), C.orange);
@@ -139,7 +139,7 @@ export default {
     const placeGuide = () => {
       const i = Math.max(0, order.findIndex((id) => !ctx.save.isDone(id)));
       const s = stations[i === -1 ? 9 : i];
-      const to = s.pos.clone().add(new THREE.Vector3(Math.cos(s.facing) * 2.2, 0, -Math.sin(s.facing) * 2.2));
+      const to = guideBeside(s, k.terrain, guide);
       guide.char.position.copy(to); guide.pos.copy(to); guide.wallAt(to); guide.bubble.position.set(to.x, to.y + 2.75, to.z); guide.baseY = to.y + 2.75;
     };
     // the side quest: a skater kid by the bowl
@@ -196,9 +196,12 @@ export default {
       put(new THREE.CircleGeometry(1.3, 24).rotateX(-Math.PI / 2), toon('#ffffff'), BOWL.x, -BOWL.depth + 0.035, BOWL.z, { cast: false });   // the drain: a white ring, an orange button
       put(new THREE.CircleGeometry(1.05, 24).rotateX(-Math.PI / 2), toon(C.orange), BOWL.x, -BOWL.depth + 0.045, BOWL.z, { cast: false });
     }
-    // quarter pipes (terrain unchanged: a function ramp each), drawn as chunky orange wedges with silver coping
+    // quarter pipes (a function ramp each, and a deck), drawn as chunky orange wedges with silver coping
     for (const q of QP) {
-      k.terrain.fn(q.x0 - 3, q.x0 + 3, q.z0, q.z1, (x) => qpH(q, x), { kind: 'skate' });
+      // the ramp reaches out under the cheeks (z ± 0.34) and the deck behind the coping stands 2.6 m up, so the
+      // keycap stops at their faces instead of sinking into them (and lands on the deck after a ride up)
+      k.terrain.fn(q.x0 - 3, q.x0 + 3, q.z0 - 0.34, q.z1 + 0.34, (x) => qpH(q, x), { kind: 'skate' });
+      k.terrain.box(Math.min(q.x0 + 3 * q.s, q.x0 + 4.25 * q.s), Math.max(q.x0 + 3 * q.s, q.x0 + 4.25 * q.s), q.z0 - 0.34, q.z1 + 0.34, 2.6);
       // a toy quarter pipe: the white riding surface (soft edges), two chunky orange cheeks that follow the curve, a
       // leaning orange back with a white deck, a plated coping with banana end caps
       const n = 14, len = q.z1 - q.z0, zc = (q.z0 + q.z1) / 2, X = (i) => q.x0 - 3 * q.s + 6 * q.s * i / n;
@@ -233,7 +236,7 @@ export default {
     const seesaw = new THREE.Group(); seesaw.position.set(SEE.x, 0.95, SEE.z); scene.add(seesaw);
     {
       T.lathe([[0.9, 0], [0.92, 0.12], [0.7, 0.3], [0.42, 0.62], [0.3, 0.86], [0.22, 0.95]], C.banana, SEE.x, 0, SEE.z, { pop: true });   // a turned fulcrum foot(SEE.x, SEE.z, 8.0, 1.2);
-      k.terrain.wall(SEE.x - 0.45, SEE.x + 0.45, SEE.z - 0.45, SEE.z + 0.45, 1.0);
+      k.terrain.wall(SEE.x - 0.45, SEE.x + 0.45, SEE.z - 0.45, SEE.z + 0.45, 1.0, { round: true });   // the turned fulcrum
       const S = toySet(); S.block(SEE.half * 2, 0.24, 0.84, C.orange, 0, -0.12, 0, { r: 0.12 });
       for (const s of [-1, 1]) { S.block(0.8, 0.12, 0.86, '#ffffff', s * (SEE.half - 0.6), 0.1, 0, { r: 0.04 }); S.cyl(0.07, 0.07, 0.6, SILVER, s * (SEE.half - 1.3), 0.1, 0, { seg: 8 }); S.put(new THREE.CapsuleGeometry(0.09, 0.56, 3, 8).rotateX(Math.PI / 2), toon(C.banana), s * (SEE.half - 1.3), 0.72, 0); }
       S.finish(seesaw);

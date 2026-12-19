@@ -166,11 +166,11 @@ export default {
           T.lathe([[0.9, 0], [0.86, 0.14], [0.5, 0.26], [0.22, 0.5], [0.2, 0.7]], '#ffffff', gx, 5.12, gz, { smooth: false }); ball(0.3, C.green, gx, 5.98, gz);
           for (const [px, pz, c, s] of [[-34.2, -24.5, C.red, 1], [-33.0, -26.6, C.orange, 0.8], [-30.0, -27.4, '#ff8fb0', 0.9], [-26.6, -26.0, C.banana, 0.8], [-25.4, -23.4, C.red, 0.7]]) {
             cyl(0.42, 0.32, 0.6, C.orange, px, 0, pz, { seg: 10 }); ball(0.55 * s, C.green, px, 1.0 * s + 0.4, pz); ball(0.16, c, px + 0.3, 1.2 * s + 0.4, pz + 0.3, { seg: 6 }); ball(0.14, c, px - 0.25, 1.0 * s + 0.5, pz + 0.35, { seg: 6 });
-            terrain.wall(px - 0.45, px + 0.45, pz - 0.45, pz + 0.45, 1.6);
+            terrain.wall(px - 0.45, px + 0.45, pz - 0.45, pz + 0.45, 1.6, { round: true });   // a round pot
           }
           // the sunflower: it turns to watch you
           cyl(0.1, 0.12, 3.0, C.green, -27.2, 0, -21.8, { seg: 6 }); put(new THREE.ConeGeometry(0.4, 1.0, 4).rotateZ(1.1), toon(C.green), -27.6, 1.2, -21.8);
-          terrain.wall(-27.6, -26.8, -22.2, -21.4, 3);
+          terrain.wall(-27.6, -26.8, -22.2, -21.4, 3, { round: true });
           flower = h.anim(-27.2, 3.2, -21.8, (S) => {
             S.cyl(0.62, 0.62, 0.2, '#7a4a1a', 0, -0.1, 0, { rx: Math.PI / 2, seg: 16 });
             for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; S.put(new THREE.SphereGeometry(0.3, 8, 6).scale(1, 0.55, 1.8).rotateX(Math.PI / 2).rotateZ(a + Math.PI / 2), toon(C.banana), Math.cos(a) * 0.85, Math.sin(a) * 0.85, -0.02); }
@@ -192,7 +192,7 @@ export default {
           for (const y of [3.2, 7, 10.8]) cyl(WR(y) + 0.1, WR(y) + 0.12, 0.6, C.green, wx, y, wz, { seg: 12, cast: false });
           T.lathe([[0.46, 14.2], [0.9, 14.7], [1.45, 14.95], [1.5, 15.3], [1.3, 15.4]], C.green, wx, 0, wz, { seg: low ? 8 : 14, smooth: false }); ball(0.4, C.banana, wx, 15.8, wz);
           cups = h.anim(wx, 16.3, wz, (S) => { for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2; S.cyl(0.03, 0.03, 1.2, SILVER, Math.cos(a) * 0.6, 0, -Math.sin(a) * 0.6, { rz: Math.PI / 2, ry: a, seg: 4 }); S.ball(0.26, [C.red, '#ffffff', C.banana][i], Math.cos(a) * 1.2, 0, -Math.sin(a) * 1.2); } S.cyl(0.08, 0.08, 0.5, SILVER, 0, -0.25, 0, { seg: 5 }); });
-          terrain.wall(34.5, 37.5, -17.5, -14.5, 18);
+          terrain.wall(34.5, 37.5, -17.5, -14.5, 18, { round: true });   // the turned mast's round foot
           h.placeSign('WEATHER TOWER', wx, 3.6, wz + 1.6);
           h.reserve(33, 39, -19, -12.5);
         }

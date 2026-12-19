@@ -22,9 +22,13 @@
 // each clip's frames load so there are no frozen gaps.
 const P = new URLSearchParams(location.search);
 let clips = await (await fetch('gp/index.json')).json();
+// ?sample=1&title=…&sub=… : a short one-idea sample (shots/videos/sample-*.webm): its own title card, the caption once
+// per clip even on name@from+len stretches, snap cuts between stretches, and a short end card.
+const SAMPLE = P.get('sample') === '1';
+if (!P.get('clips')) clips = clips.filter((c) => !c.sample);   // the long sample takes stay out of the reel
 if (P.get('clips')) { const want = P.get('clips').split(','); clips = want.map((n) => {
   if (n.startsWith('card:')) return { card: n.slice(5).split('|') };
-  const m = n.match(/^([a-z0-9]+)@([\d.]+)\+([\d.]+)$/);   // name@from+len: one stretch of a clip (e.g. a short world walk before each example)
+  const m = n.match(/^([a-z0-9-]+)@([\d.]+)\+([\d.]+)$/);   // name@from+len: one stretch of a clip (e.g. a short world walk before each example)
   const c = clips.find((x) => x.name === (m ? m[1] : n));
   return c && m ? { ...c, cuts: [[+m[2], +m[3]]], walk: true } : c;
 }).filter(Boolean); }
@@ -96,13 +100,16 @@ let rec = null;
 async function play() {
   await actx.resume();
   const introLen = NARRATE ? Math.max(2.6, (VO.intro ? VO.intro.duration : 0) + 0.7) : 2.2;
-  sayNow(VO.intro); await run(NARRATE ? introLen : 3.4, (t) => titleCard(t));
+  if (SAMPLE) await run(2.4, (t) => card(t, P.get('title') || 'MAKEY MAKEY WORLD', P.get('sub') || ''));
+  else { sayNow(VO.intro); await run(NARRATE ? introLen : 3.4, (t) => titleCard(t)); }
+  const seen = new Set(); let shot = 0;
   for (const c of clips) {
     if (c.card) { await run(1.6, (t) => card(t, c.card[0], c.card[1] || '')); continue; }   // section card between districts
     const v = VO[c.name];
     const segs = NARRATE ? [[0, Math.min(c.secs, Math.max(6, (v ? v.duration : 0) + 1.2))]] : (c.cuts || [c.cut || [1.5, 5.5]]);
     for (let si = 0; si < segs.length; si++) {
       const [from, cutLen] = segs[si], dur = Math.min(cutLen, c.secs - from), first = si === 0;
+      const capOn = SAMPLE ? !seen.has(c.name) : !c.walk, fadeIn = SAMPLE ? shot === 0 : first; seen.add(c.name); shot++;
       if (rec) rec.pause();
       const fr = await loadClip(c, dur, from);
       if (rec) rec.resume();
@@ -113,15 +120,15 @@ async function play() {
       await run(dur, (t) => {
         while (i + 1 < fr.length && fr[i + 1][1] <= t) i++;
         g.globalAlpha = 1; g.drawImage(fr[i][0], 0, 0, W, H);
-        if (first && t < 0.2) { g.fillStyle = `rgba(20,18,28,${1 - t / 0.2})`; g.fillRect(0, 0, W, H); }
-        if (!first && t < 0.08) { g.fillStyle = `rgba(255,255,255,${0.5 * (1 - t / 0.08)})`; g.fillRect(0, 0, W, H); }   // snap cut between bursts
+        if (fadeIn && t < 0.2) { g.fillStyle = `rgba(20,18,28,${1 - t / 0.2})`; g.fillRect(0, 0, W, H); }
+        if (!fadeIn && t < 0.08) { g.fillStyle = `rgba(255,255,255,${0.5 * (1 - t / 0.08)})`; g.fillRect(0, 0, W, H); }   // snap cut between bursts
         const shown = first ? t : t + segs[0][1];   // the caption carries across both bursts, then fades
-        if (!c.walk) lowerThird(WORDS[c.name] || c.caption, NARRATE ? c.say : (WORDS[c.name] ? c.caption : (c.tag || '')), (first ? ease((t - 0.15) / 0.3) : 1) * (NARRATE ? (t > dur - 0.35 ? ease((dur - t) / 0.35) : 1) : ease((2.4 - shown) / 0.4)));
+        if (capOn) lowerThird(WORDS[c.name] || c.caption, NARRATE ? c.say : (WORDS[c.name] ? c.caption : (c.tag || '')), (first ? ease((t - 0.15) / 0.3) : 1) * (NARRATE ? (t > dur - 0.35 ? ease((dur - t) / 0.35) : 1) : ease((2.4 - shown) / 0.4)));
       });
       fr.forEach(([b]) => b.close());
     }
   }
-  const outLen = NARRATE ? Math.max(3.2, (VO.outro ? VO.outro.duration : 0) + 0.9) : 2.6;
+  const outLen = NARRATE ? Math.max(3.2, (VO.outro ? VO.outro.duration : 0) + 0.9) : SAMPLE ? 2.2 : 2.6;
   sayNow(VO.outro); await run(outLen, (t) => card(t, 'EVERYTHING IS A KEY', 'Makey Makey World · private preview'));
 }
 titleCard(0.5);

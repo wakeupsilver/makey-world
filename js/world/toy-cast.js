@@ -60,7 +60,7 @@ function rig(root, { name, body, head, eyes, mouth, mitts, anchor, cook = false,
   const tmp = new THREE.Vector3(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), eul = new THREE.Euler();
   const rest = mitts.map((m) => m.position.clone()), goal = new THREE.Vector3();
   root.userData = {
-    name, head: anchor, st, foot,   // foot: the body's half width in metres (before the root's scale); kit.js sizes the collision box from it
+    name, head: anchor, st, foot,   // foot: the figure's half width in metres, head and hair included (before the root's scale); kit.js sizes the collision box from it
     say(seconds = 2) { st.talk = seconds; },
     gesture(g, seconds = 1.6) { st.gesture = g; st.gt = seconds; },
     update(dt, t, lookAt) {
@@ -163,7 +163,7 @@ export function makeToyPerson(spec) {
     const m = mesh(bake(g), skinMat()); m.position.set(sd * 0.63, 0.66, 0.1); return m;
   });
   const anchor = new THREE.Object3D(); anchor.position.y = (HEAD.y + HEAD.b + (s.hat === 'beanie' ? 0.3 : 0.12)) * s.scale + fig.position.y - 0.3; root.add(anchor);
-  return rig(root, { name: s.name, body, head, eyes, mouth, mitts, anchor, cook: has('spatula'), foot: 0.48 * s.scale });
+  return rig(root, { name: s.name, body, head, eyes, mouth, mitts, anchor, cook: has('spatula'), foot: 0.58 * s.scale });   // the head with its hair (0.52 + 0.06) is the widest part
 }
 
 // ---------------------------------------------------------------- Ohm

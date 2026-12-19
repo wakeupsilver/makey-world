@@ -389,6 +389,7 @@ const GAME_CSS = `
 // Lean balloons: lines over 12 words get a short twin here (stage25d leanLine); the bot run must leave window.__leanLong empty.
 const LEAN_SAY = {   // lean: the instruction line says "Build the wave the words say." (one place)
   'No wire this time. Read the words. Picture the wave. Build it.': 'No wire this time!',
+  'Four pads change the wave, and the SEND pad lets you hear it.': 'Four pads change the wave. SEND lets you hear it.',
 };
 // The like / not-like model (config.model.likeNotLike), shorter for the lean board.
 const MODEL_LEAN = [
@@ -1097,7 +1098,7 @@ export function mount(root, ctx) {
     if (!def) return levelDone(my);
     const it = Object.assign({}, def, { li: G.li, ii: G.ii, id: def.id || `${G.li + 1}.${G.ii + 1}` });
     G.item = it;
-    G.rung = 0; G.rungAt = -99; G.idle = 0; G.misses = 0; G.queue = []; G.busy = false; G.firstSend = true; G.usedHint = false; G.nopes = 0;
+    G.rung = 0; G.rungAt = -99; G.idle = 0; G.misses = 0; G.queue = []; G.busy = false; G.firstSend = true; G.shaped = false; G.usedHint = false; G.nopes = 0;
     G.noHints = !!G.noHintsNext; G.noHintsNext = false; G.lock = it.lock || null; G.target = null;
     S.notYet.reset();
     resetItemUI();
@@ -1320,7 +1321,7 @@ export function mount(root, ctx) {
   // ── SEND: the hum, the rice, the paddle's push, and a lime front that rides the wave to the tower ──
   async function doSend(my, o = {}) {
     const w = { ...G.wave };
-    G.busy = true; setRail();
+    G.busy = true; setRail(); G.shaped = false;
     G.sends++;
     if (G.phase === 'toy') G.toyPresses++;
     sSend(); hum(w);
@@ -1755,7 +1756,7 @@ export function mount(root, ctx) {
     if (ph === 'toy') G.toyPresses++;
     if (n.did === 'locked') { sEdge(); S.notYet(key, { right: G.lock === 'height' ? ['left', 'right'] : ['up', 'down'] }); say(L_('locked'), 'calm'); return; }
     if (n.did === 'edge') { sEdge(); G.kick = 0.4; S.rail.flash(key); say(L_('edge'), 'calm'); guideGlow(); return; }
-    G.wave = { height: n.height, spacing: n.spacing };
+    G.wave = { height: n.height, spacing: n.spacing }; G.shaped = true;
     if (n.did === 'taller') sTall(); else if (n.did === 'shorter') sShort(); else if (n.did === 'squeezed') sSqueeze(); else sStretch();
     renderWave(n.did === 'taller' || n.did === 'shorter' ? 'h' : 's');
     setHum(null);
@@ -1771,6 +1772,8 @@ export function mount(root, ctx) {
   }
   const offs = [];
   for (const k of ['up', 'down', 'left', 'right', 'space']) offs.push(keys.on(k, () => onKey(k)));
+  // finish nudge: a reshaped wave waits to be SENT (never says whether it matches)
+  offs.push(S.rail.nudge('space', () => G.phase === 'shape' && G.shaped && !G.busy && !G.choice && !G.waitKey && !(isRemix && G.remixStage === 'build' && !G.target)));
   offs.push(keys.on('f', () => onHint()));
 
   // ── the next right key (guided glow, Static's narrowing, the bot) ──

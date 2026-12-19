@@ -998,7 +998,7 @@ export function mount(root, ctx) {
       if (k === 'right') return nextItem(my);
     }
     G.item = it; G.solved = false;
-    G.build = newBuild(it); G.rides = 0; G.rung = 0; G.rungAt = -99; G.hintsUsed = 0; G.idle = 0; G.misses = 0; G.nopes = 0;
+    G.build = newBuild(it); G.dirty = false; G.rides = 0; G.rung = 0; G.rungAt = -99; G.hintsUsed = 0; G.idle = 0; G.misses = 0; G.nopes = 0;
     G.model = null; G.gap = 0; G.overhang = 0; G.compare = null; G.pred = null; G.predicted = null;
     G.sSay++; sBubblePin.show(false);
     if (S.lean) { S.voice.clear(); G.marked = false; }
@@ -1262,7 +1262,7 @@ export function mount(root, ctx) {
       return;
     }
     const prevLen = B().length;
-    G.build = r.build;
+    G.build = r.build; G.dirty = true;
     if (G.phase === 'toy') G.toyPresses++;
     G.model = null; G.gap = 0;
     if (move === 'stamp') onStamp(it, prevLen);
@@ -1340,7 +1340,7 @@ export function mount(root, ctx) {
     if (it.guided && nextMove(it, B()) !== 'go') return nope('click');
     const j = judge(it, B());
     if (j.result === 'notReady') { say(S.lean ? `Stamp all ${j.vars.n} copies first!` : `Stamp ${j.vars.n} copies first. Then GO!`, 'puzzled'); S.rail.glow('space', true); sfx.play('bump'); return; }
-    G.introduced.add('click');
+    G.introduced.add('click'); G.dirty = false;
     ride(j);
   }
   const rideSpeed = () => (RM ? 40 : 15);
@@ -1979,6 +1979,8 @@ export function mount(root, ctx) {
   const offs = [
     keys.on('space', () => onKey('space')), keys.on('right', () => onKey('right')), keys.on('left', () => onKey('left')),
     keys.on('click', () => onKey('click')), keys.on('f', onHint),
+    // finish nudge: a changed build with planks on it waits for GO (never says whether it is the right length)
+    S.rail.nudge('click', () => G.phase === 'input' && !G.pred && G.dirty && B().moves.length > 0),
   ];
 
   // ── test hooks ──
@@ -2000,7 +2002,7 @@ export function mount(root, ctx) {
         if (o.until && o.until(hooks.state())) return false;
         if (kit.cards.open || S.cardOpen) { await kit.tap('space', 200, 40); continue; }
         if (G.pred) { await press(S.lean ? (G.pred.it.predict.answer ? 'right' : 'left') : 'space'); continue; }
-        if (G.phase === 'toy') { if (G.toyPresses >= 8) { await kit.after(200); continue; } /* enough toy presses: let the last action play out (free play ends only when the stage is quiet) */ await press(['space', 'right', 'space', 'right', 'left', 'space'][toyK++ % 6]); await kit.after(500); continue; }
+        if (G.phase === 'toy') { if (G.toyPresses >= 8) { await kit.after(200); continue; } /* enough toy presses: let the last action play out (free play ends only when the stage is quiet) */ const tk = ['space', 'right', 'space', 'right', 'left', 'space'][toyK++ % 6]; if (tk !== 'left' || (G.introduced.has('left') && B().moves.length)) await press(tk); await kit.after(500); continue; }   // TAKE BACK is off the bar until it is introduced
         if (G.phase === 'maker') { await press('space'); await kit.after(150); continue; }
         if (G.phase !== 'input') { await kit.after(60); continue; }
         const k = botKey();

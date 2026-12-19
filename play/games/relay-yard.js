@@ -1648,6 +1648,7 @@ export function mount(root, ctx) {
   }
   async function startRun(o = {}) {
     const P = pz(); if (!P || G.running) return null;
+    G.changed = false;
     const my = run_, tok = ++G.runTok;
     const live = () => my === run_ && tok === G.runTok && alive;
     const row = o.row || rowOf(P);
@@ -2312,6 +2313,7 @@ export function mount(root, ctx) {
       return;
     }
     // up / down: change the slot's tile (UP = next kind)
+    if (G.phase === 'build') G.changed = true;      // the finish nudge: the relay changed since its last RUN
     if (P.type === 'volume' && P.cursor === P.knob) return turnKnob(P, -dy);
     const w = scriptWait();
     if (w && !/^tile:/.test(w)) { sfx.play('tick'); chip(/^at:/.test(w) ? 'Move right first' : 'Run it now!', V3(row.xs[P.cursor], 2.6, row.z), 1200); return; }
@@ -2382,6 +2384,8 @@ export function mount(root, ctx) {
     keys.on(['left', 'a'], () => onDir(-1, 0)), keys.on(['right', 'd'], () => onDir(1, 0)),
     keys.on(['up', 'w'], () => onDir(0, -1)), keys.on(['down', 's'], () => onDir(0, 1)),
     keys.on('space', onSpace), keys.on('click', onClick), keys.on('f', onHint),
+    // finish nudge: a changed relay waits for RUN (never says whether it carries the energy)
+    S.rail.nudge('space', () => G.phase === 'build' && !G.toy && !G.running && !!G.changed),
   ];
 
   // ── hints (F): Static's four rungs (spec §7) ──
@@ -2975,7 +2979,7 @@ export function mount(root, ctx) {
         if (G.phase === 'choose') {
           const want = P.tiles.kind === 'predict' ? P.def.predict.answer : P.tiles.answer;
           if (P.choice !== want) { await botPress('right', 160); continue; }
-          await botPress(P.tiles.kind === 'bench' ? 'click' : 'space', 400); continue;
+          await botPress(P.tiles.kind === 'bench' && !S.lean ? 'click' : 'space', 400); continue;   // lean bar: SPACE PICK (CLICK hides)
         }
         if (G.phase === 'route') {
           const want = (P.def.answer && P.def.answer.route) || 'B';

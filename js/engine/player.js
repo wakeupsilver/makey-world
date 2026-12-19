@@ -12,7 +12,11 @@
 //  - A short press on the canvas is a click (no drag-look any more).
 import * as THREE from 'three';
 
-const G = -24, STEP = 0.55, RADIUS = 0.32;
+const G = -24, STEP = 0.55;
+// The body's half width against walls, NPC boxes and the water's edge: the keycap hero's skirt reaches ~0.95 m to
+// each side (world/kip.js, S = 1.6), so the old 0.32 m let it sink into everything it touched. Terrain boxes grow by
+// this as a square (the key is square too). kit.js sizes NPC boxes to the bare toy body because of it.
+export const RADIUS = 0.95;
 const DIRS = { up: [0, -1], w: [0, -1], down: [0, 1], s: [0, 1], left: [-1, 0], a: [-1, 0], right: [1, 0], d: [1, 0] };
 const SAME = { w: 'up', s: 'down', a: 'left', d: 'right' };
 
@@ -116,11 +120,13 @@ export class Player {
 
     const y = this.pos.y;
     const nx = this.pos.x + this.vel.x * dt;
-    if (!w.blocked(nx, this.pos.z, y, RADIUS)) this.pos.x = nx; else { this.emit('bump', Math.abs(this.vel.x)); this.vel.x *= -0.2; }
+    if (!w.blocked(nx, this.pos.z, y, RADIUS)) this.pos.x = nx;
+    else if (!this.slip(w, 'z', nx, y, this.vel.x, this.vel.z, dt)) { this.emit('bump', Math.abs(this.vel.x)); this.vel.x *= -0.2; }
     const nz = this.pos.z + this.vel.z * dt;
-    if (!w.blocked(this.pos.x, nz, y, RADIUS)) this.pos.z = nz; else { this.emit('bump', Math.abs(this.vel.z)); this.vel.z *= -0.2; }
+    if (!w.blocked(this.pos.x, nz, y, RADIUS)) this.pos.z = nz;
+    else if (!this.slip(w, 'x', nz, y, this.vel.z, this.vel.x, dt)) { this.emit('bump', Math.abs(this.vel.z)); this.vel.z *= -0.2; }
 
-    const g = w.sample(this.pos.x, this.pos.z, this.pos.y);
+    const g = w.ground(this.pos.x, this.pos.z, this.pos.y, RADIUS);   // the keycap stands on its rim too (ramps, steps, the bowl lip)
     if (this.grounded) {
       if (g.h >= this.pos.y - 0.35 && g.h <= this.pos.y + STEP) {
         this.groundVel = (g.h - this.pos.y) / Math.max(dt, 1e-4);
@@ -139,7 +145,7 @@ export class Player {
       this.pos.y += this.vel.y * dt;
       const c = w.ceiling(this.pos.x, this.pos.z, this.pos.y);
       if (this.pos.y + 1.8 > c && this.vel.y > 0) { this.pos.y = c - 1.8; this.vel.y = -2; this.emit('bonk'); }
-      const g2 = w.sample(this.pos.x, this.pos.z, this.pos.y - this.vel.y * dt);
+      const g2 = w.ground(this.pos.x, this.pos.z, this.pos.y - this.vel.y * dt, RADIUS);
       if (this.pos.y <= g2.h && this.vel.y <= 0) {
         const impact = -this.vel.y;
         this.pos.y = g2.h;
@@ -158,6 +164,23 @@ export class Player {
     this.speed = sp;
     this.syncAvatar(dt);
     this.placeCamera(dt);
+  }
+
+  /**
+   * Corner slip: walking (mostly) straight into a wall edge that an opening lies just beside — a doorway you are a
+   * little off-centre of, a post — slides you sideways (`side` axis) toward the opening instead of stopping you.
+   * The keycap is 1.8 m wide, so a 2 m door leaves little slack. Returns true if it slid (no bump).
+   */
+  slip(w, side, ahead, y, vAhead, vSide, dt) {
+    if (Math.abs(vAhead) < 1 || Math.abs(vSide) > Math.abs(vAhead) * 0.5) return false;
+    const cx = this.pos.x, cz = this.pos.z, at = (s) => (side === 'x' ? [cx + s, ahead] : [ahead, cz + s]);
+    for (let d = 0.05; d <= 0.45; d += 0.05) for (const sg of [1, -1]) {
+      const [ax, az] = at(sg * d); if (w.blocked(ax, az, y, RADIUS)) continue;
+      const s = sg * Math.min(d, Math.abs(vAhead) * dt), [bx, bz] = side === 'x' ? [cx + s, cz] : [cx, cz + s];
+      if (w.blocked(bx, bz, y, RADIUS)) continue;
+      this.pos.x = bx; this.pos.z = bz; return true;
+    }
+    return false;
   }
 
   /** Move the visible body to the physics body (with a little toy hop while walking). */

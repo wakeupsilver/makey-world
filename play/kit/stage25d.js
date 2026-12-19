@@ -83,6 +83,9 @@
 //   S.hud.set(id, value), S.hud.flash(id), S.hud.mark(id, on)   the counter chips on the top strip
 //   S.clip / CLIP (export)   the seven clip colors with hi/base/shade/deep; S.district / DISTRICTS: tint, trace, deep
 //   S.rail.glow(key, on), S.rail.flash(key)   tool buttons light up with their keys by themselves
+//   S.rail.nudge(key, ready) → off   the finish nudge: when ready() (something is built, never "it is right") and no key
+//     went down for 3.5 s (× timeScale), that commit key breathes on the bar (still glow with reduced motion); any press
+//     stops it. For steps the line never names the finishing key of (shape → SEND, stamp → GO). S.rail.nudging (tests).
 //
 // EASIER CONTROLS (kit.settings, README): the rail is the one-switch scan rail (a lit ring walks down the buttons;
 // SPACE / CLICK picks), a latched hold button shows HELD, a stage card stops latching and lets latched keys go.
@@ -211,6 +214,9 @@ const CSS = `
 .s25-rail.is-scanning .s25-tool:not(.is-scan){filter:saturate(.55) brightness(.82)}
 .s25-rail.is-scanning .s25-tool.is-off{filter:grayscale(1) brightness(1.12);opacity:.5}
 @keyframes s25-glow{50%{box-shadow:0 5px 0 ${INK},0 0 0 5px #fff,0 0 26px 8px var(--c)}}
+.s25-tool.is-nudge{animation:s25-nudge 1.6s ease-in-out infinite}
+.s25[data-motion=reduced] .s25-tool.is-nudge{animation:none;box-shadow:0 5px 0 ${INK},0 0 0 5px #fff,0 0 22px 6px var(--c)}
+@keyframes s25-nudge{0%,100%{transform:none}50%{transform:translateY(-3px) scale(1.05);box-shadow:0 8px 0 ${INK},0 0 0 5px #fff,0 0 26px 8px var(--c)}}
 .s25-frame{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;border-radius:34px;padding:0 14px 14px;
   background:var(--frame,#e8112d);box-shadow:inset 0 -8px 0 rgba(0,0,0,.22),inset 0 6px 0 rgba(255,255,255,.28),0 8px 0 var(--frame-dark,#7d0718),0 0 0 4px ${INK},0 12px 0 4px ${INK},0 22px 30px -14px rgba(31,26,46,.35)}
 .s25-strip{flex:none;display:flex;align-items:center;gap:10px;height:50px;padding:0 4px}
@@ -299,6 +305,7 @@ const CSS = `
 .mmk.s25-on .mmk-menubtn .keycap{background:#ffd21a;color:${INK};border:2px solid ${INK};box-shadow:0 2px 0 ${INK};font-family:${SHOUT}}
 .mmk.s25-on .mmk-menubtn[aria-pressed='true']{background:#ffd21a}
 .mmk[data-ui=lean][data-voice] .mmk-caption{opacity:0!important}
+.mmk.s25-on[data-ui=lean] .mmk-caption{bottom:104px}   /* lean: sound captions sit above the key bar, never on it */
 .s25.s25--lean{flex-direction:column;gap:12px;padding:10px 14px 10px}
 .s25--lean .s25-frame{min-height:0;padding:0 14px 14px}
 .s25--lean .s25-rail{flex:none;flex-direction:row;width:auto;height:64px;gap:10px;justify-content:center;align-items:stretch;padding:0 0 5px}
@@ -608,7 +615,9 @@ export function createStage25d(root, kit, opts = {}) {
   // Not while a card is up (SPACE closes the card; the card has its own sound). opts.pressSound: false (off), or a
   // list of the keys that sound; S.pressSound(on | keys) changes it while the game runs.
   let pressKeys = opts.pressSound === false ? [] : Array.isArray(opts.pressSound) ? opts.pressSound.slice() : null;
+  let lastAnyT = -99;             // game time of the last press of ANY key, F and G too (the finish nudge)
   offs.push(kit.keys.any((name, type) => {
+    if (type === 'down') { lastAnyT = gameT; nudgeStep(true); }
     if (type === 'down' && name !== 'g' && name !== 'f') lastDownT = gameT;
     const b = railBtns[name];
     if (b) b.classList.toggle('is-lit', type === 'down');
@@ -619,6 +628,32 @@ export function createStage25d(root, kit, opts = {}) {
     }
     if (type === 'down' && tkeys[name]) flashT(name);
   }));
+  // The finish nudge (S.rail.nudge): a step finished by a key the line never names (shape the wave → SEND, stamp the
+  // planks → GO). Once the game says something is ready to commit and the player has pressed nothing for NUDGE_S
+  // (× timeScale), that one key's button breathes softly (reduced motion: a still glow) until any key goes down.
+  // It never points at an answer: games only ask it for the commit key, and only from "something is built", never from
+  // "the built thing is right". Not while a card is up, the key is off/hidden, any key glows (a guided step already
+  // points), or scanning walks the rail.
+  const NUDGE_S = 3.5;
+  const nudges = new Map();       // key → ready()
+  function nudgeStep(pressed) {
+    let guided = false;           // a guided glow already points somewhere: one pointer at a time
+    for (const k in railBtns) if (railBtns[k].classList.contains('is-glow') || railBtns[k].classList.contains('is-right')) guided = true;
+    for (const [key, ready] of nudges) {
+      const b = railBtns[key]; if (!b) continue;
+      let on = false;
+      if (!pressed && !cardOpen && !(kit.cards && kit.cards.open) && !(kit.scan && kit.scan.on) && !b.hidden
+        && !b.classList.contains('is-off') && !guided && gameT - lastAnyT >= NUDGE_S * tScale()) {
+        try { on = !!ready(); } catch (_) { on = false; }
+      }
+      if (b.classList.contains('is-nudge') !== on) b.classList.toggle('is-nudge', on);
+    }
+  }
+  function nudge(key, ready) {
+    if (!ready) { const b = railBtns[key]; if (b) b.classList.remove('is-nudge'); nudges.delete(key); return () => {}; }
+    nudges.set(key, ready);
+    return () => { if (nudges.get(key) === ready) nudge(key, null); };
+  }
   function flashT(key) {
     const k = tkeys[key]; if (!k) return;
     k.classList.remove('is-flash'); void k.offsetWidth; k.classList.add('is-flash');
@@ -1384,6 +1419,7 @@ export function createStage25d(root, kit, opts = {}) {
       view.style.transform = `translate(${((Math.random() - 0.5) * 2 * a).toFixed(1)}px,${((Math.random() - 0.5) * 2 * a).toFixed(1)}px)`;
     } else if (bumpAmt) { bumpAmt = 0; view.style.transform = ''; }
     for (const p of pins) placePin(p);
+    if (nudges.size) nudgeStep(false);
     const scanning = !!(kit.scan && kit.settings && kit.settings.oneSwitch && kit.scan.on);
     if (scanning !== railScanning) { railScanning = scanning; rail.classList.toggle('is-scanning', scanning); }
     renderer.render(scene, camera);
@@ -1438,8 +1474,28 @@ export function createStage25d(root, kit, opts = {}) {
       glow(key, on) { const b = railBtns[key]; if (b) b.classList.toggle('is-glow', !!on); },
       off(key, on) { const b = railBtns[key]; if (b) b.classList.toggle('is-off', !!on); },
       flash(key) { const b = railBtns[key]; if (!b) return; b.classList.add('is-lit'); win.setTimeout(() => b.classList.remove('is-lit'), 160); },
+      /** The finish nudge: S.rail.nudge(key, () => built) → off. See NUDGE_S above. nudge(key, null) clears it. */
+      nudge,
+      /** Test hook: the keys nudging right now. */
+      get nudging() { return Object.keys(railBtns).filter((k) => railBtns[k].classList.contains('is-nudge')); },
+      /** Test hook: the keys whose ready() holds right now (before the idle wait). */
+      get nudgeReady() { return [...nudges].filter(([, r]) => { try { return !!r(); } catch (_) { return false; } }).map(([k]) => k); },
     },
     strip: { flash: flashT },
+    /** Test hook (tools/test-game.mjs "bar truth"): what the key bar shows right now, per key: 'on' (a live button the
+     *  player can see), 'off' (.is-off / disabled), 'hidden' (hidden, or not laid out); plus whether a card owns the keys. */
+    bar() {
+      const keys = {};
+      for (const k of Object.keys(railBtns)) {
+        const b = railBtns[k];
+        const cs = win.getComputedStyle(b);
+        const seen = !b.hidden && b.getClientRects().length > 0 && cs.visibility !== 'hidden' && +cs.opacity > 0.05;
+        const off = b.classList.contains('is-off') || b.disabled || b.getAttribute('aria-disabled') === 'true';
+        const lab = b.querySelector('.s25-tool__label');
+        keys[k] = { state: !seen ? 'hidden' : off ? 'off' : 'on', label: lab ? lab.textContent.trim() : '' };
+      }
+      return { lean, card: !!cardOpen || !!(kit.cards && kit.cards.open), keys };
+    },
     stats() { return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, fps: Math.round(fps), tier }; },
     destroy() {
       if (!alive) return;

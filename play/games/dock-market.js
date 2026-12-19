@@ -1607,7 +1607,8 @@ export function mount(root, ctx) {
           if (plan.key !== pk) G.botPlan = plan = { key: pk, miss: !missed[lvl] && ((lvl === 1 && it.type === 'fit' && !it.guided) || (lvl === 6 && G.repair === 2)), closedDone: false };
           if (plan.miss && !G.firstWrong) {
             missed[lvl] = true;
-            if (lvl === 1 && !plan.closedDone) { plan.closedDone = true; await press(PADS[closed(d)[0]]); continue; }
+            // a closed thing has no key on the lean bar, so a bar player never presses it; only everyPath tries its pad
+            if (lvl === 1 && !plan.closedDone && (o.everyPath || !LEAN)) { plan.closedDone = true; await press(PADS[closed(d)[0]]); continue; }
             want = openThings(d).find((t) => t !== d.answer);
           }
           await press(PADS[want]);

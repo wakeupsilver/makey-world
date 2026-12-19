@@ -145,7 +145,7 @@ export default {
       const clip = CLIP[b.clip], tint = DISTRICTS[b.id].ground;
       const side = new THREE.Vector3(-Math.sin(b.angle), 0, Math.cos(b.angle));
       for (const s of [-1, 1]) {   // the bridge-head posts (same walls as the night gate)
-        const p = at(R_GATE, b.angle).add(side.clone().multiplyScalar(s * 2.9)); terrain.wall(p.x - 0.5, p.x + 0.5, p.z - 0.5, p.z + 0.5, 7);
+        const p = at(R_GATE, b.angle).add(side.clone().multiplyScalar(s * 2.9)); terrain.wall(p.x - 0.5, p.x + 0.5, p.z - 0.5, p.z + 0.5, 7, { round: true });
         clipPost(T, p.x, p.z, clip.base, { h: 2.1, ry: -b.angle });   // an alligator clip in the destination's color: you clip into a district
       }
       const e = at(R_PLAZA, b.angle);
@@ -313,7 +313,7 @@ export default {
       S.cyl(0.95, 0.75, 0.35, C.banana, 0, 0.9, 0, { seg: 16 }); S.cyl(0.95, 0.95, 0.12, '#ffffff', 0, 1.25, 0, { seg: 16 });
       S.cone(0.95, 0.55, C.green, 0, 1.37, 0, { seg: 16 }); S.cyl(0.1, 0.1, 0.6, C.orange, 0, 1.85, 0, { seg: 8 }); S.ball(0.16, C.orange, 0, 2.45, 0);
       S.finish(topG);
-      foot(13.6, 23.2, 1.6, 1.6); terrain.wall(12.9, 14.3, 22.5, 23.9, 1.6);
+      foot(13.6, 23.2, 1.6, 1.6); terrain.wall(12.9, 14.3, 22.5, 23.9, 1.6, { round: true });   // the spinning top
     }
     let topSpin = 7;
     k.touchable(topG, { at: new THREE.Vector3(13.6, 1.0, 23.2), capY: 2.0, radius: 2.4, label: 'Spin the top', onUse: () => { topSpin = 26; ctx.sfx.play('whooshUp', { dur: 0.6 }); ctx.sfx.sweep(400, 1300, 0.6, 'sine', 0.05); ctx.caption('[whirrrr]'); } });
@@ -321,7 +321,7 @@ export default {
     const button = new THREE.Group(); button.position.set(-10.5, 0, 18.2); scene.add(button);
     {
       cyl(0.7, 0.8, 0.9, '#ffffff', -10.5, 0, 18.2, { seg: 16, pop: true }); cyl(0.78, 0.78, 0.1, INK, -10.5, 0.9, 18.2, { seg: 16 }); foot(-10.5, 18.2, 1.6, 1.6);
-      terrain.wall(-11.2, -9.8, 17.5, 18.9, 1.1);
+      terrain.wall(-11.2, -9.8, 17.5, 18.9, 1.1, { round: true });
       const S = toySet(); S.cyl(0.5, 0.55, 0.3, C.red, 0, 0.98, 0, { seg: 16 }); S.ball(0.5, C.red, 0, 1.22, 0, { sy: 0.4 }); S.finish(button);
     }
     label("DON'T PRESS", -10.5, 2.4, 18.2, 'pin-sub', near(-10.5, 18.2, 7));

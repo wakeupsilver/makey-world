@@ -1544,7 +1544,7 @@ export function mount(root, ctx) {
     if (!def) return levelDone(my);
     const it = Object.assign({}, def, { li: G.li, ii: G.ii, id: def.id || `${G.li + 1}.${G.ii + 1}` });
     G.item = it;
-    G.rung = 0; G.rungAt = -99; G.idle = 0; G.misses = 0; G.queue = []; G.busy = false; G.firstServe = true; G.reasonFirst = null; G.usedHint = false; G.guidedStep = 0;
+    G.rung = 0; G.rungAt = -99; G.idle = 0; G.misses = 0; G.queue = []; G.busy = false; G.dirty = false; G.firstServe = true; G.reasonFirst = null; G.usedHint = false; G.guidedStep = 0;
     G.noHints = !!G.noHintsNext; G.noHintsNext = false; G.edit = false;
     S.notYet.reset();
     resetItemUI();
@@ -2304,6 +2304,7 @@ export function mount(root, ctx) {
       const wedgeFree = ph === 'wheel' && WEDGE[key] != null && it.type === 'make';
       if (want && key !== want && !wedgeFree) { nope(key); return; }
     }
+    G.dirty = key !== 'click';      // the finish nudge: something changed since the last SERVE
     const my = run;
     if (ph === 'set') return setKey(key);
     if (ph === 'order') {
@@ -2344,6 +2345,8 @@ export function mount(root, ctx) {
   }
   const offs = [];
   for (const k of ['up', 'down', 'left', 'right', 'space', 'click']) offs.push(keys.on(k, () => onKey(k)));
+  // finish nudge: a plate made, split or picked waits for SERVE (SET); never says whether it is right
+  offs.push(S.rail.nudge('click', () => G.dirty && !G.busy && !G.choice && ['wheel', 'order', 'set', 'pair'].includes(G.phase) && (G.phase !== 'pair' || !!G.pickSide)));
   offs.push(keys.on('f', () => onHint()));
 
   // ── what the next right key is (guided glow, the bot) ──
@@ -2758,7 +2761,7 @@ export function mount(root, ctx) {
       while (alive && !G.completed) {
         if (o.until && o.until(hooks.state())) return false;
         if (kit.cards.open || S.cardOpen) { await kit.tap('space', 200, 40); continue; }
-        if (G.choice) { const P = G.choice; const want = botChoice(P); await press(P.sel === want ? 'click' : 'right'); continue; }
+        if (G.choice) { const P = G.choice; const want = botChoice(P); await press(P.sel === want ? (S.lean ? 'space' : 'click') : 'right'); continue; }   // lean bar: SPACE PICK (CLICK hides)
         if (G.phase === 'toy') { if (G.toyPresses >= 9) { await kit.after(200); continue; } if (G.busy) { await kit.after(60); continue; } await press(['up', 'right', 'space', 'down', 'click', 'space', 'left', 'up', 'click'][toyK++ % 9]); await kit.after(420); continue; }
         if (G.busy || !LIVE.has(G.phase)) { await kit.after(60); continue; }
         const k = botKey();

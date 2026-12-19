@@ -1234,7 +1234,7 @@ export function mount(root, ctx) {
     G.rung = 0; G.rungAt = -99; G.idle = 0; G.nopes = 0; G.est = null; G.queue = []; G.busy = false;
     G.noHints = !!G.noHintsNext; G.noHintsNext = false; G.poured = false;
     G.sSay++; hideHelp(); hideSigns(); custPin.show(false); fracPin.show(false); countPin.show(false); platePin.show(false);
-    if (S.lean) { S.voice.clear(); G.custHtml = ''; } else sBubblePin.show(false);
+    if (S.lean) { S.voice.clear(); G.custHtml = ''; ask('', [], false); } else sBubblePin.show(false);   // lean: the last order's line goes (a choice put back what it found)
     if (G.estEl) { G.estEl.remove(); G.estEl = null; }
     if (estEl) estEl.style.display = 'none';
     custLeaveAll();
@@ -2105,6 +2105,8 @@ export function mount(root, ctx) {
   for (const k of ['up', 'down', 'left', 'right', 'space', 'click']) offs.push(keys.on(k, () => { onKey(k); if (G.phase === 'maker' && ['left', 'right', 'up', 'down'].includes(k)) G.hold = { key: k, next: kit.time + 0.4, t0: kit.time }; }));
   if (isRemix) for (const k of ['w', 'a', 's', 'd']) offs.push(keys.on(k, () => { if (!canAct() || G.phase !== 'ask' || G.busy) return; const id = (pads.remixSigns || FALLBACK.pads.remixSigns)[k]; if (id) onSign(id); }));
   offs.push(keys.on('f', () => onHint()));
+  // finish nudge: the packing is done (no tray fits the leftovers) and waits for SERVE; packs only, never the signs
+  offs.push(S.rail.nudge('click', () => G.phase === 'pack' && !G.busy && !G.choice && G.packCount > 0 && G.left < G.tray));
   function stepHold() {
     const H = G.hold;
     if (!H) return;
@@ -2522,8 +2524,9 @@ export function mount(root, ctx) {
     if (isRemix) return wantKey();
     if (G.phase === 'pack' && !it.guided && !G.botJam[G.li] && G.trays === 0) {
       G.botJam[G.li] = true;
-      if (!canPack(G.left, G.tray, 100)) return 'left';
-      if (!canPack(G.left, G.tray, 10)) return 'up';
+      // lean: a pad not taught yet is off the bar (setRail: TENS from level 2, HUNDREDS from level 4), so the jam uses only a key the player can see
+      if (!canPack(G.left, G.tray, 100) && (!S.lean || G.li >= 3)) return 'left';
+      if (!canPack(G.left, G.tray, 10) && (!S.lean || G.li >= 1)) return 'up';
     }
     if (G.phase === 'ask' && !it.guided && !G.botWrong[G.li]) {
       const a = it.ask[G.askIndex];

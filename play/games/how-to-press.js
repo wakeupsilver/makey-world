@@ -2074,6 +2074,8 @@ export function mount(root, ctx) {
   const offs = [];
   for (const k of ['left', 'right', 'space']) offs.push(keys.on(k, () => onKey(k)));
   offs.push(keys.on('f', () => onHint()));
+  // finish nudge: the reading light has reached the wall's last line; SPACE (ANSWER) goes on to the question
+  offs.push(S.rail.nudge('space', () => G.phase === 'wall' && !G.busy && G.wallI >= G.wallMax));
   for (const k of ['up', 'down', 'click']) offs.push(keys.on(k, () => { if (canAct()) sfx.play('tick', { gain: 0.4 }); }));
 
   const LEAN_VERB = { '◀ BACK': 'BACK', 'NEXT ▶': 'NEXT', '◀ UP': 'UP', 'DOWN ▶': 'DOWN', QUESTION: 'ANSWER', 'NOT YET': 'NOT YET', 'HAVE IT': 'HAVE IT' };

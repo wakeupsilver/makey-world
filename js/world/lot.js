@@ -157,7 +157,7 @@ export default {
       foot(x, z, 1.7 * s, 1.7 * s);
       cyl(0.2 * s, 0.26 * s, 1.3 * s, WOOD, x, 0, z, { seg: 8 });
       ball(1.05 * s, C.green, x, 2.0 * s, z, { sway: 1 }); ball(0.7 * s, C.lime, x + 0.55 * s, 2.75 * s, z + 0.25 * s, { sway: 1.5 }); ball(0.55 * s, C.lime, x - 0.6 * s, 2.5 * s, z + 0.3 * s, { sway: 1.5 });   // the crowns drift a little (MEDIUM+)
-      terrain.wall(x - 0.4 * s, x + 0.4 * s, z - 0.4 * s, z + 0.4 * s, 2.5 * s);
+      terrain.wall(x - 0.4 * s, x + 0.4 * s, z - 0.4 * s, z + 0.4 * s, 2.5 * s, { round: true });   // round like its trunk and crown
     };
     tree(-9.6, 11.4, 1.05); tree(-10.0, 24.6, 1.0);   // one tree per lawn (were ten, with bushes, flowers, lamps and picnic tables)
     tree(10.0, 14.6, 1.0); tree(10.2, 26.2, 0.95);
@@ -362,7 +362,7 @@ export default {
     const next = () => ['start-01', 'start-02', 'start-03', 'start-04', 'start-05', 'start-06'].find((id) => !ctx.save.isDone(id));
     return k.finish({
       spawn: { pos: new THREE.Vector3(0, 0, 12), yaw: 0 },
-      spots: { truck: { pos: new THREE.Vector3(-1.1, 0, 3.2), yaw: 0 }, washer: { pos: new THREE.Vector3(1.1, 0.5, -1.95), yaw: Math.PI * 0.15 }, busker: { pos: new THREE.Vector3(-6.5, 0, 7.5), yaw: 0.6 }, dryers: { pos: new THREE.Vector3(7.4, 0, -7), yaw: 0 } },
+      spots: { truck: { pos: new THREE.Vector3(-1.1, 0, 3.2), yaw: 0 }, washer: { pos: new THREE.Vector3(2.3, 0.25, 0.3), yaw: 0 }, busker: { pos: new THREE.Vector3(-6.5, 0, 7.5), yaw: 0.6 }, dryers: { pos: new THREE.Vector3(7.4, 0, -7), yaw: 0 } },
       entries: { default: new THREE.CatmullRomCurve3([new THREE.Vector3(0.9, 1.4, -2.7), new THREE.Vector3(2.4, 1.2, -1.2), new THREE.Vector3(2.6, 0.6, 1.5), new THREE.Vector3(2.0, 0.1, 4.5)]) },
       hint: () => {
         const n = next();

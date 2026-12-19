@@ -418,6 +418,9 @@ export function createKit({ root, quest = null, mode = 'play', settings = {}, me
     const isDown = type === 'down';
     if (!!virt[name] === isDown) return;                 // never two downs (or two ups) in a row
     virt[name] = isDown;
+    // Test hook (tools/test-game.mjs "bar truth"): sees each press BEFORE any game handler runs, so the key bar it
+    // reads is the bar the player saw when they pressed. Never set in normal play.
+    if (isDown && typeof win.__keyProbe === 'function') { try { win.__keyProbe(name); } catch (_) { /* a test's problem */ } }
     if (!isDown && latched.delete(name)) {
       notifyLatch(name, false);
       try { baseSfx.holdStop(name); } catch (_) { /* a hum started for this latched key lets go with it */ }

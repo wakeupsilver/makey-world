@@ -694,6 +694,8 @@ export function mount(root, ctx) {
     };
     if (S.cardOpen || (kit.cards && kit.cards.open) || ph === 'card' || ph === 'done' || ph === 'boot') return set(null, G.cardRight, G.cardLabel, null, false);
     if (G.choose) return set(G.choose.n > 1 ? 'BACK' : null, G.choose.n > 1 ? 'NEXT' : null, 'PICK', null, false);
+    // the lantern level's beat between lines: keep its own TAP bar (greyed), not the echo keys it never uses
+    if (ph === 'won' && lv.mode === 'pulse') { set('AGAIN', null, 'TAP', null, false); S.rail.off('space', true); S.rail.off('left', true); return; }
     switch (ph) {
       case 'jam': return set(null, 'SOFT', 'STRONG', 'MIC', true);
       case 'model': case 'judge': case 'won': return set('BACK', 'SOFT', 'STRONG', null, false);

@@ -170,11 +170,11 @@ const LINES = {
 };
 // Lean (?ui=lean, docs/design/11 + 12): the ONE instruction line says the goal, never the keys (the key bar does).
 const GOAL = {
-  toy: 'Sweep the beam. Lock a sentence.',
+  toy: 'Sweep the beam. Tap the LAMP to lock a sentence.',   // the key (and the foil pad) is the LAMP
   read: 'Read every sentence out loud.',
   prove: 'Prove it: ', noProof: 'Is there proof? ', two: 'Find two proofs: ',
-  gist: 'Build a gist of about ten words.',
-  summary: 'Lock the gists in the file\'s order.',
+  gist: 'Keep or toss words for a ten-word gist.',
+  summary: 'Tap the LAMP on each gist, in the file\'s order.',
   remix: 'Say a claim. Your partner finds proof.',
   judge: 'Is that the proof you meant?',
 };

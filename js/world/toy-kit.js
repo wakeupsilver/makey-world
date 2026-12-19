@@ -88,7 +88,7 @@ export function tree(T, terrain, x, z, s = 1, crown = C.green, top = C.lime) {
   const o = low() ? { seg: 8 } : {};
   const o1 = { ...o, sway: 1 }, o2 = { ...o, sway: 1.5 };   // the crown drifts a little in the breeze (MEDIUM+; engine/gfx.js)
   T.ball(1.05 * s, crown, x, 2.0 * s, z, o1); T.ball(0.7 * s, top, x + 0.55 * s, 2.75 * s, z + 0.25 * s, o2); T.ball(0.55 * s, top, x - 0.6 * s, 2.5 * s, z + 0.3 * s, o2);
-  if (terrain) terrain.wall(x - 0.4 * s, x + 0.4 * s, z - 0.4 * s, z + 0.4 * s, 2.5 * s);
+  if (terrain) terrain.wall(x - 0.4 * s, x + 0.4 * s, z - 0.4 * s, z + 0.4 * s, 2.5 * s, { round: true });   // round like its trunk and crown
 }
 /** A toy lamp post (no wall: callers add one only where the night world had one): a turned foot and post, a white
  *  cup, a round bulb in the district's color. */
@@ -229,6 +229,19 @@ function ringGeos() {
  * near) lifts the ring a little. Rings further than `cull` from the player are hidden (draw calls).
  * Returns refresh(): call it after the kit set the states (the face and the number pin follow; ★ when done).
  */
+/**
+ * Where a district guide waits by ring (or pad) s: 2.4 m to its east or west, level with it, on the side away from
+ * the road it hangs off (s.facing points back at the road). That keeps the guide off both ways in: the strip
+ * down-screen of the ring (you walk up into it; selftest walks in from 3.4 m south) and the spur from the road.
+ * The other side if a wall is there. The guide's own box is dropped first (wallAt puts it back, solid).
+ */
+export function guideBeside(s, terrain, guide) {
+  if (guide && guide.wall) guide.wall.active = false;
+  const roadX = s.pos.x + Math.sin(s.facing || 0) * 2.6, side = Math.sign(s.pos.x - roadX) || 1;
+  for (const sd of [side, -side]) { const p = new THREE.Vector3(s.pos.x + sd * 2.4, s.pos.y, s.pos.z - 0.3); if (!terrain.blocked(p.x, p.z, p.y, 0.75)) return p; }
+  return new THREE.Vector3(s.pos.x + side * 2.4, s.pos.y, s.pos.z - 0.3);
+}
+
 export function toyPortals(k, T, stations, { cull = 46 } = {}) {
   toyStyles(); ringGeos();
   const vc = toon('#ffffff', { vc: true });
@@ -423,18 +436,18 @@ export function buildSubjectTray(ctx, cfg) {
       T.foot(x, z, 1.7 * s, 1.7 * s);
       T.cyl(0.2 * s, 0.26 * s, 1.3 * s, WOOD, x, 0, z, { seg: 7 });
       T.ball(1.05 * s, top, x, 2.0 * s, z, { sway: 1 }); T.ball(0.7 * s, hi, x + 0.55 * s, 2.75 * s, z + 0.25 * s, { sway: 1.5 }); T.ball(0.55 * s, hi, x - 0.6 * s, 2.5 * s, z + 0.3 * s, { sway: 1.5 });   // the crowns drift in the breeze, as in the Junction (MEDIUM+)
-      terrain.wall(x - 0.4 * s, x + 0.4 * s, z - 0.4 * s, z + 0.4 * s, 2.5 * s);
+      terrain.wall(x - 0.4 * s, x + 0.4 * s, z - 0.4 * s, z + 0.4 * s, 2.5 * s, { round: true });
     },
     lolly(x, z, s = 1, color = C.green) {
       T.foot(x, z, 1.3 * s, 1.3 * s);
       T.cyl(0.12 * s, 0.14 * s, 1.6 * s, '#ffffff', x, 0, z, { seg: 6 }); T.ball(0.85 * s, color, x, 2.2 * s, z);
-      terrain.wall(x - 0.3 * s, x + 0.3 * s, z - 0.3 * s, z + 0.3 * s, 2.5 * s);
+      terrain.wall(x - 0.3 * s, x + 0.3 * s, z - 0.3 * s, z + 0.3 * s, 2.5 * s, { round: true });
     },
-    bush(x, z, s = 1, c1 = C.green, c2 = CLIP.green.hi) { T.ball(0.62 * s, c1, x, 0.45 * s, z); T.ball(0.48 * s, c2, x + 0.45 * s, 0.38 * s, z + 0.2); T.foot(x, z, 1.4 * s, 1.2 * s); terrain.wall(x - 0.5 * s, x + 0.5 * s, z - 0.5 * s, z + 0.5 * s, 0.9); },
+    bush(x, z, s = 1, c1 = C.green, c2 = CLIP.green.hi) { T.ball(0.62 * s, c1, x, 0.45 * s, z); T.ball(0.48 * s, c2, x + 0.45 * s, 0.38 * s, z + 0.2); T.foot(x, z, 1.4 * s, 1.2 * s); terrain.wall(x - 0.5 * s, x + 0.5 * s, z - 0.5 * s, z + 0.5 * s, 0.9, { round: true }); },
     flower(x, z, c) { T.cyl(0.05, 0.05, 0.4, C.green, x, 0, z, { seg: low ? 3 : 4, cast: false }); T.put(new THREE.SphereGeometry(0.2, low ? 5 : 6, low ? 3 : 10), toon(c), x, 0.5, z); },   // a few pixels wide: 5 × 3 on LOW
     lamp(x, z, head = C.banana, wall = true) {
       lamp(T, x, z, 0, head, 4.2);
-      if (wall) terrain.wall(x - 0.25, x + 0.25, z - 0.25, z + 0.25, 8);
+      if (wall) terrain.wall(x - 0.25, x + 0.25, z - 0.25, z + 0.25, 8, { round: true });
     },
     cloud(x, y, z, s, set = G) {
       const m = toon('#ffffff', { basic: true });
@@ -456,7 +469,7 @@ export function buildSubjectTray(ctx, cfg) {
   const NC = low ? 12 : 24; for (let i = 0; i < NC; i++) { const a = (i / NC) * Math.PI * 2 + rng() * 0.2, r = half + 9 + rng() * 9; h.cloud(Math.cos(a) * r, -6 - rng() * 5, Math.sin(a) * r, 2.2 + rng() * 1.6); }
 
   // ---------------- the gate: a red clip-cable bridge off the front edge, toward the Junction
-  for (const s of [-1, 1]) { const p = new THREE.Vector3(gx, 0, gz).addScaledVector(side, s * 2.9); terrain.wall(p.x - 0.5, p.x + 0.5, p.z - 0.5, p.z + 0.5, 7); }
+  for (const s of [-1, 1]) { const p = new THREE.Vector3(gx, 0, gz).addScaledVector(side, s * 2.9); terrain.wall(p.x - 0.5, p.x + 0.5, p.z - 0.5, p.z + 0.5, 7, { round: true }); }   // the turned clip posts
   {
     const red = C.red;
     for (const s of [-1, 1]) {   // posts: red clip boots, silver jaws on top
@@ -479,7 +492,7 @@ export function buildSubjectTray(ctx, cfg) {
     k.pin(a, '★ TO THE JUNCTION', 'st-bridge', { text: true, when: h.near(gx, gz, 5.2) });   // only as you walk back to it: arriving, the next ring is the loud thing
     h.reserve(gx - 4.8, gx + 4.8, gz - 1.5, half);
   }
-  for (const sd of [-1, 1]) { const p = new THREE.Vector3(gx, 0, gz).addScaledVector(fwd, 4).addScaledVector(side, sd * 4.2); h.lamp(p.x, p.z, CL.base, false); terrain.wall(p.x - 0.25, p.x + 0.25, p.z - 0.25, p.z + 0.25, 5); }
+  for (const sd of [-1, 1]) { const p = new THREE.Vector3(gx, 0, gz).addScaledVector(fwd, 4).addScaledVector(side, sd * 4.2); h.lamp(p.x, p.z, CL.base, false); terrain.wall(p.x - 0.25, p.x + 0.25, p.z - 0.25, p.z + 0.25, 5, { round: true }); }
   const plazaAt = new THREE.Vector3(gx, 0, gz).addScaledVector(fwd, 8);
   h.reserve(plazaAt.x - 7.5, plazaAt.x + 7.5, plazaAt.z - 7.5, plazaAt.z + 7.5);
   // (no district-name sign by the gate: the header band already says where you are — docs/design/13 §9)
@@ -513,7 +526,7 @@ export function buildSubjectTray(ctx, cfg) {
   const placeGuide = () => {
     const i = Math.max(0, order.findIndex((id) => !ctx.save.isDone(id)));
     const s = stations[i === -1 ? 9 : i];
-    const to = s.pos.clone().add(new THREE.Vector3(Math.cos(s.facing) * 2.2, 0, -Math.sin(s.facing) * 2.2));
+    const to = guideBeside(s, terrain, guide);
     guide.char.position.copy(to); guide.pos.copy(to); guide.wallAt(to); guide.bubble.position.set(to.x, to.y + 2.75, to.z); guide.baseY = to.y + 2.75;
   };
   if (cfg.side) {

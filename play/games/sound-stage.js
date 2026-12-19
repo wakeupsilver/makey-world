@@ -1876,7 +1876,8 @@ export function mount(root, ctx) {
         if (kit.cards.open || S.cardOpen) { await kit.tap('space', 220, 40); continue; }
         if (G.choose) {
           const c = G.choose;
-          if (c.sel !== c.answer) { await press(((c.answer - c.sel + c.n) % c.n) <= c.n / 2 ? 'd' : 'a', 260); continue; }
+          // lean: the bar has no A (BACK); D NEXT wraps round the tiles, so a bar player walks with D alone
+          if (c.sel !== c.answer) { await press(S.lean || ((c.answer - c.sel + c.n) % c.n) <= c.n / 2 ? 'd' : 'a', 260); continue; }
           await kit.after(350); await press('s', 400); continue;
         }
         if (G.busy) { await kit.after(80); continue; }

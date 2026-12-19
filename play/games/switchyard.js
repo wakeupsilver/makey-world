@@ -1492,7 +1492,7 @@ export function mount(root, ctx) {
       if (!EMPTYISH.has(next)) p.tray.splice(p.tray.indexOf(next), 1);
     }
     if (next === 'empty' && slot.part === 'air' && G.phase !== 'maker') next = 'air';    // the air gap stays "not touching"
-    slot.part = next;
+    slot.part = next; if (G.phase === 'fix') p.changed = true;     // the finish nudge: the yard changed since its last HOLD
     p.notice = null; delete p.revealed[slot.id];
     gapRing.visible = false;             // the old "gap here" ring is stale once a part changes (it read as a gap over a filled slot)
     const vis = Y.slotVis[slot.id];
@@ -1523,7 +1523,7 @@ export function mount(root, ctx) {
     if ((G.phase !== 'fix' && G.phase !== 'maker') || p.silence > 0) return;
     if (p.trace) p.trace = null;          // testing stops the trace
     clearChips();
-    G.tests++;
+    G.tests++; p.changed = false;
     if (G.toy) G.toyTests++;
     if (!p.tested && p.traced) p.tracedBeforeTest = true;
     p.tested = true;
@@ -1561,6 +1561,7 @@ export function mount(root, ctx) {
       hud.caption('', 1);
     }
   }
+  const breaksDone = (p) => p.def.type === 'break' && p.breaks.size >= (p.def.need || 2);
   function startTrace(auto) {
     if (!auto && afterNext()) return;
     const p = pz(); if (!p || p.running || p.trace || !canAct() && !auto || G.toy) return;
@@ -1589,6 +1590,9 @@ export function mount(root, ctx) {
     keys.on('click', () => startTrace(false)),
     keys.on('f', onHint),
     keys.on('space', () => { keyPadPress = 1; }),
+    // finish nudge (never says whether it is right): a changed yard waits for HOLD; enough breaks wait for DONE
+    S.rail.nudge('space', () => { const p = pz(); return G.phase === 'fix' && !G.toy && !!p && !!p.changed && !p.running && !(p.script >= 0) && !breaksDone(p); }),
+    S.rail.nudge('click', () => { const p = pz(); return G.phase === 'fix' && !G.toy && !!p && !p.running && breaksDone(p); }),
   ];
   let keyPadPress = 0;
 

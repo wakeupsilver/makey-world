@@ -22,8 +22,8 @@ import { Q } from '../engine/quality.js';
 import { buildPlotHill } from './activities/harbor.js';
 
 const SHORE = -14;   // water is north of this line (z < SHORE), except on docks
-const DOCKS = [[-36, -30, -46, SHORE + 1], [-36, -14, -46, -40], [4, 12, -34, SHORE + 1], [10, 30, -34, -30], [36, 40, -26, SHORE + 1],
-  [18, 23, -30, SHORE + 1]];   // the boat jetty (new: the 'boat' spot stands on it)
+const DOCKS = [[-36, -30, -46, SHORE + 1], [-36, -14, -46, -39], [4, 12, -34, SHORE + 1], [10, 30, -34, -30], [36, 40, -26, SHORE + 1],
+  [18, 23, -30, SHORE + 1]];   // the boat jetty (new: the 'boat' spot stands on it). The west pier is 7 m deep (was 6) so the keycap fits round the lighthouse onto it
 const onDock = (x, z) => DOCKS.some(([x0, x1, z0, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1);
 const WATER = '#2aa7f0', WATER_HI = '#8fe3ff';
 const LH = [-33, -44];        // the lighthouse (its lamp is Wren's telescope in ela-04: keep it at y ≈ 17)
@@ -60,7 +60,7 @@ export default {
         { at: [-21, 0, -16.2], label: 'Ring the buoy bell', radius: 3.3, capY: 2.2,
           build: (T, h, x, y, z) => { buoyBob = h.anim(x, -0.3, z, (S) => { S.cyl(0.75, 0.9, 0.7, C.red, 0, 0, 0, { pop: true }); S.cyl(0.78, 0.78, 0.18, '#ffffff', 0, 0.55, 0); for (const s of [-1, 1]) S.block(0.12, 1.3, 0.12, SILVER, s * 0.4, 0.7, 0, { r: 0 }); S.block(1.0, 0.14, 0.14, SILVER, 0, 1.95, 0, { r: 0 }); S.cone(0.36, 0.5, C.banana, 0, 1.4, 0, { pop: true }); S.ball(0.1, INK, 0, 1.35, 0); }); },
           onUse: (c) => { c.sfx.play('buoyBell'); c.caption('[clang… the buoy bell rings]'); if (buoyBob) buoyBob.userData.ring = 1; } },
-        { at: [16, 0, -16], label: 'Blow the foghorn', capY: 2.4,
+        { at: [16, 0, -16], label: 'Blow the foghorn', radius: 3.3, capY: 2.4,   // out in the water: reach it from the jetty or the quay
           build: (T, h, x, y, z) => { T.cyl(0.35, 0.4, 1.6, '#ffffff', x, -0.6, z); T.lathe([[0.4, 0.4], [0.46, 0.46], [0.46, 0.58], [0.3, 0.7], [0.16, 0.9], [0.14, 1.3]], C.red, x, 0, z, { smooth: false });
             const bell = [[0.12, 0], [0.14, 0.4], [0.24, 0.75], [0.44, 1.02], [0.7, 1.2], [0.78, 1.24], [0.7, 1.25], [0.36, 1.05], [0.12, 0.6]].map(([r, hh]) => new THREE.Vector2(r, hh));   // a turned horn with a flared lip
             T.put(new THREE.LatheGeometry(bell, 18).rotateX(Math.PI / 2).rotateY(-0.6), toon(C.banana), x + 0.32, 1.5, z - 0.46, { pop: true }); T.ball(0.3, C.red, x + 0.42, 1.5, z - 0.62); },
@@ -155,7 +155,7 @@ export default {
           T.slab(archShape(2.2, 3.1), 0.5, C.banana, lx, 0.55, lz + RT(1.6) - 0.2);                     // the door (faces you): a banana arch round an ink door
           T.slab(archShape(1.5, 2.6), 0.5, INK, lx, 0.6, lz + RT(1.6) - 0.1, { cast: false });
           for (let i = 0; i < 3; i++) { const wy = 5.6 + i * 3.4; put(new THREE.CylinderGeometry(0.52, 0.52, 0.3, low ? 10 : 16).rotateX(Math.PI / 2), toon(CYAN), lx, wy, lz + RT(wy) - 0.06, { cast: false }); }   // round windows
-          k.terrain.wall(-36, -30, -47, -41, 20);
+          k.terrain.wall(lx - 3.4, lx + 3.4, lz - 3.4, lz + 3.4, 20, { round: true });   // round like its foot: the dock corner by it stays wide enough for the keycap
           h.placeSign('LIGHTHOUSE', lx, 4.4, lz + 3.2);
           // the beam: two pale cones that sweep the harbor (its own mesh)
           beam = new THREE.Group(); beam.position.set(lx, 17.2, lz); scene.add(beam);
@@ -250,7 +250,7 @@ export default {
           T.lathe([[0.95, 0.66], [0.7, 0.9], [0.42, 1.4], [0.46, 1.9], [0.8, 2.2]], '#ffffff', fx, 0, fz, { seg: low ? 10 : 16 });   // the stem
           T.lathe([[0.5, 2.05], [1.2, 2.2], [1.6, 2.42], [1.66, 2.6], [1.5, 2.64]], C.banana, fx, 0, fz, { seg: low ? 12 : 18 });   // the bowl
           ball(0.55, '#39c8ff', fx, 2.9, fz);
-          k.terrain.wall(fx - 3.2, fx + 3.2, fz - 3.2, fz + 3.2, 1.0);
+          k.terrain.wall(fx - 3.2, fx + 3.2, fz - 3.2, fz + 3.2, 1.0, { round: true });   // a round basin
           h.reserve(fx - 7, fx + 7, fz - 7, fz + 7);
         }
 
