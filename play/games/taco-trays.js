@@ -1126,14 +1126,17 @@ export function mount(root, ctx) {
       if (l2 && l2.textContent !== label) l2.textContent = label;
       b.setAttribute('aria-label', `${label} (${S.keycap(key)})`);
       if (color) b.style.setProperty('--c', color);
+      railOff[key] = !!off;
       S.rail.off(key, !!off);
       return;
     }
     const l = b.querySelector('.s25-tool__label');
     if (l && l.textContent !== label) { l.textContent = label; b.setAttribute('aria-label', `${label} (${S.keycap(key)})`); }
     if (color) b.style.setProperty('--c', color);
+    railOff[key] = !!off;
     S.rail.off(key, !!off);
   }
+  const railOff = {};             // what setRail greys; guideGlow adds a guided step's turned-back keys on top
   function setRail() {
     const ph = G.phase, it = it0(), u = U();
     const taughtUp = G.li >= 1 || isRemix, taughtLeft = G.li >= 3 || isRemix;
@@ -1178,7 +1181,11 @@ export function mount(root, ctx) {
     for (const k of ['space', 'left', 'up', 'right', 'down', 'click']) S.rail.glow(k, false);
     if (G.phase === 'toy') { S.rail.glow(['right', 'up', 'down', 'click', 'left'][G.toyPresses % 5], G.toyPresses < 8); return; }
     const it = it0();
-    if (it.guided && (G.phase === 'pack' || G.phase === 'ask') && !G.busy) { const k = wantKey(); if (k) S.rail.glow(k, true); }
+    const k = it.guided && (G.phase === 'pack' || G.phase === 'ask') && !G.busy && !G.choice ? wantKey() : null;
+    if (k) S.rail.glow(k, true);
+    // a guided step takes only the glowing key (onKey / onSign turn the rest back): the rest grey out in place
+    // (playtest 2026-12-19 #1: the bar never offers a key that only answers "Not yet!")
+    for (const x of ['space', 'left', 'up', 'right', 'down', 'click']) if (x in railOff) S.rail.off(x, railOff[x] || (!!k && x !== k));
   }
 
   // ── flow ──

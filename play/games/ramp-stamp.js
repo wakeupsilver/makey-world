@@ -499,6 +499,9 @@ export function mount(root, ctx) {
   if (S.lean && railEl) railEl.classList.add('rs-rail');
   if (S.lean && kit.el) kit.el.classList.add('rs-on');
   /** Lean: keycap + small picture + one word; `hide` takes a key off the bar (a move not taught yet). */
+  /** S.rail.off that remembers what the bar itself greys; guideGlow adds a guided step's turned-back keys on top. */
+  const railOff = {};
+  function rOff(key, on) { railOff[key] = !!on; S.rail.off(key, !!on); }
   function railSet(key, label, pic, { off = false, hide = false } = {}) {
     const b = railBtn(key); if (!b) return;
     if (b.hidden !== hide) b.hidden = hide;
@@ -508,7 +511,7 @@ export function mount(root, ctx) {
     if (pe && pe.dataset.k !== (svg ? pic : '')) { pe.dataset.k = svg ? pic : ''; pe.innerHTML = svg; pe.hidden = !svg; }
     const l = b.querySelector('.s25-tool__label');
     if (l && l.textContent !== label) { l.textContent = label; b.setAttribute('aria-label', `${label} (${S.keycap(key)})`); }
-    S.rail.off(key, !!off);
+    rOff(key, !!off);
   }
   // lean: Static waits at the far right, behind the end of the story's lane, where the stamper never hangs in front of
   // him and his balloon has open sky (default: just behind the start of his ramp)
@@ -1182,9 +1185,9 @@ export function mount(root, ctx) {
   function setRail(it) {
     if (S.lean) { leanRail(); return; }
     const toyish = it.type === 'toy';
-    S.rail.off('left', toyish && !G.introduced.has('left'));
-    S.rail.off('click', toyish);
-    S.rail.off('right', false); S.rail.off('space', false);
+    rOff('left', toyish && !G.introduced.has('left'));
+    rOff('click', toyish);
+    rOff('right', false); rOff('space', false);
     if (it.type === 'unit') { railLabel('right', 'GROW'); railLabel('left', 'SHRINK'); } else { railLabel('right', 'NUDGE'); railLabel('left', 'TAKE BACK'); }
   }
   function railLabel(key, text) {
@@ -1195,10 +1198,14 @@ export function mount(root, ctx) {
     leanRail(); leanAsk();
     const it = G.item;
     for (const k of ['space', 'right', 'left', 'click']) S.rail.glow(k, false);
+    // a guided step takes only the glowing key (onKey / onGo turn the rest back): the rest grey out in place
+    // (playtest 2026-12-19 #1: the bar never offers a key that only answers "Not yet!")
+    const want = it && it.guided && G.phase === 'input' && !G.pred ? keyOf(nextMove(it, B()), it) : null;
+    for (const k of ['space', 'right', 'left', 'click']) if (k in railOff) S.rail.off(k, railOff[k] || (!!want && k !== want));
     if (!it) return;
     if (G.phase === 'toy') { S.rail.glow('space', G.toyPresses < 2); S.rail.glow('right', G.toyPresses >= 2 && G.toyPresses < 4); return; }
     if (G.phase !== 'input') return;
-    if (it.guided) { const k = keyOf(nextMove(it, B()), it); if (k) S.rail.glow(k, true); return; }
+    if (it.guided) { if (want) S.rail.glow(want, true); return; }
     if (!G.introduced.has('click') && B().length) S.rail.glow('click', true);
   }
   function renderStamperPin() {
@@ -1323,7 +1330,7 @@ export function mount(root, ctx) {
     // level 1 item 3: Static sneaks one plank on, and TAKE BACK is taught
     G.snuck = true;
     G.introduced.add('left');
-    S.rail.off('left', false);
+    rOff('left', false);
     await kit.after(380);
     if (G.item && G.item.id === '1.3' && G.phase === 'input') {
       stat.hop(1.0); staticSay('Hee hee! One more!', 2000);
@@ -1705,7 +1712,7 @@ export function mount(root, ctx) {
     storyEl.style.display = 'none';
     stamperPin.show(false);
     headMat.color.set('#ff5068'); plateMat.color.set('#00b85c'); flapL.visible = flapR.visible = false;
-    if (!S.lean) { railLabel('right', 'NEXT'); railLabel('left', 'BACK'); railLabel('space', 'PICK'); S.rail.off('left', false); S.rail.off('click', false); }
+    if (!S.lean) { railLabel('right', 'NEXT'); railLabel('left', 'BACK'); railLabel('space', 'PICK'); rOff('left', false); rOff('click', false); }
     if (!G.makerEl) {
       G.makerEl = document.createElement('div'); G.makerEl.className = 'rs-maker' + (S.lean ? ' is-lean' : '');
       S.view.appendChild(G.makerEl);

@@ -1055,6 +1055,7 @@ export function mount(root, ctx) {
   const it0 = () => G.item || {};
 
   function say(text, mood) {
+    G.nopeUp = false;               // a new line replaces a turned-back key's "Not yet!" (nope sets it again after)
     if (S.lean) {
       // one voice at a time: Tally's bubble waits its turn (stage25d S.voice); the choice tiles never hide it
       const t = lean(text);
@@ -1429,14 +1430,17 @@ export function mount(root, ctx) {
       if (l && l.textContent !== label) l.textContent = label;
       b.setAttribute('aria-label', `${aria || label || 'not used now'} (${S.keycap(key)})`);
       if (color) b.style.setProperty('--c', color);
+      railOff[key] = !!off;
       S.rail.off(key, !!off);
       return;
     }
     const l = b.querySelector('.s25-tool__label');
     if (l && l.textContent !== label) { l.textContent = label; b.setAttribute('aria-label', `${label} (${S.keycap(key)})`); }
     if (color) b.style.setProperty('--c', color);
+    railOff[key] = !!off;
     S.rail.off(key, !!off);
   }
+  const railOff = {};             // what setRail greys; guideGlow adds a guided step's turned-back keys on top
   const RAIL_LIVE = new Set(['toy', 'wheel', 'pair', 'order', 'set']);
   const railEl = S.shell.querySelector('.s25-rail');
   function setRail() {
@@ -1445,7 +1449,7 @@ export function mount(root, ctx) {
     const wait = S.lean && !G.choice && !RAIL_LIVE.has(ph) && G.railShown;
     if (railEl && S.lean) railEl.classList.toggle('ss-wait', !!wait);
     if (wait) {
-      for (const k of ['up', 'right', 'down', 'left', 'space', 'click']) S.rail.off(k, true);
+      for (const k of ['up', 'right', 'down', 'left', 'space', 'click']) { railOff[k] = true; S.rail.off(k, true); }
       S.hintKey(false); guideGlow(); maybeDemo();
       return;
     }
@@ -1494,7 +1498,17 @@ export function mount(root, ctx) {
     for (const k of ['space', 'left', 'up', 'right', 'down', 'click']) S.rail.glow(k, false);
     if (G.phase === 'toy') { S.rail.glow(['up', 'right', 'space', 'down', 'left', 'click'][G.toyPresses % 6], G.toyPresses < 8); return; }
     const it = it0();
-    if (it.guided && !G.busy && !G.choice) { const k = wantKey(); if (k) S.rail.glow(k, true); }
+    const k = it.guided && !G.busy && !G.choice ? wantKey() : null;
+    if (k) S.rail.glow(k, true);
+    // a guided step turns back every key but the one it wants (and the free wedges of a make step): those grey out
+    // in place, so the bar never offers a key that only answers "Not yet!" (playtest 2026-12-19 #1/#10)
+    const guiding = !!k && LIVE.has(G.phase);
+    for (const x of ['space', 'left', 'up', 'right', 'down', 'click']) if (x in railOff) S.rail.off(x, railOff[x] || (guiding && !guidedTakes(x, k)));
+  }
+  /** What onKey's guided gate lets through (keep the two the same). */
+  function guidedTakes(key, want) {
+    const it = it0();
+    return !want || key === want || (G.phase === 'wheel' && WEDGE[key] != null && it.type === 'make');
   }
 
   // ── flow ──
@@ -2085,6 +2099,7 @@ export function mount(root, ctx) {
     for (const x of G.W) renderTag(x);
     renderTape();
     const k = kids[w.who]; if (k) k.spr.hop(0.4);
+    guideGlow();   // a guided compare moves on (pick → SPLIT): the glow and the greyed keys follow
   }
   function pickSame() {
     G.picked = -1; G.pickSide = 'same';
@@ -2092,6 +2107,7 @@ export function mount(root, ctx) {
     sfx.play('menuMove', { i: 2 });
     for (const x of G.W) renderTag(x);
     renderTape();
+    guideGlow();
   }
   async function serveCompare(my) {
     const it = it0();
@@ -2218,6 +2234,7 @@ export function mount(root, ctx) {
     G.sel = left[(p + dir + left.length) % left.length];
     sfx.play('menuMove', { i: G.sel * 2 });
     G.W[G.sel].pop = 0.3; renderTape();
+    guideGlow();
   }
   async function serveOrder(my) {
     const it = it0();
@@ -2302,9 +2319,10 @@ export function mount(root, ctx) {
     const it = it0();
     if (it.guided && ph !== 'toy') {
       const want = wantKey();
-      const wedgeFree = ph === 'wheel' && WEDGE[key] != null && it.type === 'make';
-      if (want && key !== want && !wedgeFree) { nope(key); return; }
+      if (!guidedTakes(key, want)) { nope(key); return; }
     }
+    // the press was taken: a "Not yet! Next: ▲" from before is no longer true (playtest 2026-12-19 #10)
+    if (G.nopeUp) say('');
     G.dirty = key !== 'click';      // the finish nudge: something changed since the last SERVE
     const my = run;
     if (ph === 'set') return setKey(key);
@@ -2324,7 +2342,7 @@ export function mount(root, ctx) {
       return;
     }
     const w = G.W[0];
-    if (WEDGE[key] != null) { if (!(ph === 'toy' || G.edit)) return nope(key, LINES.custWheel); return toggleWedge(w, WEDGE[key]); }
+    if (WEDGE[key] != null) { if (!(ph === 'toy' || G.edit)) return nope(key, LINES.custWheel); toggleWedge(w, WEDGE[key]); guideGlow(); return; }   // the glow moves on with the slice
     if (key === 'space') return doSplit(w);
     if (key === 'click') return ph === 'toy' ? toyRoll(my) : serveWheel(my);
   }
@@ -2335,7 +2353,7 @@ export function mount(root, ctx) {
     const want = it0().guided ? wantKey() : null;
     S.notYet(key, { right: want || undefined });
     if (!text && want) text = `Not yet! Next: ${KEY_WORD[want] || 'the glowing pad'}.`;
-    if (text) say(text, 'puzzled');
+    if (text) { say(text, 'puzzled'); G.nopeUp = true; }
     G.nopes = (G.nopes || 0) + 1;
     if (G.nopes >= 2 && G.rung < 1 && G.phase !== 'toy' && !it0().guided) { G.rung = 1; G.rungAt = kit.time; staticPoint(); }
   }

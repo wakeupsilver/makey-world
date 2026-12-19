@@ -75,6 +75,9 @@
 //     Cards keep three playtest rules by themselves: a card ignores keys for 600 ms × timeScale after it appears
 //     (so a mashed pad never closes it unread); a card asked for right after another one closed waits a short
 //     visible beat (S.cardOpen is already true meanwhile, S.closeCard still works); never two cards back to back.
+//     While any card is up (also its beat, and a kit card) the key bar never contradicts it (playtest 2026-12-19 #4):
+//     a bar key the card listens to shows the card's word (SPACE · LET'S PRINT), every other key greys out in place
+//     (no layout jump), and no glow or nudge runs under it. The game's own labels stay untouched underneath.
 //   S.settled(ms = 900) → true when no key went down for `ms` × timeScale of game time (end free play only then:
 //     `if (timeUp && !busy && S.settled()) endToy()`), S.idle → seconds since the last key press
 //   S.notYet(key, { right, line, pos, shout }) → a wrong press in a guided step still answers: a boing, the pressed
@@ -83,6 +86,9 @@
 //   S.hud.set(id, value), S.hud.flash(id), S.hud.mark(id, on)   the counter chips on the top strip
 //   S.clip / CLIP (export)   the seven clip colors with hi/base/shade/deep; S.district / DISTRICTS: tint, trace, deep
 //   S.rail.glow(key, on), S.rail.flash(key)   tool buttons light up with their keys by themselves
+//   S.rail.off(key, on)     grey a key out in place (it stays on the bar, the bar never jumps): use it for every key a
+//     guided one-key-at-a-time step refuses, and glow the one it accepts (Relay Yard, Pave the Park). The one-switch
+//     scanner skips grey keys; the bar-truth test counts a press on one as a lie.
 //   S.rail.nudge(key, ready) → off   the finish nudge: when ready() (something is built, never "it is right") and no key
 //     went down for 3.5 s (× timeScale), that commit key breathes on the bar (still glow with reduced motion); any press
 //     stops it. For steps the line never names the finishing key of (shape → SEND, stamp → GO). S.rail.nudging (tests).
@@ -191,11 +197,13 @@ const CSS = `
   transition:transform .08s,box-shadow .08s,filter .15s}
 .s25-tool__glyph{font-family:${SHOUT};font-size:26px;line-height:1;text-shadow:0 2px 0 ${INK},2px 0 0 ${INK},-2px 0 0 ${INK},0 -2px 0 ${INK}}
 .s25-tool__glyph.is-word{font-size:15px}
-.s25-tool__label{font-family:${LABEL};font-size:17px;letter-spacing:.03em;color:#fff;text-shadow:0 1.5px 0 ${INK},1.5px 0 0 ${INK},-1.5px 0 0 ${INK},0 -1.5px 0 ${INK};white-space:nowrap}
-.s25-tool.is-ink,.s25-tool.is-ink .s25-tool__label{color:${INK};text-shadow:none}
+.s25-tool__label,.s25-tool__cardword{font-family:${LABEL};font-size:17px;letter-spacing:.03em;color:#fff;text-shadow:0 1.5px 0 ${INK},1.5px 0 0 ${INK},-1.5px 0 0 ${INK},0 -1.5px 0 ${INK};white-space:nowrap}
+.s25-tool.is-ink,.s25-tool.is-ink .s25-tool__label,.s25-tool.is-ink .s25-tool__cardword{color:${INK};text-shadow:none}
 .s25-tool.is-ink .s25-tool__glyph{color:${INK};text-shadow:none}
 .s25-tool.is-lit{transform:translateY(4px);box-shadow:0 1px 0 ${INK},inset 0 -3px 0 rgba(0,0,0,.18),0 0 0 4px #fff,0 0 22px 4px var(--c)}
 .s25-tool.is-glow{animation:s25-glow 1s ease-in-out infinite}
+.s25-tool.is-glow:not(.is-lit){box-shadow:0 5px 0 ${INK},0 0 0 5px #fff,0 0 14px 3px var(--c)}
+.s25[data-motion=reduced] .s25-tool.is-glow{animation:none}
 .s25-tool.is-squash{animation:s25-squash .22s cubic-bezier(.3,1.7,.55,1),s25-ring .2s linear}
 .s25[data-motion=reduced] .s25-tool.is-squash{animation:s25-ring .2s linear}
 @keyframes s25-squash{0%{transform:translateY(4px) scale(1.08,.86)}18%{transform:translateY(4px) scale(1.08,.86)}100%{transform:none}}
@@ -213,6 +221,12 @@ const CSS = `
   background:#fff;color:${INK};border:3px solid ${INK};font-family:${SHOUT};font-size:12px;line-height:1.1;pointer-events:none}
 .s25-rail.is-scanning .s25-tool:not(.is-scan){filter:saturate(.55) brightness(.82)}
 .s25-rail.is-scanning .s25-tool.is-off{filter:grayscale(1) brightness(1.12);opacity:.5}
+.s25-tool__cardword{display:none}
+.s25-rail.is-carded .s25-tool{animation:none}
+.s25-rail.is-carded .s25-tool:not(.is-cardkey){filter:grayscale(1) brightness(1.12);opacity:.5}
+.s25-rail.is-carded .s25-tool.is-cardkey{filter:none;opacity:1}
+.s25-rail.is-carded .s25-tool.is-cardkey>:not(.s25-tool__glyph):not(.s25-tool__cardword){display:none}
+.s25-rail.is-carded .s25-tool.is-cardkey>.s25-tool__cardword{display:inline}
 @keyframes s25-glow{50%{box-shadow:0 5px 0 ${INK},0 0 0 5px #fff,0 0 26px 8px var(--c)}}
 .s25-tool.is-nudge{animation:s25-nudge 1.6s ease-in-out infinite}
 .s25[data-motion=reduced] .s25-tool.is-nudge{animation:none;box-shadow:0 5px 0 ${INK},0 0 0 5px #fff,0 0 22px 6px var(--c)}
@@ -317,7 +331,7 @@ const CSS = `
 .s25--lean .s25-tool__glyph svg{width:28px;height:28px}
 /* doc 12: the key bar reads the same in EVERY game and at every width: keycap word 13 px Bungee, verb 20 px Fjalla,
    UPPERCASE. !important on purpose: the kit owns these sizes, a game's own .xx-shell .s25-tool__label rule must not win. */
-.s25.s25--lean .s25-rail .s25-tool__label{font-size:20px!important;letter-spacing:.04em!important;text-transform:uppercase}
+.s25.s25--lean .s25-rail .s25-tool__label,.s25.s25--lean .s25-rail .s25-tool__cardword{font-size:20px!important;letter-spacing:.04em!important;text-transform:uppercase}
 .s25.s25--lean .s25-rail .s25-tool__glyph.is-word{font-size:13px!important}
 .s25--lean .s25-tool--hint{flex:0 0 auto;margin-left:14px;padding-right:16px}
 .s25--lean .s25-tool.is-off{opacity:.42}
@@ -355,7 +369,7 @@ const CSS = `
 @keyframes s25-sweep{0%{transform:scaleX(0);opacity:1}25%{transform:scaleX(1);opacity:1}80%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 .s25-kc{display:inline-block;min-width:1.5em;margin:0 .22em 0 0;padding:.06em .38em .1em;border-radius:9px;background:var(--c,#fff);color:${INK};border:3px solid ${INK};box-shadow:0 3px 0 ${INK};
   font-family:${SHOUT};font-weight:400;font-size:.6em;line-height:1.25;text-align:center;vertical-align:.18em}
-.s25--full .s25-tool:not(.is-off) .s25-tool__label{font-weight:700}
+.s25--full .s25-tool:not(.is-off) .s25-tool__label,.s25--full .s25-tool__cardword{font-weight:700}
 .s25--full .s25-tool.is-off{filter:grayscale(1) brightness(1.08);opacity:.34;box-shadow:0 2px 0 ${INK};border-style:solid}
 .s25-tool.is-pulse{animation:s25-pulse .6s ease-out 1}
 .s25[data-motion=reduced] .s25-tool.is-pulse{animation:none;outline:4px solid #8be12a;outline-offset:2px}
@@ -1161,6 +1175,7 @@ export function createStage25d(root, kit, opts = {}) {
         let t = 0;
         const pend = { wrap: null, kind: o.kind || 'card', pending: true, close: (key) => { win.clearTimeout(t); if (cardOpen === pend) cardOpen = null; resolve(key); } };
         cardOpen = pend;
+        cardBar();
         t = win.setTimeout(() => { if (cardOpen !== pend || !alive) return; cardOpen = null; resolve(card({ ...o, noBeat: true })); }, gap);
       });
     }
@@ -1210,6 +1225,7 @@ export function createStage25d(root, kit, opts = {}) {
         wrap.remove();
         if (cardOpen && cardOpen.wrap === wrap) cardOpen = null;
         cardClosedAt = win.performance.now();
+        cardBar();
         if (quiet) quiet(key || null);
         else if (key) { try { kit.sfx.blip(); } catch (_) { /* muted */ } }
         resolve(key);
@@ -1226,8 +1242,33 @@ export function createStage25d(root, kit, opts = {}) {
       c.appendChild(row);
       wrap.appendChild(c);
       view.appendChild(wrap);
-      cardOpen = { wrap, close, kind: o.kind || 'card' };
+      cardOpen = { wrap, close, kind: o.kind || 'card', keys: ks };
+      cardBar();
     });
+  }
+
+  // The key bar under a card (playtest 2026-12-19 #4: "SPACE LET'S PRINT" on the card, "SPACE ER" on the bar): the bar
+  // keys the card listens to show the card's own word, every other key greys out in place; the game's labels stay
+  // underneath and come back when the card goes. Also during a card's beat (keys belong to it) and under a kit card.
+  let cardSig = '';
+  function cardBar() {
+    const kitCard = !!(kit.cards && kit.cards.open);
+    const list = cardOpen ? (cardOpen.keys || []) : [];
+    const sig = cardOpen ? 'c' + list.map((k) => k.key + '=' + (k.label || '')).join('|') : kitCard ? 'k' : '';
+    if (sig === cardSig) return;
+    cardSig = sig;
+    rail.classList.toggle('is-carded', !!sig);
+    for (const key of Object.keys(railBtns)) {
+      const b = railBtns[key];
+      const ck = list.find((k) => k.key === key);
+      b.classList.toggle('is-cardkey', !!ck);
+      let w = b.querySelector('.s25-tool__cardword');
+      if (ck) {
+        if (!w) { w = h(doc, 'span', 's25-tool__cardword'); b.appendChild(w); }
+        const t = String(ck.label || '').trim();
+        if (w.textContent !== t) w.textContent = t;
+      }
+    }
   }
 
   // ── lean: the instruction line and one voice at a time ──
@@ -1420,6 +1461,7 @@ export function createStage25d(root, kit, opts = {}) {
     } else if (bumpAmt) { bumpAmt = 0; view.style.transform = ''; }
     for (const p of pins) placePin(p);
     if (nudges.size) nudgeStep(false);
+    cardBar();
     const scanning = !!(kit.scan && kit.settings && kit.settings.oneSwitch && kit.scan.on);
     if (scanning !== railScanning) { railScanning = scanning; rail.classList.toggle('is-scanning', scanning); }
     renderer.render(scene, camera);
@@ -1490,8 +1532,10 @@ export function createStage25d(root, kit, opts = {}) {
         const b = railBtns[k];
         const cs = win.getComputedStyle(b);
         const seen = !b.hidden && b.getClientRects().length > 0 && cs.visibility !== 'hidden' && +cs.opacity > 0.05;
-        const off = b.classList.contains('is-off') || b.disabled || b.getAttribute('aria-disabled') === 'true';
-        const lab = b.querySelector('.s25-tool__label');
+        const carded = rail.classList.contains('is-carded');
+        const ck = carded && b.classList.contains('is-cardkey');
+        const off = carded ? !ck : b.classList.contains('is-off') || b.disabled || b.getAttribute('aria-disabled') === 'true';
+        const lab = b.querySelector(ck ? '.s25-tool__cardword' : '.s25-tool__label');
         keys[k] = { state: !seen ? 'hidden' : off ? 'off' : 'on', label: lab ? lab.textContent.trim() : '' };
       }
       return { lean, card: !!cardOpen || !!(kit.cards && kit.cards.open), keys };

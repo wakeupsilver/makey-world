@@ -150,6 +150,8 @@ const CSS = `
 .rh-pads .pm-pill.scan { outline: 5px solid var(--red); outline-offset: 2px; }
 .rh-pads .pm-pill.off { opacity: .35; }
 .rh-side { position: absolute; right: 18px; top: 158px; width: min(380px, 34vw); display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.rh-side.left { right: auto; left: 18px; align-items: flex-start; }
+.rh-side.left .rh-chip { align-items: flex-start; }
 .rh-tally { width: 100%; box-sizing: border-box; display: flex; gap: 10px; align-items: flex-start; background: var(--paper); border: 4px solid var(--ink); border-radius: 18px; box-shadow: var(--toy); padding: 10px 14px 10px 10px; }
 .rh-tally[hidden] { display: none; }
 .rh-tally .pic svg { display: block; width: 64px; height: 64px; border-radius: 12px; }
@@ -364,6 +366,31 @@ registerActivity('rail-hop', {
       else { cam.pos.set(...WHOLE.pos); cam.look.set(...WHOLE.look); }
     }
 
+    // ---- Tally's card never covers a lamp: it sits top right and moves to the top left when that hides less. A lamp is
+    // its tag, bulb and pole down to the rail; the lamp Pip is heading for counts most, then unlit lamps, then lit ones.
+    const lampBoxes = (w, h) => {
+      const v = st.rs.pos / st.rs.d, un = st.lamps.filter((l) => !l.lit);
+      const aim = un.reduce((b, l) => (!b || Math.abs(R.value(l) - v) < Math.abs(R.value(b) - v) ? l : b), null);
+      return st.lamps.map((l) => {
+        const x = X(R.value(l)); let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        for (const [px, py, pz] of [[x, LAMP_Y + 0.68, 0], [x, 3.6, -0.95], [x, RAIL_Y, -0.95]]) {
+          a.set.localToWorld(v3.set(px, py, pz)); v3.project(a.camera);
+          const sx = (v3.x * 0.5 + 0.5) * w, sy = (-v3.y * 0.5 + 0.5) * h;
+          x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+        }
+        // the tag (up to about 60 x 70 px) is centred on its point; plus a small margin
+        return { box: [x0 - 38, y0 - 42, x1 + 38, y1], weight: l === aim ? 100 : l.lit ? 1 : 10 };
+      });
+    };
+    function sideClear(w, h) {
+      if (!st.lamps.length || sideEl.style.visibility === 'hidden') return;
+      const r = sideEl.getBoundingClientRect(); if (r.height < 4) return;
+      const left = sideEl.classList.contains('left'), boxes = lampBoxes(w, h);
+      const cost = (s) => boxes.reduce((n, { box: b, weight }) => n + (b[0] < s[2] && b[2] > s[0] && b[1] < s[3] && b[3] > s[1] ? weight : 0), 0);
+      const here = cost([r.left, r.top, r.right, r.bottom]), there = cost([w - r.right, r.top, w - r.left, r.bottom]);
+      if (left ? there <= here : there < here) sideEl.classList.toggle('left', !left); // the right is home: it wins ties
+    }
+
     // ---- per frame: Pip, lamps, Static, labels, camera ----
     a.onUpdate((dt, t) => {
       if (dead) return;
@@ -391,6 +418,7 @@ registerActivity('rail-hop', {
         if (show) L.el.style.transform = `translate(${((v3.x * 0.5 + 0.5) * w) | 0}px, ${((-v3.y * 0.5 + 0.5) * h) | 0}px) translate(-50%, -50%)`;
         L.el.hidden = !show;
       }
+      sideClear(w, h);
       // ring pop-in after a CUT
       if (ringPop.length) {
         for (let i = ringPop.length - 1; i >= 0; i--) {

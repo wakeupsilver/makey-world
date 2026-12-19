@@ -1152,14 +1152,17 @@ export function mount(root, ctx) {
       const l2 = b.querySelector('.s25-tool__label');
       if (l2 && l2.textContent !== label) { l2.textContent = label; b.setAttribute('aria-label', `${label} (${S.keycap(key)})`); }
       if (color) b.style.setProperty('--c', color);
+      railOff[key] = !!off;
       S.rail.off(key, !!off);
       return;
     }
     const l = b.querySelector('.s25-tool__label');
     if (l && l.textContent !== label) { l.textContent = label; b.setAttribute('aria-label', `${label} (${S.keycap(key)})`); }
     if (color) b.style.setProperty('--c', color);
+    railOff[key] = !!off;
     S.rail.off(key, !!off);
   }
+  const railOff = {};             // what setRail greys; guideGlow adds a guided step's turned-back keys on top
   function setRail() {
     const it = it0(), ph = G.phase;
     if (S.lean) {
@@ -1194,7 +1197,12 @@ export function mount(root, ctx) {
     for (const k of ['left', 'right', 'space']) S.rail.glow(k, false);
     if (G.phase === 'toy') { S.rail.glow(['right', 'right', 'left', 'space'][G.toyPresses % 4], G.toyPresses < 6); return; }
     const it = it0();
-    if (it.guided && !G.busy && !G.choice && G.phase === 'line') { const k = wantKey(); if (k) S.rail.glow(k, true); }
+    const k = it.guided && !G.busy && !G.choice && G.phase === 'line' ? wantKey() : null;
+    if (k) S.rail.glow(k, true);
+    // a guided sum takes only the glowing key (onKey turns the rest back): the rest grey out in place
+    // (playtest 2026-12-19 #1: the bar never offers a key that only answers "Not yet!")
+    const gate = !!k && it.type === 'sum';
+    for (const x of ['left', 'right', 'space']) if (x in railOff) S.rail.off(x, railOff[x] || (gate && x !== k));
   }
 
   // ── flow ──

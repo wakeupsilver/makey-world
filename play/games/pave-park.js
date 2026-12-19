@@ -629,8 +629,10 @@ export function mount(root, ctx) {
     if (pe && pe.dataset.k !== (svg ? pic : '')) { pe.dataset.k = svg ? pic : ''; pe.innerHTML = svg; pe.hidden = !svg; }
     const l = b.querySelector('.s25-tool__label');
     if (l && l.textContent !== label) { l.textContent = label; b.setAttribute('aria-label', `${label} (${S.keycap(key)})`); }
+    railOff[key] = !!off;
     S.rail.off(key, !!off);
   }
+  const railOff = {};             // what the bar itself greys (railSet / setRail); guideGlow adds the guided step's refusals
   const T = S.THREE;
   const PX = LEAN ? PALX - 1 : PALX;   // lean: the tile yard one step in, so the chosen pallet's ring never runs off the right edge
   /** A word shouted into the scene. Lean (doc 12): none; the world reacts, and the pills, the equation or a balloon say it. */
@@ -1190,13 +1192,19 @@ export function mount(root, ctx) {
     else if (it.type === 'stretch') { off.space = off.click = true; }
     else if (it.type === 'pave' && ph !== 'ready') off.click = true;
     if (ph === 'won' || ph === 'static' || ph === 'busyPave') for (const k of Object.keys(off)) off[k] = true;
-    for (const k of Object.keys(L)) { railLabel(k, L[k]); S.rail.off(k, off[k]); }
+    for (const k of Object.keys(L)) { railLabel(k, L[k]); railOff[k] = !!off[k]; S.rail.off(k, off[k]); }
     guideGlow();
   }
   function guideGlow() {
     leanAsk();
-    for (const k of ['up', 'down', 'left', 'right', 'space', 'click']) S.rail.glow(k, false);
     const it = it0();
+    // a guided step takes one key at a time (okGuided): every other key greys out in place, the right one glows
+    // (playtest 2026-12-19 #1/#2: all four arrows looked live while only WIDER worked). Same as Relay Yard.
+    const guiding = !!(it && it.guided && !G.pred && ['stretch', 'ready', 'saw', 'pave', 'choose'].includes(G.phase));
+    for (const k of ['up', 'down', 'left', 'right', 'space', 'click']) {
+      S.rail.glow(k, false);
+      S.rail.off(k, !!railOff[k] || (guiding && !okGuided(k)));
+    }
     if (G.phase === 'toy') { S.rail.glow(['up', 'right', 'down', 'left'][G.toyPresses % 4], G.toyPresses < 8); return; }
     if (G.phase === 'ready') { S.rail.glow('space', true); return; }
     if (it.guided && ['stretch', 'saw', 'pave', 'choose'].includes(G.phase)) { const k = wantKey(); if (k) S.rail.glow(k, true); }
@@ -1548,6 +1556,7 @@ export function mount(root, ctx) {
     const t0 = now();
     for (let k = 0; k < 3; k++) if (pallets[k] && pallets[k].opt) sfx.play('place', { gain: 0.55, at: t0 + (RM ? 0.05 : 0.3 + k * 0.12) });   // three pallets thunk down
     renderPallets();
+    guideGlow();   // the right pallet only exists now: the guided glow (and the keys it greys) follow it
   }
   function palletsOut(now) {
     // between rooms the three pallets wait in the tile yard: wrapped, no numbers
@@ -2123,7 +2132,10 @@ export function mount(root, ctx) {
     S.notYet(key, { right: want });
     if (!text && want && S.lean) {
       // lean: never name keys (the right key flashes in the bar); only the stretch step gets a word
-      if (G.phase === 'stretch' || G.phase === 'ready') text = 'Not yet! Make it the right size first.';
+      // a guided arrow step: name the side that is still short, in the bar's own word (WIDER first!)
+      // (ready: the floor IS the right size, so no line; the glowing SAW is the pointer)
+      if (G.phase === 'stretch' && it.guided && ARROWS.includes(want)) text = `${railWord(want)} first!`;
+      else if (G.phase === 'stretch') text = 'Not yet! Make it the right size first.';
     } else if (!text && want) {
       const word = want === 'click' ? (G.phase === 'pave' || G.phase === 'choose' ? 'CLICK: PAVE' : 'CLICK') : KEY_WORD[want];
       text = `Not yet! ${G.phase === 'stretch' || G.phase === 'ready' ? 'Match the order first.' : 'One step at a time.'} Next: ${word}.`;
@@ -2135,6 +2147,7 @@ export function mount(root, ctx) {
       if (G.nopes >= 2 && G.rung < 1 && !G.noHints) { G.rung = 1; G.rungAt = kit.time; staticPoint(); }
     }
   }
+  const railWord = (k) => { const b = railBtn(k), l = b && b.querySelector('.s25-tool__label'); const t = l ? l.textContent.trim() : ''; return t ? t[0] + t.slice(1).toLowerCase() : 'This way'; };
   function flushQueue() {
     const q = G.queue.splice(0);
     q.forEach((k, i) => kit.after(i * 60, () => onKey(k)));

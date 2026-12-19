@@ -1014,8 +1014,18 @@ export function mount(root, ctx) {
 
   // ── drawers, stick ──
   const isInvent = () => G.phase === 'invent' || G.phase === 'remixInvent';
+  /** The one key a guided order's script step takes (onPad / onPrint turn every other key back), else null. */
+  function guidedWant() {
+    const it = G.item || {};
+    if (!(it.guided && it.script) || G.phase !== 'build') return null;
+    const st = it.script[G.script];
+    if (!st) return null;
+    return st.wait === 'print' ? 'click' : PAD_KEYS.find((k) => G.drawers[k] === st.wait) || null;
+  }
   function renderDrawers() {
     const showMean = true;
+    // a guided step: the keys it turns back grey out in place, the glowing one stays (playtest 2026-12-19 #1)
+    const gw = guidedWant();
     PAD_KEYS.forEach((k) => {
       const p = G.drawers[k] || '';
       const el = typeEl[k];
@@ -1029,15 +1039,16 @@ export function mount(root, ctx) {
       const r = drawerRec[k];
       r.part = p; r.zone = zoneOf(p); r.show = !!p && !G.stickPads.includes(k) && !G.cards;
       if (!railLabels[k]) return;
-      if (!S.lean) { railLabels[k].textContent = G.cards ? 'CARD' : p ? p.toUpperCase() : '—'; return; }
+      if (!S.lean) { railLabels[k].textContent = G.cards ? 'CARD' : p ? p.toUpperCase() : '—'; if (!G.cards) S.rail.off(k, !!gw && k !== gw); return; }
       // lean: the key says the piece it takes; over the cards it says which card (never the same word twice)
       const ci = G.cards ? cardPads.indexOf(k) : -1;
       railLabels[k].textContent = G.cards ? (ci >= 0 && ci < G.cards.texts.length ? CARD_WORD[ci] : '') : p ? p.toUpperCase() : '';
-      if (!G.cards) S.rail.off(k, !p && !isInvent());
+      if (!G.cards) S.rail.off(k, (!p && !isInvent()) || (!!gw && k !== gw));
       // a key with no job right now leaves the bar (doc 12: show less), it comes back when it has one
       railBtn(k).hidden = !railLabels[k].textContent && !isInvent();
     });
     if (railLabels.click && !S.lean) railLabels.click.textContent = 'PRINT';
+    if (!S.lean) S.rail.off('click', !!gw && gw !== 'click');
   }
   // lean: the three card keys say where their card is (doc 11: no two keys with the same word)
   const CARD_WORD = ['LEFT', 'MIDDLE', 'RIGHT'];
@@ -1051,11 +1062,12 @@ export function mount(root, ctx) {
     const hint = ['build', 'chop', 'clue', 'cards', 'invent', 'remixInvent'].includes(ph) && !(G.item && G.item.friend);
     // the "print" piece of type says PRINT on its key: then the lever's key says PULL (never the same word twice)
     const dup = PAD_KEYS.some((k) => railLabels[k] && railLabels[k].textContent === 'PRINT');
-    const sig = `${next}|${clickOn}|${hint}|${dup}`;
+    const gw = guidedWant();
+    const sig = `${next}|${clickOn}|${hint}|${dup}|${gw}`;
     if (sig === barSig) return;
     barSig = sig;
     if (railLabels.click) railLabels.click.textContent = next ? 'NEXT' : dup ? 'PULL' : 'PRINT';
-    S.rail.off('click', !clickOn);
+    S.rail.off('click', !clickOn || (!!gw && gw !== 'click'));
     if (railBtn('click')) railBtn('click').hidden = !clickOn;
     S.hintKey(hint);
   }

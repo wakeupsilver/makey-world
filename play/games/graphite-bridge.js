@@ -1042,7 +1042,7 @@ export function mount(root, ctx) {
       railSet('right', '', 'draw', { off: !draw, aria: 'DRAW RIGHT' });
       const tl = G.tool || 'thin';
       railSet('space', (R.tools[tl] && R.tools[tl].label ? R.tools[tl].label.split(' ')[0] : tl.toUpperCase()), tl, { off: !draw, hide: guided });
-      railSet('click', 'TEST', 'test', { off: !draw });
+      railSet('click', 'TEST', 'test', { off: !draw || guidedTestOff() });
     }
     S.hintKey(!!P && !G.toy && !(P.def.guided) && ['draw', 'choose', 'probe'].includes(ph) && !G.remixPlaying);
   }
@@ -1297,12 +1297,19 @@ export function mount(root, ctx) {
     S.rail.off('left', !((drawing && !guided) || G.phase === 'choose' || G.phase === 'probe' || G.phase === 'tank'));
     S.rail.off('right', !(drawing || G.phase === 'choose' || G.phase === 'probe' || G.phase === 'tank'));
     S.rail.off('space', !((drawing && !guided) || G.phase === 'choose'));
-    S.rail.off('click', !(drawing || G.phase === 'probe' || G.phase === 'choose' || G.phase === 'tank'));
+    S.rail.off('click', !(drawing || G.phase === 'probe' || G.phase === 'choose' || G.phase === 'tank') || guidedTestOff());
     railLean();
+  }
+  /** A guided road turns TEST back until it reaches across (onClick): TEST greys out in place until then
+   *  (playtest 2026-12-19 #1: the bar never offers a key that only answers "not yet"). */
+  function guidedTestOff() {
+    const P = pz();
+    return !!(P && P.def.guided && G.phase === 'draw' && scriptWait() !== 'test' && !(LS && LS.connected));
   }
   function guideGlow() {
     for (const k of ['left', 'right', 'up', 'down', 'space', 'click']) S.rail.glow(k, false);
     const P = pz(); if (!P) return;
+    if (P.def.guided && G.phase === 'draw') S.rail.off('click', guidedTestOff());
     if (G.toy) { S.rail.glow('right', true); return; }
     const w = scriptWait();
     if (w === 'connected' || w === 'next') S.rail.glow('right', true);
