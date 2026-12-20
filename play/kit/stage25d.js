@@ -223,7 +223,11 @@ const CSS = `
 .s25-rail.is-scanning .s25-tool.is-off{filter:grayscale(1) brightness(1.12);opacity:.5}
 .s25-tool__cardword{display:none}
 .s25-rail.is-carded .s25-tool{animation:none}
-.s25-rail.is-carded .s25-tool:not(.is-cardkey){filter:grayscale(1) brightness(1.12);opacity:.5}
+/* every other key under a card wears the kit's one grey, whatever the game's state underneath: a game's own wait or
+   off dimming (.xx-rail.xx-wait .s25-tool…, .s25--full .xx-rail .s25-tool.is-off: Jump Plot HOP stayed yellow at .62,
+   Graphite Bridge keys at .8, Dock Market at saturate(.75)) outranks a plain class rule, so this one is !important.
+   With no card up the games' rules apply as before. */
+.s25-rail.is-carded .s25-tool:not(.is-cardkey){filter:grayscale(1) brightness(1.12)!important;opacity:.5!important}
 /* the card's own key is never greyed while its card is up: the game's state underneath may still say "off" or "wait"
    (Jump Plot greys SPACE between jumps, .jp-wait dims it: SPACE · PLAY showed at .62), and rules like
    .xx-rail.xx-wait .s25-tool.is-off outrank a plain class rule, so this one is !important */
