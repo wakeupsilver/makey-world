@@ -235,6 +235,10 @@ const CSS = `
 .s25.s25 .s25-rail.is-carded .s25-tool.is-cardkey.is-off{box-shadow:0 5px 0 ${INK},inset 0 -6px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.35);border-style:solid}
 .s25-rail.is-carded .s25-tool.is-cardkey>:not(.s25-tool__glyph):not(.s25-tool__cardword){display:none}
 .s25-rail.is-carded .s25-tool.is-cardkey>.s25-tool__cardword{display:inline}
+/* a card's key always shows on the bar, even one the game hid there (Taco Trays hides SPACE while packing; its cards
+   still say SPACE · PLAY): the hidden attribute stays the game's, so the key leaves again the moment the card goes.
+   !important: the page's global [hidden]{display:none!important} reset */
+.s25--lean .s25-rail.is-carded .s25-tool.is-cardkey[hidden]{display:flex!important}
 @keyframes s25-glow{50%{box-shadow:0 5px 0 ${INK},0 0 0 5px #fff,0 0 26px 8px var(--c)}}
 .s25-tool.is-nudge{animation:s25-nudge 1.6s ease-in-out infinite}
 .s25[data-motion=reduced] .s25-tool.is-nudge{animation:none;box-shadow:0 5px 0 ${INK},0 0 0 5px #fff,0 0 22px 6px var(--c)}
@@ -1560,7 +1564,8 @@ export function createStage25d(root, kit, opts = {}) {
       for (const k of Object.keys(railBtns)) {
         const b = railBtns[k];
         const cs = win.getComputedStyle(b);
-        const seen = !b.hidden && b.getClientRects().length > 0 && cs.visibility !== 'hidden' && +cs.opacity > 0.05;
+        const shown = !b.hidden || (lean && rail.classList.contains('is-carded') && b.classList.contains('is-cardkey'));   // a card shows its key
+        const seen = shown && b.getClientRects().length > 0 && cs.visibility !== 'hidden' && +cs.opacity > 0.05;
         const carded = rail.classList.contains('is-carded');
         const ck = carded && b.classList.contains('is-cardkey');
         const off = carded ? !ck : b.classList.contains('is-off') || b.disabled || b.getAttribute('aria-disabled') === 'true';
